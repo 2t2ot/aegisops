@@ -8,7 +8,7 @@
 
 - **Live demo:** https://2t2ot.github.io/aegisops/
 - **Repository:** https://github.com/2t2ot/aegisops
-- **Demo video:** https://youtu.be/y2BTcwhJQDo
+- **Demo video:** https://youtu.be/NoxQC4DHXqg
 
 AegisOps is not another scanner that dumps findings and stops. It runs a closed
 agent loop:
