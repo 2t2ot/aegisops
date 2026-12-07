@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset=utf-8><title>AegisOps Agent — Live Demo Snapshot</title>
+<style>body{font-family:system-ui;background:#0b1220;color:#e6edf3;margin:2rem;max-width:900px}
+.card{background:#131c30;border:1px solid #26324d;border-radius:12px;padding:1rem;margin:1rem 0}
+.sev-critical{color:#ff6b6b}.sev-high{color:#ffa94d}.sev-medium{color:#ffd43b}.sev-low{color:#8ce99a}
+pre{white-space:pre-wrap;font-size:.85em;color:#9db2d5}a{color:#6ea8fe}</style></head><body>
+<h1>🛡 AegisOps — Autonomous Security Agent</h1>
+<p>An AI agent that continuously audits your web estate, prioritizes what matters,
+files the fixes, and verifies closure — perceive → plan → act → verify.</p>
+<div class=card><h2>Demo run: posture score 10/100</h2>
+<p>Target: intentionally weak demo shop (exposed <code>.env</code>, missing headers).</p>
+<h3>Agent decision trace</h3><pre>[START] AegisOps run over 1 target(s)
+[PERCEIVE] Probing http://127.0.0.1:8765
+[PERCEIVE]   -> HTTP 200, 4 headers
+[PLAN] 9 findings ranked; top: Sensitive file publicly reachable: /.env
+[ACT] Generated 8 remediation artifacts (3 issue drafts)
+[DONE] Posture score: 10/100</pre></div>
+<div class=card><h3>Findings (9)</h3><p><b class='sev-critical'>CRITICAL</b> Sensitive file publicly reachable: /.env<br><small>http://127.0.0.1:8765/.env — Block the path at the edge and rotate any exposed secrets.</small></p><p><b class='sev-critical'>CRITICAL</b> Sensitive file publicly reachable: /.git/config<br><small>http://127.0.0.1:8765/.git/config — Block the path at the edge and rotate any exposed secrets.</small></p><p><b class='sev-high'>HIGH</b> Missing Content-Security-Policy header<br><small>http://127.0.0.1:8765 — Add header: Content-Security-Policy (see README hardening snippets).</small></p><p><b class='sev-medium'>MEDIUM</b> Missing Strict-Transport-Security header<br><small>http://127.0.0.1:8765 — Add header: Strict-Transport-Security (see README hardening snippets).</small></p><p><b class='sev-medium'>MEDIUM</b> Missing X-Frame-Options header<br><small>http://127.0.0.1:8765 — Add header: X-Frame-Options (see README hardening snippets).</small></p><p><b class='sev-low'>LOW</b> Missing X-Content-Type-Options header<br><small>http://127.0.0.1:8765 — Add header: X-Content-Type-Options (see README hardening snippets).</small></p><p><b class='sev-low'>LOW</b> Missing Referrer-Policy header<br><small>http://127.0.0.1:8765 — Add header: Referrer-Policy (see README hardening snippets).</small></p><p><b class='sev-low'>LOW</b> Missing Permissions-Policy header<br><small>http://127.0.0.1:8765 — Add header: Permissions-Policy (see README hardening snippets).</small></p><p><b class='sev-low'>LOW</b> X-Powered-By header discloses stack<br><small>http://127.0.0.1:8765 — Remove X-Powered-By at the server/framework layer.</small></p></div>
+<div class=card><h3>Remediation artifacts generated (8)</h3><p><b>github-issue:</b> [AegisOps] Sensitive file publicly reachable: /.env</p><p><b>github-issue:</b> [AegisOps] Sensitive file publicly reachable: /.git/config</p><p><b>github-issue:</b> [AegisOps] Missing Content-Security-Policy header</p><p><b>header-snippet:</b> Missing Strict-Transport-Security header</p><p><b>header-snippet:</b> Missing X-Frame-Options header</p><p><b>header-snippet:</b> Missing X-Content-Type-Options header</p><p><b>header-snippet:</b> Missing Referrer-Policy header</p><p><b>header-snippet:</b> Missing Permissions-Policy header</p></div>
+<div class=card><h3>Run it yourself</h3><pre>git clone &lt;repo&gt; && cd aegisops
+python3 demo/target_server.py &amp;
+python3 -m aegisops.agent http://127.0.0.1:8765
+python3 -m aegisops.server   # dashboard on :8790</pre>
+<p>Zero dependencies (Python stdlib). Optional LLM ranking via <code>AEGISOPS_LLM_API_KEY</code>.</p></div>
+</body></html>
