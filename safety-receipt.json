@@ -1,0 +1,38 @@
+{
+  "ownership": {
+    "well_known": [
+      true,
+      "well-known"
+    ],
+    "dns_txt": [
+      true,
+      "dns-txt"
+    ],
+    "wrong_token_rejected": true
+  },
+  "scope_refusal": true,
+  "ownership_gate": true,
+  "rate_limit": {
+    "requests": 7,
+    "rate_rps": 3.0,
+    "elapsed_s": 2.1,
+    "enforced": true
+  },
+  "audit_log": {
+    "entries": 6,
+    "verified": true,
+    "tamper_detected": true,
+    "tamper_errors": [
+      "line 2: chain mismatch"
+    ]
+  },
+  "kill_switch": {
+    "halted": true,
+    "findings": 0
+  },
+  "credential_store": {
+    "roundtrip": true,
+    "tamper_rejected": true,
+    "keyfile_mode": "600"
+  }
+}

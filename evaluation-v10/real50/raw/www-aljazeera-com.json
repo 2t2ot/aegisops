@@ -1,0 +1,186 @@
+{
+  "site": "Al Jazeera",
+  "category": "news",
+  "url": "https://www.aljazeera.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 90,
+  "runtime_s": 2.67,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 10.36
+    },
+    {
+      "attempt": 2,
+      "main_status": 200,
+      "runtime_s": 2.67
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Server": "nginx",
+    "Content-Type": "text/html; charset=utf-8",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(self \"https://sr.surveytng.com\"), microphone=(self \"https://sr.surveytng.com\"), geolocation=(self \"https://sr.surveytng.com\"), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=()",
+    "ETag": "W/\"6bd36-1IB9I3JiDRDVaOreQxT0KdyI8zg\"",
+    "Cache-Control": "max-age=120, must-revalidate",
+    "x-rq": "bur6 0 10 9980",
+    "Vary": "Accept-Encoding",
+    "Date": "Mon, 07 Dec 2026 11:32:40 GMT",
+    "Transfer-Encoding": "chunked",
+    "Connection": "Transfer-Encoding",
+    "Strict-Transport-Security": "max-age=15768000"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.aljazeera.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.aljazeera.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.aljazeera.com",
+      "seconds": 0.0001,
+      "findings": 2
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.aljazeera.com",
+      "seconds": 1.0678,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.aljazeera.com",
+      "seconds": 0.0999,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://www.aljazeera.com",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 65,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "HSTS missing includeSubDomains",
+      "target": "https://www.aljazeera.com",
+      "evidence": "Strict-Transport-Security: max-age=15768000",
+      "why": "Subdomains remain downgradeable without includeSubDomains.",
+      "fix": "Add includeSubDomains (after verifying every subdomain supports HTTPS).",
+      "priority": 15,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.aljazeera.com",
+      "evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.aljazeera.com",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.aljazeera.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Content-Type": "text/html; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-XSS-Protection": "1; mode=block",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(self \"https://sr.surveytng.com\"), microphone=(self \"https://sr.surveytng.com\"), geolocation=(self \"https://sr.surveytng.com\"), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=()",
+        "ETag": "W/\"6bd36-1IB9I3JiDRDVaOreQxT0KdyI8zg\"",
+        "Cache-Control": "max-age=120, must-revalidate",
+        "x-rq": "bur6 0 10 9980",
+        "Vary": "Accept-Encoding",
+        "Date": "Mon, 07 Dec 2026 11:32:40 GMT",
+        "Transfer-Encoding": "chunked",
+        "Connection": "Transfer-Encoding",
+        "Strict-Transport-Security": "max-age=15768000"
+      },
+      "response_body": "<!doctype html><html lang=\"en\" dir=\"ltr\" class=\"theme-aje\"><head><meta charset=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,shrink-to-fit=no\"/><meta http-equiv=\"Content-Type\" content=\"text/html;charset=utf-8\"><link rel=\"shortcut icon\" href=\"/favicon_aje.ico\"><title data-rh=\"true\">Breaking News, World News and Video from Al Jazeera</title><meta data-rh=\"true\" name=\"title\" content=\"Breaking News, World News and Video from Al Jazeera\"/><meta data-rh=\"true\" name=\"description\" content=\"News, analysis from the Middle East &amp; worldwide, multimedia &amp; interactives, opinions, documentaries, podcasts, long reads and broadcast schedule.\"/><meta data-rh=\"true\" name=\"robots\" content=\"max-image-preview:large\"/><link data-rh=\"true\" rel=\"canonical\" href=\"https://www.aljazeera.com\"/><script data-rh=\"true\" type=\"application/ld+json\">{\"@context\":\"https://schema.org/\",\"@type\":\"CollectionPage\",\"headline\":\"Breaking News, World News and Video from Al Jazeera\",\"speakable\":{\"@type\":\"SpeakableSpecification\",\"xpath\":[\"/html/head/title\",\"/html/head/meta[@name=\\\"description\\\"]/@content\"]},\"mainEntityOfPage\":\"https://www.aljazeera.com\",\"description\":\"News, analysis from the Middle East & worldwide, multimedia & interactives, opinions, documentaries, podcasts, long reads and broadcast schedule.\",\"image\":\"https://www.aljazeera.com/images/logo_aje_social.png\"}</script><script data-rh=\"true\" type=\"application/ld+json\">\n\t\t\t\t{\n\t\t\t\t\t\"@context\": \"https://schema.org\",\n\t\t\t\t\t\"@type\": \"WebSite\",\n\t\t\t\t\t\"name\" : \"Al Jazeera\",\n\t\t\t\t\t\"url\": \"https://www.aljazeera.com\",\n\t\t\t\t\t\"potentialAction\": {\n\t\t\t\t\t  \"@type\": \"SearchAction\",\n\t\t\t\t\t  \"target\": {\n\t\t\t\t\t\t\"@type\": \"EntryPoint\",\n\t\t\t\t\t\t\"urlTemplate\": \"https://www.aljazeera.com/search/{search_term_string}\"\n\t\t\t\t\t  },\n\t\t\t\t\t  \"query-input\": \"required name=search_term_string\"\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t</script><script data-rh=\"true\" type=\"application/ld+json\">{\"@type\":\"NewsMediaOrganization\",\"@id\":\"https://www.aljazeera.com#Organization\",\"foundingDate\":\"2006-11-15\",\"name\":\"Al Jazeera\",\"url\":\"https://www.aljazeera.com\",\"logo\":\"https://www.aljazeera.com/images/logo_aje.png\",\"sameAs\":[\"https://www.facebook.com/aljazeera\",\"https://twitter.com/ajenglish\",\"https://www.youtube.com/aljazeeraenglish\",\"https://www.instagram.com/aljazeeraenglish/?hl=en\",\"https://bsky.app/profile/aljazeera.com\",\"https://www.tiktok.com/@aljazeeraenglish\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Al Jazeera Media Network\",\"alternateName\":\"\u0634\u0628\u0643\u0629 \u0627\u0644\u062c\u0632\u064a\u0631\u0629 \u0627\u0644\u0625\u0639\u0644\u0627\u0645\u064a\u0629\"},\"@context\":\"https://schema.org\"}</script><meta data-rh=\"true\" name=\"user:signinStatus\" content=\"Signed Out\"/><meta data-rh=\"true\" name=\"user:verificationStatus\" content=\"Not Verified\"/><meta data-rh=\"true\" name=\"url\" content=\"https://www.aljazeera.com\"/><meta data-rh=\"true\" name=\"type\" content=\"article\"/><meta data-rh=\"true\" name=\"pageLink\" content=\"/\"/><meta data-rh=\"true\" name=\"image\" content=\"https://www.aljazeera.com/images/logo_aje_social.png\"/><meta data-rh=\"true\" property=\"og:title\" content=\"Breaking News, World News and Video from Al Jazeera\"/><meta data-rh=\"true\" property=\"og:description\" content=\"News, analysis from the Middle East &amp; worldwide, multimedia &amp; interactives, opinions, documentaries, podcasts, long reads and broadcast schedule.\"/><meta data-rh=\"true\" property=\"og:url\" content=\"https://www.aljazeera.com\"/><meta data-rh=\"true\" property=\"og:type\" content=\"article\"/><meta data-rh=\"true\" property=\"og:image\" content=\"https://www.aljazeera.com/images/logo_aje_social.png\"/><meta data-rh=\"true\" property=\"og:site_name\" content=\"Al Jazeera\"/><meta data-rh=\"true\" property=\"og:image:alt\" content=\"Breaking News, World News and Video from Al Jazeera\"/><meta data-rh=\"true\" name=\"twitter:card\" content=\"summary_large_image\"/><meta data-rh=\"true\" name=\"twitter:title\" content=\"Breaking News, World News and Video from Al Jazeera\"/><meta data-rh=\"true\" name=\"twitter:description\" content=\"News, analysis from the Middle East &amp; worldwide, multimedia &amp; interactives, opinions, documentaries, podcasts, long reads and broadcast schedule.\"/><meta data-rh=\"true\" name=\"twitter:url\" content=\"https://www.aljazeera.com\"/><meta data-rh=\"true\" name=\"twitter:image\" content=\"https://www.aljazeera.com/images/logo_aje_social.png\"/><meta data-rh=\"true\" name=\"twitter:image:alt\" content=\"Breaking News, World News and Video from Al Jazeera\"/><meta data-rh=\"true\" name=\"twitter:site\" content=\"@AJEnglish\"/><meta data-rh=\"true\" name=\"twitter:account_id\" content=\"5536782\"/><meta data-rh=\"true\" name=\"pageType\" content=\"Home Page\"/><link data-rh=\"true\" rel=\"preload\" as=\"image\" href=\"/wp-content/uploads/2026/12/s1-1796640231.jpg?resize=770%2C513&amp;quality=80\" imagesrcset=\"/wp-content/uploads/2026/12/s1-1796640231.jpg?resize=140%2C93&amp;quality=80 140w, /wp-content/uploads/2026/12/s1-1796640231.jpg?resize=170%2C113&amp;quality=80 170w, /wp-content/uploads/2026/12/s1-1796640231.jpg?resize=270%2C180&amp;quality=80 270w, /wp-content/uploads/2026/12/s1-1796640231.jpg?resize=375%2C250&amp;quality=80 375w, /wp-content/uploads/2026/12/s1-1796640231.jpg?resize=570%2C380&amp;quality=80 570w, /wp-content/uploads/2026/12/s1-1796640231.jpg?resize=770%2C513&amp;quality=80 770w\" imagesizes=\"(max-width: 140px) 140px, (max-width: 170px) 170px, (max-width: 270px) 270px, (max-width: 375px) 375px, (max-width: 570px) 570px, (max-width: 770px) 770px, 770px\" fetchpriority=\"high\"/><link data-rh=\"true\" rel=\"image_src\" href=\"https://www.aljazeera.com/images/logo_aje_social.png\"/><link data-rh=\"true\" rel=\"alternate\" type=\"application/rss+xml\" href=\"https://www.aljazeera.com/xml/rss/all.xml\"/><link data-rh=\"true\" rel=\"alternate\" hreflang=\"en\" href=\"https://www.aljazeera.com\"/><link data-rh=\"true\" rel=\"alternate\" hreflang=\"bs\" href=\"https://balkans.aljazeera.net\"/><link data-rh=\"true\" rel=\"alternate\" hreflang=\"ar-EG\" href=\"https://www.ajnet.me\"/><link data-rh=\"true\" rel=\"alternate\" hreflang=\"ar-BH\" href=\"https://www.ajnet.me\"/><link data-rh=\"true\" rel=\"alternate\" hreflang=\"ar\" href=\"https://www.aljazeera.net\"/>\n\t\t\t\t\t\t\t\t<meta name=\"channel\" content=\"aje\"/><meta name=\"ga4\" content=\"G-XN9JB9Q0M1\"/><meta name=\"apple-itunes-app\" content=\"app-id=1534955972, pt=388580, ct=safari_smart_banner\"/>\n\t\t\t\t\t<script type=\"text/javascript\">\n\t\t\t\t\t\twindow.environment='production';\n\t\t\t\t\t\twindow.isDelegatedSite=false;\n\t\t\t\t\t</script><link rel=\"preconnect\" href=\"https://cdn.cookielaw.org\"><link rel=\"preconnect\" href=\"https://cdn.cookielaw.org\" crossorigin><link rel=\"dns-prefetch\" href=\"https://cdn.cookielaw.org\"><link rel=\"preload\" href=\"https://cdn.cookielaw.org/scripttemplates/otSDKStub.js\" as=\"script\"><link rel=\"preconnect\" href=\"https://www.google-analytics.com\"><link rel=\"preconnect\" href=\"https://www.google-analytics.com\" crossorigin><link rel=\"dns-prefetch\" href=\"https://www.google-analytics.com\"><link rel=\"preconnect\" href=\"//static.chartbeat.com\"><link rel=\"preconnect\" href=\"//static.chartbeat.com\" crossorigin><link rel=\"dns-prefetch\" href=\"//static.chartbeat.com\"><script>function getMetaValue(e,t,a){var n=void 0===a?\"\":a,u=(document.head||document.getElementsByTagName(\"head\")[0]).querySelector(\"meta[\"+(t||\"name\")+'=\"'+e+'\"]');return u?u.getAttribute(\"content\")||\"\":n}</script><script type=\"text/javascript\">function gtag(){dataLayer.push(arguments)}function hasPerformanceGroupCookie(){var a=document.cookie.match(/OptanonConsent=([^;]+)/);return!!a&&/groups=[^&]*C0002(%3A|:)1/.test(a[1])}window.dataLayer=window.dataLayer||[],gtag(\"js\",new Date),gtag(\"set\",\"allow_google_signals\",hasPerformanceGroupCookie()),gtag(\"config\",\"G-XN9JB9Q0M1\",{send_page_view:!1,anonymize_ip:!0})</script><script type=\"text/javascript\">!function(){window._sf_endpt=(new Date).getTime();var e=window._sf_async_config=window._sf_async_config||{};e.uid=3291,e.domain=0===window.location.hostname.indexOf(\"aje.aj\")?\"staging.\"+window.location.hostname:\"www.aljazeera.com\",e.flickerControl=!1,e.useCanonical=!0,e.useCanonicalDomain=!0,e.title=getMetaValue(\"og:title\",\"property\")||document.title,e.type=getMetaValue(\"pageType\"),e.authors=getMetaValue(\"author\"),e.sections=getMetaValue(\"pageSection\")}()</script><script type=\"text/javascript\">var documentHead=document.head||document.getElementsByTagName(\"head\")[0],canonicalNode=documentHead.querySelector('link[rel=\"canonical\"]'),searchTermsNode=documentHead.querySelector('meta[name=\"searchTerms\"]');const AJ_ANALYTICS_REDIRECT_DATA_KEY=\"aj_analytics_redirect_data\";var AJ_AMPLITUDE_EVENT_PROPERTY_WHITELIST=[\"channel\",\"sourcePlatform\",\"uCMSAmplitudeVersion\",\"screenWidth\",\"screenHeight\",\"userAgent\",\"isMobileExperience\",\"distribution\",\"signinStatus\",\"verificationStatus\",\"authType\",\"attributionToken\",\"id\",\"link\",\"title\",\"type\",\"date\",\"author\",\"tag\",\"tags\",\"topics\",\"where\",\"program\",\"section\",\"module\",\"position\",\"index\",\"text\",\"className\",\"location\",\"layoutName\",\"referralSource\",\"recirculationSource\",\"trendingList\",\"internalReporting\",\"videoEmbedded\",\"carouselEmbedded\",\"articleListenOption\",\"articleSummaryAvailable\",\"readingListTopics\",\"commentsEnabled\",\"galleryLength\",\"duration\",\"destinationUrl\",\"customTopics\",\"previousPageLink\",\"postLink\",\"postType\",\"postTitle\",\"postAuthor\",\"postDate\",\"postTag\",\"postWhere\",\"pageLink\",\"pageType\",\"pageTitle\",\"siteSection\",\"siteModule\",\"sourceOpen\",\"articlePosition\",\"videoLink\",\"videoTitle\",\"videoId\",\"videoDate\",\"videoSection\",\"videoTopic\",\"videoTag\",\"videoPlacement\",\"videoSource\",\"mediaSource\",\"mediaType\",\"mediaTags\",\"mediaTopics\",\"fileUrl\",\"fileURL\",\"playMode\",\"playlistIndex\",\"autoplay\",\"click\",\"currentPosition\",\"percentageWatched\",\"watchtime\",\"watchTime\",\"stopCause\",\"subscriptionStatus\",\"sourcePlayer\",\"destinationPlayer\",\"selectedSpeed\",\"experimentID\",\"experimentVariant\",\"experimentVariantPlayerId\",\"sharePlatform\",\"sharePosition\",\"childPostTitle\",\"childPostPosition\",\"childPostVideoEmbedded\",\"liveblogTab\",\"numberofUpdates\",\"matchStatus\",\"homeTeam\",\"awayTeam\",\"matchID\",\"has_key_events\",\"key_event_count\",\"liveblog_id\",\"source_story_id\",\"signedUpFrom\",\"logInFrom\",\"messageType\",\"response\",\"reason\",\"consented\",\"step\",\"Type\",\"NewValue\",\"notificationPermission\",\"consentOptIn\",\"autoSkipped\",\"featuredTemplate\",\"buttonTitle\",\"currentSlideNumber\",\"previousSlideNumber\",\"adType\",\"adAction\",\"depth\",\"seconds\",\"shown\",\"surface\",\"containerType\",\"columnPosition\",\"cardPosition\",\"cardType\",\"presentation\",\"navigationSource\",\"topicId\",\"carouselType\",\"nudgeVariant\",\"followAction\",\"authMethod\",\"provider\",\"entryPoint\",\"result\",\"errorCode\",\"isNewUser\",\"fallback\",\"priorReason\",\"signupSource\",\"signupModule\",\"returnPath\",\"questionSource\",\"turnNumber\",\"questionLength\",\"outcome\",\"viewer\",\"sourceCount\",\"firstTokenMs\",\"answerMs\",\"kind\",\"clipId\",\"source\",\"utm_source\",\"utm_medium\",\"utm_campaign\",\"utm_content\",\"utm_term\"];const AJ_ANALYTICS_PENDING_ATTRIBUTION_KEY=\"aj_analytics_pending_attribution\",AJ_ANALYTICS_PENDING_ATTRIBUTION_TTL_MS=3e5,AJ_ANALYTICS_PENDING_ATTRIBUTION_PROPERTIES=[\"module\",\"section\",\"index\",\"topics\",\"attributionToken\",\"containerType\",\"columnPosition\",\"cardPosition\",\"cardType\",\"topicId\",\"carouselType\",\"recirculationSource\",\"source_story_id\",\"referralSource\",\"text\",\"position\"];var CHARTBEAT_SECTION_LIMIT=10,CHARTBEAT_AI_SUMMARY_SECTION=\"articleSummaryAvailable\";function chartbeatSectionParts(e){var t=[];if(!e)return t;for(var a=String(e).split(\",\"),i=0;i<a.length;i++)a[i]&&a[i]!==CHARTBEAT_AI_SUMMARY_SECTION&&t.push(a[i]);return t}function buildChartbeatSections(e,t,a){if(!a)return t?e?e+\",zMod: \"+t:\"zMod: \"+t:e;var i=[];t&&i.push(\"zMod: \"+t),i.push(CHARTBEAT_AI_SUMMARY_SECTION);var n=chartbeatSectionParts(e),o=CHARTBEAT_SECTION_LIMIT-i.length;return n.length>o&&(n=n.slice(0,o)),n.concat(i).join(\",\")}function canonicalPath(e){return String(e||\"\").replace(/^[a-z][a-z\\d+.-]*:\\/\\/[^/]*/i,\"\")}if(window.previousCanonical=\"\",window.previousSearchTerm=searchTermsNode?searchTermsNode.content:\"\",canonicalNode&&sendPageView(),\"function\"==typeof window.MutationObserver){function callback(e,t){for(var a=0;a<e.length;a++){var i=e[a],n=i.addedNodes[0];if(\"childList\"===i.type&&n){if(\"canonical\"===n.rel&&canonicalPath(n.href)!==canonicalPath(window.previousCanonical)){sendPageView();break}if(\"searchTerms\"===n.name&&n.content)if(n.content!==window.previousSearchTerm){sendPageView();break}if(\"sendPageView\"===n.name&&\"true\"===n.content){sendPageView();break}}}}window.canonicalObserver=new MutationObserver(callback),window.canonicalObserver.observe(documentHead,{childList:!0})}function getMediaEmbeds(){const e=getMetaValue(\"dw:featured\",\"name\",null),t=getMetaValue(\"dw:body\",\"name\",null),a=[];if(e){const t=e.split(\",\");for(var i=0;i<t.length;i++)a.push(\"DW-\"+t[i])}if(t){const e=t.split(\",\");for(i=0;i<e.length;i++)a.push(\"DW-\"+e[i])}return 0===a.length?null:a.join(\", \")}function getMetaValueByName(e){return getMetaValue(e,\"name\",null)}function setCustomDimensions(){gtag(\"set\",\"dimension1\",getMetaValueByName(\"topics\")),gtag(\"set\",\"dimension2\",getMetaValueByName(\"primaryTopic\")),gtag(\"set\",\"dimension3\",getMetaValueByName(\"where\")),gtag(\"set\",\"dimension4\",getMetaValueByName(\"tags\")),gtag(\"set\",\"dimension5\",getMetaValueByName(\"primaryTag\")),gtag(\"set\",\"dimension6\",getMetaValueByName(\"contentType\")),gtag(\"set\",\"dimension7\",getMetaValueByName(\"sourceTaxonomy\")),gtag(\"set\",\"dimension8\",getMetaValueByName(\"taxonomyTerms\")),gtag(\"set\",\"dimension9\",getMetaValueByName(\"displayAuthors\")),gtag(\"set\",\"dimension10\",getMetaValueByName(\"featuredMedia\")),gtag(\"set\",\"dimension11\",getMetaValueByName(\"publishedDate\")),gtag(\"set\",\"dimension12\",getMetaValueByName(\"programTaxonomy\")),gtag(\"set\",\"dimension13\",getMetaValueByName(\"pageType\")),gtag(\"set\",\"dimension14\",getMetaValueByName(\"postID\")),gtag(\"set\",\"dimension15\",\"Web\"),gtag(\"set\",\"dimension16\",getMetaValueByName(\"postLabel\")),gtag(\"set\",\"dimension17\",getMetaValueByName(\"lastDate\")),gtag(\"set\",\"dimension18\",getMediaEmbeds()),gtag(\"set\",\"dimension19\",getMetaValueByName(\"articleSlug\")),gtag(\"set\",\"dimension20\",getMetaValueByName(\"internalTaxonomies\"))}function getUTMQueryParams(e){var t=new URLSearchParams(e);const a=new URLSearchParams(Array.from(t,([e,t])=>[e.toLowerCase(),t]));return[\"utm_source\",\"utm_medium\",\"utm_campaign\",\"utm_content\",\"utm_term\"].filter(e=>a.has(e)).map(e=>`${e}=${encodeURIComponent(a.get(e))}`).join(\"&\")}function getUtmParamsObject(e){const t=new URLSearchParams(e),a=new URLSearchParams(Array.from(t,([e,t])=>[e.toLowerCase(),t]));return[\"utm_source\",\"utm_medium\",\"utm_campaign\",\"utm_content\",\"utm_term\"].filter(e=>a.has(e)).reduce((e,t)=>(e[t]=a.get(t),e),{})}function filterAmplitudeEventProperties(e){var t={};return Object.keys(e).forEach((function(a){-1!==AJ_AMPLITUDE_EVENT_PROPERTY_WHITELIST.indexOf(a)&&(t[a]=e[a])})),t}function normalizeAttributionPath(e){if(!e)return\"\";var t=e;try{t=decodeURIComponent(t)}catch(e){}return t.replace(/\\/+$/,\"\")||\"/\"}function applyPendingAttribution(e){try{var t=localStorage.getItem(\"aj_analytics_pending_attribution\");if(!t)return;var a=JSON.parse(t);if(!a.ts||Date.now()-a.ts>3e5)return void localStorage.removeItem(\"aj_analytics_pending_attribution\");if(normalizeAttributionPath(a.path)!==normalizeAttributionPath(window.location.pathname))return;localStorage.removeItem(\"aj_analytics_pending_attribution\");for(var i=0;i<AJ_ANALYTICS_PENDING_ATTRIBUTION_PROPERTIES.length;i++){var n=AJ_ANALYTICS_PENDING_ATTRIBUTION_PROPERTIES[i];a[n]&&(e[n]=a[n])}}catch(e){}}function sendPageView(){if(\"true\"===getMetaValue(\"isPreview\"))return;var e=documentHead.querySelector('link[rel=\"canonical\"]'),t=e?e.href:window.location.href,a=getMetaValue(\"pageType\"),i=getMetaValue(\"pageSection\"),n=getMetaValue(\"pageAuthors\"),o=getMetaValue(\"searchTerms\"),r=getMetaValue(\"pageTitle\")||document.title,s=getMetaValueByName(\"pageTemplate\"),u=t,l=t.replace(/(https|http):\\/\\/(www\\.)?/,\"\"),c=window.location.search||\"\",m=window.isDelegatedSite||window.location.hostname.includes(\"ajnet.me\")?\"Proxy\":\"BaseSite\";o&&(u+=\"?term=\"+encodeURIComponent(o)),c&&(u+=-1===u.indexOf(\"?\")?\"?\"+getUTMQueryParams(c):\"&\"+getUTMQueryParams(c)),setCustomDimensions();const d=getMetaValueByName(\"topics\"),g=getMetaValueByName(\"primaryTopic\"),p=getMetaValueByName(\"where\"),y=getMetaValueByName(\"tags\"),N=getMetaValueByName(\"primaryTag\"),M=getMetaValueByName(\"contentType\"),T=getMetaValueByName(\"sourceTaxonomy\"),h=getMetaValueByName(\"taxonomyTerms\"),V=getMetaValueByName(\"displayAuthors\"),w=getMetaValueByName(\"featuredMedia\"),_=getMetaValueByName(\"publishe",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.aljazeera.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 404,
+      "response_headers": {
+        "Server": "nginx",
+        "Content-Type": "text/html; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-XSS-Protection": "1; mode=block",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(self \"https://sr.surveytng.com\"), microphone=(self \"https://sr.surveytng.com\"), geolocation=(self \"https://sr.surveytng.com\"), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=()",
+        "ETag": "W/\"30226-LyWJ/DYp3mMBmnEPHqUP4XLj/sg\"",
+        "x-rq": "bur6 0 10 9980",
+        "Cache-Control": "max-age=0, no-cache",
+        "Vary": "Accept-Encoding",
+        "Date": "Mon, 07 Dec 2026 11:32:41 GMT",
+        "Transfer-Encoding": "chunked",
+        "Connection": "Transfer-Encoding",
+        "Strict-Transport-Security": "max-age=15768000"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

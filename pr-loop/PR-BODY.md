@@ -1,0 +1,284 @@
+## AegisOps security fix
+
+Posture before: **13/100** · 67 finding(s) addressed by this change.
+
+### Findings addressed
+
+- **[CRITICAL] Sensitive file publicly reachable: /.env** (`exposed-files`, A05:2021 Security Misconfiguration)
+  - Evidence: HTTP 200, 87 bytes, content signature: KEY= assignment lines
+  - Fix: Block the path at the edge and rotate any exposed secrets.
+  - Reproduce: `curl -i http://127.0.0.1:8791/.env`
+- **[CRITICAL] Sensitive file publicly reachable: /.git/config** (`exposed-files`, A05:2021 Security Misconfiguration)
+  - Evidence: HTTP 200, 36 bytes, content signature: git config [core]
+  - Fix: Block the path at the edge and rotate any exposed secrets.
+  - Reproduce: `curl -i http://127.0.0.1:8791/.git/config`
+- **[CRITICAL] Sensitive file publicly reachable: /actuator/env** (`exposed-files`, A05:2021 Security Misconfiguration)
+  - Evidence: HTTP 200, 83 bytes, content signature: actuator env
+  - Fix: Block the path at the edge and rotate any exposed secrets.
+  - Reproduce: `curl -i http://127.0.0.1:8791/actuator/env`
+- **[CRITICAL] Sensitive file publicly reachable: /server-status** (`exposed-files`, A05:2021 Security Misconfiguration)
+  - Evidence: HTTP 200, 40 bytes, content signature: Apache status
+  - Fix: Block the path at the edge and rotate any exposed secrets.
+  - Reproduce: `curl -i http://127.0.0.1:8791/server-status`
+- **[CRITICAL] Dockerfile copies secrets into the image** (`config-dockerfile`, A05:2021 Security Misconfiguration)
+  - Evidence: COPY .env /app/.env
+  - Fix: Inject secrets at runtime (env/secret store); never COPY them into layers.
+  - Reproduce: `python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans Dockerfile; finding: Dockerfile copies secrets into the image`
+- **[CRITICAL] JWT alg=none accepted: unsigned token authenticates as admin** (`jwt-none`, A07:2021 Identification and Authentication Failures)
+  - Evidence: alg=none token (role=admin) -> HTTP 200 {"user": "aegisops-probe", "role": "admin", "secret": "demo-admin-data"}; role=user control -> HTTP 200 without admin markers
+  - Fix: Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures.
+  - Reproduce: `curl -i http://127.0.0.1:8791/api/profile -H 'Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJhZG1pbiJ9.'`
+- **[CRITICAL] JWT kid path traversal: empty-key token authenticates as admin** (`jwt-kid`, A07:2021 Identification and Authentication Failures)
+  - Evidence: control kid=key1 wrong-key -> HTTP 401; kid=../../dev/null signed with empty key -> HTTP 200 {"user": "aegisops-probe", "role": "admin", "secret": "demo-admin-data"}
+  - Fix: Ignore kid for key selection or resolve it against a strict server-side allow-list of key ids; never use kid as a filesystem path.
+  - Reproduce: `curl -i http://127.0.0.1:8791/api/profile2 -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImtleTEifQ.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJhZG1pbiJ9.w58UoDVPz9b-gbaAUA6WLm3D8t6HxKNzvgeNeBB-57c'`
+- **[CRITICAL] SSRF: URL-fetch endpoint reads internal service (guard fail-open)** (`ssrf`, A10:2021 Server-Side Request Forgery)
+  - Evidence: internal canary returned via http://127.0.0.1:8791/internal-canary; http://localhost:8791/internal-canary
+  - Fix: Resolve the host, refuse private/loopback/link-local results (all spellings), pin the vetted IP for the connection, re-validate redirects, and fail closed on resolver errors.
+  - Reproduce: `curl -i 'http://127.0.0.1:8791/fetch?url=http%3A%2F%2F127.0.0.1%3A8791%2Finternal-canary'`
+- **[CRITICAL] Unauthenticated IDOR: sequential order objects readable and writable** (`idor-bac`, A01:2021 Broken Access Control)
+  - Evidence: GET /api/orders/1001 and /1002 -> 200 unauthenticated, distinct bodies containing email PII; PUT /api/orders/1001 -> HTTP 200
+  - Fix: Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.
+  - Reproduce: `curl -i http://127.0.0.1:8791/api/orders/1001`
+- **[HIGH] Server config does not block sensitive paths** (`exposed-files`, A05:2021 Security Misconfiguration)
+  - Evidence: apache config has no deny rule for: /.env, /.git/config, /.aws/credentials, /backup.sql
+  - Fix: Add explicit deny rules for sensitive paths (defense in depth).
+  - Reproduce: `python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans apache.conf; finding: Server config does not block sensitive paths`
+- **[HIGH] Server config does not block sensitive paths** (`exposed-files`, A05:2021 Security Misconfiguration)
+  - Evidence: nginx config has no deny rule for: /.env, /.git/config, /.aws/credentials, /backup.sql
+  - Fix: Add explicit deny rules for sensitive paths (defense in depth).
+  - Reproduce: `python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans nginx.conf; finding: Server config does not block sensitive paths`
+- **[HIGH] express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx** (`dependencies`, A06:2021 Vulnerable and Outdated Components)
+  - Evidence: 
+  - Fix: Upgrade to a fixed version; re-run AegisOps to verify.
+  - Reproduce: `curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{"queries": [{"package": {"name": "lodash", "ecosystem": "npm"}, "version": "4.17.20"}, {"package": {"name": "express", "ecosystem": "npm"}, "version": "4.17.1"}]}'`
+- **[HIGH] express 4.17.1 affected by GHSA-rv95-896h-c2vc** (`dependencies`, A06:2021 Vulnerable and Outdated Components)
+  - Evidence: 
+  - Fix: Upgrade to a fixed version; re-run AegisOps to verify.
+  - Reproduce: `curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{"queries": [{"package": {"name": "lodash", "ecosystem": "npm"}, "version": "4.17.20"}, {"package": {"name": "express", "ecosystem": "npm"}, "version": "4.17.1"}]}'`
+- **[HIGH] lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9** (`dependencies`, A06:2021 Vulnerable and Outdated Components)
+  - Evidence: 
+  - Fix: Upgrade to a fixed version; re-run AegisOps to verify.
+  - Reproduce: `curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{"queries": [{"package": {"name": "lodash", "ecosystem": "npm"}, "version": "4.17.20"}, {"package": {"name": "express", "ecosystem": "npm"}, "version": "4.17.1"}]}'`
+- **[HIGH] lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm** (`dependencies`, A06:2021 Vulnerable and Outdated Components)
+  - Evidence: 
+  - Fix: Upgrade to a fixed version; re-run AegisOps to verify.
+  - Reproduce: `curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{"queries": [{"package": {"name": "lodash", "ecosystem": "npm"}, "version": "4.17.20"}, {"package": {"name": "express", "ecosystem": "npm"}, "version": "4.17.1"}]}'`
+- **[HIGH] lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc** (`dependencies`, A06:2021 Vulnerable and Outdated Components)
+  - Evidence: 
+  - Fix: Upgrade to a fixed version; re-run AegisOps to verify.
+  - Reproduce: `curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{"queries": [{"package": {"name": "lodash", "ecosystem": "npm"}, "version": "4.17.20"}, {"package": {"name": "express", "ecosystem": "npm"}, "version": "4.17.1"}]}'`
+- **[HIGH] Dockerfile pipes remote script into a shell** (`config-dockerfile`, A05:2021 Security Misconfiguration)
+  - Evidence: RUN curl -sL https://example.com/install.sh | sh
+  - Fix: Download, verify (checksum/signature), then execute pinned installers.
+  - Reproduce: `python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans Dockerfile; finding: Dockerfile pipes remote script into a shell`
+- **[HIGH] Dockerfile runs as root (no non-root USER)** (`config-dockerfile`, A05:2021 Security Misconfiguration)
+  - Evidence: no USER instruction
+  - Fix: Add a non-root USER and drop capabilities at runtime.
+  - Reproduce: `python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans Dockerfile; finding: Dockerfile runs as root (no non-root USER)`
+- **[HIGH] Missing Content-Security-Policy header** (`security-headers`, A05:2021 Security Misconfiguration)
+  - Evidence: Response headers lack Content-Security-Policy
+  - Fix: Add header: Content-Security-Policy (see README hardening snippets).
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[HIGH] Cross-account write accepted: user modifies another user's object (reversible probe)** (`authz-boundary`, A01:2021 Broken Access Control)
+  - Evidence: matrix: alice PUT /api/orders/1002 with no-op values {'item': 'lamp', 'total': 87} -> 200 (expected 403/404); probe is reversible: it rewrites the object's current values, changing nothing
+  - Fix: Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.
+  - Reproduce: `curl -i http://127.0.0.1:8791/api/orders/1002 -H 'Cookie: __Host-session=demo-session'`
+- **[HIGH] Horizontal authorization bypass: authenticated user reads another user's object** (`authz-boundary`, A01:2021 Broken Access Control)
+  - Evidence: matrix: bob reads own object OK (control); bob GET /api/orders/1001 (alice's object) -> 200 containing alice marker alice@example.com
+  - Fix: Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.
+  - Reproduce: `curl -i http://127.0.0.1:8791/api/orders/1001 -H 'Cookie: __Host-session=demo-session'`
+- **[HIGH] Horizontal authorization bypass: authenticated user reads another user's object** (`authz-boundary`, A01:2021 Broken Access Control)
+  - Evidence: matrix: alice reads own object OK (control); alice GET /api/orders/1002 (bob's object) -> 200 containing bob marker bob@example.com
+  - Fix: Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.
+  - Reproduce: `curl -i http://127.0.0.1:8791/api/orders/1002 -H 'Cookie: __Host-session=demo-session'`
+- **[HIGH] Logout does not invalidate the session (reuse accepted)** (`auth-session`, A07:2021 Identification and Authentication Failures)
+  - Evidence: GET /api/whoami with pre-logout cookie -> 200 after logout
+  - Fix: Invalidate the session server-side at logout; reject reuse with 401.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/logout -H 'Cookie: __Host-session=demo-session' -H 'Content-Type: application/json' --data '{}'`
+- **[HIGH] Session fixation: session id unchanged after login** (`auth-session`, A07:2021 Identification and Authentication Failures)
+  - Evidence: pre-auth session id == post-auth session id (demo-session…)
+  - Fix: Rotate the session id on every privilege change (login, role elevation).
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/login -H 'Content-Type: application/json' --data '{"username": "alice", "password": "wonderland"}'`
+- **[HIGH] CORS allows any origin with credentials** (`cors`, A05:2021 Security Misconfiguration)
+  - Evidence: Access-Control-Allow-Origin: * + Allow-Credentials: true
+  - Fix: Reflect only allow-listed origins; never combine * with credentials.
+  - Reproduce: `curl -i http://127.0.0.1:8791 -H 'Origin: https://aegisops-probe.example'`
+- **[HIGH] CORS reflects null origin with credentials** (`cors`, A05:2021 Security Misconfiguration)
+  - Evidence: Origin: null -> Access-Control-Allow-Origin: null + Allow-Credentials: true
+  - Fix: Never reflect the null origin; validate Origin against an explicit allow-list.
+  - Reproduce: `curl -i http://127.0.0.1:8791 -H 'Origin: https://aegisops-probe.example'`
+- **[HIGH] Double payment accepted (no idempotency on pay transition)** (`state-machine`, A04:2021 Insecure Design)
+  - Evidence: order 2000: pay -> 200 twice (expected second 409)
+  - Fix: Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/api/orders -H 'Content-Type: application/json' --data '{"item": "book", "qty": 1}'`
+- **[HIGH] Spurious state transition: shipped order can be cancelled** (`state-machine`, A04:2021 Insecure Design)
+  - Evidence: order 2000: ship -> 200, then cancel -> 200 (expected 409)
+  - Fix: Enforce an explicit transition table server-side; reject out-of-order transitions with 409.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/api/orders -H 'Content-Type: application/json' --data '{"item": "book", "qty": 1}'`
+- **[HIGH] Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)** (`cache-key`, A04:2021 Insecure Design)
+  - Evidence: X-Forwarded-Host: aegisops-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: (absent)
+  - Fix: Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public.
+  - Reproduce: `curl -i http://127.0.0.1:8791/ -H 'X-Forwarded-Host: aegisops-poison.example'`
+- **[HIGH] Incomplete-fix sibling: /admin/ bypasses /admin guard** (`sibling-sweep`, A01:2021 Broken Access Control)
+  - Evidence: GET /admin -> 403 (guard holds) but GET /admin/ -> 200 admin page
+  - Fix: Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings.
+  - Reproduce: `curl -i http://127.0.0.1:8791/admin/`
+- **[HIGH] Mass assignment: profile update accepts privileged role fields** (`mass-assignment`, A01:2021 Broken Access Control)
+  - Evidence: POST {name, role:admin, is_admin:true} -> HTTP 200; read-back GET /api/profile/me confirms role=admin persisted: {"name": "aegisops-probe", "role": "admin", "is_admin": true}
+  - Fix: Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/api/profile/update -H 'Content-Type: application/json' --data '{"name": "aegisops-probe", "role": "admin", "is_admin": true}'`
+- **[HIGH] Object injection: serialized gadget object reaches wakeup hook** (`object-injection`, A08:2021 Software and Data Integrity Failures)
+  - Evidence: benign array import -> HTTP 200 (no canary); O:11:"AdminExport" payload -> HTTP 200 with AEGISOPS-OBJECT-INJECTION-CANARY
+  - Fix: Never deserialize untrusted serialized objects; accept JSON with a strict schema, and sign any serialized state that must round-trip.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/api/import-profile -H 'Content-Type: application/json' --data '{"data": "a:1:{s:4:\"name\";s:3:\"bob\";}"}'`
+- **[HIGH] Password-reset host-header poisoning (reset link uses attacker host)** (`reset-poisoning`, A07:2021 Identification and Authentication Failures)
+  - Evidence: X-Forwarded-Host: aegisops-poison.example -> reset link {"reset_link": "https://aegisops-poison.example/reset?token=demo-token"}
+  - Fix: Build reset links from a configured canonical base URL; ignore Host/X-Forwarded-Host for link generation (or allow-list it at a trusted proxy).
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/api/password-reset -H 'Content-Type: application/json' -H 'X-Forwarded-Host: aegisops-poison.example' --data '{"email": "victim@example.com"}'`
+- **[HIGH] Path traversal: file endpoint escapes public root (secret read)** (`path-traversal`, A01:2021 Broken Access Control)
+  - Evidence: control public.txt -> HTTP 200; traversal canary returned via ../secret.txt; ..%2fsecret.txt; ....//secret.txt
+  - Fix: Canonicalize the resolved path and require it to stay under the public root; serve an allowlist of basenames; reject .. and encoded separators.
+  - Reproduce: `curl -i 'http://127.0.0.1:8791/files?name=public.txt'`
+- **[HIGH] Server-side template injection (expression evaluated)** (`template-injection`, A03:2021 Injection)
+  - Evidence: {{7*7}} rendered as 49 and {{8*8}} rendered as 64 (benign baseline has neither)
+  - Fix: Never render user input as a template; pass it as data with autoescaping on.
+  - Reproduce: `curl -i 'http://127.0.0.1:8791/greet?name=aegisops-baseline'`
+- **[HIGH] Race condition: single-use coupon redeemed 8 times concurrently** (`race`, A04:2021 Insecure Design)
+  - Evidence: 8 concurrent redeems -> 8 x HTTP 200 (expected exactly 1)
+  - Fix: Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/api/coupons/redeem -H 'Content-Type: application/json' --data '{"code": "RACE10-42-1"}'`
+- **[HIGH] OpenAPI schema publicly served (full API map disclosed)** (`openapi-exposure`, A05:2021 Security Misconfiguration)
+  - Evidence: GET /openapi.json -> 200 OpenAPI doc, 3 paths incl. admin surface: /admin/users, /internal/metrics
+  - Fix: Require authentication for schema/docs endpoints in production, or publish a redacted public subset.
+  - Reproduce: `curl -i http://127.0.0.1:8791/openapi.json`
+- **[HIGH] GraphQL introspection enabled (full schema disclosed)** (`graphql-introspection`, A05:2021 Security Misconfiguration)
+  - Evidence: introspection query -> HTTP 200 schema types {"data": {"__schema": {"types": [{"name": "Query"}, {"name": "User"}, {"name": "Order"}, {"name": "AdminMutation"}, {"name": "PasswordReset"}]}}}
+  - Fix: Disable introspection in production (or gate it behind admin auth); keep a persisted-query allowlist for public clients.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/graphql -H 'Content-Type: application/json' --data '{"query": "{__schema{types{name}}}"}'`
+- **[MEDIUM] Dockerfile base image unpinned: python:latest** (`config-dockerfile`, A05:2021 Security Misconfiguration)
+  - Evidence: FROM python:latest
+  - Fix: Pin the base image to an exact version (ideally a digest).
+  - Reproduce: `python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans Dockerfile; finding: Dockerfile base image unpinned: python:latest`
+- **[MEDIUM] Missing Strict-Transport-Security header** (`security-headers`, A05:2021 Security Misconfiguration)
+  - Evidence: Response headers lack Strict-Transport-Security
+  - Fix: Add header: Strict-Transport-Security (see README hardening snippets).
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[MEDIUM] Missing X-Frame-Options header** (`security-headers`, A05:2021 Security Misconfiguration)
+  - Evidence: Response headers lack X-Frame-Options
+  - Fix: Add header: X-Frame-Options (see README hardening snippets).
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[MEDIUM] Authenticated session cookie missing flags: HttpOnly, SameSite** (`auth-session`, A07:2021 Identification and Authentication Failures)
+  - Evidence: login Set-Cookie: __Host-session=demo-session; Path=/, user=alice; Path=/
+  - Fix: Set Secure; HttpOnly; SameSite=Lax (or Strict) on the session cookie at login.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/login -H 'Content-Type: application/json' --data '{"username": "alice", "password": "wonderland"}'`
+- **[MEDIUM] CORS allows any origin (*)** (`cors`, A05:2021 Security Misconfiguration)
+  - Evidence: nginx config: Access-Control-Allow-Origin: *
+  - Fix: Restrict Access-Control-Allow-Origin to trusted origins in config.
+  - Reproduce: `python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans nginx.conf; finding: CORS allows any origin (*)`
+- **[MEDIUM] Negative quantity accepted on order creation** (`state-machine`, A04:2021 Insecure Design)
+  - Evidence: POST /api/orders {qty: -5} -> success (expected 400)
+  - Fix: Validate qty > 0 server-side on every order-mutating path.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/api/orders -H 'Content-Type: application/json' --data '{"item": "book", "qty": 1}'`
+- **[MEDIUM] Cacheable response sets cookies without Vary: Cookie** (`cache-key`, A04:2021 Insecure Design)
+  - Evidence: Cache-Control: public, max-age=3600; Set-Cookie present; Vary: (absent)
+  - Fix: Send Cache-Control: private, no-store on cookie-setting responses, or Vary: Cookie where caching is required.
+  - Reproduce: `curl -i http://127.0.0.1:8791/ -H 'X-Forwarded-Host: aegisops-poison.example'`
+- **[MEDIUM] Cookie '__Host-session' missing HttpOnly flag** (`cookies`, A07:2021 Identification and Authentication Failures)
+  - Evidence: __Host-session=demo-session; Path=/
+  - Fix: Set HttpOnly on session/auth cookies.
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[MEDIUM] Cookie '__Host-session' violates __Host- prefix rules** (`cookies`, A07:2021 Identification and Authentication Failures)
+  - Evidence: __Host-session=demo-session; Path=/
+  - Fix: Set Secure; Path=/ and omit Domain on __Host- cookies (and serve them only over HTTPS).
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[MEDIUM] Redirect guard sibling: protocol-relative // URL bypasses prefix check** (`sibling-sweep`, A01:2021 Broken Access Control)
+  - Evidence: GET /go?next=//example.com/... -> HTTP 302 Location: //example.com/aegisops-probe
+  - Fix: Parse and allow-list redirect targets (relative paths only); reject // and backslash spellings.
+  - Reproduce: `curl -i 'http://127.0.0.1:8791/go?next=//example.com/aegisops-probe'`
+- **[MEDIUM] User input reflected unescaped (XSS candidate)** (`reflection`, A03:2021 Injection)
+  - Evidence: Canary aegisops7f3a<probe> reflected verbatim
+  - Fix: Context-encode all reflected input; add CSP as defense-in-depth.
+  - Reproduce: `curl -i 'http://127.0.0.1:8791/search?q=aegisops7f3a%3Cprobe%3E'`
+- **[MEDIUM] JavaScript source map publicly served (original source disclosed)** (`sourcemap-exposure`, A05:2021 Security Misconfiguration)
+  - Evidence: GET http://127.0.0.1:8791/static/app.js.map -> 200 with sourcesContent (162 bytes)
+  - Fix: Do not deploy .map files to production, or gate them behind authentication; strip sourcesContent if maps must ship.
+  - Reproduce: `curl -i http://127.0.0.1:8791/static/app.js.map`
+- **[MEDIUM] Monitoring metrics exposed unauthenticated (/metrics)** (`monitoring`, A09:2021 Security Logging and Monitoring Failures)
+  - Evidence: GET /metrics -> 200, 128 bytes of internal series
+  - Fix: Require authentication (or network policy) on /metrics and admin telemetry endpoints.
+  - Reproduce: `curl -i http://127.0.0.1:8791/metrics`
+- **[MEDIUM] No login rate limiting (6 failed attempts unthrottled)** (`auth-lockout`, A07:2021 Identification and Authentication Failures)
+  - Evidence: 6 failed logins -> statuses [401, 401, 401, 401, 401, 401] (no 429/423)
+  - Fix: Rate-limit per account + IP with progressive delays/lockout and alerting; add MFA for sensitive accounts.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/login -H 'Content-Type: application/json' --data '{"username": "aegisops-lockout-probe", "password": "wrong-password-probe"}'`
+- **[MEDIUM] Open redirect to arbitrary external URL** (`open-redirect`, A01:2021 Broken Access Control)
+  - Evidence: HTTP 302 Location: https://example.com/aegisops-probe
+  - Fix: Allow-list redirect destinations (relative paths only).
+  - Reproduce: `curl -i 'http://127.0.0.1:8791/redirect?next=https://example.com/aegisops-probe'`
+- **[MEDIUM] Login user enumeration: known and unknown users get different errors** (`user-enumeration`, A07:2021 Identification and Authentication Failures)
+  - Evidence: known user 'alice' wrong password -> HTTP 401 '{"error": "wrong password"}'; unknown user -> HTTP 401 '{"error": "user not found"}'
+  - Fix: Return one generic 'invalid credentials' response (same status, body, and timing) for unknown users and wrong passwords alike.
+  - Reproduce: `curl -i -X POST http://127.0.0.1:8791/login -H 'Content-Type: application/json' --data '{"username": "aegisops-nonexistent-user", "password": "aegisops-wrong-password-probe"}'`
+- **[MEDIUM] Verbose error page discloses stack trace / internals** (`error-disclosure`, A05:2021 Security Misconfiguration)
+  - Evidence: HTTP 500 body contains: traceback (most recent call last)
+  - Fix: Return generic error pages in production; log details server-side with a correlation id.
+  - Reproduce: `curl -i http://127.0.0.1:8791/boom`
+- **[MEDIUM] HTTP TRACE method enabled** (`http-methods`, A05:2021 Security Misconfiguration)
+  - Evidence: Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE
+  - Fix: Disable TRACE at the server/proxy layer.
+  - Reproduce: `curl -i -X OPTIONS http://127.0.0.1:8791`
+- **[LOW] Missing Permissions-Policy header** (`security-headers`, A05:2021 Security Misconfiguration)
+  - Evidence: Response headers lack Permissions-Policy
+  - Fix: Add header: Permissions-Policy (see README hardening snippets).
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[LOW] Missing Referrer-Policy header** (`security-headers`, A05:2021 Security Misconfiguration)
+  - Evidence: Response headers lack Referrer-Policy
+  - Fix: Add header: Referrer-Policy (see README hardening snippets).
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[LOW] Missing X-Content-Type-Options header** (`security-headers`, A05:2021 Security Misconfiguration)
+  - Evidence: Response headers lack X-Content-Type-Options
+  - Fix: Add header: X-Content-Type-Options (see README hardening snippets).
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[MEDIUM] Directory listing exposed: /files/** (`directory-listing`, A05:2021 Security Misconfiguration)
+  - Evidence: Autoindex page served (HTTP 200)
+  - Fix: Disable autoindex; serve explicit routes only.
+  - Reproduce: `curl -i http://127.0.0.1:8791/files/`
+- **[MEDIUM] Response sets cookies and is shared-cacheable** (`cache`, A04:2021 Insecure Design)
+  - Evidence: Cache-Control: public, max-age=3600 with session Set-Cookie present (no private/no-store)
+  - Fix: Send Cache-Control: private, no-store on cookie-setting responses.
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[LOW] Cookie '__Host-session' missing SameSite attribute** (`cookies`, A07:2021 Identification and Authentication Failures)
+  - Evidence: __Host-session=demo-session; Path=/
+  - Fix: Set SameSite=Lax (or Strict for auth cookies).
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+- **[LOW] Responses carry no request-correlation id** (`monitoring`, A09:2021 Security Logging and Monitoring Failures)
+  - Evidence: no X-Request-Id / X-Correlation-Id (or equivalent) response header
+  - Fix: Emit a per-request correlation id header and log it at every hop.
+  - Reproduce: `curl -i http://127.0.0.1:8791/metrics`
+- **[LOW] Potentially risky HTTP methods advertised: PUT, DELETE** (`http-methods`, A05:2021 Security Misconfiguration)
+  - Evidence: Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE
+  - Fix: Restrict methods per route; default-deny unused verbs.
+  - Reproduce: `curl -i -X OPTIONS http://127.0.0.1:8791`
+- **[LOW] robots.txt advertises sensitive paths** (`robots-disclosure`, A05:2021 Security Misconfiguration)
+  - Evidence: sensitive Disallow entries: /admin/, /backup.sql, /internal/, /.env
+  - Fix: Remove sensitive paths from robots.txt; protect them with authentication, not obscurity.
+  - Reproduce: `curl -i http://127.0.0.1:8791/robots.txt`
+- **[LOW] No security.txt disclosure contact** (`security-txt`, A05:2021 Security Misconfiguration)
+  - Evidence: GET /.well-known/security.txt -> HTTP 404
+  - Fix: Publish /.well-known/security.txt with a monitored contact (RFC 9116).
+  - Reproduce: `curl -i http://127.0.0.1:8791/.well-known/security.txt`
+- **[LOW] X-Powered-By header discloses stack** (`info-leak`, A05:2021 Security Misconfiguration)
+  - Evidence: DemoStack/0.9
+  - Fix: Remove X-Powered-By at the server/framework layer.
+  - Reproduce: `curl -i http://127.0.0.1:8791`
+
+### Retest plan
+
+1. Merge this PR and deploy.
+2. AegisOps automatically retests (deploy webhook or manual re-run).
+3. A verification comment lands here: closed / still open per finding,
+   with before/after scores and sibling-mutation fix-survival.
+
+_Generated by AegisOps. Every finding above carries a reproducible
+evidence bundle (raw request/response + curl) in the scan report._

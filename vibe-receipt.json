@@ -1,0 +1,45 @@
+{
+  "weak_score": 43,
+  "fixed_score": 91,
+  "weak_vibe_findings": [
+    {
+      "check": "supabase-rls",
+      "severity": "critical",
+      "title": "Supabase table 'orders' readable with anon key (RLS open)",
+      "evidence": "GET /rest/v1/orders with anon key -> 200 with 2 row(s)"
+    },
+    {
+      "check": "supabase-rls",
+      "severity": "critical",
+      "title": "Supabase table 'profiles' readable with anon key (RLS open)",
+      "evidence": "GET /rest/v1/profiles with anon key -> 200 with 2 row(s)"
+    },
+    {
+      "check": "supabase-rls",
+      "severity": "critical",
+      "title": "Supabase table 'users' readable with anon key (RLS open)",
+      "evidence": "GET /rest/v1/users with anon key -> 200 with 2 row(s)"
+    },
+    {
+      "check": "vibe-keys",
+      "severity": "critical",
+      "title": "OpenAI API key exposed in client JS bundle",
+      "evidence": "OpenAI API key matched in http://127.0.0.1:8795/static/app.js: sk-p\u202600 (sha256:2ba8a7f1d41c, 44 chars, redacted)"
+    },
+    {
+      "check": "vibe-keys",
+      "severity": "critical",
+      "title": "Supabase service_role key exposed in client JS bundle",
+      "evidence": "JWT with role=service_role in http://127.0.0.1:8795/static/app.js: eyJh\u2026re (sha256:8cb90a7102ab, 108 chars, redacted)"
+    },
+    {
+      "check": "firebase-rules",
+      "severity": "critical",
+      "title": "Firebase database readable without authentication (open rules)",
+      "evidence": "GET http://127.0.0.1:8795/users.json unauthenticated -> 200 with data (91 bytes)"
+    }
+  ],
+  "fixed_vibe_findings": [],
+  "weak_total_findings": 11,
+  "fixed_total_findings": 5
+}

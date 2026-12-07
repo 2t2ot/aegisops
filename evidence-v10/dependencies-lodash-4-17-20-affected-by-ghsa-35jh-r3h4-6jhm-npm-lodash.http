@@ -1,0 +1,29 @@
+# AegisOps evidence bundle
+# Finding: lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm
+# Severity: high · Check: dependencies
+# Bundle sha256: b7ae3dbaeb279275622a9ec64b18b4e8da642615d0a6036f887624d1dfe7c63e
+
+POST https://api.osv.dev/v1/querybatch HTTP/1.1
+Content-Type: application/json
+User-Agent: AegisOps-Agent/1.0
+
+{"queries": [{"package": {"name": "lodash", "ecosystem": "npm"}, "version": "4.17.20"}, {"package": {"name": "express", "ecosystem": "npm"}, "version": "4.17.1"}]}
+
+HTTP/1.1 200
+content-type: application/json
+date: Mon, 07 Dec 2026 12:00:46 GMT
+server: Google Frontend
+x-cloud-trace-context: 22762478792d133ad62bd3a85fef0ee9/17616179168302598485
+traceparent: 00-22762478792d133ad62bd3a85fef0ee9-f4793d9e7a500955-00
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+grpc-status: 0
+grpc-message: 
+Content-Length: 457
+x-envoy-decorator-operation: ingress QueryAffectedBatch
+Connection: close
+
+{"results":[{"vulns":[{"id":"GHSA-29mw-wpgm-hmr9","modified":"2025-09-29T21:12:31.102523Z"},{"id":"GHSA-35jh-r3h4-6jhm","modified":"2026-10-17T02:55:38.085813Z"},{"id":"GHSA-r5fr-rjxr-66jc","modified":"2026-10-17T02:56:15.633068Z"},{"id":"GHSA-xxjr-mmjv-4gpg","modified":"2026-11-04T03:15:10.832238Z"}]},{"vulns":[{"id":"GHSA-qw6h-vgh9-j6wx","modified":"2026-09-10T03:50:18.298562Z"},{"id":"GHSA-rv95-896h-c2vc","modified":"2026-09-10T03:50:10.750068Z"}]}]}
+
+--- reproducible curl ---
+curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{"queries": [{"package": {"name": "lodash", "ecosystem": "npm"}, "version": "4.17.20"}, {"package": {"name": "express", "ecosystem": "npm"}, "version": "4.17.1"}]}'
+

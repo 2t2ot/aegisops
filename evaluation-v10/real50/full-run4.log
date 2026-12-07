@@ -1,0 +1,79 @@
+[reuse-raw] USA.gov https://www.usa.gov
+[unreachable] USA.gov score=82 findings=8 TP=0 FP=8 runtime=13.79s
+[reuse-raw] GOV.UK https://www.gov.uk
+[measured] GOV.UK score=98 findings=3 TP=1 FP=2 runtime=20.18s
+[reuse-raw] Canada.ca https://www.canada.ca
+[unreachable] Canada.ca score=82 findings=8 TP=1 FP=7 runtime=14.61s
+[reuse-raw] NASA https://www.nasa.gov
+[measured] NASA score=88 findings=6 TP=4 FP=2 runtime=16.01s
+[reuse-raw] NIST https://www.nist.gov
+[measured] NIST score=82 findings=8 TP=2 FP=6 runtime=13.41s
+[reuse-raw] European Union https://european-union.europa.eu
+[measured] European Union score=89 findings=5 TP=3 FP=2 runtime=27.09s
+[reuse-raw] India.gov.in https://www.india.gov.in
+[measured] India.gov.in score=91 findings=6 TP=5 FP=1 runtime=15.91s
+[reuse-raw] Australia.gov.au https://www.australia.gov.au
+[measured] Australia.gov.au score=95 findings=4 TP=2 FP=2 runtime=21.63s
+[reuse-raw] MIT https://www.mit.edu
+[measured] MIT score=95 findings=8 TP=7 FP=1 runtime=9.58s
+[reuse-raw] Harvard https://www.harvard.edu
+[measured] Harvard score=82 findings=8 TP=7 FP=1 runtime=10.32s
+[reuse-raw] Stanford https://www.stanford.edu
+[measured] Stanford score=92 findings=5 TP=3 FP=2 runtime=6.81s
+[reuse-raw] Oxford https://www.ox.ac.uk
+[blocked] Oxford score=94 findings=5 TP=0 FP=5 runtime=11.77s
+[reuse-raw] Cambridge https://www.cam.ac.uk
+[measured] Cambridge score=98 findings=3 TP=2 FP=1 runtime=6.63s
+[reuse-raw] UC Berkeley https://www.berkeley.edu
+[measured] UC Berkeley score=82 findings=8 TP=5 FP=3 runtime=13.17s
+[reuse-raw] ETH Zurich https://ethz.ch
+[measured] ETH Zurich score=82 findings=8 TP=2 FP=6 runtime=13.17s
+[reuse-raw] University of Tokyo https://www.u-tokyo.ac.jp
+[measured] University of Tokyo score=82 findings=8 TP=3 FP=5 runtime=13.09s
+[reuse-raw] Amazon https://www.amazon.com
+[measured] Amazon score=82 findings=8 TP=5 FP=3 runtime=13.15s
+[reuse-raw] eBay https://www.ebay.com
+[blocked] eBay score=82 findings=8 TP=1 FP=7 runtime=13.17s
+[reuse-raw] Etsy https://www.etsy.com
+[blocked] Etsy score=82 findings=8 TP=0 FP=8 runtime=13.15s
+[reuse-raw] Shopify https://www.shopify.com
+[measured] Shopify score=96 findings=5 TP=4 FP=1 runtime=7.26s
+[reuse-raw] IKEA https://www.ikea.com
+[measured] IKEA score=83 findings=7 TP=4 FP=3 runtime=13.08s
+[reuse-raw] Target https://www.target.com
+[measured] Target score=82 findings=8 TP=2 FP=6 runtime=11.89s
+[reuse-raw] Walmart https://www.walmart.com
+[measured] Walmart score=82 findings=8 TP=3 FP=5 runtime=10.54s
+[reuse-raw] Booking.com https://www.booking.com
+[measured] Booking.com score=82 findings=8 TP=5 FP=3 runtime=13.12s
+[reuse-raw] BBC https://www.bbc.com
+[measured] BBC score=90 findings=4 TP=3 FP=1 runtime=2.65s
+[reuse-raw] Reuters https://www.reuters.com
+[blocked] Reuters score=86 findings=10 TP=2 FP=8 runtime=2.83s
+[reuse-raw] AP News https://apnews.com
+[blocked] AP News score=82 findings=8 TP=1 FP=7 runtime=13.5s
+[reuse-raw] The Guardian https://www.theguardian.com
+[measured] The Guardian score=82 findings=8 TP=0 FP=8 runtime=13.22s
+[reuse-raw] The New York Times https://www.nytimes.com
+[measured] The New York Times score=87 findings=8 TP=6 FP=2 runtime=3.0s
+[reuse-raw] Al Jazeera https://www.aljazeera.com
+[measured] Al Jazeera score=90 findings=4 TP=3 FP=1 runtime=2.67s
+[reuse-raw] DW https://www.dw.com
+[measured] DW score=92 findings=8 TP=7 FP=1 runtime=8.53s
+[reuse-raw] GitHub https://github.com
+[measured] GitHub score=96 findings=3 TP=1 FP=2 runtime=3.39s
+[reuse-raw] GitLab https://gitlab.com
+[measured] GitLab score=86 findings=9 TP=8 FP=1 runtime=3.11s
+[reuse-raw] Stack Overflow https://stackoverflow.com
+[blocked] Stack Overflow score=82 findings=8 TP=1 FP=7 runtime=13.13s
+[reuse-raw] MDN Web Docs https://developer.mozilla.org
+[measured] MDN Web Docs score=82 findings=8 TP=2 FP=6 runtime=13.13s
+[reuse-raw] Python.org https://www.python.org
+[measured] Python.org score=82 findings=8 TP=4 FP=4 runtime=13.07s
+[measured] Node.js score=83 findings=6 TP=6 FP=0 runtime=50.16s
+[blocked] npm score=99 findings=4 TP=0 FP=4 runtime=10.19s
+[measured] PyPI score=100 findings=0 TP=0 FP=0 runtime=12.67s
+[measured] Docker score=87 findings=4 TP=2 FP=2 runtime=11.37s
+[measured] Kubernetes score=82 findings=7 TP=7 FP=0 runtime=12.0s
+[unreachable] W3C score=99 findings=5 TP=0 FP=5 runtime=79.67s
+[measured] IETF score=99 findings=4 TP=2 FP=2 runtime=40.63s

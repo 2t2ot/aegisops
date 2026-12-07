@@ -1,0 +1,169 @@
+{
+  "site": "Australia.gov.au",
+  "category": "gov",
+  "url": "https://www.australia.gov.au",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 95,
+  "runtime_s": 21.63,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 21.63
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Content-Type": "text/html;charset=utf-8",
+    "Age": "117515",
+    "X-Amz-Cf-Id": "hBrKWo6iU5TUuZqOjBDwFpjiEd8o8pvEd0VSyEAGQqjhlJR-cAHjHA==",
+    "Date": "Mon, 07 Dec 2026 11:02:54 GMT",
+    "Server": "Apache",
+    "Strict-Transport-Security": "max-age=63072000; includeSubdomains;",
+    "Content-Security-Policy": "default-src 'self' my.gov.au; script-src 'self' 'unsafe-inline' www.youtube.com s.ytimg.com assets.adobedtm.com dynatrace.servicesaustralia.gov.au; connect-src blob: 'self' adobedc.demdex.net docs.apigw.my.gov.au edge.adobedc.net *.my.gov.au my.gov.au swift.csda.gov.au stats.g.doubleclick.net dynatrace.servicesaustralia.gov.au; img-src 'self' data: blob: stats.g.doubleclick.net swift.csda.gov.au; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; object-src 'self' blob: swift.csda.gov.au; frame-src 'self' blob: bluey-webchat.azurewebsites.net my.gov.au *.my.gov.au swift.csda.gov.au www.youtube.com www.youtube-nocookie.com w.soundcloud.com servicesaustralia.vudoo.io",
+    "Permissions-Policy": "accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
+    "X-Content-Type-Options": "nosniff",
+    "Accept-Ranges": "bytes",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Cache": "Hit from cloudfront",
+    "Via": "1.1 7fcfc911845f681c235b0b3f32f3e1c6.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "SEA900-P1",
+    "Alt-Svc": "h3=\":443\"; ma=86400",
+    "Connection": "close",
+    "Content-Length": "80144"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.australia.gov.au",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.australia.gov.au",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.australia.gov.au",
+      "seconds": 0.0001,
+      "findings": 2
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.australia.gov.au",
+      "seconds": 5.0214,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.australia.gov.au",
+      "seconds": 0.2327,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "target": "https://www.australia.gov.au",
+      "evidence": "Content-Security-Policy: default-src 'self' my.gov.au; script-src 'self' 'unsafe-inline' www.youtube.com s.ytimg.com assets.adobedtm.com dynatrace.servicesaustralia.gov.au; connect-src ",
+      "why": "'unsafe-inline' re-enables inline script execution, defeating CSP's XSS mitigation.",
+      "fix": "Remove 'unsafe-inline'; use nonces or hashes for inline scripts.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.australia.gov.au",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 15,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.australia.gov.au",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.australia.gov.au",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.australia.gov.au",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "text/html;charset=utf-8",
+        "Age": "117515",
+        "X-Amz-Cf-Id": "hBrKWo6iU5TUuZqOjBDwFpjiEd8o8pvEd0VSyEAGQqjhlJR-cAHjHA==",
+        "Date": "Mon, 07 Dec 2026 11:02:54 GMT",
+        "Server": "Apache",
+        "Strict-Transport-Security": "max-age=63072000; includeSubdomains;",
+        "Content-Security-Policy": "default-src 'self' my.gov.au; script-src 'self' 'unsafe-inline' www.youtube.com s.ytimg.com assets.adobedtm.com dynatrace.servicesaustralia.gov.au; connect-src blob: 'self' adobedc.demdex.net docs.apigw.my.gov.au edge.adobedc.net *.my.gov.au my.gov.au swift.csda.gov.au stats.g.doubleclick.net dynatrace.servicesaustralia.gov.au; img-src 'self' data: blob: stats.g.doubleclick.net swift.csda.gov.au; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; object-src 'self' blob: swift.csda.gov.au; frame-src 'self' blob: bluey-webchat.azurewebsites.net my.gov.au *.my.gov.au swift.csda.gov.au www.youtube.com www.youtube-nocookie.com w.soundcloud.com servicesaustralia.vudoo.io",
+        "Permissions-Policy": "accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
+        "X-Content-Type-Options": "nosniff",
+        "Accept-Ranges": "bytes",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Cache": "Hit from cloudfront",
+        "Via": "1.1 7fcfc911845f681c235b0b3f32f3e1c6.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "SEA900-P1",
+        "Alt-Svc": "h3=\":443\"; ma=86400",
+        "Connection": "close",
+        "Content-Length": "80144"
+      },
+      "response_body": "\n<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n    <meta charset=\"UTF-8\"/>\n    <title>Find government payments and services | myGov</title>\n    \n    \n    \n    <meta name=\"template\" content=\"landing-page-template\"/>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n    \n\n    \n    \n<meta name=\"content-page-ref\" content=\"0GLNGDDH-A59IQrwTlMTIGfH5-DmCXlBkpctABQ1dq45yDco87iKL1in2ZagKdmV\"/>\n<link rel=\"canonical\" href=\"https://my.gov.au/en/services\"/>\n\n\n    \n\n<script> var serviceConfig = {\"baseDomain\":\"https://apigw.my.gov.au/mygov/ext\",\"logoutEndpoint\":\"https://my.gov.au/logout-callback\",\"oidcAuthority\":\"https://login.my.gov.au\",\"oidcRedirectUri\":\"https://my.gov.au/auth-callback\",\"isAuthoringEnv\":false,\"client_id\":\"mygov-citizen-portal\",\"routes\":{\"successfulLoginRedirect\":\"/en/myaccount/dashboard\",\"homepageRedirect\":\"/en\",\"invalidRequestsRedirect\":\"/error/500\",\"serverErrorRedirect\":\"/error/500\"},\"metadata\":{\"issuer\":\"https://login.my.gov.au\",\"jwks_uri\":\"https://login.my.gov.au/mga/sps/oauth/oauth20/jwks/MYGOV-OIDC-RS256\",\"userinfo_endpoint\":\"https://login.my.gov.au/mga/sps/oauth/oauth20/userinfo\",\"authorization_endpoint\":\"https://login.my.gov.au/mga/sps/oauth/oauth20/authorize\",\"token_endpoint\":\"https://login.my.gov.au/mga/sps/oauth/oauth20/token\",\"end_session_endpoint\":\"https://login.my.gov.au/mga/sps/authsvc/policy/slo\"},\"unauthenticatedRedirect\":\"https://my.gov.au\",\"kickOffsIdentityLoginEndpoint\":\"https://login.my.gov.au/mga/sps/oidc/rp/MYGOV/kickoff/login\",\"logoutRedirectEndpoint\":\"https://my.gov.au/logout-redirect\",\"initAllowedIdleTimeMs\":600000,\"authoringEnv\":false};</script>\n\n\n<script> var transitionModalConfig = {\"header\":\"You're leaving myGov Beta\",\"subHeading\":\"\",\"body\":\"Select Continue to complete this task in your account.\",\"ctaLabel\":\"Continue\",\"closeLabel\":\"Cancel\"};</script>\n\n\n\n    \n        <script>\n        \tvar metadataLinkedServiceList = {\"count\":1,\"metadata\":[{\"member_services\":[{\"member_service_id\":\"DOH_AP\",\"name\":\"Department of Health Applications Portal\",\"supported_features\":[{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.DOH.LINK.URL\",\"name\":\"Department of Health Applications Portal\",\"type\":\"LINK.URL\",\"value\":\"https://sts.health.gov.au/mygov/link?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"},{\"endpoint_id\":\"HOMEPAGE.DOH.UNLINK.URL\",\"name\":\"Department of Health Applications Portal\",\"type\":\"UNLINK.URL\",\"value\":\"https://sts.health.gov.au/mygov/unlink?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services%3fACTION%3dUNLINK%26AGENCY%3dDOH\"},{\"endpoint_id\":\"HOMEPAGE.DOH_AP.SSO.URL\",\"name\":\"Department of Health Applications Portal\",\"type\":\"SSO.URL\",\"value\":\"https://sts.health.gov.au/mygov?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"}]},{\"member_service_id\":\"VICSRO\",\"name\":\"State Revenue Office Victoria\",\"supported_features\":[{\"feature_id\":\"tuo\",\"status\":\"ACTIVE\"},{\"feature_id\":\"mygov.inbox\",\"status\":\"ACTIVE\"},{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.VICSRO.UNLINK.URL\",\"name\":\"State Revenue Office Victoria\",\"type\":\"UNLINK.URL\",\"value\":\"https://www.e-business.sro.vic.gov.au/eBusiness/mygov/unlink?return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services%3fACTION%3dUNLINK%26AGENCY%3dVICSRO\"},{\"endpoint_id\":\"HOMEPAGE.VICSRO.LINK.URL\",\"name\":\"State Revenue Office Victoria\",\"type\":\"LINK.URL\",\"value\":\"https://www.e-business.sro.vic.gov.au/eBusiness/mygov/link?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"},{\"endpoint_id\":\"HOMEPAGE.VICSRO.SSO.URL\",\"name\":\"State Revenue Office Victoria\",\"type\":\"SSO.URL\",\"value\":\"https://www.e-business.sro.vic.gov.au/eBusiness/mygov/login?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"}]},{\"member_service_id\":\"VIC_DHHS\",\"name\":\"HousingVic Online Services\",\"supported_features\":[{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"},{\"feature_id\":\"mygov.inbox\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.VIC_DHHS.LINK.URL\",\"name\":\"HousingVic Online Services\",\"type\":\"LINK.URL\",\"value\":\"https://services.housing.vic.gov.au/account/link\"},{\"endpoint_id\":\"HOMEPAGE.VIC_DHHS.SSO.URL\",\"name\":\"HousingVic Online Services\",\"type\":\"SSO.URL\",\"value\":\"https://services.housing.vic.gov.au/\"},{\"endpoint_id\":\"HOMEPAGE.VIC_DHHS.UNLINK.URL\",\"name\":\"HousingVic Online Services\",\"type\":\"UNLINK.URL\",\"value\":\"https://services.housing.vic.gov.au/account/unlink\"}]},{\"member_service_id\":\"JOBS\",\"name\":\"Workforce Australia\",\"supported_features\":[{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"},{\"feature_id\":\"tuo\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.JOBS.UNLINK.URL\",\"name\":\"Workforce Australia\",\"type\":\"UNLINK.URL\",\"value\":\"https://login.my.gov.au/sso/sps/oidc/rp/wfa/kickoff/unlinkwfa\"},{\"endpoint_id\":\"HOMEPAGE.JOBS.LINK.URL\",\"name\":\"Workforce Australia\",\"type\":\"LINK.URL\",\"value\":\"https://www.workforceaustralia.gov.au/individuals/sign-in?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"},{\"endpoint_id\":\"HOMEPAGE.JOBS.SSO.URL\",\"name\":\"Workforce Australia\",\"type\":\"SSO.URL\",\"value\":\"https://www.workforceaustralia.gov.au/individuals/sign-in?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"}]},{\"member_service_id\":\"CLK\",\"name\":\"Centrelink\",\"supported_features\":[{\"feature_id\":\"profile.provider\",\"status\":\"ACTIVE\"},{\"feature_id\":\"profile.required\",\"status\":\"ACTIVE\"},{\"feature_id\":\"mygov.inbox\",\"status\":\"ACTIVE\"},{\"feature_id\":\"profile.sync\",\"status\":\"ACTIVE\"},{\"feature_id\":\"tuo\",\"status\":\"ACTIVE\"},{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"CARERS.CLK.SSO.URL\",\"name\":\"Carers\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&Target=/apps/custonline_entry/online-claims/make-a-claim/life-event-details/carers&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"JOBSEEKER.CLK.SSO.URL\",\"name\":\"JobSeeker Payment\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&Target=/apps/custonline_entry/online-claims/make-a-claim/life-event-details/looking-for-work&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"HOMEPAGE.CLK.UNLINK.URL\",\"name\":\"Centrelink\",\"type\":\"UNLINK.URL\",\"value\":\"https://www.centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygovunlink?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services%3fACTION%3dUNLINK%26AGENCY%3dCLK\"},{\"endpoint_id\":\"DISABILITY.CLK.SSO.URL\",\"name\":\"Disability\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&Target=/apps/custonline_entry/online-claims/make-a-claim/life-event-details/disabled-ill-injured&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"STUDENTS.CLK.SSO.URL\",\"name\":\"Students\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&Target=/apps/custonline_entry/online-claims/make-a-claim/life-event-details/students&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"HOMEPAGE.CLK.LINK.URL\",\"name\":\"Centrelink\",\"type\":\"LINK.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"},{\"endpoint_id\":\"FAMILIES.CLK.SSO.URL\",\"name\":\"Families\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&Target=/apps/custonline_entry/online-claims/make-a-claim/life-event-details/families&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"OTHER.CLK.SSO.URL\",\"name\":\"Other\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&Target=/apps/custonline_entry/online-claims/make-a-claim/life-event-details/other&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"HOMEPAGE.CLK.SSO.URL\",\"name\":\"Centrelink\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"CRISIS.CLK.SSO.URL\",\"name\":\"Crisis\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&Target=/apps/custonline_entry/online-claims/make-a-claim/life-event-details/crisis&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"SENIORS.CLK.SSO.URL\",\"name\":\"Seniors\",\"type\":\"SSO.URL\",\"value\":\"https://centrelink.gov.au/sso/sps/oidc/rp/clkcust/kickoff/mygov?origin=MYGOV&Target=/apps/custonline_entry/online-claims/make-a-claim/life-event-details/seniors&return_uri=https://my.gov.au/en/myaccount/dashboard\"}]},{\"member_service_id\":\"DCA\",\"name\":\"National Disability Insurance Scheme (NDIS)\",\"supported_features\":[{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"},{\"feature_id\":\"mygov.inbox\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.DCA.LINK.URL\",\"name\":\"National Disability Insurance Scheme (NDIS)\",\"type\":\"LINK.URL\",\"value\":\"https://ciam.ndis.gov.au/am/XUI/?realm=alpha&authIndexType=service&authIndexValue=Participant%20Portal%20-%20Registration-Login\"},{\"endpoint_id\":\"HOMEPAGE.DCA.UNLINK.URL\",\"name\":\"National Disability Insurance Scheme (NDIS)\",\"type\":\"UNLINK.URL\",\"value\":\"https://ciam.ndis.gov.au/am/XUI/?realm=alpha&authIndexType=service&authIndexValue=Participant%20Portal%20-%20Unlink\"},{\"endpoint_id\":\"HOMEPAGE.DCA.SSO.URL\",\"name\":\"National Disability Insurance Scheme (NDIS)\",\"type\":\"SSO.URL\",\"value\":\"https://ciam.ndis.gov.au/am/XUI/?realm=alpha&authIndexType=service&authIndexValue=Participant%20Portal%20-%20Registration-Login\"}]},{\"member_service_id\":\"EHR\",\"name\":\"My Health Record\",\"supported_features\":[{\"feature_id\":\"mygov.inbox\",\"status\":\"ACTIVE\"},{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.PCEHR.SSO.URL\",\"name\":\"My Health Record\",\"type\":\"SSO.URL\",\"value\":\"https://myrecord.ehealth.gov.au/portal?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"HOMEPAGE.PCEHR.LINK.URL\",\"name\":\"My Health Record\",\"type\":\"LINK.URL\",\"value\":\"https://myrecord.ehealth.gov.au/portal?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"},{\"endpoint_id\":\"HOMEPAGE.PCEHR.UNLINK.URL\",\"name\":\"My Health Record\",\"type\":\"UNLINK.URL\",\"value\":\"https://myrecord.ehealth.gov.au/unlinkmhr?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services%3fACTION%3dUNLINK%26AGENCY%3dEHR\"}]},{\"member_service_id\":\"EXCHGE\",\"name\":\"myGov Identity Hub\",\"supported_features\":[{\"feature_id\":\"identity.provider\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.EXCHGE.LINK.URL\",\"name\":\"myGov Identity Hub\",\"type\":\"LINK.URL\",\"value\":\"https://login.my.gov.au/mga/sps/oidc/rp/MYGOV/kickoff/link?target_link_uri=/account\"}]},{\"member_service_id\":\"NCSR\",\"name\":\"National Cancer Screening Register\",\"supported_features\":[{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.NCSR.LINK.URL\",\"name\":\"National Cancer Screening Register\",\"type\":\"LINK.URL\",\"value\":\"https://login.my.gov.au/sso/sps/authsvc/policy/redirect?client_id=u3kAbhpiUjo74366u7Uf&action=link&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"},{\"endpoint_id\":\"HOMEPAGE.NCSR.UNLINK.URL\",\"name\":\"National Cancer Screening Register\",\"type\":\"UNLINK.URL\",\"value\":\"https://login.my.gov.au/sso/sps/authsvc/policy/redirect?client_id=u3kAbhpiUjo74366u7Uf&action=unlink&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services%3fACTION%3dUNLINK%26AGENCY%3dNCSR\"},{\"endpoint_id\":\"HOMEPAGE.NCSR.SSO.URL\",\"name\":\"National Cancer Screening Register\",\"type\":\"SSO.URL\",\"value\":\"https://participant.ncsr.gov.au/NcsrParticipant/mygov/login?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"}]},{\"member_service_id\":\"VICPAYMENTS\",\"name\":\"Victorian Concessions and Allowances\",\"supported_features\":[{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.VICPAYMENTS.LINK.URL\",\"name\":\"Victorian Concessions and Allowances\",\"type\":\"LINK.URL\",\"value\":\"https://portal.concessionsandallowances.vic.gov.au/account/link?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/profile/linked-services#/member-services\"},{\"endpoint_id\":\"HOMEPAGE.VICPAYMENTS.SSO.URL\",\"name\":\"Victorian Concessions and Allowances\",\"type\":\"SSO.URL\",\"value\":\"https://portal.concessionsandallowances.vic.gov.au/?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"HOMEPAGE.VICPAYMENTS.UNLINK.URL\",\"name\":\"Victorian Concessions and Allowances\",\"type\":\"UNLINK.URL\",\"value\":\"https://portal.concessionsandallowances.vic.gov.au/account/unlink?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/profile/linked-services#/member-services?ACTION=UNLINK&AGENCY=VICPAYMENTS\"}]},{\"member_service_id\":\"LENS\",\"name\":\"myGov\",\"supported_features\":[{\"feature_id\":\"mygov.inbox\",\"status\":\"ACTIVE\"}]},{\"member_service_id\":\"DVA\",\"name\":\"Department of Veterans' Affairs\",\"supported_features\":[{\"feature_id\":\"mygov.inbox\",\"status\":\"ACTIVE\"},{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.DVA.UNLINK.URL\",\"name\":\"Department of Veterans' Affairs\",\"type\":\"UNLINK.URL\",\"value\":\"https://myservice.dva.gov.au/sso/sps/oidc/rp/veterans/kickoff/mygovunlink?action=unlinking&origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services%3fACTION%3dUNLINK%26AGENCY%3dDVA\"},{\"endpoint_id\":\"HOMEPAGE.DVA.SSO.URL\",\"name\":\"Department of Veterans' Affairs\",\"type\":\"SSO.URL\",\"value\":\"https://myservice.dva.gov.au/sso/sps/oidc/rp/veterans/kickoff/mygov?action=idplogin&origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"HOMEPAGE.DVA.LINK.URL\",\"name\":\"Department of Veterans' Affairs\",\"type\":\"LINK.URL\",\"value\":\"https://myservice.dva.gov.au/sso/sps/oidc/rp/veterans/kickoff/mygov?action=linking&origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"}]},{\"member_service_id\":\"AGED\",\"name\":\"My Aged Care\",\"supported_features\":[{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.AGED.LINK.URL\",\"name\":\"My Aged Care\",\"type\":\"LINK.URL\",\"value\":\"https://sts.health.gov.au/myac/link?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"},{\"endpoint_id\":\"HOMEPAGE.AGED.SSO.URL\",\"name\":\"My Aged Care\",\"type\":\"SSO.URL\",\"value\":\"https://sts.health.gov.au/myac?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"HOMEPAGE.AGED.UNLINK.URL\",\"name\":\"My Aged Care\",\"type\":\"UNLINK.URL\",\"value\":\"https://sts.health.gov.au/myac/unlink?return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services%3fACTION%3dUNLINK%26AGENCY%3dAGED\"}]},{\"member_service_id\":\"CSA\",\"name\":\"Child Support\",\"supported_features\":[{\"feature_id\":\"mygov.inbox\",\"status\":\"ACTIVE\"},{\"feature_id\":\"front.chnl.linking\",\"status\":\"ACTIVE\"}],\"supported_endpoints\":[{\"endpoint_id\":\"HOMEPAGE.CSA.LINK.URL\",\"name\":\"Child Support\",\"type\":\"LINK.URL\",\"value\":\"https://www.csaonline.gov.au/sso/sps/oidc/rp/childsupport/kickoff/mygov-sso?origin=MYGOV&return_uri=https%3a%2f%2fmy.gov.au%2fen%2fmyaccount%2fprofile%2flinked-services%23%2fmember-services\"},{\"endpoint_id\":\"HOMEPAGE.CSA.SSO.URL\",\"name\":\"Child Support\",\"type\":\"SSO.URL\",\"value\":\"https://www.csaonline.gov.au/sso/sps/oidc/rp/childsupport/kickoff/mygov-sso?origin=MYGOV&return_uri=https://my.gov.au/en/myaccount/dashboard\"},{\"endpoint_id\":\"HOMEPAGE.CSA.UNLINK.URL\",\"name\":\"Child Support\",\"type\":\"UNLINK.URL\",\"value\":\"https://www.csaonline.gov.au/sso/",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.australia.gov.au/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

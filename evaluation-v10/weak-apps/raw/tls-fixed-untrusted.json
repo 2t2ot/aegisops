@@ -1,0 +1,1573 @@
+{
+  "score": 61,
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://127.0.0.1:443",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Content-Security-Policy header|https://127.0.0.1:443",
+        "check": "security-headers",
+        "title": "Missing Content-Security-Policy header",
+        "severity": "high",
+        "target": "https://127.0.0.1:443",
+        "evidence": "Response headers lack Content-Security-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "reproduce": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "sha256": "aa25f670ea910512012fc7670083f1f478cd4b22ae6ec8a8e538f0014fb8b738"
+      },
+      "priority": 85,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "tls",
+      "severity": "high",
+      "title": "TLS certificate expires in 9 days",
+      "target": "127.0.0.1",
+      "evidence": "Dec 17 11:40:31 2026 GMT",
+      "why": "Expired certificates break trust and availability.",
+      "fix": "Renew now and automate renewal (ACME).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "tls|TLS certificate expires in 9 days|127.0.0.1",
+        "check": "tls",
+        "title": "TLS certificate expires in 9 days",
+        "severity": "high",
+        "target": "127.0.0.1",
+        "evidence": "Dec 17 11:40:31 2026 GMT",
+        "exchanges": [
+          {
+            "method": "TLS",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {},
+            "request_body": "TLS handshake probe to 127.0.0.1:443",
+            "status": 200,
+            "response_headers": {},
+            "response_body": "{\n  \"host\": \"127.0.0.1\",\n  \"versions\": {\n    \"TLSv1\": false,\n    \"TLSv1.1\": false,\n    \"TLSv1.2\": true,\n    \"TLSv1.3\": true\n  },\n  \"days_to_expiry\": 9,\n  \"not_after\": \"Dec 17 11:40:31 2026 GMT\",\n  \"self_signed\": true,\n  \"hostname_match\": false,\n  \"negotiated\": \"TLSv1.3\"\n}"
+          }
+        ],
+        "curl": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "reproduce": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "sha256": "4590c18e3778164d79a73a4b37bef72e39f2eba49f393d85a0a0b36aec806a3f"
+      },
+      "priority": 70,
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1557 Adversary-in-the-Middle",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "tls",
+      "severity": "high",
+      "title": "TLS certificate hostname mismatch",
+      "target": "127.0.0.1",
+      "evidence": "certificate does not cover 127.0.0.1",
+      "why": "Hostname mismatch means the presented certificate was issued for a different name \u2014 misconfiguration or interception.",
+      "fix": "Reissue the certificate with SANs covering every served hostname.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "tls|TLS certificate hostname mismatch|127.0.0.1",
+        "check": "tls",
+        "title": "TLS certificate hostname mismatch",
+        "severity": "high",
+        "target": "127.0.0.1",
+        "evidence": "certificate does not cover 127.0.0.1",
+        "exchanges": [
+          {
+            "method": "TLS",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {},
+            "request_body": "TLS handshake probe to 127.0.0.1:443",
+            "status": 200,
+            "response_headers": {},
+            "response_body": "{\n  \"host\": \"127.0.0.1\",\n  \"versions\": {\n    \"TLSv1\": false,\n    \"TLSv1.1\": false,\n    \"TLSv1.2\": true,\n    \"TLSv1.3\": true\n  },\n  \"days_to_expiry\": 9,\n  \"not_after\": \"Dec 17 11:40:31 2026 GMT\",\n  \"self_signed\": true,\n  \"hostname_match\": false,\n  \"negotiated\": \"TLSv1.3\"\n}"
+          }
+        ],
+        "curl": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "reproduce": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "sha256": "ffc91cad3614682d243bc0155d57ef145b646f0b1bfce310d9e08e7c1196d1fe"
+      },
+      "priority": 70,
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1557 Adversary-in-the-Middle",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "https://127.0.0.1:443",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Strict-Transport-Security header|https://127.0.0.1:443",
+        "check": "security-headers",
+        "title": "Missing Strict-Transport-Security header",
+        "severity": "medium",
+        "target": "https://127.0.0.1:443",
+        "evidence": "Response headers lack Strict-Transport-Security",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "reproduce": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "sha256": "1fd4b2f273675881d75af96d471d112c33a37088bcaea07c2005ed633a78ff8c"
+      },
+      "priority": 55,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://127.0.0.1:443",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing X-Frame-Options header|https://127.0.0.1:443",
+        "check": "security-headers",
+        "title": "Missing X-Frame-Options header",
+        "severity": "medium",
+        "target": "https://127.0.0.1:443",
+        "evidence": "Response headers lack X-Frame-Options",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "reproduce": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "sha256": "1b3e48697c07ed0e7072b9f2b5b304c659f806f5c13a6a36a00ca7e12b107894"
+      },
+      "priority": 55,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "tls",
+      "severity": "medium",
+      "title": "Self-signed TLS certificate in production path",
+      "target": "127.0.0.1",
+      "evidence": "issuer == subject on leaf certificate",
+      "why": "Self-signed certificates cannot be chain-validated by clients and normalize warning click-through.",
+      "fix": "Install a publicly trusted certificate (ACME) or distribute the internal CA to all clients.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "tls|Self-signed TLS certificate in production path|127.0.0.1",
+        "check": "tls",
+        "title": "Self-signed TLS certificate in production path",
+        "severity": "medium",
+        "target": "127.0.0.1",
+        "evidence": "issuer == subject on leaf certificate",
+        "exchanges": [
+          {
+            "method": "TLS",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {},
+            "request_body": "TLS handshake probe to 127.0.0.1:443",
+            "status": 200,
+            "response_headers": {},
+            "response_body": "{\n  \"host\": \"127.0.0.1\",\n  \"versions\": {\n    \"TLSv1\": false,\n    \"TLSv1.1\": false,\n    \"TLSv1.2\": true,\n    \"TLSv1.3\": true\n  },\n  \"days_to_expiry\": 9,\n  \"not_after\": \"Dec 17 11:40:31 2026 GMT\",\n  \"self_signed\": true,\n  \"hostname_match\": false,\n  \"negotiated\": \"TLSv1.3\"\n}"
+          }
+        ],
+        "curl": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "reproduce": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "sha256": "516ec7db70c1fb97733c7fa5344c88b72b7cf3820715279c006f8c4c4b1762af"
+      },
+      "priority": 40,
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1557 Adversary-in-the-Middle",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "auth-lockout",
+      "severity": "medium",
+      "title": "No login rate limiting (6 failed attempts unthrottled)",
+      "target": "https://127.0.0.1:443/login",
+      "evidence": "6 failed logins -> statuses [0, 0, 0, 0, 0, 0] (no 429/423)",
+      "why": "Unthrottled login endpoints allow credential stuffing and password spraying at line rate.",
+      "fix": "Rate-limit per account + IP with progressive delays/lockout and alerting; add MFA for sensitive accounts.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "auth-lockout|No login rate limiting (6 failed attempts unthrottled)|https://127.0.0.1:443/login",
+        "check": "auth-lockout",
+        "title": "No login rate limiting (6 failed attempts unthrottled)",
+        "severity": "medium",
+        "target": "https://127.0.0.1:443/login",
+        "evidence": "6 failed logins -> statuses [0, 0, 0, 0, 0, 0] (no 429/423)",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "https://127.0.0.1:443/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "https://127.0.0.1:443/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "https://127.0.0.1:443/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "https://127.0.0.1:443/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "https://127.0.0.1:443/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "https://127.0.0.1:443/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST https://127.0.0.1:443/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'"
+        ],
+        "sha256": "172fc5e17bd56c49c562adb63e18692df7300d952074836c57d0667152ced03e"
+      },
+      "priority": 38,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-307 Improper Restriction of Excessive Authentication Attempts",
+      "cis": [
+        "CIS 5.4"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC7.2"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication"
+      ],
+      "attack": "T1110 Brute Force",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://127.0.0.1:443",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Permissions-Policy header|https://127.0.0.1:443",
+        "check": "security-headers",
+        "title": "Missing Permissions-Policy header",
+        "severity": "low",
+        "target": "https://127.0.0.1:443",
+        "evidence": "Response headers lack Permissions-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "reproduce": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "sha256": "59845a1d7ef7efb8c0d99f2b073b3727927d24be2b35080a967df5e41d87476b"
+      },
+      "priority": 35,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://127.0.0.1:443",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Referrer-Policy header|https://127.0.0.1:443",
+        "check": "security-headers",
+        "title": "Missing Referrer-Policy header",
+        "severity": "low",
+        "target": "https://127.0.0.1:443",
+        "evidence": "Response headers lack Referrer-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "reproduce": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "sha256": "7af7d7ff3409c8d1b7c3bdc975fe5d27fa4dbae64553bcd9242184e8ad571ae7"
+      },
+      "priority": 35,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "https://127.0.0.1:443",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing X-Content-Type-Options header|https://127.0.0.1:443",
+        "check": "security-headers",
+        "title": "Missing X-Content-Type-Options header",
+        "severity": "low",
+        "target": "https://127.0.0.1:443",
+        "evidence": "Response headers lack X-Content-Type-Options",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "reproduce": [
+          "curl -i https://127.0.0.1:443"
+        ],
+        "sha256": "b6e86591cbb4fa96f2b91fee5914916c971ff3dfb30fb3bf19e6ac31dfd913a3"
+      },
+      "priority": 35,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "monitoring",
+      "severity": "low",
+      "title": "Responses carry no request-correlation id",
+      "target": "https://127.0.0.1:443",
+      "evidence": "no X-Request-Id / X-Correlation-Id (or equivalent) response header",
+      "why": "Without correlation ids, request logs cannot be stitched across services \u2014 incident investigation and audit trails break (OWASP A09).",
+      "fix": "Emit a per-request correlation id header and log it at every hop.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "monitoring|Responses carry no request-correlation id|https://127.0.0.1:443",
+        "check": "monitoring",
+        "title": "Responses carry no request-correlation id",
+        "severity": "low",
+        "target": "https://127.0.0.1:443",
+        "evidence": "no X-Request-Id / X-Correlation-Id (or equivalent) response header",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "https://127.0.0.1:443/metrics",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i https://127.0.0.1:443/metrics"
+        ],
+        "reproduce": [
+          "curl -i https://127.0.0.1:443/metrics"
+        ],
+        "sha256": "d0b8f5c56b9676fcb2841394212020c88bae6a8ef9738825c11900b6345e826e"
+      },
+      "priority": 14,
+      "owasp": "A09:2021 Security Logging and Monitoring Failures",
+      "cwe": "CWE-778 Insufficient Logging",
+      "cis": [
+        "CIS 8.2",
+        "CIS 8.5"
+      ],
+      "soc2": [
+        "CC7.2",
+        "CC7.3"
+      ],
+      "iso27001": [
+        "ISO A.8.15 Logging",
+        "ISO A.8.16 Monitoring activities"
+      ],
+      "attack": "T1070 Indicator Removal",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://127.0.0.1:443",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-txt|No security.txt disclosure contact|https://127.0.0.1:443",
+        "check": "security-txt",
+        "title": "No security.txt disclosure contact",
+        "severity": "low",
+        "target": "https://127.0.0.1:443",
+        "evidence": "GET /.well-known/security.txt -> HTTP 0",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "https://127.0.0.1:443/.well-known/security.txt",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 0,
+            "response_headers": {},
+            "response_body": "error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i https://127.0.0.1:443/.well-known/security.txt"
+        ],
+        "reproduce": [
+          "curl -i https://127.0.0.1:443/.well-known/security.txt"
+        ],
+        "sha256": "c5bed40804b6173e3fd59919c2c357f4bd14503588f5811f850132f1d8fe73ab"
+      },
+      "priority": 10,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation",
+      "cis": [
+        "CIS 17.1"
+      ],
+      "soc2": [
+        "CC7.3"
+      ],
+      "iso27001": [
+        "ISO A.5.24 Information security incident management planning",
+        "ISO A.6.8 Information security event reporting"
+      ],
+      "attack": "\u2014 (defensive process; no direct ATT&CK technique)",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Missing Content-Security-Policy header",
+      "body": "**Target:** https://127.0.0.1:443\n**Severity:** high\n**Evidence:** Response headers lack Content-Security-Policy\n**Why it matters:** Missing CSP allows XSS impact amplification.\n**Fix:** Add header: Content-Security-Policy (see README hardening snippets).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] TLS certificate expires in 9 days",
+      "body": "**Target:** 127.0.0.1\n**Severity:** high\n**Evidence:** Dec 17 11:40:31 2026 GMT\n**Why it matters:** Expired certificates break trust and availability.\n**Fix:** Renew now and automate renewal (ACME).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] TLS certificate hostname mismatch",
+      "body": "**Target:** 127.0.0.1\n**Severity:** high\n**Evidence:** certificate does not cover 127.0.0.1\n**Why it matters:** Hostname mismatch means the presented certificate was issued for a different name \u2014 misconfiguration or interception.\n**Fix:** Reissue the certificate with SANs covering every served hostname.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Strict-Transport-Security header",
+      "body": "Add header: Strict-Transport-Security (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing X-Frame-Options header",
+      "body": "Add header: X-Frame-Options (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Permissions-Policy header",
+      "body": "Add header: Permissions-Policy (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Referrer-Policy header",
+      "body": "Add header: Referrer-Policy (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing X-Content-Type-Options header",
+      "body": "Add header: X-Content-Type-Options (see README hardening snippets)."
+    },
+    {
+      "type": "nginx-snippet",
+      "title": "Hardening headers (nginx)",
+      "body": "add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header X-Frame-Options \"DENY\" always;"
+    },
+    {
+      "type": "apache-snippet",
+      "title": "Hardening headers (Apache)",
+      "body": "Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\nHeader always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\nHeader always set Referrer-Policy \"no-referrer\"\nHeader always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\nHeader always set X-Content-Type-Options \"nosniff\"\nHeader always set X-Frame-Options \"DENY\""
+    },
+    {
+      "type": "fix-plan",
+      "title": "Prioritized fix plan + retest",
+      "body": "Fix in priority order:\n1. [HIGH] Missing Content-Security-Policy header \u2014 Add header: Content-Security-Policy (see README hardening snippets).\n2. [HIGH] TLS certificate expires in 9 days \u2014 Renew now and automate renewal (ACME).\n3. [HIGH] TLS certificate hostname mismatch \u2014 Reissue the certificate with SANs covering every served hostname.\n4. [MEDIUM] Missing Strict-Transport-Security header \u2014 Add header: Strict-Transport-Security (see README hardening snippets).\n5. [MEDIUM] Missing X-Frame-Options header \u2014 Add header: X-Frame-Options (see README hardening snippets).\n6. [MEDIUM] Self-signed TLS certificate in production path \u2014 Install a publicly trusted certificate (ACME) or distribute the internal CA to all clients.\n7. [MEDIUM] No login rate limiting (6 failed attempts unthrottled) \u2014 Rate-limit per account + IP with progressive delays/lockout and alerting; add MFA for sensitive accounts.\n8. [LOW] Missing Permissions-Policy header \u2014 Add header: Permissions-Policy (see README hardening snippets).\n9. [LOW] Missing Referrer-Policy header \u2014 Add header: Referrer-Policy (see README hardening snippets).\n10. [LOW] Missing X-Content-Type-Options header \u2014 Add header: X-Content-Type-Options (see README hardening snippets).\n11. [LOW] Responses carry no request-correlation id \u2014 Emit a per-request correlation id header and log it at every hop.\n12. [LOW] No security.txt disclosure contact \u2014 Publish /.well-known/security.txt with a monitored contact (RFC 9116).\n\nRetest:\npython -m aegisops.agent https://127.0.0.1:443"
+    },
+    {
+      "type": "nginx-config",
+      "title": "aegisops-nginx-hardening.conf",
+      "body": "# AegisOps hardening \u2014 include inside the server {} block.\n# Generated from live findings; review before deploying.\nadd_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header X-Frame-Options \"DENY\" always;\n"
+    },
+    {
+      "type": "apache-config",
+      "title": "aegisops-apache-hardening.conf",
+      "body": "# AegisOps hardening \u2014 place in the VirtualHost or .htaccess.\n# Generated from live findings; review before deploying.\n<IfModule mod_headers.c>\n  Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n  Header always set Referrer-Policy \"no-referrer\"\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\n  Header always set X-Content-Type-Options \"nosniff\"\n  Header always set X-Frame-Options \"DENY\"\n</IfModule>\n"
+    },
+    {
+      "type": "patch",
+      "title": "aegisops-hardening.patch",
+      "body": "--- a/nginx.conf\n+++ b/nginx.conf\n@@ server block: add AegisOps hardening headers @@\n+    add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\n+    add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\n+    add_header Referrer-Policy \"no-referrer\" always;\n+    add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\n+    add_header X-Content-Type-Options \"nosniff\" always;\n+    add_header X-Frame-Options \"DENY\" always;\n"
+    },
+    {
+      "type": "security-txt",
+      "title": "security.txt",
+      "body": "# RFC 9116 \u2014 replace the placeholder contact with a monitored mailbox,\n# then publish at /.well-known/security.txt\nContact: mailto:security@example.com\nExpires: 2027-12-31T23:59:59.000Z\nPreferred-Languages: en\n"
+    }
+  ],
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing https://127.0.0.1:443"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 0, 0 headers"
+    },
+    {
+      "phase": "PLAN",
+      "message": "12 findings ranked; top: Missing Content-Security-Policy header"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 15 remediation artifacts (3 issue drafts)"
+    },
+    {
+      "phase": "PLAN",
+      "message": "12 attack path(s) chained; worst blast radius 85"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 61/100"
+    }
+  ],
+  "probeTimings": [
+    {
+      "probe": "auth-lockout",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0164,
+      "findings": 1
+    },
+    {
+      "probe": "auth-session",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0068,
+      "findings": 0
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0036,
+      "findings": 0
+    },
+    {
+      "probe": "cache",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cache-key",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0299,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cors",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0852,
+      "findings": 0
+    },
+    {
+      "probe": "directory-listing",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0156,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0097,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0721,
+      "findings": 0
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0034,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0864,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0065,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0311,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0029,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0026,
+      "findings": 1
+    },
+    {
+      "probe": "object-injection",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0531,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.1851,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.026,
+      "findings": 0
+    },
+    {
+      "probe": "path-traversal",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0132,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0573,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0124,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0028,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0025,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0,
+      "findings": 6
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0028,
+      "findings": 1
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0778,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0032,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0057,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0026,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0058,
+      "findings": 0
+    },
+    {
+      "probe": "tls",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.089,
+      "findings": 3
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0497,
+      "findings": 0
+    }
+  ],
+  "attackPaths": [
+    {
+      "steps": [
+        "auth-lockout|No login rate limiting (6 failed attempts unthrottled)|https://127.0.0.1:443/login"
+      ],
+      "checks": [
+        "auth-lockout"
+      ],
+      "capabilities": [
+        "account-takeover"
+      ],
+      "impact": "account-takeover",
+      "entry": "unauthenticated",
+      "blast_radius": 85,
+      "narrative": "No login rate limiting (6 failed attempts unthrottled) \u2192 ACCOUNT TAKEOVER",
+      "scenario": "An unauthenticated attacker chains unthrottled login \u2192 account takeover."
+    },
+    {
+      "steps": [
+        "tls|TLS certificate expires in 9 days|127.0.0.1"
+      ],
+      "checks": [
+        "tls"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "TLS certificate expires in 9 days \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains weak TLS \u2192 session hijacking."
+    },
+    {
+      "steps": [
+        "tls|TLS certificate hostname mismatch|127.0.0.1"
+      ],
+      "checks": [
+        "tls"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "TLS certificate hostname mismatch \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains weak TLS \u2192 session hijacking."
+    },
+    {
+      "steps": [
+        "tls|Self-signed TLS certificate in production path|127.0.0.1"
+      ],
+      "checks": [
+        "tls"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "Self-signed TLS certificate in production path \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains weak TLS \u2192 session hijacking."
+    },
+    {
+      "steps": [
+        "security-headers|Missing Content-Security-Policy header|https://127.0.0.1:443"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing Content-Security-Policy header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-headers|Missing Strict-Transport-Security header|https://127.0.0.1:443"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing Strict-Transport-Security header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-headers|Missing X-Frame-Options header|https://127.0.0.1:443"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing X-Frame-Options header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-headers|Missing Permissions-Policy header|https://127.0.0.1:443"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing Permissions-Policy header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-headers|Missing Referrer-Policy header|https://127.0.0.1:443"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing Referrer-Policy header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-headers|Missing X-Content-Type-Options header|https://127.0.0.1:443"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing X-Content-Type-Options header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "monitoring|Responses carry no request-correlation id|https://127.0.0.1:443"
+      ],
+      "checks": [
+        "monitoring"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Responses carry no request-correlation id \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains exposed metrics \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-txt|No security.txt disclosure contact|https://127.0.0.1:443"
+      ],
+      "checks": [
+        "security-txt"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "No security.txt disclosure contact \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains incomplete security.txt \u2192 reconnaissance."
+    }
+  ],
+  "risk": {
+    "paths": [
+      {
+        "impact": "account-takeover",
+        "entry": "unauthenticated",
+        "blast_radius": 85,
+        "checks": [
+          "auth-lockout"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "tls"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "tls"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "tls"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "monitoring"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-txt"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      }
+    ],
+    "estate": {
+      "low_usd": 6084,
+      "high_usd": 4880000,
+      "note": "Estate range: worst-path floor to capped sum ceiling (paths overlap on records; ceiling capped at the IBM 2024 global average breach cost). ESTIMATE."
+    },
+    "methodology": "records_at_risk \u00d7 $169/record (IBM Cost of a Data Breach Report 2024) \u00d7 exploitation-likelihood band by entry privilege. Ranges only \u2014 never point claims."
+  },
+  "evidenceCompleteness": {
+    "complete": 12,
+    "total": 12,
+    "percent": 100.0,
+    "missing": []
+  },
+  "halted": false,
+  "evalMeta": {
+    "url": "https://127.0.0.1:443",
+    "authProfile": true,
+    "parallel": 1,
+    "seed": 42,
+    "mode": "full-active"
+  }
+}

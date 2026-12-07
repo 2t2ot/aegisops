@@ -1,0 +1,220 @@
+{
+  "site": "IETF",
+  "category": "standards",
+  "url": "https://www.ietf.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 99,
+  "runtime_s": 40.63,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 52.29
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 37.82
+    },
+    {
+      "attempt": 3,
+      "main_status": 0,
+      "runtime_s": 40.63
+    }
+  ],
+  "http_status": 0,
+  "headers_snapshot": {},
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.ietf.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.ietf.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.ietf.org",
+      "seconds": 1.3412,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.ietf.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.ietf.org",
+      "seconds": 4.7661,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.ietf.org",
+      "seconds": 28.0003,
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.ietf.org",
+      "evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "cookies",
+      "severity": "info",
+      "title": "cookies posture inconclusive",
+      "target": "https://www.ietf.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 6,
+      "source": "runtime",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+    },
+    {
+      "check": "cache",
+      "severity": "info",
+      "title": "cache posture inconclusive",
+      "target": "https://www.ietf.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "info",
+      "title": "security-headers posture inconclusive",
+      "target": "https://www.ietf.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.ietf.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: IncompleteRead(0 bytes read)",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.ietf.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:41:18 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a6639a9459ad7adb-DEN",
+        "Location": "https://www.ietf.org/",
+        "Set-Cookie": "__cf_bm=LMu9s_Ppcaz._SMiYpLGuABQNr7A3Tb9sM_dDo9apDY-1796647278.774552-1.0.1.1-HXQBq6.o_h3KMrCf5iv3.Stohqj9DacPsEPxfnqejLalLcSX6zt3eaxn9L7BHWMXWUuJ8xb19LmM8.PgHtuk7ciYxztoWFMB7EFYzlTXJWv9E8IC4Wfx84amB4bnShfK; HttpOnly; Path=/; Domain=ietf.org; Expires=Mon, 07 Dec 2026 13:11:18 GMT",
+        "Server": "cloudflare",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ietf.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 404,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:40:47 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "Server": "cloudflare",
+        "vary": "accept-encoding",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "Set-Cookie": "__cf_bm=NsltdE062B7CW9GBEie8T8_6hPwLZXQsti1q_7H3Amk-1796647247.2912035-1.0.1.1-BGGCoeMFHVhvvvWwHq6UV_KbkRAlk3f1X4BFcfi.e6dLQSxGqmAMi4_KAunNoxJ.5RQgSIiNeD_0QhbVtU0FpWi9qBpMhOe51aumlGymYhxsAY2gdrf_9_gIsd6q9USm; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=ietf.org; Expires=Mon, 07 Dec 2026 13:10:47 GMT",
+        "expires": "Mon, 07 Dec 2026 16:40:47 GMT",
+        "Cache-Control": "public, max-age=14400",
+        "cf-cache-status": "HIT",
+        "CF-RAY": "a66399cf8f0d1500-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ietf.org/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 404,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:40:49 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "Server": "cloudflare",
+        "vary": "accept-encoding",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "Set-Cookie": "__cf_bm=H5kZr.IsQE6RuruopBAoG3y3neyrKGlJS304Z6ZQSwA-1796647249.4209511-1.0.1.1-44w5oi5qR7hPX5vuQsDUE.NBZcgpIfyqImNDx.fiWc2w4Xr4M.LiSHRiGLpUUA50D2hkhMYf5846RurmcoGwcObfFLtQMnaX.AmrHgRBmyLnR73VhA_TOIgPU2nWpMve; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=ietf.org; Expires=Mon, 07 Dec 2026 13:10:49 GMT",
+        "Age": "95",
+        "expires": "Mon, 07 Dec 2026 16:40:49 GMT",
+        "Cache-Control": "public, max-age=14400",
+        "cf-cache-status": "HIT",
+        "CF-RAY": "a66399dcdde38598-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "unreachable"
+}

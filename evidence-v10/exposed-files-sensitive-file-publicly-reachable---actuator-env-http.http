@@ -1,0 +1,23 @@
+# AegisOps evidence bundle
+# Finding: Sensitive file publicly reachable: /actuator/env
+# Severity: critical · Check: exposed-files
+# Bundle sha256: d75b9b30187f94793be98d61237ce8c9c64da477a8c0ef7dcf1e6d9fad6d9e71
+
+GET http://127.0.0.1:8765/actuator/env HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 12:00:40 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+{"propertySources":[{"name":"demo","properties":{"db.password":{"value":"demo"}}}]}
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/actuator/env
+

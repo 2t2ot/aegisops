@@ -1,0 +1,200 @@
+{
+  "site": "W3C",
+  "category": "standards",
+  "url": "https://www.w3.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 99,
+  "runtime_s": 79.67,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 79.48
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 79.92
+    },
+    {
+      "attempt": 3,
+      "main_status": 0,
+      "runtime_s": 79.67
+    }
+  ],
+  "http_status": 0,
+  "headers_snapshot": {},
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.w3.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.w3.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.w3.org",
+      "seconds": 1.1667,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.w3.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.w3.org",
+      "seconds": 10.0648,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.w3.org",
+      "seconds": 60.4316,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.w3.org",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "cookies",
+      "severity": "info",
+      "title": "cookies posture inconclusive",
+      "target": "https://www.w3.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 6,
+      "source": "runtime",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.w3.org",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "check": "cache",
+      "severity": "info",
+      "title": "cache posture inconclusive",
+      "target": "https://www.w3.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "info",
+      "title": "security-headers posture inconclusive",
+      "target": "https://www.w3.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.w3.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.w3.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:37:02 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a66394537a997d59-DFW",
+        "Location": "https://www.w3.org/",
+        "Vary": "accept-encoding",
+        "Set-Cookie": "__cf_bm=oqX6HAoKRC7Kadz6zK7YUS501Vrqb3Q55Okzo5V6l3I-1796647022.6328437-1.0.1.1-bM9pDe6wgVOMoo7jjCkAscIkV4FPiwPpU78oTYPPV5KBZmaLLVX5CuDhWt1qpXWkJ7FoY9ZuPy8d66b129TQXjeATGB41BIFTT.iZnVFsbYi7AQbcSmO6Vnq.keeGeu2; HttpOnly; Path=/; Domain=w3.org; Expires=Mon, 07 Dec 2026 13:07:02 GMT",
+        "X-Content-Type-Options": "nosniff",
+        "Server": "cloudflare",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.w3.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.w3.org/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "unreachable"
+}

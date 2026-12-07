@@ -1,0 +1,7 @@
+[resume] 69 checkpointed site(s) loaded
+[measured] National University of Singapore score=88 findings=6 TP=1 FP=5 runtime=28.72s
+[measured] PHP.net score=88 findings=6 TP=4 FP=2 runtime=107.85s
+[measured] example.com score=79 findings=8 TP=7 FP=1 runtime=32.61s
+[measured] WHO score=91 findings=5 TP=5 FP=0 runtime=34.56s
+
+DONE attempted=73 measured=50 findings=440 TP=218 FP=222 precision=49.55% runtime=364.3s

@@ -1,0 +1,13 @@
+{
+  "plugins_loaded": 1,
+  "load_errors": [],
+  "plugin_findings": [
+    {
+      "severity": "low",
+      "title": "Server header discloses product/version",
+      "evidence": "Server: BaseHTTP/0.6 Python/3.12.3"
+    }
+  ],
+  "crash_isolated": true,
+  "crash_finding": "Plugin probe 'boom' crashed"
+}

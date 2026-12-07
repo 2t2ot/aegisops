@@ -1,0 +1,17 @@
+{
+  "seededChange": "XSS reflection fixed; /.aws/credentials newly exposed",
+  "scoreBefore": 13,
+  "scoreAfter": 13,
+  "findingsBefore": 38,
+  "findingsAfter": 38,
+  "resolved": [
+    "User input reflected unescaped (XSS candidate)"
+  ],
+  "new": [
+    "Sensitive file publicly reachable: /.aws/credentials"
+  ],
+  "drifted": [
+    "Double payment accepted (no idempotency on pay transition)",
+    "Spurious state transition: shipped order can be cancelled"
+  ]
+}

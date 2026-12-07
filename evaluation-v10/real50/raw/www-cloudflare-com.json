@@ -1,0 +1,248 @@
+{
+  "site": "Cloudflare",
+  "category": "dev",
+  "url": "https://www.cloudflare.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 92,
+  "runtime_s": 44.79,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 44.79
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Date": "Mon, 07 Dec 2026 13:20:57 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "Link": "<https://www.cloudflare.com/.well-known/api-catalog>; rel=\"api-catalog\", <https://www.cloudflare.com/.well-known/agents.json>; rel=\"service-desc\", <https://www.cloudflare.com/.well-known/webmcp.json>; rel=\"service-desc\", <https://www.cloudflare.com/openapi.json>; rel=\"service-desc\", <https://www.cloudflare.com/llms.txt>; rel=\"service-doc\", <https://www.cloudflare.com/sitemap.xml>; rel=\"sitemap\", </fonts/Kunst%20Grotesk%20Regular.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin, </fonts/Kunst%20Grotesk%20Medium.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin, <https://ot.www.cloudflare.com>; rel=preconnect; crossorigin, <https://imagedelivery.net>; rel=preconnect; crossorigin, </static/hero-poster.avif>; rel=preload; as=image; type=\"image/avif\"; fetchpriority=high",
+    "CF-Ray": "a663d4a39b44f078-DFW",
+    "CF-Cache-Status": "HIT",
+    "Accept-Ranges": "bytes",
+    "Age": "2",
+    "Cache-Control": "max-age=10",
+    "Server": "cloudflare",
+    "Vary": "accept-encoding",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https: wss://*.qualified.com wss://*.registrar.cloudflare.com; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests",
+    "Cross-Origin-Opener-Policy": "unsafe-none",
+    "Cross-Origin-Resource-Policy": "cross-origin",
+    "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Served-By": "marketing-site",
+    "X-XSS-Protection": "1; mode=block",
+    "x-RM": "GW",
+    "Set-Cookie": "_ga=GA1.1.e3eebd19-9ba1-4826-a2f2-93ef7dbb3326; Expires=Fri, 07 Jan 2028 13:20:56 GMT; Path=/, cfz_google-analytics_v4={\"nzcr_ga4\":{\"v\":\"e3eebd19-9ba1-4826-a2f2-93ef7dbb3326\",\"e\":1830864056905}}; Expires=Fri Jan 07 2028 13:20:56 GMT+0000 (Coordinated Universal Time); HttpOnly; SameSite=Lax; Path=/; Secure, cfz_adobe={\"MsVJ_ecid\":{\"v\":\"CiYwNDc2NDIxNDc4NDg0MjY5NzQ0NDc1MjAwMjMyMTIxNjE0NzEwNVIOCJvFqIWlNCoDVkE2MALwAZvFqIWlNA==\",\"e\":1830777657044}}; Expires=Thu Jan 06 2028 13:20:57 GMT+0000 (Coordinated Universal Time); HttpOnly; SameSite=Lax; Path=/; Secure, kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity=CiYwNDc2NDIxNDc4NDg0MjY5NzQ0NDc1MjAwMjMyMTIxNjE0NzEwNVIOCJvFqIWlNCoDVkE2MALwAZvFqIWlNA==; Expires=Thu, 06 Jan 2028 13:20:57 GMT; Path=/; Secure; SameSite=Lax, __cf_bm=NG_f1Jz_.iF11uExCBtjWpFS3M3exOif6u9u1NxHAXM-1796649656.898911-1.0.1.1-o6KUy7oUMTdw763kcdjzfOWo_Z8BT9fvToSKF5YeQFX4xzQsMUOUEwn2eulgW7IJi6zxF0yoCZNG1aY8_o2ibjl5NQ7Wq0lARvriiFK7Dk4erh4ii7toxsvLwpzUGVJX0EXTFpXRNNwTPtK1wtdflA; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=www.cloudflare.com; Expires=Mon, 07 Dec 2026 13:50:57 GMT",
+    "Server-Timing": "cfEdge;dur=2,cfOrigin;dur=0,cfWorker;dur=146",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=OnxpsaLvoLp%2F1NuIKHVKf8aU3AAzqdH%2FLMqwsKt6ueqlH%2B%2F%2B8PkiXHdJiPM0LcgbJnnJIWlRphF5ddY6eYFJT7bNneyQjtLfVln4TIPFjW%2FWUteF30G3v1WPWvvKXIe4I2sELEPF3GpWty8WVUUqtw%3D%3D\"}]}",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.cloudflare.com",
+      "seconds": 0.0001,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.cloudflare.com",
+      "seconds": 0.0001,
+      "findings": 1
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.cloudflare.com",
+      "seconds": 2.0912,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.cloudflare.com",
+      "seconds": 0.005,
+      "findings": 2
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.cloudflare.com",
+      "seconds": 6.3461,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.cloudflare.com",
+      "seconds": 29.7591,
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-eval'",
+      "target": "https://www.cloudflare.com",
+      "evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://",
+      "why": "'unsafe-eval' permits eval()-style code execution, widening XSS impact.",
+      "fix": "Remove 'unsafe-eval'; refactor dynamic code evaluation out of the client.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "target": "https://www.cloudflare.com",
+      "evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://",
+      "why": "'unsafe-inline' re-enables inline script execution, defeating CSP's XSS mitigation.",
+      "fix": "Remove 'unsafe-inline'; use nonces or hashes for inline scripts.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "cookies",
+      "severity": "low",
+      "title": "Cookie '_ga' missing Secure flag",
+      "target": "https://www.cloudflare.com",
+      "evidence": "_ga=GA1.1.e3eebd19-9ba1-4826-a2f2-93ef7dbb3326; Expires=Fri, 07 Jan 2028 13:20:56 GMT; Path=/",
+      "why": "Cookies without Secure can leak over plaintext HTTP.",
+      "fix": "Set Secure on all cookies served over HTTPS.",
+      "priority": 15,
+      "source": "runtime",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "security.txt missing Expires field",
+      "target": "https://www.cloudflare.com/.well-known/security.txt",
+      "evidence": "no Expires line (RFC 9116 requires it)",
+      "why": "Without Expires, researchers cannot tell whether the contact is still maintained.",
+      "fix": "Add Expires with a date < 1 year out; calendar the refresh.",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.cloudflare.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 13:20:57 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "Link": "<https://www.cloudflare.com/.well-known/api-catalog>; rel=\"api-catalog\", <https://www.cloudflare.com/.well-known/agents.json>; rel=\"service-desc\", <https://www.cloudflare.com/.well-known/webmcp.json>; rel=\"service-desc\", <https://www.cloudflare.com/openapi.json>; rel=\"service-desc\", <https://www.cloudflare.com/llms.txt>; rel=\"service-doc\", <https://www.cloudflare.com/sitemap.xml>; rel=\"sitemap\", </fonts/Kunst%20Grotesk%20Regular.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin, </fonts/Kunst%20Grotesk%20Medium.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin, <https://ot.www.cloudflare.com>; rel=preconnect; crossorigin, <https://imagedelivery.net>; rel=preconnect; crossorigin, </static/hero-poster.avif>; rel=preload; as=image; type=\"image/avif\"; fetchpriority=high",
+        "CF-Ray": "a663d4a39b44f078-DFW",
+        "CF-Cache-Status": "HIT",
+        "Accept-Ranges": "bytes",
+        "Age": "2",
+        "Cache-Control": "max-age=10",
+        "Server": "cloudflare",
+        "Vary": "accept-encoding",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https: wss://*.qualified.com wss://*.registrar.cloudflare.com; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests",
+        "Cross-Origin-Opener-Policy": "unsafe-none",
+        "Cross-Origin-Resource-Policy": "cross-origin",
+        "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Served-By": "marketing-site",
+        "X-XSS-Protection": "1; mode=block",
+        "x-RM": "GW",
+        "Set-Cookie": "_ga=GA1.1.e3eebd19-9ba1-4826-a2f2-93ef7dbb3326; Expires=Fri, 07 Jan 2028 13:20:56 GMT; Path=/, cfz_google-analytics_v4={\"nzcr_ga4\":{\"v\":\"e3eebd19-9ba1-4826-a2f2-93ef7dbb3326\",\"e\":1830864056905}}; Expires=Fri Jan 07 2028 13:20:56 GMT+0000 (Coordinated Universal Time); HttpOnly; SameSite=Lax; Path=/; Secure, cfz_adobe={\"MsVJ_ecid\":{\"v\":\"CiYwNDc2NDIxNDc4NDg0MjY5NzQ0NDc1MjAwMjMyMTIxNjE0NzEwNVIOCJvFqIWlNCoDVkE2MALwAZvFqIWlNA==\",\"e\":1830777657044}}; Expires=Thu Jan 06 2028 13:20:57 GMT+0000 (Coordinated Universal Time); HttpOnly; SameSite=Lax; Path=/; Secure, kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity=CiYwNDc2NDIxNDc4NDg0MjY5NzQ0NDc1MjAwMjMyMTIxNjE0NzEwNVIOCJvFqIWlNCoDVkE2MALwAZvFqIWlNA==; Expires=Thu, 06 Jan 2028 13:20:57 GMT; Path=/; Secure; SameSite=Lax, __cf_bm=NG_f1Jz_.iF11uExCBtjWpFS3M3exOif6u9u1NxHAXM-1796649656.898911-1.0.1.1-o6KUy7oUMTdw763kcdjzfOWo_Z8BT9fvToSKF5YeQFX4xzQsMUOUEwn2eulgW7IJi6zxF0yoCZNG1aY8_o2ibjl5NQ7Wq0lARvriiFK7Dk4erh4ii7toxsvLwpzUGVJX0EXTFpXRNNwTPtK1wtdflA; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=www.cloudflare.com; Expires=Mon, 07 Dec 2026 13:50:57 GMT",
+        "Server-Timing": "cfEdge;dur=2,cfOrigin;dur=0,cfWorker;dur=146",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=OnxpsaLvoLp%2F1NuIKHVKf8aU3AAzqdH%2FLMqwsKt6ueqlH%2B%2F%2B8PkiXHdJiPM0LcgbJnnJIWlRphF5ddY6eYFJT7bNneyQjtLfVln4TIPFjW%2FWUteF30G3v1WPWvvKXIe4I2sELEPF3GpWty8WVUUqtw%3D%3D\"}]}",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "response_body": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"><script>(function(){const localeSelectorHostnames = [\"beta.www.cloudflare.com\"];\n\n      document.documentElement.toggleAttribute(\n        'data-locale-selector',\n        localeSelectorHostnames.includes(window.location.hostname),\n      );\n    })();</script><meta name=\"theme-color\" content=\"#ff4801\" media=\"(max-width: 767px)\"><link rel=\"preconnect\" href=\"https://imagedelivery.net\" crossorigin><link rel=\"preconnect\" href=\"https://ot.www.cloudflare.com\" crossorigin><link rel=\"preload\" href=\"/icons.svg\" as=\"image\" type=\"image/svg+xml\"><link rel=\"preload\" href=\"/fonts/STKBureauSans-Book.otf\" as=\"font\" type=\"font/otf\" crossorigin><link rel=\"preload\" href=\"/fonts/STKBureauSans-Regular.otf\" as=\"font\" type=\"font/otf\" crossorigin><link rel=\"icon\" type=\"image/x-icon\" href=\"/favicon.ico\"><link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/favicon.ico\"><script>\n      (function () {\n        var d = document.documentElement;\n        d.classList.add('js');\n        try {\n          var p = new URLSearchParams(window.location.search);\n          var t = p.get('theme');\n          window.__themeOverride = t;\n          if (t === 'dark') d.classList.add('dark');\n          else if (t === 'light') d.classList.remove('dark');\n          else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)\n            d.classList.add('dark');\n          else d.classList.remove('dark');\n        } catch (e) {}\n        try {\n          var K = 'cf-font-override',\n            q = new URLSearchParams(window.location.search).get('cfFont');\n          if (q === 'stk') {\n            localStorage.setItem(K, 'stk');\n            d.classList.add('font-stk-bureau-sans');\n          } else if (q === 'kunst') {\n            localStorage.setItem(K, 'kunst');\n            d.classList.remove('font-stk-bureau-sans');\n          } else {\n            var s = localStorage.getItem(K);\n            if (s === 'stk') d.classList.add('font-stk-bureau-sans');\n            else if (s === 'kunst') d.classList.remove('font-stk-bureau-sans');\n          }\n        } catch (e) {}\n        try {\n          if (\n            document.cookie.split(';').some(function (cookie) {\n              return cookie.trim() === '__cf_logged_in=1';\n            })\n          )\n            d.classList.add('logged-in');\n        } catch (e) {}\n      })();\n    </script><title>Cloudflare: Build for the agent era</title><meta name=\"title\" content=\"Cloudflare: Build for the agent era\"><meta name=\"description\" content=\"Welcome to Cloudflare - Powering the next generation of applications\"><meta name=\"priority\" content=\"100\"><meta name=\"generator\" content=\"Astro v6.3.7\"><link rel=\"canonical\" href=\"https://www.cloudflare.com/\"><link rel=\"alternate\" hreflang=\"x-default\" href=\"https://www.cloudflare.com/\"><link rel=\"alternate\" hreflang=\"es-es\" href=\"https://www.cloudflare.com/es-es/\"><link rel=\"alternate\" hreflang=\"fr-fr\" href=\"https://www.cloudflare.com/fr-fr/\"><link rel=\"alternate\" hreflang=\"de-de\" href=\"https://www.cloudflare.com/de-de/\"><link rel=\"alternate\" hreflang=\"it-it\" href=\"https://www.cloudflare.com/it-it/\"><link rel=\"alternate\" hreflang=\"pt-br\" href=\"https://www.cloudflare.com/pt-br/\"><link rel=\"alternate\" hreflang=\"zh-cn\" href=\"https://www.cloudflare.com/zh-cn/\"><link rel=\"alternate\" hreflang=\"ja-jp\" href=\"https://www.cloudflare.com/ja-jp/\"><link rel=\"alternate\" hreflang=\"ko-kr\" href=\"https://www.cloudflare.com/ko-kr/\"><link rel=\"alternate\" hreflang=\"zh-tw\" href=\"https://www.cloudflare.com/zh-tw/\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:url\" content=\"https://www.cloudflare.com/\"><meta property=\"og:title\" content=\"Cloudflare: Build for the agent era\"><meta property=\"og:description\" content=\"Welcome to Cloudflare - Powering the next generation of applications\"><meta property=\"og:image\" content=\"https://www.cloudflare.com/preview.png\"><meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:url\" content=\"https://www.cloudflare.com/\"><meta name=\"twitter:title\" content=\"Cloudflare: Build for the agent era\"><meta name=\"twitter:description\" content=\"Welcome to Cloudflare - Powering the next generation of applications\"><meta name=\"twitter:image\" content=\"https://www.cloudflare.com/preview.png\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Cloudflare\",\"url\":\"https://www.cloudflare.com\",\"logo\":\"https://www.cloudflare.com/logo.svg\",\"sameAs\":[\"https://github.com/cloudflare\",\"https://www.linkedin.com/company/cloudflare\",\"https://x.com/cloudflare\"]}</script><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Cloudflare\",\"url\":\"https://www.cloudflare.com\",\"inLanguage\":\"en\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":\"https://www.cloudflare.com/search?q={search_term_string}\",\"query-input\":\"required name=search_term_string\"}}</script><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Cloudflare: Build for the agent era\",\"description\":\"Welcome to Cloudflare - Powering the next generation of applications\",\"url\":\"https://www.cloudflare.com/\",\"inLanguage\":\"en\"}</script><link rel=\"llms-txt\" href=\"/llms.txt\"><link rel=\"alternate\" type=\"text/markdown\" href=\"/.md\"><script async type=\"text/javascript\" src=\"https://ot.www.cloudflare.com/ot/scripttemplates/otSDKStub.js\" data-domain-script=\"b1e05d49-f072-4bae-9116-bdb78af15448\" data-document-language=\"true\" charset=\"UTF-8\"></script><script type=\"text/javascript\">(function(){const zarazScriptSrc = \"/static/z/i.js\";\nconst gtmContainerSrc = \"https://www.googletagmanager.com/gtm.js?id=GTM-NDGPDFZ\";\n\n      // \u2500\u2500 dataLayer + Zaraz bridge \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n      window.dataLayer = window.dataLayer || [];\n      window.GTM = {\n        trackInZaraz: function (event) {\n          if (!window.zaraz || typeof event !== 'object' || event === null) return;\n          for (var k in event) {\n            if (Object.prototype.hasOwnProperty.call(event, k) && k.indexOf('gtm.') !== 0) {\n              window.zaraz.set(k, event[k], { scope: 'page' });\n            }\n          }\n          if (typeof event.event !== 'string' || event.event.indexOf('gtm.') === 0) return;\n          var idx = window.dataLayer.indexOf(event);\n          var data = {};\n          for (var i = 0; i <= idx; i++) {\n            var obj = window.dataLayer[i];\n            if (!obj || typeof obj !== 'object') continue;\n            if (typeof obj.event === 'string' && obj.event.indexOf('gtm.') === 0) continue;\n            for (var key in obj) {\n              if (Object.prototype.hasOwnProperty.call(obj, key)) data[key] = obj[key];\n            }\n          }\n          delete data.event;\n          window.zaraz.track(event.event, data);\n        },\n        push: function () {\n          window.dataLayer.push.apply(window.dataLayer, arguments);\n        },\n      };\n\n      var __cfDlPreBridgeLength = window.dataLayer.length;\n      var __cfDlPush = window.dataLayer.push;\n\n      // GTM's Form Submission auto-listener pushes the raw <form> node as\n      // `gtm.element`. React's fiber bookkeeping makes DOM nodes circular,\n      // so Zaraz's own dataLayer processor throws \"Converting circular\n      // structure to JSON\" on the next tracked event. Strip DOM nodes to a\n      // placeholder before they ever land in the array.\n      function __cfDescribeDlNode(node) {\n        return '[DOM:' + node.nodeName + (node.id ? '#' + node.id : '') + ']';\n      }\n      function __cfSanitizeDlItem(item) {\n        if (!item || typeof item !== 'object') return item;\n        for (var k in item) {\n          if (!Object.prototype.hasOwnProperty.call(item, k)) continue;\n          var v = item[k];\n          if (v instanceof Node) {\n            item[k] = __cfDescribeDlNode(v);\n          } else if (Array.isArray(v)) {\n            for (var i = 0; i < v.length; i++) {\n              if (v[i] instanceof Node) v[i] = __cfDescribeDlNode(v[i]);\n            }\n          }\n        }\n        return item;\n      }\n\n      Object.defineProperty(window.dataLayer, 'push', {\n        configurable: true,\n        enumerable: false,\n        writable: true,\n        value: function () {\n          for (var i = 0; i < arguments.length; i++) {\n            __cfSanitizeDlItem(arguments[i]);\n          }\n          var result = __cfDlPush.apply(this, arguments);\n          window.GTM.trackInZaraz(arguments[0]);\n          return result;\n        },\n      });\n\n      // \u2500\u2500 OneTrust \u2192 Zaraz consent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n      var __zarazConsentMap = {\n        C0002: 'Tuku', // Performance / Analytics\n        C0003: 'nBKC', // Functional\n        C0004: 'aMDT', // Targeting / Advertising\n      };\n\n      // C0003 intentionally omitted \u2014 Google Consent Mode v2 has no functional signal.\n      var __googleConsentMap = {\n        C0001: ['security_storage'],\n        C0002: ['analytics_storage'],\n        C0004: [\n          'ad_storage',\n          'ad_user_data',\n          'ad_personalization',\n          'functionality_storage',\n          'personalization_storage',\n        ],\n      };\n\n      function __parseOneTrustGroups() {\n        var match = document.cookie.match(/OptanonConsent=[^;]*/);\n        if (!match) return null;\n        var groups = {};\n        var gMatch = match[0].match(/groups=([^&]*)/);\n        if (!gMatch) return null;\n        decodeURIComponent(gMatch[1])\n          .split(',')\n          .forEach(function (pair) {\n            var parts = pair.split(':');\n            if (parts.length === 2) groups[parts[0]] = parts[1] === '1';\n          });\n        return groups;\n      }\n\n      function __syncOneTrustToZaraz() {\n        if (!window.zaraz || !window.zaraz.consent) return;\n        var groups = __parseOneTrustGroups();\n        if (!groups) return;\n\n        var current = window.zaraz.consent.getAll();\n        var activeKeys = Object.keys(current);\n        var mapped = {};\n        var changed = false;\n\n        Object.keys(__zarazConsentMap).forEach(function (otKey) {\n          var zKey = __zarazConsentMap[otKey];\n          if (activeKeys.indexOf(zKey) === -1) return;\n          mapped[zKey] = !!groups[otKey];\n          if (mapped[zKey] !== current[zKey]) changed = true;\n        });\n\n        if (!changed) return;\n        window.zaraz.consent.set(mapped);\n        window.zaraz.consent.sendQueuedEvents();\n      }\n\n      function __syncGoogleConsent(eventName) {\n        if (!window.zaraz || !window.zaraz.set) return;\n        var consent = {\n          ad_storage: 'denied',\n          ad_user_data: 'denied',\n          ad_personalization: 'denied',\n          analytics_storage: 'denied',\n          security_storage: 'denied',\n          functionality_storage: 'denied',\n          personalization_storage: 'denied',\n        };\n\n        if (eventName === 'google_consent_default') {\n          window.zaraz.set(eventName, consent);\n          return;\n        }\n\n        var groups = __parseOneTrustGroups();\n        if (!groups) {\n          window.zaraz.set(eventName, consent);\n          return;\n        }\n\n        Object.keys(__googleConsentMap).forEach(function (otKey) {\n          if (groups[otKey]) {\n            __googleConsentMap[otKey].forEach(function (signal) {\n              consent[signal] = 'granted';\n            });\n          }\n        });\n        window.zaraz.set(eventName, consent);\n      }\n\n      // \u2500\u2500 UTM persistence (gated on C0002) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n      var __cfUtmKeys = [\n        'utm_campaign',\n        'utm_source',\n        'utm_medium',\n        'utm_content',\n        'utm_term',\n        'adgroupid',\n        'creativeid',\n        'campaignid',\n      ];\n      function __cfSetUtmCookiesIfAllowed() {\n        var groups = __parseOneTrustGroups();\n        if (!groups || !groups.C0002) return;\n\n        var params = new URLSearchParams(window.location.search);\n        var hostname = window.location.hostname;\n        var domain = '';\n        if (hostname === 'www.cloudflare.com' || hostname.endsWith('.mrk.cfdata.org')) {\n          domain = '.' + hostname;\n        }\n\n        var maxAge = 30 * 24 * 60 * 60; // 30 days\n        var isHttps = window.location.protocol === 'https:';\n        for (var i = 0; i < __cfUtmKeys.length; i++) {\n          var key = __cfUtmKeys[i];\n          var value = params.get(key);\n          if (!value) continue;\n          var parts = [\n            encodeURIComponent(key) + '=' + encodeURIComponent(value),\n            'max-age=' + maxAge,\n            'path=/',\n            'SameSite=Lax',\n          ];\n          if (domain) parts.push('domain=' + domain);\n          // Secure rejected on http origins (localhost dev).\n          if (isHttps) parts.push('Secure');\n          document.cookie = parts.join('; ');\n        }\n      }\n\n      // \u2500\u2500 GTM container (gated on C0004) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n      function __cfLoadGtmContainerIfAllowed() {\n        var groups = __parseOneTrustGroups();\n        if (!groups || !groups.C0004) return;\n        if (document.querySelector('script[data-cf-gtm-loader]')) return;\n\n        var s = document.createElement('script');\n        s.src = gtmContainerSrc;\n        s.async = true;\n        s.setAttribute('data-cf-gtm-loader', '1');\n        document.head.appendChild(s);\n      }\n\n      // \u2500\u2500 page_load (one-shot, gated on Zaraz + OneTrust ready) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\n      var __cfPageLoadFired = false;\n      var __cfFallbackElapsed = false;\n      function __cfPushPageLoadOnce() {\n        if (__cfPageLoadFired) return;\n        if (!window.zaraz) return;\n        if (!__parseOneTrustGroups() && !__cfFallbackElapsed) return;\n        __cfPageLoadFired = true;\n\n        for (var i = 0; i < __cfDlPreBridgeLength; i++) {\n          window.GTM.trackInZaraz(window.dataLayer[i]);\n        }\n\n        var gaMatch = document.cookie.match(/(?:^|;\\s*)_ga=([^;]+)/);\n        var gaClientId = gaMatch ? gaMatch[1] : undefined;\n        window.GTM.push({ 'gtm.start': Date.now(), event: 'gtm.js' });\n        window.GTM.push({\n          event: 'page_load',\n          hostname: window.location.hostname,\n          query: window.location.search,\n          page_location: window.location.href,\n          page_url: window.location.href,\n          page_timestamp: Date.now(),\n          page_path: window.location.pathname + window.location.search,\n          page_referrer: document.referrer,\n          page_title: document.title,\n          language: window.navigator.language,\n          user_properties: {\n            ga_client_id: gaClientId,\n            ga_client_id_s: gaClientId ? 's' + gaClientId : undefined,\n          },\n        });\n      }\n\n      // Fallback in case OneTrust never loads.\n      window.setTimeout(function () {\n        __cfFallbackElapsed = true;\n        __cfPushPageLoadOnce();\n      }, 3000);\n\n      // OptanonWrapper must be a window property \u2014 define:vars wraps this\n      // script in an IIFE, so a bare `function OptanonWrapper()` is invisible\n      // to the OneTrust SDK.\n      window.OptanonWrapper = function OptanonWrapper() {\n        __syncOneTrustToZaraz();\n        __syncGoogleConsent('google_consent_update');\n        __cfSetUtmCookiesIfAllowed();\n        __cfLoadGtmContainerIfAllowed();\n        __cfPushPageLoadOnce();\n\n        if (!window.__cfConsentEventAttached) {\n          window.__cfConsentEventAttached = true;\n          // Bypass cached GET responses so saved consent reaches the gateway.\n          window.addEventListener('consent.onetrust', function () {\n            setTimeout(function () {\n              fetch(window.location.pathname, {\n                method: 'HEAD',\n                credentials: 'same-origin',\n                cache: 'no-store',\n              }).catch(function () {});\n            }, 500);\n          });\n        }\n      };\n\n      document.addEventListener('zarazConsentAPIReady', function () {\n        __syncGoogleConsent('google_consent_default');\n        __syncOneTrustToZaraz();\n        __cfPushPageLoadOnce();\n      });\n\n      // Load Zaraz at idle.\n      (function () {\n        var src = zarazScriptSrc;\n        if (!src) return;\n        function loadZaraz() {\n          if (document.querySelector('script[data-cf-zaraz-loader]')) return;\n          var s = document.createElement('script');\n          s.src = src;\n        ",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "http://www.cloudflare.com/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 13:21:35 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a663d5966c874589-ATL",
+        "Server-Timing": "cfEdge;dur=3,cfOrigin;dur=0",
+        "Location": "https://www.cloudflare.com/",
+        "Vary": "accept-encoding",
+        "Set-Cookie": "__cf_bm=bdwHSRPPYWJ07psummhkdcGqR5xfIb8l5Bw3Y8V37hI-1796649695.7446456-1.0.1.1-heABU.oRqo65nxAOAF1CBgbw5hN4RHKtB3eOv8MF_1qMW7aVEN5nOAgedIuSHLmNCUtKX11c3hFKI9dgO5h7t35i9gjFQRjIZvTmJx0Ue6Ee.1L0t0t_4WmkH.k2uK_y65_zM09qgu38rJlseInF.g; HttpOnly; Path=/; Domain=www.cloudflare.com; Expires=Mon, 07 Dec 2026 13:51:35 GMT",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Xk0o1q31aSnJ03jl1XDoMutgDR41SPeBMssHHPV6juDQRDhNfrpA1lVzO1qjrjOnwH6ihGGl4PqzirUf5rs5rdoz9VgofejBmG7lSTmAP1NKLqTpEz22JMQN2fL%2BiGDXCSmJXD7mZxWyHRuxnWPNpA%3D%3D\"}]}",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Server": "cloudflare",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.cloudflare.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 13:21:03 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "Server-Timing": "cfEdge;dur=7,cfOrigin;dur=0,cfWorker;dur=57",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "ETag": "W/\"71db69fbb404486379d819b815fc4fcf\"",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-GWW-LOC": "EN-US",
+        "X-PGS-LOC": "EN-US",
+        "X-Served-By": "redwood",
+        "X-XSS-Protection": "1; mode=block",
+        "Vary": "accept-encoding",
+        "Set-Cookie": "__cf_bm=v.B3._whewa_Uk2CcGsWfA6couIRNYfXzbGpdM2P094-1796649663.6361048-1.0.1.1-D7X8MdPn5OfdKYpGAeLnXu4rTNXXGrb9MT10MQnkDGXJ4d4pCSm_GpOIjtzxmX4M9WkPI2hCfB8nAtIP48ZymlmjI589MzlFm5L0K258VQLZN.4qZJz7BRLAGUlUzmT6B92ss_CaUhWpP_OXD6X.rA; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=www.cloudflare.com; Expires=Mon, 07 Dec 2026 13:51:03 GMT",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=GYSvmy1L1BwYL5FIgWeP9NjyMNcNK0VzwUWxcOF51WGS6HrWmYcu%2F%2Bx0AjSdckmfITBYP2OsdGGvGE%2B4LRPxcOk0%2BVYW5XMutRKTFzaDW8fQeKfVXlRD29vTbIpkKMwn3kloin9hvcIAwWyA4ytsYg%3D%3D\"}]}",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Server": "cloudflare",
+        "CF-RAY": "a663d4cdbe3b5ae1-SJC",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "response_body": "Contact: https://hackerone.com/cloudflare\n# All abuse reports should be submitted to our Trust & Safety team through\n# our dedicated page.\nContact: https://www.cloudflare.com/abuse/\n\nPolicy: https://www.cloudflare.com/disclosure/ \nHiring: https://www.cloudflare.com/careers/jobs/\n\nPreferred-Languages: en\nCanonical: https://www.cloudflare.com/.well-known/security.txt\n",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

@@ -1,0 +1,11 @@
+[START] AegisOps run over 1 target(s)
+[PERCEIVE] Probing http://127.0.0.1:8765
+[PERCEIVE]   -> HTTP 200, 8 headers
+[PERCEIVE] Checking 2 dependencies against OSV
+[PLAN] 43 findings ranked; top: Sensitive file publicly reachable: /.env
+[ACT] Generated 37 remediation artifacts (25 issue drafts)
+[DONE] Posture score: 13/100
+[PERCEIVE] Probing http://127.0.0.1:8766
+[PERCEIVE]   -> HTTP 200, 12 headers
+[PERCEIVE] Checking 2 dependencies against OSV
+[VERIFY] post-fix deployment: 38 findings resolved, 5 still open, 0 newly introduced

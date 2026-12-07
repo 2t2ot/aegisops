@@ -1,0 +1,183 @@
+{
+  "site": "Costco",
+  "category": "commerce",
+  "url": "https://www.costco.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 99,
+  "runtime_s": 85.79,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 85.52
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 85.79
+    }
+  ],
+  "http_status": 0,
+  "headers_snapshot": {},
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.costco.com",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.costco.com",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.costco.com",
+      "seconds": 6.2701,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.costco.com",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.costco.com",
+      "seconds": 10.0755,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.costco.com",
+      "seconds": 61.4296,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.costco.com",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "cookies",
+      "severity": "info",
+      "title": "cookies posture inconclusive",
+      "target": "https://www.costco.com",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 6,
+      "source": "runtime",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.costco.com",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "check": "cache",
+      "severity": "info",
+      "title": "cache posture inconclusive",
+      "target": "https://www.costco.com",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "info",
+      "title": "security-headers posture inconclusive",
+      "target": "https://www.costco.com",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.costco.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.costco.com/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: timed out",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.costco.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.costco.com/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "unreachable"
+}

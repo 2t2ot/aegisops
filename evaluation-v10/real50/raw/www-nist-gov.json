@@ -1,0 +1,190 @@
+{
+  "site": "NIST",
+  "category": "gov",
+  "url": "https://www.nist.gov",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 82,
+  "runtime_s": 13.41,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 13.61
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 13.41
+    }
+  ],
+  "http_status": 0,
+  "headers_snapshot": {},
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.nist.gov",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.nist.gov",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.nist.gov",
+      "seconds": 0.0,
+      "findings": 6
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.nist.gov",
+      "seconds": 5.0258,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.nist.gov",
+      "seconds": 0.3237,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://www.nist.gov",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 85,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "https://www.nist.gov",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://www.nist.gov",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.nist.gov",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.nist.gov",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "https://www.nist.gov",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.nist.gov",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.nist.gov",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.nist.gov",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.nist.gov/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "unreachable"
+}

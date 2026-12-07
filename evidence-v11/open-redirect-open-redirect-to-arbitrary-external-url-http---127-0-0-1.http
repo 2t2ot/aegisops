@@ -1,0 +1,24 @@
+# AegisOps evidence bundle
+# Finding: Open redirect to arbitrary external URL
+# Severity: medium · Check: open-redirect
+# Bundle sha256: dd724af3b058df8a118318cf0102680a9d7cf5085c78b2255d01ffc09b81ffe7
+
+GET http://127.0.0.1:8765/redirect?next=https://example.com/aegisops-probe HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 302
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 20:52:04 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+Location: https://example.com/aegisops-probe
+
+
+
+--- reproducible curl ---
+curl -i 'http://127.0.0.1:8765/redirect?next=https://example.com/aegisops-probe'
+

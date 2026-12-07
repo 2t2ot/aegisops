@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.video-work-*/
+aegisops-data/
+preview/
+demo-video-*.mp4
+__pycache__/
+*.pyc
+.video-work-*/
+aegisops-data/
+preview/
+demo-video-*.mp4
+evaluation-v10/weak-apps/external/
+evaluation-v11/weak-apps/external/
+voices/

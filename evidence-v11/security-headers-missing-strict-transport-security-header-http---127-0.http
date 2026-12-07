@@ -1,0 +1,23 @@
+# AegisOps evidence bundle
+# Finding: Missing Strict-Transport-Security header
+# Severity: medium · Check: security-headers
+# Bundle sha256: 444a96f994072ca156c135a6756f25c2855f921887d93845874aeb813674c792
+
+GET http://127.0.0.1:8765 HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 20:52:04 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+<h1>Demo Shop</h1><link rel='canonical' href='https://127.0.0.1:8765/'><p>Welcome.</p><script src='/static/app.js'></script>
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765
+

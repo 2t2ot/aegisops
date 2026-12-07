@@ -1,0 +1,23 @@
+# AegisOps evidence bundle
+# Finding: Sensitive file publicly reachable: /server-status
+# Severity: critical · Check: exposed-files
+# Bundle sha256: 9d00a4b13a9a4c472491b696e446872d9acf74acd2f34dd18cf34590f90a9b50
+
+GET http://127.0.0.1:8765/server-status HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 20:52:04 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+<h1>Apache Server Status</h1><p>demo</p>
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/server-status
+

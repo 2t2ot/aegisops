@@ -1,0 +1,196 @@
+{
+  "site": "IKEA",
+  "category": "commerce",
+  "url": "https://www.ikea.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 83,
+  "runtime_s": 13.08,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 13.1
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 13.08
+    }
+  ],
+  "http_status": 0,
+  "headers_snapshot": {},
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.ikea.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.ikea.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.ikea.com",
+      "seconds": 0.0,
+      "findings": 6
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.ikea.com",
+      "seconds": 4.8407,
+      "findings": 0
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.ikea.com",
+      "seconds": 0.1965,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://www.ikea.com",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 85,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "https://www.ikea.com",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://www.ikea.com",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.ikea.com",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.ikea.com",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "https://www.ikea.com",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.ikea.com",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.ikea.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ikea.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 11:25:28 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Length": "181",
+        "Connection": "close",
+        "CF-Ray": "a6632b7cbaf269d2-DFW",
+        "CF-Cache-Status": "HIT",
+        "Accept-Ranges": "bytes",
+        "Age": "313106",
+        "Cache-Control": "public, max-age=291693",
+        "ETag": "\"290dd3939d85259ed4ceae1d63086f0a\"",
+        "Server": "cloudflare",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Vary": "Origin",
+        "cache-tag": "www--well-known-security-txt",
+        "x-content-type-options": "nosniff",
+        "x-native-worker": "true",
+        "Set-Cookie": "__cf_bm=wDj_WVoQsABz09qV.b7x2qNryJLiAYspigHvYNer8tc-1796642728.4351573-1.0.1.1-BzaJDtQ90hcd1xpEcKliUeSR8MoeZ0O57hpXznXkAglNy0QJy5.F5CsJJy3hPOeNWjwaiyJwEL3Mu.4ErKjqRyplLPi3PJU4yxGidMm9EG6Z_CltqE5XdWs5zGYR0IlF; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=www.ikea.com; Expires=Mon, 07 Dec 2026 11:55:28 GMT",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "response_body": "Contact: https://bugs.ikea.com/\nExpires: 2031-10-31T00:00:00Z\nEncryption: https://www.ikea.com/.well-known/pgp-key.txt\nPolicy: https://bugs.ikea.com/\nHiring: https://jobs.ikea.com/\n",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "unreachable"
+}

@@ -1,0 +1,36 @@
+[measured] USA.gov score=82 findings=8 TP=4 FP=4 runtime=13.79s
+[measured] GOV.UK score=98 findings=3 TP=1 FP=2 runtime=20.18s
+[unreachable] Canada.ca score=82 findings=8 TP=0 FP=8 runtime=14.61s
+[measured] NASA score=88 findings=6 TP=5 FP=1 runtime=16.01s
+[measured] NIST score=82 findings=8 TP=3 FP=5 runtime=13.41s
+[measured] European Union score=89 findings=5 TP=3 FP=2 runtime=27.09s
+[measured] India.gov.in score=91 findings=6 TP=5 FP=1 runtime=15.91s
+[measured] Australia.gov.au score=95 findings=4 TP=2 FP=2 runtime=21.63s
+[measured] MIT score=95 findings=8 TP=7 FP=1 runtime=9.58s
+[measured] Harvard score=82 findings=8 TP=7 FP=1 runtime=10.32s
+[measured] Stanford score=92 findings=5 TP=3 FP=2 runtime=6.81s
+[blocked] Oxford score=94 findings=5 TP=0 FP=5 runtime=11.77s
+[measured] Cambridge score=98 findings=3 TP=2 FP=1 runtime=6.63s
+[measured] UC Berkeley score=82 findings=8 TP=4 FP=4 runtime=13.17s
+[unreachable] ETH Zurich score=82 findings=8 TP=1 FP=7 runtime=13.17s
+[unreachable] University of Tokyo score=82 findings=8 TP=1 FP=7 runtime=13.09s
+[measured] Amazon score=82 findings=8 TP=5 FP=3 runtime=13.15s
+[unreachable] eBay score=82 findings=8 TP=1 FP=7 runtime=13.17s
+[unreachable] Etsy score=82 findings=8 TP=0 FP=8 runtime=13.15s
+[measured] Shopify score=96 findings=5 TP=4 FP=1 runtime=7.26s
+[measured] IKEA score=83 findings=7 TP=4 FP=3 runtime=13.08s
+[measured] Target score=82 findings=8 TP=2 FP=6 runtime=11.89s
+[measured] Walmart score=82 findings=8 TP=3 FP=5 runtime=10.54s
+[unreachable] Booking.com score=82 findings=8 TP=0 FP=8 runtime=13.12s
+[measured] BBC score=90 findings=4 TP=3 FP=1 runtime=2.65s
+[blocked] Reuters score=86 findings=10 TP=2 FP=8 runtime=2.83s
+[unreachable] AP News score=82 findings=8 TP=1 FP=7 runtime=13.5s
+[unreachable] The Guardian score=82 findings=8 TP=0 FP=8 runtime=13.22s
+[blocked] The New York Times score=87 findings=8 TP=1 FP=7 runtime=3.0s
+[measured] Al Jazeera score=90 findings=4 TP=3 FP=1 runtime=2.67s
+[measured] DW score=92 findings=8 TP=7 FP=1 runtime=8.53s
+[measured] GitHub score=96 findings=3 TP=1 FP=2 runtime=3.39s
+[measured] GitLab score=86 findings=9 TP=8 FP=1 runtime=3.11s
+[unreachable] Stack Overflow score=82 findings=8 TP=1 FP=7 runtime=13.13s
+[unreachable] MDN Web Docs score=82 findings=8 TP=1 FP=7 runtime=13.13s
+[unreachable] Python.org score=82 findings=8 TP=1 FP=7 runtime=13.07s

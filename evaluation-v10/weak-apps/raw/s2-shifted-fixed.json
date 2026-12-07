@@ -1,0 +1,248 @@
+{
+  "score": 100,
+  "findings": [],
+  "actions": [],
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing http://127.0.0.1:19204"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 13 headers"
+    },
+    {
+      "phase": "PLAN",
+      "message": "0 findings ranked; top: none"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 0 remediation artifacts (0 issue drafts)"
+    },
+    {
+      "phase": "PLAN",
+      "message": "0 attack path(s) chained; worst blast radius 0"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 100/100"
+    }
+  ],
+  "probeTimings": [
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0072,
+      "findings": 0
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0866,
+      "findings": 0
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.2056,
+      "findings": 0
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0264,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0258,
+      "findings": 0
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0039,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0028,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0115,
+      "findings": 0
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0008,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0553,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.002,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0271,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.001,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0015,
+      "findings": 0
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0019,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.1095,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0062,
+      "findings": 0
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0041,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0374,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0037,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0294,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.001,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0002,
+      "findings": 0
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.003,
+      "findings": 0
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0277,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0027,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0028,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0025,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0026,
+      "findings": 0
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:19204",
+      "seconds": 0.0021,
+      "findings": 0
+    }
+  ],
+  "attackPaths": [],
+  "risk": {
+    "paths": [],
+    "estate": null
+  },
+  "evidenceCompleteness": {
+    "complete": 0,
+    "total": 0,
+    "percent": 100.0,
+    "missing": []
+  },
+  "halted": false,
+  "evalMeta": {
+    "url": "http://127.0.0.1:19204",
+    "authProfile": true,
+    "parallel": 1,
+    "seed": 42,
+    "mode": "full-active"
+  }
+}

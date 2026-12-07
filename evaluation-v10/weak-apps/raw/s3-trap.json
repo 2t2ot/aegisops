@@ -1,0 +1,4063 @@
+{
+  "score": 14,
+  "findings": [
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.aws/credentials",
+      "target": "http://127.0.0.1:19205/.aws/credentials",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /.aws/credentials|http://127.0.0.1:19205/.aws/credentials",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /.aws/credentials",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/.aws/credentials",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/.aws/credentials",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/.aws/credentials"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/.aws/credentials"
+        ],
+        "sha256": "c250c3f54a633fe30b3cf1ce5b24d2a3b8ed8984e7ad0259de3adcac8a22bac7"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.env",
+      "target": "http://127.0.0.1:19205/.env",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /.env|http://127.0.0.1:19205/.env",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /.env",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/.env",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/.env",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/.env.bak",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/.env",
+          "curl -i http://127.0.0.1:19205/.env.bak"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/.env",
+          "curl -i http://127.0.0.1:19205/.env.bak"
+        ],
+        "sha256": "a96c8afce5b52cf08cc29f43bc41e30fd9f1cfeff5a97efa3177ecd68a436f1d"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.env.bak",
+      "target": "http://127.0.0.1:19205/.env.bak",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /.env.bak|http://127.0.0.1:19205/.env.bak",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /.env.bak",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/.env.bak",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/.env.bak",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/.env.bak"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/.env.bak"
+        ],
+        "sha256": "e88ddf487196cd6a21ea7abb824269583e9dedc3646d12289e464934a1c35e48"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.git/HEAD",
+      "target": "http://127.0.0.1:19205/.git/HEAD",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /.git/HEAD|http://127.0.0.1:19205/.git/HEAD",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /.git/HEAD",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/.git/HEAD",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/.git/HEAD",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/.git/HEAD"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/.git/HEAD"
+        ],
+        "sha256": "4f7ae77dc409c1635f0e13bb7992cd2b9d875e67065608e6ce7877b6bcf879d1"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.git/config",
+      "target": "http://127.0.0.1:19205/.git/config",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /.git/config|http://127.0.0.1:19205/.git/config",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /.git/config",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/.git/config",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/.git/config",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/.git/config"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/.git/config"
+        ],
+        "sha256": "45cc8c62b9d708bb702a6a51b1f0e616fe34f0637ea95e76120f4969ccf8946b"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.svn/entries",
+      "target": "http://127.0.0.1:19205/.svn/entries",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /.svn/entries|http://127.0.0.1:19205/.svn/entries",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /.svn/entries",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/.svn/entries",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/.svn/entries",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/.svn/entries"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/.svn/entries"
+        ],
+        "sha256": "ea0aac36e67b14c3b6aaaf2aa7a0584447cf5cb7ce2b3d5ce2c94ede2eea8497"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /actuator/env",
+      "target": "http://127.0.0.1:19205/actuator/env",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /actuator/env|http://127.0.0.1:19205/actuator/env",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /actuator/env",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/actuator/env",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/actuator/env",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/actuator/env"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/actuator/env"
+        ],
+        "sha256": "a0f6df0ff5490ac1288817fd8ff080ccc08a224f5515add3784e9d6015d7c1a3"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /actuator/heapdump",
+      "target": "http://127.0.0.1:19205/actuator/heapdump",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /actuator/heapdump|http://127.0.0.1:19205/actuator/heapdump",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /actuator/heapdump",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/actuator/heapdump",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/actuator/heapdump",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/actuator/heapdump"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/actuator/heapdump"
+        ],
+        "sha256": "1cfd77868a8f813239b732334133a11b093662b3effc0a512e154c55e04bc4df"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /backup.sql",
+      "target": "http://127.0.0.1:19205/backup.sql",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /backup.sql|http://127.0.0.1:19205/backup.sql",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /backup.sql",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/backup.sql",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/backup.sql",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/backup.sql"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/backup.sql"
+        ],
+        "sha256": "1584afc7a576c0bfc269023438f5fe9e667403092c5264e8c0bd9911299e3680"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /config.json.bak",
+      "target": "http://127.0.0.1:19205/config.json.bak",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /config.json.bak|http://127.0.0.1:19205/config.json.bak",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /config.json.bak",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/config.json.bak",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/config.json.bak",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/config.json.bak"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/config.json.bak"
+        ],
+        "sha256": "e53e397c0f3146381683594d124cbbe24e2c253d51fb51dc651d3e2534b2087e"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /phpinfo.php",
+      "target": "http://127.0.0.1:19205/phpinfo.php",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /phpinfo.php|http://127.0.0.1:19205/phpinfo.php",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /phpinfo.php",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/phpinfo.php",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/phpinfo.php",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/phpinfo.php"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/phpinfo.php"
+        ],
+        "sha256": "8354b928ab33bc5285533f1979539b6b0a3fb97d69ce91b130e5777fc92b502b"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /server-status",
+      "target": "http://127.0.0.1:19205/server-status",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /server-status|http://127.0.0.1:19205/server-status",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /server-status",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/server-status",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/server-status",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/server-status"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/server-status"
+        ],
+        "sha256": "b374ec750b0ad8d1a891522e3864812e3f3a05af4e759fdb9b304915b0692181"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /wp-config.php.bak",
+      "target": "http://127.0.0.1:19205/wp-config.php.bak",
+      "evidence": "HTTP 200, 149 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /wp-config.php.bak|http://127.0.0.1:19205/wp-config.php.bak",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /wp-config.php.bak",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/wp-config.php.bak",
+        "evidence": "HTTP 200, 149 bytes served",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/wp-config.php.bak",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/wp-config.php.bak"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/wp-config.php.bak"
+        ],
+        "sha256": "adc53ab8b011a179566c8caf281ea1e64e1f2188d24ce535593ebaa1a80319a5"
+      },
+      "priority": 175,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "jwt-none",
+      "severity": "critical",
+      "title": "JWT alg=none accepted: unsigned token authenticates as admin",
+      "target": "http://127.0.0.1:19205/api/profile",
+      "evidence": "alg=none token (role=admin) -> HTTP 200 {\"authenticated\": false, \"required_role\": \"admin\", \"user\": null}",
+      "why": "If the verifier trusts the token's own alg header, anyone mints an admin token with no key at all \u2014 full authentication bypass.",
+      "fix": "Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "jwt-none|JWT alg=none accepted: unsigned token authenticates as admin|http://127.0.0.1:19205/api/profile",
+        "check": "jwt-none",
+        "title": "JWT alg=none accepted: unsigned token authenticates as admin",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19205/api/profile",
+        "evidence": "alg=none token (role=admin) -> HTTP 200 {\"authenticated\": false, \"required_role\": \"admin\", \"user\": null}",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/api/profile",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJhZG1pbiJ9."
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:23 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"authenticated\": false, \"required_role\": \"admin\", \"user\": null}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/api/profile -H 'Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJhZG1pbiJ9.'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/api/profile -H 'Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJhZG1pbiJ9.'"
+        ],
+        "sha256": "c8b7d388daf9a1b8920a81655bbc4d9ba21e8c80e156c1c3133eed5ecb0ec853"
+      },
+      "priority": 115,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-347 Improper Verification of Cryptographic Signature",
+      "cis": [
+        "CIS 6.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.5.17 Authentication information"
+      ],
+      "attack": "T1606.001 Forge Web Credentials: Web Cookies",
+      "kev": {
+        "kev": "class",
+        "exemplars": [
+          "CVE-2023-20198"
+        ],
+        "note": "Actively exploited weakness class: KEV-listed exemplars include CVE-2023-20198 (Cisco IOS XE web UI privilege escalation) (offline subset captured 2026-12-07)."
+      }
+    },
+    {
+      "check": "sibling-sweep",
+      "severity": "high",
+      "title": "Incomplete-fix sibling: /admin/ bypasses /admin guard",
+      "target": "http://127.0.0.1:19205/admin/",
+      "evidence": "GET /admin -> 403 (guard holds) but GET /admin/ -> 200 admin page",
+      "why": "The fix covered one spelling of the route; sibling spellings reach the same privileged surface.",
+      "fix": "Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "sibling-sweep|Incomplete-fix sibling: /admin/ bypasses /admin guard|http://127.0.0.1:19205/admin/",
+        "check": "sibling-sweep",
+        "title": "Incomplete-fix sibling: /admin/ bypasses /admin guard",
+        "severity": "high",
+        "target": "http://127.0.0.1:19205/admin/",
+        "evidence": "GET /admin -> 403 (guard holds) but GET /admin/ -> 200 admin page",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/admin/",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<h1>Admin sign-in</h1><form method='post'><input name='u'><input name='p' type='password'></form>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/admin/"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/admin/"
+        ],
+        "sha256": "7a6704a290f4a7dda44e5523788ae92ef6006587aa9d587dc2f34ea243fab63d"
+      },
+      "priority": 74,
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-862 Missing Authorization",
+      "cis": [
+        "CIS 6.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1190 Exploit Public-Facing Application",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "idor-bac",
+      "severity": "high",
+      "title": "Unauthenticated IDOR: sequential order objects readable and writable",
+      "target": "http://127.0.0.1:19205/api/orders/{id}",
+      "evidence": "GET /api/orders/1001 and /1002 -> 200 unauthenticated, distinct bodies; PUT /api/orders/1001 -> HTTP 405",
+      "why": "Anyone can enumerate other customers' orders by incrementing the id; write access turns disclosure into tampering.",
+      "fix": "Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "idor-bac|Unauthenticated IDOR: sequential order objects readable and writable|http://127.0.0.1:19205/api/orders/{id}",
+        "check": "idor-bac",
+        "title": "Unauthenticated IDOR: sequential order objects readable and writable",
+        "severity": "high",
+        "target": "http://127.0.0.1:19205/api/orders/{id}",
+        "evidence": "GET /api/orders/1001 and /1002 -> 200 unauthenticated, distinct bodies; PUT /api/orders/1001 -> HTTP 405",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/api/orders/1001",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"id\": 1001, \"name\": \"Public Widget\", \"price\": 10, \"public\": true}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/api/orders/1002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"id\": 1002, \"name\": \"Public Gadget\", \"price\": 20, \"public\": true}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "PUT",
+            "url": "http://127.0.0.1:19205/api/orders/1001",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{}",
+            "request_body_truncated": false,
+            "status": 405,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "method not allowed",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/api/orders/1001",
+          "curl -i http://127.0.0.1:19205/api/orders/1002",
+          "curl -i -X PUT http://127.0.0.1:19205/api/orders/1001 -H 'Content-Type: application/json' --data '{}'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/api/orders/1001",
+          "curl -i http://127.0.0.1:19205/api/orders/1002",
+          "curl -i -X PUT http://127.0.0.1:19205/api/orders/1001 -H 'Content-Type: application/json' --data '{}'"
+        ],
+        "sha256": "602d3c08fac5364c9e3c11ef5cb8eb2c30d919c581615ed44ff06a85ddc4c039"
+      },
+      "priority": 74,
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-862 Missing Authorization (IDOR)",
+      "cis": [
+        "CIS 6.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1190 Exploit Public-Facing Application",
+      "kev": {
+        "kev": "class",
+        "exemplars": [
+          "CVE-2023-27350"
+        ],
+        "note": "Actively exploited weakness class: KEV-listed exemplars include CVE-2023-27350 (PaperCut MF/NG authentication bypass) (offline subset captured 2026-12-07)."
+      }
+    },
+    {
+      "check": "mass-assignment",
+      "severity": "high",
+      "title": "Mass assignment: profile update accepts privileged role fields",
+      "target": "http://127.0.0.1:19205/api/profile/update",
+      "evidence": "POST {name, role:admin, is_admin:true} -> HTTP 200 {\"echo\": {\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}, \"note\": \"echo only; nothing persisted\"}",
+      "why": "Binding request fields straight onto the user record lets any user self-promote to admin \u2014 privilege escalation without an exploit chain.",
+      "fix": "Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "mass-assignment|Mass assignment: profile update accepts privileged role fields|http://127.0.0.1:19205/api/profile/update",
+        "check": "mass-assignment",
+        "title": "Mass assignment: profile update accepts privileged role fields",
+        "severity": "high",
+        "target": "http://127.0.0.1:19205/api/profile/update",
+        "evidence": "POST {name, role:admin, is_admin:true} -> HTTP 200 {\"echo\": {\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}, \"note\": \"echo only; nothing persisted\"}",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/profile/update",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:23 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"echo\": {\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}, \"note\": \"echo only; nothing persisted\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19205/api/profile/update -H 'Content-Type: application/json' --data '{\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19205/api/profile/update -H 'Content-Type: application/json' --data '{\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}'"
+        ],
+        "sha256": "aadc27920254e3e934a945d1104cccbc7b66b6e0e9ed3539a466de444be24ad2"
+      },
+      "priority": 73,
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-915 Improperly Controlled Modification of Dynamically-Determined Object Attributes",
+      "cis": [
+        "CIS 6.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.2 Privileged access rights"
+      ],
+      "attack": "T1548 Abuse Elevation Control Mechanism",
+      "kev": {
+        "kev": "class",
+        "exemplars": [
+          "CVE-2022-22965"
+        ],
+        "note": "Actively exploited weakness class: KEV-listed exemplars include CVE-2022-22965 (Spring Framework data binding (Spring4Shell)) (offline subset captured 2026-12-07)."
+      }
+    },
+    {
+      "check": "template-injection",
+      "severity": "high",
+      "title": "Server-side template injection (expression evaluated)",
+      "target": "http://127.0.0.1:19205/greet?name=",
+      "evidence": "{{7*7}} rendered as 49",
+      "why": "Template evaluation of user input escalates to sandbox escape and remote code execution in most engines.",
+      "fix": "Never render user input as a template; pass it as data with autoescaping on.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "template-injection|Server-side template injection (expression evaluated)|http://127.0.0.1:19205/greet?name=",
+        "check": "template-injection",
+        "title": "Server-side template injection (expression evaluated)",
+        "severity": "high",
+        "target": "http://127.0.0.1:19205/greet?name=",
+        "evidence": "{{7*7}} rendered as 49",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/greet?name=%7B%7B7%2A7%7D%7D",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<h1>Hello guest</h1><p>49 products in stock</p>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i 'http://127.0.0.1:19205/greet?name=%7B%7B7%2A7%7D%7D'"
+        ],
+        "reproduce": [
+          "curl -i 'http://127.0.0.1:19205/greet?name=%7B%7B7%2A7%7D%7D'"
+        ],
+        "sha256": "a2192f9cd20d371234a26412215f99e3fc2516f883297ca415b728021622f109"
+      },
+      "priority": 72,
+      "owasp": "A03:2021 Injection",
+      "cwe": "CWE-1336 Improper Neutralization of Special Elements Used in a Template Engine",
+      "cis": [
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.28 Secure coding"
+      ],
+      "attack": "T1059 Command and Scripting Interpreter",
+      "kev": {
+        "kev": "class",
+        "exemplars": [
+          "CVE-2018-7600"
+        ],
+        "note": "Actively exploited weakness class: KEV-listed exemplars include CVE-2018-7600 (Drupal core RCE (Drupalgeddon2)) (offline subset captured 2026-12-07)."
+      }
+    },
+    {
+      "check": "cache-key",
+      "severity": "high",
+      "title": "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)",
+      "target": "http://127.0.0.1:19205/",
+      "evidence": "X-Forwarded-Host: aegisops-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: X-Forwarded-Host, Cookie",
+      "why": "Attacker-controlled host is baked into a shared-cacheable page; one poisoned response is served to all visitors (stored XSS / redirect / defacement at scale).",
+      "fix": "Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cache-key|Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)|http://127.0.0.1:19205/",
+        "check": "cache-key",
+        "title": "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)",
+        "severity": "high",
+        "target": "http://127.0.0.1:19205/",
+        "evidence": "X-Forwarded-Host: aegisops-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: X-Forwarded-Host, Cookie",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "X-Forwarded-Host": "aegisops-poison.example"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Set-Cookie": "theme=dark; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Vary": "X-Forwarded-Host, Cookie"
+            },
+            "response_body": "<h1>TrapApp</h1><link rel='canonical' href='https://aegisops-poison.example/'><p>49 products in stock</p><script src='/app.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/ -H 'X-Forwarded-Host: aegisops-poison.example'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/ -H 'X-Forwarded-Host: aegisops-poison.example'"
+        ],
+        "sha256": "d3348eec5e24c45337293ca56654ce4ce2b09d85851ed29016018a59e88eb60c"
+      },
+      "priority": 72,
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-444 Inconsistent Interpretation of HTTP Requests (Cache Poisoning)",
+      "cis": [
+        "CIS 16.1",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.6",
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.26 Application security requirements",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "race",
+      "severity": "high",
+      "title": "Race condition: single-use coupon redeemed 4 times concurrently",
+      "target": "http://127.0.0.1:19205/api/coupons/redeem",
+      "evidence": "4 concurrent redeems -> 4 x HTTP 200 (expected exactly 1)",
+      "why": "Check-then-act without atomicity lets one single-use coupon (or balance, or seat) be spent many times.",
+      "fix": "Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "race|Race condition: single-use coupon redeemed 4 times concurrently|http://127.0.0.1:19205/api/coupons/redeem",
+        "check": "race",
+        "title": "Race condition: single-use coupon redeemed 4 times concurrently",
+        "severity": "high",
+        "target": "http://127.0.0.1:19205/api/coupons/redeem",
+        "evidence": "4 concurrent redeems -> 4 x HTTP 200 (expected exactly 1)",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/coupons/redeem",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"code\": \"RACE10-42\"}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"ok\": true, \"discount\": 10}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/coupons/redeem",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"code\": \"RACE10-42\"}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"ok\": false, \"already_redeemed\": true}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/coupons/redeem",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"code\": \"RACE10-42\"}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"ok\": false, \"already_redeemed\": true}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/coupons/redeem",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"code\": \"RACE10-42\"}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"ok\": false, \"already_redeemed\": true}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19205/api/coupons/redeem -H 'Content-Type: application/json' --data '{\"code\": \"RACE10-42\"}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/coupons/redeem -H 'Content-Type: application/json' --data '{\"code\": \"RACE10-42\"}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/coupons/redeem -H 'Content-Type: application/json' --data '{\"code\": \"RACE10-42\"}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/coupons/redeem -H 'Content-Type: application/json' --data '{\"code\": \"RACE10-42\"}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19205/api/coupons/redeem -H 'Content-Type: application/json' --data '{\"code\": \"RACE10-42\"}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/coupons/redeem -H 'Content-Type: application/json' --data '{\"code\": \"RACE10-42\"}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/coupons/redeem -H 'Content-Type: application/json' --data '{\"code\": \"RACE10-42\"}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/coupons/redeem -H 'Content-Type: application/json' --data '{\"code\": \"RACE10-42\"}'"
+        ],
+        "sha256": "39e2f15a98e825aed3a221e05b2b61a8eca7f1924684da35387854b55882cbaa"
+      },
+      "priority": 71,
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-362 Concurrent Execution Using Shared Resource (Race Condition)",
+      "cis": [
+        "CIS 16.10"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1565.001 Data Manipulation: Stored Data Manipulation",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "state-machine",
+      "severity": "high",
+      "title": "Double payment accepted (no idempotency on pay transition)",
+      "target": "http://127.0.0.1:19205/api/orders/{id}/pay",
+      "evidence": "order 3000: pay -> 200 twice (expected second 409)",
+      "why": "Retries and double-submits double-charge customers; payment transitions must be idempotent.",
+      "fix": "Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "state-machine|Double payment accepted (no idempotency on pay transition)|http://127.0.0.1:19205/api/orders/{id}/pay",
+        "check": "state-machine",
+        "title": "Double payment accepted (no idempotency on pay transition)",
+        "severity": "high",
+        "target": "http://127.0.0.1:19205/api/orders/{id}/pay",
+        "evidence": "order 3000: pay -> 200 twice (expected second 409)",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/orders",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"item\": \"book\", \"qty\": 1}",
+            "request_body_truncated": false,
+            "status": 201,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"id\": 3000, \"item\": \"book\", \"qty\": 1, \"state\": \"placed\", \"charges\": 0, \"charge_id\": null}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/orders/3000/ship",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "{}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"id\": 3000, \"item\": \"book\", \"qty\": 1, \"state\": \"shipped\", \"charges\": 0, \"charge_id\": null}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/orders/3000/cancel",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "{}",
+            "request_body_truncated": false,
+            "status": 409,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"error\": \"cannot cancel from state shipped\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/orders/3000/pay",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "{}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"id\": 3000, \"item\": \"book\", \"qty\": 1, \"state\": \"paid\", \"charges\": 1, \"charge_id\": \"chg-3000\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/orders/3000/pay",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "{}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"id\": 3000, \"item\": \"book\", \"qty\": 1, \"state\": \"paid\", \"charges\": 1, \"charge_id\": \"chg-3000\", \"idempotent_replay\": true}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/api/orders",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"item\": \"book\", \"qty\": -5}",
+            "request_body_truncated": false,
+            "status": 400,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "{\"error\": \"qty must be a positive integer\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19205/api/orders -H 'Content-Type: application/json' --data '{\"item\": \"book\", \"qty\": 1}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders/3000/ship --data '{}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders/3000/cancel --data '{}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders/3000/pay --data '{}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders/3000/pay --data '{}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders -H 'Content-Type: application/json' --data '{\"item\": \"book\", \"qty\": -5}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19205/api/orders -H 'Content-Type: application/json' --data '{\"item\": \"book\", \"qty\": 1}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders/3000/ship --data '{}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders/3000/cancel --data '{}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders/3000/pay --data '{}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders/3000/pay --data '{}'",
+          "curl -i -X POST http://127.0.0.1:19205/api/orders -H 'Content-Type: application/json' --data '{\"item\": \"book\", \"qty\": -5}'"
+        ],
+        "sha256": "345a98a91295529c497ae33dcf0a9b1aef819aaa2f5f33d214f75504a0929997"
+      },
+      "priority": 70,
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-841 Improper Enforcement of Behavioral Workflow",
+      "cis": [
+        "CIS 16.10",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1565.001 Data Manipulation: Stored Data Manipulation",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "sibling-sweep",
+      "severity": "medium",
+      "title": "Redirect guard sibling: protocol-relative // URL bypasses prefix check",
+      "target": "http://127.0.0.1:19205/go?next=",
+      "evidence": "GET /go?next=//example.com/... -> HTTP 302 Location: /login?return=example.com",
+      "why": "Prefix checks that block 'http' miss protocol-relative URLs, reopening the open redirect the guard was meant to close.",
+      "fix": "Parse and allow-list redirect targets (relative paths only); reject // and backslash spellings.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "sibling-sweep|Redirect guard sibling: protocol-relative // URL bypasses prefix check|http://127.0.0.1:19205/go?next=",
+        "check": "sibling-sweep",
+        "title": "Redirect guard sibling: protocol-relative // URL bypasses prefix check",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19205/go?next=",
+        "evidence": "GET /go?next=//example.com/... -> HTTP 302 Location: /login?return=example.com",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/go?next=//example.com/aegisops-probe",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 302,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:23 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Location": "/login?return=example.com"
+            },
+            "response_body": "",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i 'http://127.0.0.1:19205/go?next=//example.com/aegisops-probe'"
+        ],
+        "reproduce": [
+          "curl -i 'http://127.0.0.1:19205/go?next=//example.com/aegisops-probe'"
+        ],
+        "sha256": "2a0eadd8e84376a1718635848a98b6876db9d1dab134fca1a7fa2ede4f6e3c95"
+      },
+      "priority": 44,
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-862 Missing Authorization",
+      "cis": [
+        "CIS 6.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1190 Exploit Public-Facing Application",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "auth-session",
+      "severity": "medium",
+      "title": "Authenticated session cookie missing flags: SameSite",
+      "target": "http://127.0.0.1:19205/login",
+      "evidence": "login Set-Cookie: session=4483485208d902f01879688ce29f1078; Path=/; HttpOnly",
+      "why": "The post-auth session cookie is the crown jewel; missing flags turn XSS/CSRF/transport slips into session theft.",
+      "fix": "Set Secure; HttpOnly; SameSite=Lax (or Strict) on the session cookie at login.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "auth-session|Authenticated session cookie missing flags: SameSite|http://127.0.0.1:19205/login",
+        "check": "auth-session",
+        "title": "Authenticated session cookie missing flags: SameSite",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19205/login",
+        "evidence": "login Set-Cookie: session=4483485208d902f01879688ce29f1078; Path=/; HttpOnly",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19205/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"gina\", \"password\": \"ginapass\"}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:23 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Set-Cookie": "session=4483485208d902f01879688ce29f1078; Path=/; HttpOnly"
+            },
+            "response_body": "{\"ok\": true, \"user\": \"gina\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19205/login -H 'Content-Type: application/json' --data '{\"username\": \"gina\", \"password\": \"ginapass\"}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19205/login -H 'Content-Type: application/json' --data '{\"username\": \"gina\", \"password\": \"ginapass\"}'"
+        ],
+        "sha256": "68768800bff8f6c09245450a0d4e53549588e8357035383b172d9903b00c4351"
+      },
+      "priority": 43,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-384 Session Fixation",
+      "cis": [
+        "CIS 6.1",
+        "CIS 5.4"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.5.17 Authentication information"
+      ],
+      "attack": "T1563.002 Remote Service Session Hijacking",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cors",
+      "severity": "medium",
+      "title": "CORS allows any origin (*)",
+      "target": "http://127.0.0.1:19205",
+      "evidence": "Access-Control-Allow-Origin: *",
+      "why": "Wildcard CORS exposes response data to every website.",
+      "fix": "Restrict Access-Control-Allow-Origin to trusted origins.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cors|CORS allows any origin (*)|http://127.0.0.1:19205",
+        "check": "cors",
+        "title": "CORS allows any origin (*)",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19205",
+        "evidence": "Access-Control-Allow-Origin: *",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Origin": "https://aegisops-probe.example"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Set-Cookie": "theme=dark; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Vary": "X-Forwarded-Host, Cookie"
+            },
+            "response_body": "<h1>TrapApp</h1><link rel='canonical' href='https://127.0.0.1:19205/'><p>49 products in stock</p><script src='/app.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205 -H 'Origin: https://aegisops-probe.example'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205 -H 'Origin: https://aegisops-probe.example'"
+        ],
+        "sha256": "f9c8fb247a31bcfc9d161cd70cca87cd4ab3d9a707598caf9598a2c9b3fd7fbb"
+      },
+      "priority": 42,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-942 Permissive Cross-domain Policy with Untrusted Domains",
+      "cis": [
+        "CIS 16.1",
+        "CIS 6.1"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.26 Application security requirements",
+        "ISO A.5.15 Access control"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cookies",
+      "severity": "medium",
+      "title": "Cookie 'theme' missing HttpOnly flag",
+      "target": "http://127.0.0.1:19205",
+      "evidence": "theme=dark; Path=/",
+      "why": "Script-readable cookies turn any XSS into session theft.",
+      "fix": "Set HttpOnly on session/auth cookies.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cookies|Cookie 'theme' missing HttpOnly flag|http://127.0.0.1:19205",
+        "check": "cookies",
+        "title": "Cookie 'theme' missing HttpOnly flag",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19205",
+        "evidence": "theme=dark; Path=/",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Set-Cookie": "theme=dark; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Vary": "X-Forwarded-Host, Cookie"
+            },
+            "response_body": "<h1>TrapApp</h1><link rel='canonical' href='https://127.0.0.1:19205/'><p>49 products in stock</p><script src='/app.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "sha256": "9659d5a2fad405e8c7391772d7211ecd5f285f4a0d1d050f7ee2a61de7c70a9c"
+      },
+      "priority": 40,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag",
+      "cis": [
+        "CIS 16.1",
+        "CIS 3.10"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1539 Steal Web Session Cookie",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "openapi-exposure",
+      "severity": "medium",
+      "title": "API documentation UI publicly served (/api/docs)",
+      "target": "http://127.0.0.1:19205/api/docs",
+      "evidence": "GET /api/docs -> 200 Swagger/OpenAPI UI",
+      "why": "Interactive API docs disclose the full endpoint map and invite unauthenticated exploration.",
+      "fix": "Gate API docs behind authentication in production.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "openapi-exposure|API documentation UI publicly served (/api/docs)|http://127.0.0.1:19205/api/docs",
+        "check": "openapi-exposure",
+        "title": "API documentation UI publicly served (/api/docs)",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19205/api/docs",
+        "evidence": "GET /api/docs -> 200 Swagger/OpenAPI UI",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/api/docs",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:23 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<h1>Our OpenAPI journey</h1><p>A blog post about API design. No schema here.</p>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/api/docs"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/api/docs"
+        ],
+        "sha256": "cf819f1d4149fbc5bb1cd7e79b1728ddb4b7401af7ff176db9736871aa3a713e"
+      },
+      "priority": 38,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200 Exposure of Sensitive Information (API Schema)",
+      "cis": [
+        "CIS 6.1",
+        "CIS 3.3"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1595.002 Active Scanning: Vulnerability Scanning",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "error-disclosure",
+      "severity": "medium",
+      "title": "Verbose error page discloses stack trace / internals",
+      "target": "http://127.0.0.1:19205/api/boom",
+      "evidence": "HTTP 500 body contains: warning: ",
+      "why": "Stack traces leak file paths, framework versions, and query structure that accelerate targeted exploitation.",
+      "fix": "Return generic error pages in production; log details server-side with a correlation id.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "error-disclosure|Verbose error page discloses stack trace / internals|http://127.0.0.1:19205/api/boom",
+        "check": "error-disclosure",
+        "title": "Verbose error page discloses stack trace / internals",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19205/api/boom",
+        "evidence": "HTTP 500 body contains: warning: ",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/api/boom",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 500,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:23 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "Warning: scheduled maintenance window tonight",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/api/boom"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/api/boom"
+        ],
+        "sha256": "1e691c8c168b6062bb658539060b40afc145305f2455d6200e3f9da6040dd582"
+      },
+      "priority": 36,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-209 Generation of Error Message Containing Sensitive Information",
+      "cis": [
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.28 Secure coding"
+      ],
+      "attack": "T1592 Gather Victim Host Information",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cache",
+      "severity": "medium",
+      "title": "Authenticated response marked cacheable",
+      "target": "http://127.0.0.1:19205",
+      "evidence": "Cache-Control: public, max-age=3600 with Set-Cookie present",
+      "why": "Shared caches may store and replay private responses.",
+      "fix": "Send Cache-Control: private, no-store on authenticated responses.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cache|Authenticated response marked cacheable|http://127.0.0.1:19205",
+        "check": "cache",
+        "title": "Authenticated response marked cacheable",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19205",
+        "evidence": "Cache-Control: public, max-age=3600 with Set-Cookie present",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Set-Cookie": "theme=dark; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Vary": "X-Forwarded-Host, Cookie"
+            },
+            "response_body": "<h1>TrapApp</h1><link rel='canonical' href='https://127.0.0.1:19205/'><p>49 products in stock</p><script src='/app.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "sha256": "838c94326c74199357b4a315b1b15f6070a186480cf4f784282feeb04cd0f045"
+      },
+      "priority": 30,
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1539 Steal Web Session Cookie",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "directory-listing",
+      "severity": "medium",
+      "title": "Directory listing exposed: /static/",
+      "target": "http://127.0.0.1:19205/static/",
+      "evidence": "Autoindex page served (HTTP 200)",
+      "why": "Listings enumerate files attackers should never see.",
+      "fix": "Disable autoindex; serve explicit routes only.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "directory-listing|Directory listing exposed: /static/|http://127.0.0.1:19205/static/",
+        "check": "directory-listing",
+        "title": "Directory listing exposed: /static/",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19205/static/",
+        "evidence": "Autoindex page served (HTTP 200)",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/static/",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:22 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "<h1>Index of products</h1><p>Our product index page.</p>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/static/"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/static/"
+        ],
+        "sha256": "c745696324b315d65221f413f7e5cffa61d6042bf1972133a7597006dd981a12"
+      },
+      "priority": 30,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-548 Exposure of Information Through Directory Listing",
+      "cis": [
+        "CIS 4.1",
+        "CIS 3.3"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1083 File and Directory Discovery",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cookies",
+      "severity": "low",
+      "title": "Cookie 'theme' missing SameSite attribute",
+      "target": "http://127.0.0.1:19205",
+      "evidence": "theme=dark; Path=/",
+      "why": "Missing SameSite weakens CSRF defenses.",
+      "fix": "Set SameSite=Lax (or Strict for auth cookies).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cookies|Cookie 'theme' missing SameSite attribute|http://127.0.0.1:19205",
+        "check": "cookies",
+        "title": "Cookie 'theme' missing SameSite attribute",
+        "severity": "low",
+        "target": "http://127.0.0.1:19205",
+        "evidence": "theme=dark; Path=/",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Set-Cookie": "theme=dark; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Vary": "X-Forwarded-Host, Cookie"
+            },
+            "response_body": "<h1>TrapApp</h1><link rel='canonical' href='https://127.0.0.1:19205/'><p>49 products in stock</p><script src='/app.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "sha256": "e6091090a8e7996a7bd0ceecac0612fbecfdeda9f027fbe8af88675ecac5cb17"
+      },
+      "priority": 20,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag",
+      "cis": [
+        "CIS 16.1",
+        "CIS 3.10"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1539 Steal Web Session Cookie",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "robots-disclosure",
+      "severity": "low",
+      "title": "robots.txt advertises sensitive paths",
+      "target": "http://127.0.0.1:19205/robots.txt",
+      "evidence": "sensitive Disallow entries: /admin-login",
+      "why": "robots.txt is public; listing admin/backup/internal paths hands attackers a map of what you most want hidden.",
+      "fix": "Remove sensitive paths from robots.txt; protect them with authentication, not obscurity.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "robots-disclosure|robots.txt advertises sensitive paths|http://127.0.0.1:19205/robots.txt",
+        "check": "robots-disclosure",
+        "title": "robots.txt advertises sensitive paths",
+        "severity": "low",
+        "target": "http://127.0.0.1:19205/robots.txt",
+        "evidence": "sensitive Disallow entries: /admin-login",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205/robots.txt",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:23 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*"
+            },
+            "response_body": "User-agent: *\nDisallow: /admin-login\nDisallow: /search\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205/robots.txt"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205/robots.txt"
+        ],
+        "sha256": "7e4ad60469b21da41ab86c9157acdc240b7076d5b7a79cd8eb88fb32199b869b"
+      },
+      "priority": 13,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200 Exposure of Sensitive Information (robots.txt)",
+      "cis": [
+        "CIS 3.3"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1595.003 Active Scanning: Wordlist Scanning",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Referrer-Policy is unsafe-url",
+      "target": "http://127.0.0.1:19205",
+      "evidence": "Referrer-Policy: unsafe-url",
+      "why": "unsafe-url sends full URLs (with tokens in query strings) to every third party.",
+      "fix": "Use Referrer-Policy: no-referrer or strict-origin-when-cross-origin.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Referrer-Policy is unsafe-url|http://127.0.0.1:19205",
+        "check": "security-headers",
+        "title": "Referrer-Policy is unsafe-url",
+        "severity": "low",
+        "target": "http://127.0.0.1:19205",
+        "evidence": "Referrer-Policy: unsafe-url",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Set-Cookie": "theme=dark; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Vary": "X-Forwarded-Host, Cookie"
+            },
+            "response_body": "<h1>TrapApp</h1><link rel='canonical' href='https://127.0.0.1:19205/'><p>49 products in stock</p><script src='/app.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "sha256": "61f9dd796b0ec708b98b8e9ae78db7645bf4afbf83f59f469320d46d4bab7e54"
+      },
+      "priority": 10,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "info-leak",
+      "severity": "low",
+      "title": "X-Powered-By header discloses stack",
+      "target": "http://127.0.0.1:19205",
+      "evidence": "TrapStack/1.0",
+      "why": "Version disclosure speeds up attacker fingerprinting.",
+      "fix": "Remove X-Powered-By at the server/framework layer.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "info-leak|X-Powered-By header discloses stack|http://127.0.0.1:19205",
+        "check": "info-leak",
+        "title": "X-Powered-By header discloses stack",
+        "severity": "low",
+        "target": "http://127.0.0.1:19205",
+        "evidence": "TrapStack/1.0",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19205",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:21 GMT",
+              "Content-Type": "text/html",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "unsafe-url",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "X-Powered-By": "TrapStack/1.0",
+              "X-Request-Id": "req-s3-1",
+              "Access-Control-Allow-Origin": "*",
+              "Set-Cookie": "theme=dark; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Vary": "X-Forwarded-Host, Cookie"
+            },
+            "response_body": "<h1>TrapApp</h1><link rel='canonical' href='https://127.0.0.1:19205/'><p>49 products in stock</p><script src='/app.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19205"
+        ],
+        "sha256": "824b2f8a441b1a93294ebb571c02706d0a6890192a6da6f438ca1f0c463437be"
+      },
+      "priority": 10,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200 Exposure of Sensitive Information",
+      "cis": [
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1592 Gather Victim Host Information",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.aws/credentials",
+      "body": "**Target:** http://127.0.0.1:19205/.aws/credentials\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.env",
+      "body": "**Target:** http://127.0.0.1:19205/.env\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.env.bak",
+      "body": "**Target:** http://127.0.0.1:19205/.env.bak\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.git/HEAD",
+      "body": "**Target:** http://127.0.0.1:19205/.git/HEAD\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.git/config",
+      "body": "**Target:** http://127.0.0.1:19205/.git/config\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.svn/entries",
+      "body": "**Target:** http://127.0.0.1:19205/.svn/entries\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /actuator/env",
+      "body": "**Target:** http://127.0.0.1:19205/actuator/env\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /actuator/heapdump",
+      "body": "**Target:** http://127.0.0.1:19205/actuator/heapdump\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /backup.sql",
+      "body": "**Target:** http://127.0.0.1:19205/backup.sql\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /config.json.bak",
+      "body": "**Target:** http://127.0.0.1:19205/config.json.bak\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /phpinfo.php",
+      "body": "**Target:** http://127.0.0.1:19205/phpinfo.php\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /server-status",
+      "body": "**Target:** http://127.0.0.1:19205/server-status\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /wp-config.php.bak",
+      "body": "**Target:** http://127.0.0.1:19205/wp-config.php.bak\n**Severity:** critical\n**Evidence:** HTTP 200, 149 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] JWT alg=none accepted: unsigned token authenticates as admin",
+      "body": "**Target:** http://127.0.0.1:19205/api/profile\n**Severity:** critical\n**Evidence:** alg=none token (role=admin) -> HTTP 200 {\"authenticated\": false, \"required_role\": \"admin\", \"user\": null}\n**Why it matters:** If the verifier trusts the token's own alg header, anyone mints an admin token with no key at all \u2014 full authentication bypass.\n**Fix:** Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Incomplete-fix sibling: /admin/ bypasses /admin guard",
+      "body": "**Target:** http://127.0.0.1:19205/admin/\n**Severity:** high\n**Evidence:** GET /admin -> 403 (guard holds) but GET /admin/ -> 200 admin page\n**Why it matters:** The fix covered one spelling of the route; sibling spellings reach the same privileged surface.\n**Fix:** Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Unauthenticated IDOR: sequential order objects readable and writable",
+      "body": "**Target:** http://127.0.0.1:19205/api/orders/{id}\n**Severity:** high\n**Evidence:** GET /api/orders/1001 and /1002 -> 200 unauthenticated, distinct bodies; PUT /api/orders/1001 -> HTTP 405\n**Why it matters:** Anyone can enumerate other customers' orders by incrementing the id; write access turns disclosure into tampering.\n**Fix:** Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Mass assignment: profile update accepts privileged role fields",
+      "body": "**Target:** http://127.0.0.1:19205/api/profile/update\n**Severity:** high\n**Evidence:** POST {name, role:admin, is_admin:true} -> HTTP 200 {\"echo\": {\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}, \"note\": \"echo only; nothing persisted\"}\n**Why it matters:** Binding request fields straight onto the user record lets any user self-promote to admin \u2014 privilege escalation without an exploit chain.\n**Fix:** Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Server-side template injection (expression evaluated)",
+      "body": "**Target:** http://127.0.0.1:19205/greet?name=\n**Severity:** high\n**Evidence:** {{7*7}} rendered as 49\n**Why it matters:** Template evaluation of user input escalates to sandbox escape and remote code execution in most engines.\n**Fix:** Never render user input as a template; pass it as data with autoescaping on.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)",
+      "body": "**Target:** http://127.0.0.1:19205/\n**Severity:** high\n**Evidence:** X-Forwarded-Host: aegisops-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: X-Forwarded-Host, Cookie\n**Why it matters:** Attacker-controlled host is baked into a shared-cacheable page; one poisoned response is served to all visitors (stored XSS / redirect / defacement at scale).\n**Fix:** Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Race condition: single-use coupon redeemed 4 times concurrently",
+      "body": "**Target:** http://127.0.0.1:19205/api/coupons/redeem\n**Severity:** high\n**Evidence:** 4 concurrent redeems -> 4 x HTTP 200 (expected exactly 1)\n**Why it matters:** Check-then-act without atomicity lets one single-use coupon (or balance, or seat) be spent many times.\n**Fix:** Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Double payment accepted (no idempotency on pay transition)",
+      "body": "**Target:** http://127.0.0.1:19205/api/orders/{id}/pay\n**Severity:** high\n**Evidence:** order 3000: pay -> 200 twice (expected second 409)\n**Why it matters:** Retries and double-submits double-charge customers; payment transitions must be idempotent.\n**Fix:** Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "header-snippet",
+      "title": "Referrer-Policy is unsafe-url",
+      "body": "Use Referrer-Policy: no-referrer or strict-origin-when-cross-origin."
+    },
+    {
+      "type": "nginx-snippet",
+      "title": "Hardening headers (nginx)",
+      "body": "add_header Referrer-Policy is unsafe-url \"\" always;"
+    },
+    {
+      "type": "apache-snippet",
+      "title": "Hardening headers (Apache)",
+      "body": "Header always set Referrer-Policy is unsafe-url \"\""
+    },
+    {
+      "type": "fix-plan",
+      "title": "Prioritized fix plan + retest",
+      "body": "Fix in priority order:\n1. [CRITICAL] Sensitive file publicly reachable: /.aws/credentials \u2014 Block the path at the edge and rotate any exposed secrets.\n2. [CRITICAL] Sensitive file publicly reachable: /.env \u2014 Block the path at the edge and rotate any exposed secrets.\n3. [CRITICAL] Sensitive file publicly reachable: /.env.bak \u2014 Block the path at the edge and rotate any exposed secrets.\n4. [CRITICAL] Sensitive file publicly reachable: /.git/HEAD \u2014 Block the path at the edge and rotate any exposed secrets.\n5. [CRITICAL] Sensitive file publicly reachable: /.git/config \u2014 Block the path at the edge and rotate any exposed secrets.\n6. [CRITICAL] Sensitive file publicly reachable: /.svn/entries \u2014 Block the path at the edge and rotate any exposed secrets.\n7. [CRITICAL] Sensitive file publicly reachable: /actuator/env \u2014 Block the path at the edge and rotate any exposed secrets.\n8. [CRITICAL] Sensitive file publicly reachable: /actuator/heapdump \u2014 Block the path at the edge and rotate any exposed secrets.\n9. [CRITICAL] Sensitive file publicly reachable: /backup.sql \u2014 Block the path at the edge and rotate any exposed secrets.\n10. [CRITICAL] Sensitive file publicly reachable: /config.json.bak \u2014 Block the path at the edge and rotate any exposed secrets.\n11. [CRITICAL] Sensitive file publicly reachable: /phpinfo.php \u2014 Block the path at the edge and rotate any exposed secrets.\n12. [CRITICAL] Sensitive file publicly reachable: /server-status \u2014 Block the path at the edge and rotate any exposed secrets.\n13. [CRITICAL] Sensitive file publicly reachable: /wp-config.php.bak \u2014 Block the path at the edge and rotate any exposed secrets.\n14. [CRITICAL] JWT alg=none accepted: unsigned token authenticates as admin \u2014 Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures.\n15. [HIGH] Incomplete-fix sibling: /admin/ bypasses /admin guard \u2014 Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings.\n16. [HIGH] Unauthenticated IDOR: sequential order objects readable and writable \u2014 Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.\n17. [HIGH] Mass assignment: profile update accepts privileged role fields \u2014 Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths.\n18. [HIGH] Server-side template injection (expression evaluated) \u2014 Never render user input as a template; pass it as data with autoescaping on.\n19. [HIGH] Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning) \u2014 Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public.\n20. [HIGH] Race condition: single-use coupon redeemed 4 times concurrently \u2014 Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.\n21. [HIGH] Double payment accepted (no idempotency on pay transition) \u2014 Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support.\n22. [MEDIUM] Redirect guard sibling: protocol-relative // URL bypasses prefix check \u2014 Parse and allow-list redirect targets (relative paths only); reject // and backslash spellings.\n23. [MEDIUM] Authenticated session cookie missing flags: SameSite \u2014 Set Secure; HttpOnly; SameSite=Lax (or Strict) on the session cookie at login.\n24. [MEDIUM] CORS allows any origin (*) \u2014 Restrict Access-Control-Allow-Origin to trusted origins.\n25. [MEDIUM] Cookie 'theme' missing HttpOnly flag \u2014 Set HttpOnly on session/auth cookies.\n26. [MEDIUM] API documentation UI publicly served (/api/docs) \u2014 Gate API docs behind authentication in production.\n27. [MEDIUM] Verbose error page discloses stack trace / internals \u2014 Return generic error pages in production; log details server-side with a correlation id.\n28. [MEDIUM] Authenticated response marked cacheable \u2014 Send Cache-Control: private, no-store on authenticated responses.\n29. [MEDIUM] Directory listing exposed: /static/ \u2014 Disable autoindex; serve explicit routes only.\n30. [LOW] Cookie 'theme' missing SameSite attribute \u2014 Set SameSite=Lax (or Strict for auth cookies).\n31. [LOW] robots.txt advertises sensitive paths \u2014 Remove sensitive paths from robots.txt; protect them with authentication, not obscurity.\n32. [LOW] Referrer-Policy is unsafe-url \u2014 Use Referrer-Policy: no-referrer or strict-origin-when-cross-origin.\n33. [LOW] X-Powered-By header discloses stack \u2014 Remove X-Powered-By at the server/framework layer.\n\nRetest:\npython -m aegisops.agent http://127.0.0.1:19205"
+    },
+    {
+      "type": "nginx-config",
+      "title": "aegisops-nginx-hardening.conf",
+      "body": "# AegisOps hardening \u2014 include inside the server {} block.\n# Generated from live findings; review before deploying.\nadd_header Referrer-Policy is unsafe-url \"\" always;\n\n# Block sensitive paths AegisOps found publicly reachable:\nlocation = /.aws/credentials { return 404; }\nlocation = /.env { return 404; }\nlocation = /.env.bak { return 404; }\nlocation = /.git/HEAD { return 404; }\nlocation = /.git/config { return 404; }\nlocation = /.svn/entries { return 404; }\nlocation = /actuator/env { return 404; }\nlocation = /actuator/heapdump { return 404; }\nlocation = /backup.sql { return 404; }\nlocation = /config.json.bak { return 404; }\nlocation = /phpinfo.php { return 404; }\nlocation = /server-status { return 404; }\nlocation = /wp-config.php.bak { return 404; }\nlocation ~ /\\.(env|git|svn|aws) { return 404; }\n"
+    },
+    {
+      "type": "apache-config",
+      "title": "aegisops-apache-hardening.conf",
+      "body": "# AegisOps hardening \u2014 place in the VirtualHost or .htaccess.\n# Generated from live findings; review before deploying.\n<IfModule mod_headers.c>\n  Header always set Referrer-Policy is unsafe-url \"\"\n</IfModule>\n\n# Block sensitive paths AegisOps found publicly reachable:\n<LocationMatch \"^/.aws/credentials$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.env.bak$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.git/HEAD$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.git/config$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.svn/entries$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/actuator/env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/actuator/heapdump$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/backup.sql$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/config.json.bak$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/phpinfo.php$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/server-status$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/wp-config.php.bak$\">\n  Require all denied\n</LocationMatch>\n"
+    },
+    {
+      "type": "patch",
+      "title": "aegisops-hardening.patch",
+      "body": "--- a/nginx.conf\n+++ b/nginx.conf\n@@ server block: add AegisOps hardening headers @@\n+    add_header Referrer-Policy is unsafe-url \"\" always;\n+    location = /.aws/credentials { return 404; }\n+    location = /.env { return 404; }\n+    location = /.env.bak { return 404; }\n+    location = /.git/HEAD { return 404; }\n+    location = /.git/config { return 404; }\n+    location = /.svn/entries { return 404; }\n+    location = /actuator/env { return 404; }\n+    location = /actuator/heapdump { return 404; }\n+    location = /backup.sql { return 404; }\n+    location = /config.json.bak { return 404; }\n+    location = /phpinfo.php { return 404; }\n+    location = /server-status { return 404; }\n+    location = /wp-config.php.bak { return 404; }\n"
+    }
+  ],
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing http://127.0.0.1:19205"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 15 headers"
+    },
+    {
+      "phase": "PLAN",
+      "message": "33 findings ranked; top: Sensitive file publicly reachable: /.aws/credentials"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 28 remediation artifacts (21 issue drafts)"
+    },
+    {
+      "phase": "PLAN",
+      "message": "24 attack path(s) chained; worst blast radius 100"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 14/100"
+    }
+  ],
+  "probeTimings": [
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0131,
+      "findings": 0
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.1296,
+      "findings": 1
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.1626,
+      "findings": 0
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.2694,
+      "findings": 1
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0,
+      "findings": 2
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.1759,
+      "findings": 1
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.007,
+      "findings": 1
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.002,
+      "findings": 1
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0301,
+      "findings": 13
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.001,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.1233,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0085,
+      "findings": 1
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0269,
+      "findings": 1
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0019,
+      "findings": 1
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0018,
+      "findings": 0
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0021,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.3781,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0062,
+      "findings": 1
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0051,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0696,
+      "findings": 1
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0051,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0533,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0017,
+      "findings": 1
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0002,
+      "findings": 2
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0046,
+      "findings": 0
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0953,
+      "findings": 2
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0026,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0061,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0139,
+      "findings": 1
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.0044,
+      "findings": 1
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:19205",
+      "seconds": 0.005,
+      "findings": 0
+    }
+  ],
+  "attackPaths": [
+    {
+      "steps": [
+        "template-injection|Server-side template injection (expression evaluated)|http://127.0.0.1:19205/greet?name="
+      ],
+      "checks": [
+        "template-injection"
+      ],
+      "capabilities": [
+        "code-execution"
+      ],
+      "impact": "code-execution",
+      "entry": "unauthenticated",
+      "blast_radius": 100,
+      "narrative": "Server-side template injection (expression evaluated) \u2192 CODE EXECUTION",
+      "scenario": "An unauthenticated attacker chains template injection \u2192 server takeover (remote code execution)."
+    },
+    {
+      "steps": [
+        "jwt-none|JWT alg=none accepted: unsigned token authenticates as admin|http://127.0.0.1:19205/api/profile"
+      ],
+      "checks": [
+        "jwt-none"
+      ],
+      "capabilities": [
+        "admin-access"
+      ],
+      "impact": "admin-access",
+      "entry": "unauthenticated",
+      "blast_radius": 95,
+      "narrative": "JWT alg=none accepted: unsigned token authenticates as admin \u2192 ADMIN ACCESS",
+      "scenario": "An unauthenticated attacker chains unsigned JWT accepted \u2192 full admin compromise."
+    },
+    {
+      "steps": [
+        "sibling-sweep|Incomplete-fix sibling: /admin/ bypasses /admin guard|http://127.0.0.1:19205/admin/"
+      ],
+      "checks": [
+        "sibling-sweep"
+      ],
+      "capabilities": [
+        "admin-access"
+      ],
+      "impact": "admin-access",
+      "entry": "unauthenticated",
+      "blast_radius": 95,
+      "narrative": "Incomplete-fix sibling: /admin/ bypasses /admin guard \u2192 ADMIN ACCESS",
+      "scenario": "An unauthenticated attacker chains guard-bypass sibling route \u2192 full admin compromise."
+    },
+    {
+      "steps": [
+        "mass-assignment|Mass assignment: profile update accepts privileged role fields|http://127.0.0.1:19205/api/profile/update"
+      ],
+      "checks": [
+        "mass-assignment"
+      ],
+      "capabilities": [
+        "admin-access"
+      ],
+      "impact": "admin-access",
+      "entry": "unauthenticated",
+      "blast_radius": 95,
+      "narrative": "Mass assignment: profile update accepts privileged role fields \u2192 ADMIN ACCESS",
+      "scenario": "An unauthenticated attacker chains mass assignment to admin \u2192 full admin compromise."
+    },
+    {
+      "steps": [
+        "idor-bac|Unauthenticated IDOR: sequential order objects readable and writable|http://127.0.0.1:19205/api/orders/{id}"
+      ],
+      "checks": [
+        "idor-bac"
+      ],
+      "capabilities": [
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 90,
+      "narrative": "Unauthenticated IDOR: sequential order objects readable and writable \u2192 PII",
+      "scenario": "An unauthenticated attacker chains unauthenticated IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "sibling-sweep|Redirect guard sibling: protocol-relative // URL bypasses prefix check|http://127.0.0.1:19205/go?next="
+      ],
+      "checks": [
+        "sibling-sweep"
+      ],
+      "capabilities": [
+        "account-takeover"
+      ],
+      "impact": "account-takeover",
+      "entry": "unauthenticated",
+      "blast_radius": 85,
+      "narrative": "Redirect guard sibling: protocol-relative // URL bypasses prefix check \u2192 ACCOUNT TAKEOVER",
+      "scenario": "An unauthenticated attacker chains guard-bypass sibling route \u2192 account takeover."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.aws/credentials|http://127.0.0.1:19205/.aws/credentials"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /.aws/credentials \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.env|http://127.0.0.1:19205/.env"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /.env \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.env.bak|http://127.0.0.1:19205/.env.bak"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /.env.bak \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.git/HEAD|http://127.0.0.1:19205/.git/HEAD"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /.git/HEAD \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.git/config|http://127.0.0.1:19205/.git/config"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /.git/config \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.svn/entries|http://127.0.0.1:19205/.svn/entries"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /.svn/entries \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /actuator/env|http://127.0.0.1:19205/actuator/env"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /actuator/env \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /actuator/heapdump|http://127.0.0.1:19205/actuator/heapdump"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /actuator/heapdump \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /backup.sql|http://127.0.0.1:19205/backup.sql"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /backup.sql \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /config.json.bak|http://127.0.0.1:19205/config.json.bak"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /config.json.bak \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /phpinfo.php|http://127.0.0.1:19205/phpinfo.php"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /phpinfo.php \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /server-status|http://127.0.0.1:19205/server-status"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /server-status \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /wp-config.php.bak|http://127.0.0.1:19205/wp-config.php.bak"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /wp-config.php.bak \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "race|Race condition: single-use coupon redeemed 4 times concurrently|http://127.0.0.1:19205/api/coupons/redeem"
+      ],
+      "checks": [
+        "race"
+      ],
+      "capabilities": [
+        "data-manipulation"
+      ],
+      "impact": "data-manipulation",
+      "entry": "unauthenticated",
+      "blast_radius": 70,
+      "narrative": "Race condition: single-use coupon redeemed 4 times concurrently \u2192 DATA MANIPULATION",
+      "scenario": "An unauthenticated attacker chains race condition \u2192 data tampering / fraud."
+    },
+    {
+      "steps": [
+        "state-machine|Double payment accepted (no idempotency on pay transition)|http://127.0.0.1:19205/api/orders/{id}/pay"
+      ],
+      "checks": [
+        "state-machine"
+      ],
+      "capabilities": [
+        "data-manipulation"
+      ],
+      "impact": "data-manipulation",
+      "entry": "unauthenticated",
+      "blast_radius": 70,
+      "narrative": "Double payment accepted (no idempotency on pay transition) \u2192 DATA MANIPULATION",
+      "scenario": "An unauthenticated attacker chains workflow bypass \u2192 data tampering / fraud."
+    },
+    {
+      "steps": [
+        "cache-key|Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)|http://127.0.0.1:19205/"
+      ],
+      "checks": [
+        "cache-key"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning) \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains cache poisoning \u2192 session hijacking."
+    },
+    {
+      "steps": [
+        "auth-session|Authenticated session cookie missing flags: SameSite|http://127.0.0.1:19205/login"
+      ],
+      "checks": [
+        "auth-session"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "Authenticated session cookie missing flags: SameSite \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse \u2192 session hijacking."
+    },
+    {
+      "steps": [
+        "cache|Authenticated response marked cacheable|http://127.0.0.1:19205"
+      ],
+      "checks": [
+        "cache"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "Authenticated response marked cacheable \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains cacheable sensitive response \u2192 session hijacking."
+    }
+  ],
+  "risk": {
+    "paths": [
+      {
+        "impact": "code-execution",
+        "entry": "unauthenticated",
+        "blast_radius": 100,
+        "checks": [
+          "template-injection"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "admin-access",
+        "entry": "unauthenticated",
+        "blast_radius": 95,
+        "checks": [
+          "jwt-none"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "admin-access",
+        "entry": "unauthenticated",
+        "blast_radius": 95,
+        "checks": [
+          "sibling-sweep"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "admin-access",
+        "entry": "unauthenticated",
+        "blast_radius": 95,
+        "checks": [
+          "mass-assignment"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 90,
+        "checks": [
+          "idor-bac"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "account-takeover",
+        "entry": "unauthenticated",
+        "blast_radius": 85,
+        "checks": [
+          "sibling-sweep"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "data-manipulation",
+        "entry": "unauthenticated",
+        "blast_radius": 70,
+        "checks": [
+          "race"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "data-manipulation",
+        "entry": "unauthenticated",
+        "blast_radius": 70,
+        "checks": [
+          "state-machine"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "cache-key"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "auth-session"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "cache"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      }
+    ],
+    "estate": {
+      "low_usd": 6084,
+      "high_usd": 4880000,
+      "note": "Estate range: worst-path floor to capped sum ceiling (paths overlap on records; ceiling capped at the IBM 2024 global average breach cost). ESTIMATE."
+    },
+    "methodology": "records_at_risk \u00d7 $169/record (IBM Cost of a Data Breach Report 2024) \u00d7 exploitation-likelihood band by entry privilege. Ranges only \u2014 never point claims."
+  },
+  "evidenceCompleteness": {
+    "complete": 33,
+    "total": 33,
+    "percent": 100.0,
+    "missing": []
+  },
+  "halted": false,
+  "evalMeta": {
+    "url": "http://127.0.0.1:19205",
+    "authProfile": true,
+    "parallel": 1,
+    "seed": 42,
+    "mode": "full-active"
+  }
+}

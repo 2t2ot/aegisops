@@ -1,0 +1,281 @@
+{
+  "site": "Reuters",
+  "category": "news",
+  "url": "https://www.reuters.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 86,
+  "runtime_s": 2.83,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 13.27
+    },
+    {
+      "attempt": 2,
+      "main_status": 401,
+      "runtime_s": 2.83
+    }
+  ],
+  "http_status": 401,
+  "headers_snapshot": {
+    "Server": "CloudFront",
+    "Date": "Mon, 07 Dec 2026 11:29:37 GMT",
+    "Content-Type": "text/html;charset=utf-8",
+    "Content-Length": "771",
+    "Connection": "close",
+    "x-datadome": "protected",
+    "accept-ch": "Sec-CH-UA,Sec-CH-UA-Mobile,Sec-CH-UA-Platform,Sec-CH-UA-Arch,Sec-CH-UA-Full-Version-List,Sec-CH-UA-Model,Sec-CH-Device-Memory,Sec-CH-UA-Platform-Version,Sec-CH-UA-Form-Factors",
+    "charset": "utf-8",
+    "cache-control": "max-age=0, private, no-cache, no-store, must-revalidate",
+    "pragma": "no-cache",
+    "access-control-allow-credentials": "true",
+    "access-control-expose-headers": "x-dd-b, x-set-cookie",
+    "access-control-allow-origin": "*",
+    "x-datadome-cid": "AHrlqAAAAAMAbt8dEln0vv8A8J4jXw==",
+    "x-dd-b": "2",
+    "Set-Cookie": "datadome=G_JJyBdgylh6OrpGWB7zEo~0PjU9e4zW3wXYP0nizxIJFwhb59hrdoz3ExEyXZfd8BWB6LHBDNND2tr6tulHw2fv4nA5YrINAPxzmKwKGCKxzLHp2nQMen~0tj33ECk6; Max-Age=31536000; Domain=.reuters.com; Path=/; Secure; SameSite=Lax",
+    "X-Cache": "LambdaGeneratedResponse from cloudfront",
+    "Via": "1.1 f56991030ca994576caf5b17c841ad90.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "SEA900-P1",
+    "X-Amz-Cf-Id": "VW90V70RkiSZNiOVqgdyDVx3P5RhbyRUvmGYQqztsp17SsTcF_OYIQ==",
+    "Content-Security-Policy": "frame-ancestors 'self'; report-uri https://reuters.report-uri.com/r/t/csp/enforce; report-to report-uri",
+    "X-Content-Type-Options": "nosniff",
+    "Report-To": "{\"endpoints\":[{\"url\":\"https://reuters.report-uri.com/a/t/g\"}],\"group\":\"report-uri\",\"include_subdomains\":true,\"max_age\":31536000}"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.reuters.com",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.reuters.com",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.reuters.com",
+      "seconds": 0.0001,
+      "findings": 5
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.reuters.com",
+      "seconds": 1.2053,
+      "findings": 2
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.reuters.com",
+      "seconds": 0.1261,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "https://www.reuters.com",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "priority": 50,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://www.reuters.com",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 50,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "cookies",
+      "severity": "medium",
+      "title": "Cookie 'datadome' missing HttpOnly flag",
+      "target": "https://www.reuters.com",
+      "evidence": "datadome=G_JJyBdgylh6OrpGWB7zEo~0PjU9e4zW3wXYP0nizxIJFwhb59hrdoz3ExEyXZfd8BWB6LHBDNND2tr6tulHw2fv4nA5YrINAPxzmKwKGCKxzLH",
+      "why": "Script-readable cookies turn any XSS into session theft.",
+      "fix": "Set HttpOnly on session/auth cookies.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+    },
+    {
+      "check": "security-txt",
+      "severity": "medium",
+      "title": "security.txt present but has no Contact field",
+      "target": "https://www.reuters.com/.well-known/security.txt",
+      "evidence": "fields present: ['canonical', 'policy', 'preferred-languages']",
+      "why": "RFC 9116 requires Contact; without it the file gives researchers no route to report.",
+      "fix": "Add a monitored Contact: mailto: (or https:) line.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "cache",
+      "severity": "medium",
+      "title": "Authenticated response marked cacheable",
+      "target": "https://www.reuters.com",
+      "evidence": "Cache-Control: max-age=0, private, no-cache, no-store, must-revalidate with Set-Cookie present",
+      "why": "Shared caches may store and replay private responses.",
+      "fix": "Send Cache-Control: private, no-store on authenticated responses.",
+      "priority": 30,
+      "source": "runtime",
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "CSP sets neither default-src nor script-src",
+      "target": "https://www.reuters.com",
+      "evidence": "Content-Security-Policy: frame-ancestors 'self'; report-uri https://reuters.report-uri.com/r/t/csp/enforce; report-to report-uri",
+      "why": "Without a script source restriction, script loading is unrestricted by default.",
+      "fix": "Add default-src 'self' (or an explicit script-src) to the policy.",
+      "priority": 30,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.reuters.com",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 30,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.reuters.com",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 30,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "security.txt missing Expires field",
+      "target": "https://www.reuters.com/.well-known/security.txt",
+      "evidence": "no Expires line (RFC 9116 requires it)",
+      "why": "Without Expires, researchers cannot tell whether the contact is still maintained.",
+      "fix": "Add Expires with a date < 1 year out; calendar the refresh.",
+      "priority": 15,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.reuters.com",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.reuters.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 401,
+      "response_headers": {
+        "Server": "CloudFront",
+        "Date": "Mon, 07 Dec 2026 11:29:37 GMT",
+        "Content-Type": "text/html;charset=utf-8",
+        "Content-Length": "771",
+        "Connection": "close",
+        "x-datadome": "protected",
+        "accept-ch": "Sec-CH-UA,Sec-CH-UA-Mobile,Sec-CH-UA-Platform,Sec-CH-UA-Arch,Sec-CH-UA-Full-Version-List,Sec-CH-UA-Model,Sec-CH-Device-Memory,Sec-CH-UA-Platform-Version,Sec-CH-UA-Form-Factors",
+        "charset": "utf-8",
+        "cache-control": "max-age=0, private, no-cache, no-store, must-revalidate",
+        "pragma": "no-cache",
+        "access-control-allow-credentials": "true",
+        "access-control-expose-headers": "x-dd-b, x-set-cookie",
+        "access-control-allow-origin": "*",
+        "x-datadome-cid": "AHrlqAAAAAMAbt8dEln0vv8A8J4jXw==",
+        "x-dd-b": "2",
+        "Set-Cookie": "datadome=G_JJyBdgylh6OrpGWB7zEo~0PjU9e4zW3wXYP0nizxIJFwhb59hrdoz3ExEyXZfd8BWB6LHBDNND2tr6tulHw2fv4nA5YrINAPxzmKwKGCKxzLHp2nQMen~0tj33ECk6; Max-Age=31536000; Domain=.reuters.com; Path=/; Secure; SameSite=Lax",
+        "X-Cache": "LambdaGeneratedResponse from cloudfront",
+        "Via": "1.1 f56991030ca994576caf5b17c841ad90.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "SEA900-P1",
+        "X-Amz-Cf-Id": "VW90V70RkiSZNiOVqgdyDVx3P5RhbyRUvmGYQqztsp17SsTcF_OYIQ==",
+        "Content-Security-Policy": "frame-ancestors 'self'; report-uri https://reuters.report-uri.com/r/t/csp/enforce; report-to report-uri",
+        "X-Content-Type-Options": "nosniff",
+        "Report-To": "{\"endpoints\":[{\"url\":\"https://reuters.report-uri.com/a/t/g\"}],\"group\":\"report-uri\",\"include_subdomains\":true,\"max_age\":31536000}"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.reuters.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "text/plain",
+        "Content-Length": "396",
+        "Connection": "close",
+        "Server": "AmazonS3",
+        "x-amz-replication-status": "COMPLETED",
+        "Last-Modified": "Wed, 25 Nov 2026 21:00:32 GMT",
+        "x-amz-server-side-encryption": "AES256",
+        "x-amz-version-id": "uiu4FEVVYKaOUFwdnbyBu4A1uyXBS4eC",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 11:29:40 GMT",
+        "ETag": "\"306719dd1b7c09e8bc889da6466a728f\"",
+        "X-Cache": "RefreshHit from cloudfront",
+        "Via": "1.1 c9f68a0c96944962731456040c591f26.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "SEA900-P1",
+        "X-Amz-Cf-Id": "ww8zzd6A8CKZasqDyxsYDNQIFgowiyMfe8uzYup1OrQZQhtU7fBv7A==",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "response_body": "===========================\nText: At Thomson Reuters, we leverage HackerOne for our Vulnerability Disclosure Program. We would request that the researcher submit the report via https://hackerone.com/thomsonreuters.\nPreferred-Languages: EN\nCanonical: https://www.thomsonreuters.com/.well-known/security.txt\nPolicy: https://hackerone.com/thomsonreuters-public?type=team\n===========================\n",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "http_error"
+}

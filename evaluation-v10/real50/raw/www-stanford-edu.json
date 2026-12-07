@@ -1,0 +1,203 @@
+{
+  "site": "Stanford",
+  "category": "edu",
+  "url": "https://www.stanford.edu",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 92,
+  "runtime_s": 6.81,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 6.81
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Age": "299",
+    "Cache-Control": "public,max-age=0,must-revalidate",
+    "Cache-Status": "\"Netlify Durable\"; hit; ttl=600, \"Next.js\"; hit, \"Netlify Edge\"; fwd=stale; fwd-status=200; ttl=-1206; stored",
+    "Content-Security-Policy": "default-src 'self'; script-src 'nonce-/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV' 'unsafe-eval' 'strict-dynamic' 'unsafe-inline' 'self' https: http: 'self' 'strict-dynamic' https://*.googletagmanager.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://www.google.com https://*.contentsquare.net https://k.ba.contentsquare.net; style-src 'self' 'unsafe-inline' https: https://fonts.googleapis.com https://googletagmanager.com https://tagmanager.google.com; img-src 'self' blob: data: https: https://a-us.storyblok.com https://a2-us.storyblok.com https://a.storyblok.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://ssl.gstatic.com https://www.gstatic.com; font-src 'self' data: https://fonts.gstatic.com https://*.contentsquare.net; connect-src 'self' https://*.netlify.app https://api.storyblok.com https://cdn.storyblok.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://google.com https://*.contentsquare.net https://www.facebook.com https://connect.facebook.net; media-src 'self' https://a-us.storyblok.com https://a2-us.storyblok.com https://a.storyblok.com blob:; frame-src https://www.youtube.com https://youtube.com https://app.netlify.com https://www.googletagmanager.com https://*.contentsquare.net https://k.ba.contentsquare.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; report-uri /.netlify/functions/__csp-violations",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Mon, 07 Dec 2026 11:08:15 GMT",
+    "Etag": "\"kxdzka6gu4gr3t\"",
+    "Link": "</_next/static/media/47df9ba1c7236d3b-s.p.2adce56gso3ku.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/60d78e3f57927495-s.p.3pdyam24sfynp.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/EdictDisplayVariableItalicVF-s.p.1ce647svi1ahw.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/EdictDisplayVariableRomanVF-s.p.2dc6b11lxf86j.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/stanford-s.p.30khdl1a2d_br.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "Netlify-Vary": "query=__nextDataReq|_rsc, header=x-nextjs-data|x-next-debug-logging|next-router-prefetch|next-router-segment-prefetch|next-router-state-tree|next-url|rsc|accept-encoding, cookie=__prerender_bypass|__next_preview_data",
+    "Permissions-Policy": "vibrate=(), geolocation=(self), midi=(), notifications=(), push=(), microphone=(), camera=(), magnetometer=(), gyroscope=(), speaker=()",
+    "Referrer-Policy": "origin-when-cross-origin",
+    "Server": "Netlify",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Debug-Csp-Nonce": "invoked",
+    "X-Frame-Options": "DENY",
+    "X-Nextjs-Date": "Mon, 07 Dec 2026 11:03:19 GMT",
+    "X-Nextjs-Prerender": "1",
+    "X-Nextjs-Stale-Time": "300",
+    "X-Nf-Request-Id": "01M983198V16XAPQPTW1DNC12R",
+    "X-Powered-By": "Next.js",
+    "connection": "close",
+    "Transfer-Encoding": "chunked"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.stanford.edu",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.stanford.edu",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.stanford.edu",
+      "seconds": 0.0001,
+      "findings": 3
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.stanford.edu",
+      "seconds": 2.8891,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.stanford.edu",
+      "seconds": 0.6115,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-eval'",
+      "target": "https://www.stanford.edu",
+      "evidence": "Content-Security-Policy: default-src 'self'; script-src 'nonce-/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV' 'unsafe-eval' 'strict-dynamic' 'unsafe-inline' 'self' https: http: 'self' 'strict-dynami",
+      "why": "'unsafe-eval' permits eval()-style code execution, widening XSS impact.",
+      "fix": "Remove 'unsafe-eval'; refactor dynamic code evaluation out of the client.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "target": "https://www.stanford.edu",
+      "evidence": "Content-Security-Policy: default-src 'self'; script-src 'nonce-/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV' 'unsafe-eval' 'strict-dynamic' 'unsafe-inline' 'self' https: http: 'self' 'strict-dynami",
+      "why": "'unsafe-inline' re-enables inline script execution, defeating CSP's XSS mitigation.",
+      "fix": "Remove 'unsafe-inline'; use nonces or hashes for inline scripts.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.stanford.edu",
+      "evidence": "GET /.well-known/security.txt -> HTTP 410",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "info-leak",
+      "severity": "low",
+      "title": "X-Powered-By header discloses stack",
+      "target": "https://www.stanford.edu",
+      "evidence": "Next.js",
+      "why": "Version disclosure speeds up attacker fingerprinting.",
+      "fix": "Remove X-Powered-By at the server/framework layer.",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200 Exposure of Sensitive Information"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.stanford.edu",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.stanford.edu",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Age": "299",
+        "Cache-Control": "public,max-age=0,must-revalidate",
+        "Cache-Status": "\"Netlify Durable\"; hit; ttl=600, \"Next.js\"; hit, \"Netlify Edge\"; fwd=stale; fwd-status=200; ttl=-1206; stored",
+        "Content-Security-Policy": "default-src 'self'; script-src 'nonce-/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV' 'unsafe-eval' 'strict-dynamic' 'unsafe-inline' 'self' https: http: 'self' 'strict-dynamic' https://*.googletagmanager.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://www.google.com https://*.contentsquare.net https://k.ba.contentsquare.net; style-src 'self' 'unsafe-inline' https: https://fonts.googleapis.com https://googletagmanager.com https://tagmanager.google.com; img-src 'self' blob: data: https: https://a-us.storyblok.com https://a2-us.storyblok.com https://a.storyblok.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://ssl.gstatic.com https://www.gstatic.com; font-src 'self' data: https://fonts.gstatic.com https://*.contentsquare.net; connect-src 'self' https://*.netlify.app https://api.storyblok.com https://cdn.storyblok.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://google.com https://*.contentsquare.net https://www.facebook.com https://connect.facebook.net; media-src 'self' https://a-us.storyblok.com https://a2-us.storyblok.com https://a.storyblok.com blob:; frame-src https://www.youtube.com https://youtube.com https://app.netlify.com https://www.googletagmanager.com https://*.contentsquare.net https://k.ba.contentsquare.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; report-uri /.netlify/functions/__csp-violations",
+        "Content-Type": "text/html; charset=utf-8",
+        "Date": "Mon, 07 Dec 2026 11:08:15 GMT",
+        "Etag": "\"kxdzka6gu4gr3t\"",
+        "Link": "</_next/static/media/47df9ba1c7236d3b-s.p.2adce56gso3ku.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/60d78e3f57927495-s.p.3pdyam24sfynp.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/EdictDisplayVariableItalicVF-s.p.1ce647svi1ahw.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/EdictDisplayVariableRomanVF-s.p.2dc6b11lxf86j.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/stanford-s.p.30khdl1a2d_br.woff2?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+        "Netlify-Vary": "query=__nextDataReq|_rsc, header=x-nextjs-data|x-next-debug-logging|next-router-prefetch|next-router-segment-prefetch|next-router-state-tree|next-url|rsc|accept-encoding, cookie=__prerender_bypass|__next_preview_data",
+        "Permissions-Policy": "vibrate=(), geolocation=(self), midi=(), notifications=(), push=(), microphone=(), camera=(), magnetometer=(), gyroscope=(), speaker=()",
+        "Referrer-Policy": "origin-when-cross-origin",
+        "Server": "Netlify",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "X-Content-Type-Options": "nosniff",
+        "X-Debug-Csp-Nonce": "invoked",
+        "X-Frame-Options": "DENY",
+        "X-Nextjs-Date": "Mon, 07 Dec 2026 11:03:19 GMT",
+        "X-Nextjs-Prerender": "1",
+        "X-Nextjs-Stale-Time": "300",
+        "X-Nf-Request-Id": "01M983198V16XAPQPTW1DNC12R",
+        "X-Powered-By": "Next.js",
+        "connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "<!DOCTYPE html><html data-dpl-id=\"1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" lang=\"en\" class=\"source_sans_3_e7fa25d5-module__3ALT4a__variable edict_95ee717-module__7GWnyW__variable stanford_87159270-module__KDZP1W__variable\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/2dbzqq5a3oz88.css?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/05mg53xed54dd.css?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/3c6eph4dl_iy7.css?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/1-8n3u6_ovm4o.css?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/3f-i7bs6pqafb.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\" /><script src=\"/_next/static/chunks/09cn_2zmq10_g.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/3mdpmkf66-g_5.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/33z7b35ggo5wu.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/00_-2p-fj7t-l.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/2vc46oqs5mgq5.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/turbopack-0jsowzivjhjgb.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/2ysmc5dk5nli9.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/0bkg5gtm6oq7r.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/1osola252r5i1.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/079i7wd56o91v.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/33s2aw3psg2w-.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/097r70d_a9_np.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/1axe826z-5wcc.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/08d0-iqg3sgsi.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/00zmqjnlybkh_.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><script src=\"/_next/static/chunks/3xj4gp50t6b9j.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" async=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script><link rel=\"preload\" href=\"https://t.contentsquare.net/uxa/deb31d7b75181.js\" as=\"script\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\" /><link rel=\"preload\" href=\"https://www.googletagmanager.com/gtag/js?id=G-Q0JD4PHRZ7\" as=\"script\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\" /><meta name=\"next-size-adjust\" content=\"\"/><link rel=\"preconnect\" href=\"https://a-us.storyblok.com\" crossorigin=\"anonymous\"/><link rel=\"preconnect\" href=\"https://a2-us.storyblok.com\" crossorigin=\"anonymous\"/><title>Stanford University</title><meta name=\"description\" content=\"At Stanford, a spirit of optimism and possibility energizes our mission of discovery and learning. Here you\u2019ll find a place of intellectual expansiveness, wide-ranging perspectives, and freedom to explore new lines of thinking. Alive with ideas and innovation, approaching questions with openness and curiosity, pursuing excellence in all we do \u2013 this is Stanford.\"/><link rel=\"canonical\" href=\"https://www.stanford.edu\"/><meta name=\"google-site-verification\" content=\"rwdllqWUq5psC1tiVTlLabgZgBr_I-vp-WA8Gd3TNCU\"/><meta name=\"google-site-verification\" content=\"FQPPDrMAncW3nPj4bjxqR4mCGq8JhVKErGBVAo3lnFg\"/><meta property=\"og:title\" content=\"Stanford University\"/><meta property=\"og:description\" content=\"At Stanford, a spirit of optimism and possibility energizes our mission of discovery and learning.\"/><meta property=\"og:url\" content=\"https://www.stanford.edu\"/><meta property=\"og:site_name\" content=\"Stanford University\"/><meta property=\"og:image\" content=\"https://a-us.storyblok.com/f/1023936/1500x1000/edd739951b/20260613_commencement_n6a1207-1.jpg/m/1200x630/smart/filters:quality(60)\"/><meta property=\"og:type\" content=\"website\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:site\" content=\"@Stanford\"/><meta name=\"twitter:creator\" content=\"@Stanford\"/><meta name=\"twitter:title\" content=\"Stanford University\"/><meta name=\"twitter:description\" content=\"At Stanford, a spirit of optimism and possibility energizes our mission of discovery and learning.\"/><meta name=\"twitter:image\" content=\"https://a-us.storyblok.com/f/1023936/1500x1000/edd739951b/20260613_commencement_n6a1207-1.jpg/m/1200x600/smart/filters:quality(60)\"/><link rel=\"icon\" href=\"/favicon.ico?favicon.1h-97ahdncqw4.ico?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" sizes=\"48x48\" type=\"image/x-icon\"/><link rel=\"icon\" href=\"/icon1.png?icon1.2k3tekyi17a_q.png?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" sizes=\"192x192\" type=\"image/png\"/><link rel=\"icon\" href=\"/icon2.png?icon2.1g6c4ta893uxw.png?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" sizes=\"180x180\" type=\"image/png\"/><link rel=\"icon\" href=\"/icon3.png?icon3.2x_8y9l2cnga3.png?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" sizes=\"128x128\" type=\"image/png\"/><link rel=\"icon\" href=\"/icon4.png?icon4.1_egm0z63wn4n.png?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" sizes=\"32x32\" type=\"image/png\"/><link rel=\"icon\" href=\"/icon5.png?icon5.1s5w2slgta8u9.png?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" sizes=\"16x16\" type=\"image/png\"/><script src=\"/_next/static/chunks/0cz1d0mv5g_q7.js?dpl=1df04c6145a4f3b4ece7f3d5487a1ff920678e7b46ced1577b3b79a4f26fd663366230346463656532363032373362643066656330626438\" noModule=\"\" nonce=\"/2uzFNHubmSFKgdgFpH35QSQ1xItb8GV\"></script></head><body><div hidden=\"\"><!--$--><!--/$--></div><div class=\"flex flex-col justify-between min-h-screen relative\"><!--&--><!--&--><!--&--><header><a href=\"#main-content\" data-testid=\"skip-link\" class=\"skiplink\">Skip to main content</a><div data-testid=\"masthead\" data-component=\"Container\" class=\"bg-bg-knockout-brand w-full relative z-50\"><div data-testid=\"impact-nav\" data-component=\"Container\" class=\"bg-bg-knockout-brand-strong cc w-full\"><nav aria-labelledby=\"impact-nav-heading\" class=\"flex flex-wrap items-center py-8 gap-x-12 md:gap-x-20\"><h2 id=\"impact-nav-heading\" class=\"font-sans text-content-on-brand-bg body-sm uppercase shrink-0\">Our Impact</h2><ul class=\"flex list-unstyled gap-x-4 body-sm\"><li class=\"mb-0\"><a class=\"group/cta transition-all inline-block bg-bg-knockout-brand hocus-visible:bg-bg-knockout hocus-visible:text-content-on-brand-bg text-content-on-brand-bg-subtle px-8 py-6 body-sm decoration-transparent hocus-visible:decoration-white rounded-sm\" href=\"/artificial-intelligence\">Artificial Intelligence</a></li><li class=\"mb-0 hidden md:block\"><a class=\"group/cta transition-all inline-block bg-bg-knockout-brand hocus-visible:bg-bg-knockout hocus-visible:text-content-on-brand-bg text-content-on-brand-bg-subtle px-8 py-6 body-sm decoration-transparent hocus-visible:decoration-white rounded-sm\" href=\"/civics\">Civics</a></li><li class=\"mb-0 hidden md:block\"><a class=\"group/cta transition-all inline-block bg-bg-knockout-brand hocus-visible:bg-bg-knockout hocus-visible:text-content-on-brand-bg text-content-on-brand-bg-subtle px-8 py-6 body-sm decoration-transparent hocus-visible:decoration-white rounded-sm\" href=\"/community-connections\">Community Connections</a></li><li><a class=\"group/cta transition-all inline-block bg-bg-knockout-brand hocus-visible:bg-bg-knockout hocus-visible:text-content-on-brand-bg text-content-on-brand-bg-subtle px-8 py-6 body-sm decoration-transparent hocus-visible:decoration-white rounded-sm\" href=\"/about/impact\">See all<span class=\"sr-only whitespace-pre\"> impact hub topics</span></a></li></ul><div class=\"w-full xl:max-w-300 hidden xl:block ml-auto\" data-testid=\"masthead-search\"><div data-component=\"SearchField\" class=\"relative w-full max-w-960\" data-testid=\"search-field\"><form class=\"relative z-10 flex items-center w-full border border-solid bg-bg-knockout-brand border-cardinal-red h-36 gap-1 rounded-xl\" role=\"search\" data-testid=\"search-field-form\"><input id=\"masthead-search-input-desktop\" type=\"text\" placeholder=\"How can we help?\" maxLength=\"1000\" class=\"flex-1 bg-transparent border-none outline-none font-sans text-16 leading-snug text-content-on-brand-bg placeholder:text-content-on-brand-bg/70\" aria-label=\"Search query\" aria-autocomplete=\"list\" aria-controls=\"masthead-search-input-desktop-listbox\" aria-expanded=\"false\" role=\"combobox\" autoComplete=\"off\" autoCorrect=\"off\" autoCapitalize=\"off\" spellCheck=\"false\" data-testid=\"search-field-input\" value=\"\"/><button type=\"submit\" class=\"order-first group/btn shrink-0 flex items-center justify-center border-2 border-transparent outline-none cursor-pointer transition-all duration-200 ease-out p-10 rounded-full hocus:outline-none hocus:border-white\" aria-label=\"Submit search\" data-testid=\"search-field-submit\"><svg data-prefix=\"far\" data-icon=\"magnifying-glass\" class=\"svg-inline--fa fa-magnifying-glass text-content-default transition-colors duration-200 text-white group-hocus/btn:text-white w-13! h-13!\" role=\"img\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M368 208a160 160 0 1 0 -320 0 160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z\"></path></svg></button></form><div class=\"sr-only\" aria-live=\"polite\" aria-atomic=\"true\"></div></div></div></nav></div><nav class=\"main-nav cc hidden xl:flex gap-x-48 items-center justify-between\" aria-label=\"Main Menu\" data-testid=\"main-nav\"><a data-testid=\"stanford-logo\" class=\"logo text-content-on-brand-bg hocus:text-content-on-brand-bg text-30 py-20\" href=\"/\">Stanford University</a><ul class=\"flex flex-wrap list-unstyled xl:gap-x-32\"><li class=\"mb-0\" data-headlessui-state=\"\"><button class=\"relative px-0 py-20 underline-offset-4 underline decoration-2 decoration-transparent hocus-visible:outline-none transition-colors body text-content-on-brand-bg-subtle hocus-visible:text-content-on-brand-bg hocus-visible:decoration-content-on-brand-bg aria-expanded:text-content-on-brand-bg aria-expanded:decoration-content-on-brand-bg\" type=\"button\" aria-expanded=\"false\" data-headlessui-state=\"\">About </button><div class=\"z-20 absolute transition-all origin-top w-full bg-bg-knockout-brand top-114 left-0 w-full lg:shadow-lg break-words text-content-on-brand-bg ease-out data-closed:opacity-0 data-closed:invisible data-closed:pointer-events-none data-enter:duration-0 data-leave:duration-300\" id=\"headlessui-popover-panel-_R_apcr5inpfiv5b_\" tabindex=\"-1\" style=\"display:none\" hidden=\"\" data-headlessui-state=\"\"><div class=\"px-16 lg:px-40 3xl:px-[calc((100%-1500px)/2)]\"><div data-testid=\"grid\" data-component=\"Container\" class=\"w-full grid items-start relative grid-cols-[1fr_76.333rem] gap-x-48 pt-20 pb-40\"><div><div style=\"opacity:0.8\"><section class=\"pb-24 pl-24 xl:pl-0 xl:pb-0 empty:hidden xl:min-h-300 3xl:min-h-313\"><div class=\"group relative inline-block mb-20\"><h2 class=\"font-sans text-content-default body-xl flex items-center gap-x-8\"><a class=\"group/cta transition-all body-xl decoration-2 text-content-on-brand-bg hocus-visible:text-content-on-brand-bg-subtle underline-offset-4 underline decoration-transparent hocus-visible:decoration-content-on-brand-bg-subtle transition-colors stretched-link\" href=\"/about\">About Stanford</a><svg data-prefix=\"far\" data-icon=\"chevron-right\" class=\"svg-inline--fa fa-chevron-right text-content-default text-content-on-brand-bg-subtle text-16 group-hocus-within:translate-x-4 transition-transform duration-300 ease-in-out\" role=\"img\" viewBox=\"0 0 320 512\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M313.5 239c9.4 9.4 9.4 24.6 0 33.9l-200 200c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l183-183-183-183c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l200 200z\"></path></svg></h2><p class=\"body-sm max-w-prose mb-0 text-content-on-brand-bg-subtle\">From its founding in California in the late 19th century until today, Stanford has been infused with the American West\u2019s spirit of openness and possibility.</p></div><ul class=\"list-unstyled flex flex-col gap-y-20\"><li class=\"mb-0\"><a href=\"https://news.stanford.edu\" class=\"group/cta transition-all body-lg decoration-2 text-content-on-brand-bg hocus-visible:text-content-on-brand-bg-subtle underline-offset-4 underline decoration-transparent hocus-visible:decoration-content-on-brand-bg-subtle transition-colors\">News</a></li><li class=\"mb-0\"><a class=\"group/cta transition-all body-lg decoration-2 text-content-on-brand-bg hocus-visible:text-content-on-brand-bg-subtle underline-offset-4 underline decoration-transparent hocus-visible:decoration-content-on-brand-bg-subtle transition-colors\" href=\"/about/history\">History</a></li><li class=\"mb-0\"><a href=\"https://facts.stanford.edu\" class=\"group/cta transition-all body-lg decoration-2 text-content-on-brand-bg hocus-visible:text-content-on-brand-bg-subtle underline-offset-4 underline decoration-transparent hocus-visible:decoration-content-on-brand-bg-subtle transition-colors\">Facts</a></li><li class=\"mb-0\"><a class=",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.stanford.edu/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 410,
+      "response_headers": {
+        "X-Nf-Request-Id": "01M9831C9Q024HTK5TQZX2Q68G",
+        "Date": "Mon, 07 Dec 2026 11:08:18 GMT",
+        "Server": "Netlify",
+        "Strict-Transport-Security": "max-age=31536000",
+        "connection": "close",
+        "Content-Length": "0"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

@@ -1,0 +1,3915 @@
+{
+  "generated": "2026-12-07",
+  "definition": "TP = the factual claim is supported by the raw response (header truly absent / weak value truly present / cookie flag truly missing / file truly absent / TLS property truly observed). FP = claim unsupported by raw evidence. Policy-judgment findings (e.g. missing Permissions-Policy) count TP when factually absent. Semantic overclaims (CSP 'allows' inline despite a nonce, 'authenticated cacheable' despite Cache-Control: private, 'no security.txt' despite a valid legacy /security.txt, posture claims from a bot-block page or failed connection, 'TLS inconclusive' when TLS demonstrably works) are FP because the claim as worded is unsupported.",
+  "mode": "passive (AegisAgent passive=True, parallel=1, sequential, >=0.7s pause)",
+  "sites_attempted": 73,
+  "sites_measured": 50,
+  "total_findings": 440,
+  "tp": 218,
+  "fp": 222,
+  "precision_pct": 49.55,
+  "precision_measured_only_pct": 65.9,
+  "precision_excluding_info_pct": 61.49,
+  "total_runtime_s": 364.3,
+  "sites": [
+    {
+      "site": "USA.gov",
+      "category": "gov",
+      "url": "https://www.usa.gov",
+      "replacement_for": null,
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.usa.gov",
+      "score": 82,
+      "runtime_s": 13.79,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 8,
+      "fn_notes": []
+    },
+    {
+      "site": "GOV.UK",
+      "category": "gov",
+      "url": "https://www.gov.uk",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.gov.uk",
+      "score": 98,
+      "runtime_s": 20.18,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "Canada.ca",
+      "category": "gov",
+      "url": "https://www.canada.ca",
+      "replacement_for": null,
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.canada.ca",
+      "score": 82,
+      "runtime_s": 14.61,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 1,
+      "fp": 7,
+      "fn_notes": []
+    },
+    {
+      "site": "NASA",
+      "category": "gov",
+      "url": "https://www.nasa.gov",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.nasa.gov",
+      "score": 88,
+      "runtime_s": 16.01,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 4,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "NIST",
+      "category": "gov",
+      "url": "https://www.nist.gov",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.nist.gov",
+      "score": 82,
+      "runtime_s": 13.41,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 6,
+      "fn_notes": [
+        "CSP 'unsafe-inline' present fresh but not reported (multi-header / parse divergence)",
+        "cacheable response with Set-Cookie not reported (possible case-sensitive 'public' miss)"
+      ]
+    },
+    {
+      "site": "European Union",
+      "category": "gov",
+      "url": "https://european-union.europa.eu",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://european-union.europa.eu",
+      "score": 89,
+      "runtime_s": 27.09,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 3,
+      "fp": 2,
+      "fn_notes": [
+        "TLS 1.3 not offered fresh but not reported (tool TLS transport inconclusive)"
+      ]
+    },
+    {
+      "site": "India.gov.in",
+      "category": "gov",
+      "url": "https://www.india.gov.in",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.india.gov.in",
+      "score": 91,
+      "runtime_s": 15.91,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "X-Content-Type-Options is not 'nosniff'",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 5,
+      "fp": 1,
+      "fn_notes": []
+    },
+    {
+      "site": "Australia.gov.au",
+      "category": "gov",
+      "url": "https://www.australia.gov.au",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://my.gov.au/en/services?redirectFrom=australia.gov.au",
+      "score": 95,
+      "runtime_s": 21.63,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "MIT",
+      "category": "edu",
+      "url": "https://www.mit.edu",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.mit.edu",
+      "score": 95,
+      "runtime_s": 9.58,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP sets neither default-src nor script-src",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS max-age too short (600s < 180 days)",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 7,
+      "fp": 1,
+      "fn_notes": [
+        "TLS 1.3 not offered fresh but not reported (tool TLS transport inconclusive)"
+      ]
+    },
+    {
+      "site": "Harvard",
+      "category": "edu",
+      "url": "https://www.harvard.edu",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.harvard.edu",
+      "score": 82,
+      "runtime_s": 10.32,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 7,
+      "fp": 1,
+      "fn_notes": []
+    },
+    {
+      "site": "Stanford",
+      "category": "edu",
+      "url": "https://www.stanford.edu",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.stanford.edu",
+      "score": 92,
+      "runtime_s": 6.81,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "info-leak",
+          "title": "X-Powered-By header discloses stack",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 3,
+      "fp": 2,
+      "fn_notes": [
+        "TLS 1.3 not offered fresh but not reported (tool TLS transport inconclusive)"
+      ]
+    },
+    {
+      "site": "Oxford",
+      "category": "edu",
+      "url": "https://www.ox.ac.uk",
+      "replacement_for": null,
+      "site_status": "blocked",
+      "http_status": 403,
+      "final_url": "https://www.ox.ac.uk",
+      "score": 94,
+      "runtime_s": 11.77,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS max-age too short (2592000s < 180 days)",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 5,
+      "fn_notes": []
+    },
+    {
+      "site": "Cambridge",
+      "category": "edu",
+      "url": "https://www.cam.ac.uk",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.cam.ac.uk",
+      "score": 98,
+      "runtime_s": 6.63,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP sets neither default-src nor script-src",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 1,
+      "fn_notes": [
+        "multiple Strict-Transport-Security headers; tool keeps only the last, browsers use the first"
+      ]
+    },
+    {
+      "site": "UC Berkeley",
+      "category": "edu",
+      "url": "https://www.berkeley.edu",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.berkeley.edu",
+      "score": 82,
+      "runtime_s": 13.17,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 5,
+      "fp": 3,
+      "fn_notes": [
+        "cacheable response with Set-Cookie not reported (possible case-sensitive 'public' miss)"
+      ]
+    },
+    {
+      "site": "ETH Zurich",
+      "category": "edu",
+      "url": "https://ethz.ch",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://ethz.ch/de.html",
+      "score": 82,
+      "runtime_s": 13.17,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 6,
+      "fn_notes": []
+    },
+    {
+      "site": "University of Tokyo",
+      "category": "edu",
+      "url": "https://www.u-tokyo.ac.jp",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.u-tokyo.ac.jp/ja/index.html",
+      "score": 82,
+      "runtime_s": 13.09,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 3,
+      "fp": 5,
+      "fn_notes": []
+    },
+    {
+      "site": "Amazon",
+      "category": "commerce",
+      "url": "https://www.amazon.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.amazon.com",
+      "score": 82,
+      "runtime_s": 13.15,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 5,
+      "fp": 3,
+      "fn_notes": []
+    },
+    {
+      "site": "eBay",
+      "category": "commerce",
+      "url": "https://www.ebay.com",
+      "replacement_for": null,
+      "site_status": "blocked",
+      "http_status": 403,
+      "final_url": "https://www.ebay.com",
+      "score": 82,
+      "runtime_s": 13.17,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 7,
+      "fn_notes": []
+    },
+    {
+      "site": "Etsy",
+      "category": "commerce",
+      "url": "https://www.etsy.com",
+      "replacement_for": null,
+      "site_status": "blocked",
+      "http_status": 403,
+      "final_url": "https://www.etsy.com",
+      "score": 82,
+      "runtime_s": 13.15,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 8,
+      "fn_notes": []
+    },
+    {
+      "site": "Shopify",
+      "category": "commerce",
+      "url": "https://www.shopify.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.shopify.com",
+      "score": 96,
+      "runtime_s": 7.26,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP sets neither default-src nor script-src",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 4,
+      "fp": 1,
+      "fn_notes": []
+    },
+    {
+      "site": "IKEA",
+      "category": "commerce",
+      "url": "https://www.ikea.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.ikea.com",
+      "score": 83,
+      "runtime_s": 13.08,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 4,
+      "fp": 3,
+      "fn_notes": [
+        "cacheable response with Set-Cookie not reported (possible case-sensitive 'public' miss)"
+      ]
+    },
+    {
+      "site": "Target",
+      "category": "commerce",
+      "url": "https://www.target.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.target.com",
+      "score": 82,
+      "runtime_s": 11.89,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 6,
+      "fn_notes": [
+        "cookie 'visitorId' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'onboardingGuest' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'fiatsCookie' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'sddStore' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie 'sddStore' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'sddStore' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'TealeafAkaSid' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie 'TealeafAkaSid' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'TealeafAkaSid' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GuestLocation' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GuestLocation' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'sapphire' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'idToken' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'adScriptData' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie '_pxhd' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie '_pxhd' missing httponly not reported (tool examines only the first cookie name / substring)"
+      ]
+    },
+    {
+      "site": "Walmart",
+      "category": "commerce",
+      "url": "https://www.walmart.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.walmart.com",
+      "score": 82,
+      "runtime_s": 10.54,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 3,
+      "fp": 5,
+      "fn_notes": [
+        "cookie 'isoLoc' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie 'isoLoc' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'isoLoc' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cacheable response with Set-Cookie not reported (possible case-sensitive 'public' miss)"
+      ]
+    },
+    {
+      "site": "Booking.com",
+      "category": "commerce",
+      "url": "https://www.booking.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 202,
+      "final_url": "https://www.booking.com",
+      "score": 82,
+      "runtime_s": 13.12,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 5,
+      "fp": 3,
+      "fn_notes": [
+        "cookie 'pcm_pac' missing httponly not reported (tool examines only the first cookie name / substring)"
+      ]
+    },
+    {
+      "site": "BBC",
+      "category": "news",
+      "url": "https://www.bbc.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.bbc.com",
+      "score": 90,
+      "runtime_s": 2.65,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 3,
+      "fp": 1,
+      "fn_notes": []
+    },
+    {
+      "site": "Reuters",
+      "category": "news",
+      "url": "https://www.reuters.com",
+      "replacement_for": null,
+      "site_status": "blocked",
+      "http_status": 401,
+      "final_url": "https://www.reuters.com",
+      "score": 86,
+      "runtime_s": 2.83,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "Cookie 'datadome' missing HttpOnly flag",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt present but has no Contact field",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "Authenticated response marked cacheable",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP sets neither default-src nor script-src",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 8,
+      "fn_notes": []
+    },
+    {
+      "site": "AP News",
+      "category": "news",
+      "url": "https://apnews.com",
+      "replacement_for": null,
+      "site_status": "blocked",
+      "http_status": 403,
+      "final_url": "https://apnews.com",
+      "score": 82,
+      "runtime_s": 13.5,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 7,
+      "fn_notes": []
+    },
+    {
+      "site": "The Guardian",
+      "category": "news",
+      "url": "https://www.theguardian.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.theguardian.com/us",
+      "score": 82,
+      "runtime_s": 13.22,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 8,
+      "fn_notes": [
+        "cookie 'gu_client_ab_tests' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'gu_client_ab_tests' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'gu_v3_mvt_id' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'gu_v3_mvt_id' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GU_mvt_id' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GU_mvt_id' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GU_geo_country' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GU_geo_country' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GU_geo_country_region' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GU_geo_country_region' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "CSP 'unsafe-inline' present fresh but not reported (multi-header / parse divergence)",
+        "cacheable response with Set-Cookie not reported (possible case-sensitive 'public' miss)"
+      ]
+    },
+    {
+      "site": "The New York Times",
+      "category": "news",
+      "url": "https://www.nytimes.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.nytimes.com",
+      "score": 87,
+      "runtime_s": 3.0,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "cookies",
+          "title": "Cookie 'datadome' missing HttpOnly flag",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "Authenticated response marked cacheable",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 6,
+      "fp": 2,
+      "fn_notes": [
+        "cookie 'nyt-a' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-gdpr' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-gdpr' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-gdpr' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-purr' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-geo' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-geo' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-geo' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt.et.dd' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-s-present' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-s-present' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-s-present' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'nyt-traceid' missing httponly not reported (tool examines only the first cookie name / substring)"
+      ]
+    },
+    {
+      "site": "Al Jazeera",
+      "category": "news",
+      "url": "https://www.aljazeera.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.aljazeera.com",
+      "score": 90,
+      "runtime_s": 2.67,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 3,
+      "fp": 1,
+      "fn_notes": []
+    },
+    {
+      "site": "DW",
+      "category": "news",
+      "url": "https://www.dw.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.dw.com",
+      "score": 92,
+      "runtime_s": 8.53,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP sets neither default-src nor script-src",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 7,
+      "fp": 1,
+      "fn_notes": [
+        "cookie 'ab_test_user' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie 'ab_test_user' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cacheable response with Set-Cookie not reported (possible case-sensitive 'public' miss)"
+      ]
+    },
+    {
+      "site": "GitHub",
+      "category": "dev",
+      "url": "https://github.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://github.com",
+      "score": 96,
+      "runtime_s": 3.39,
+      "findings": [
+        {
+          "check": "cache",
+          "title": "Authenticated response marked cacheable",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn_notes": [
+        "cookie '_octo' missing httponly not reported (tool examines only the first cookie name / substring)"
+      ]
+    },
+    {
+      "site": "GitLab",
+      "category": "dev",
+      "url": "https://gitlab.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://about.gitlab.com/",
+      "score": 86,
+      "runtime_s": 3.11,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 8,
+      "fp": 1,
+      "fn_notes": []
+    },
+    {
+      "site": "Stack Overflow",
+      "category": "dev",
+      "url": "https://stackoverflow.com",
+      "replacement_for": null,
+      "site_status": "blocked",
+      "http_status": 403,
+      "final_url": "https://stackoverflow.com/questions",
+      "score": 82,
+      "runtime_s": 13.13,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 7,
+      "fn_notes": []
+    },
+    {
+      "site": "MDN Web Docs",
+      "category": "dev",
+      "url": "https://developer.mozilla.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://developer.mozilla.org/en-US/",
+      "score": 82,
+      "runtime_s": 13.13,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 6,
+      "fn_notes": []
+    },
+    {
+      "site": "Python.org",
+      "category": "dev",
+      "url": "https://www.python.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.python.org",
+      "score": 82,
+      "runtime_s": 13.07,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 4,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "Node.js",
+      "category": "dev",
+      "url": "https://nodejs.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://nodejs.org/en",
+      "score": 83,
+      "runtime_s": 50.16,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS certificate expires in 32 days (< 45-day window)",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "info-leak",
+          "title": "X-Powered-By header discloses stack",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 6,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "npm",
+      "category": "dev",
+      "url": "https://www.npmjs.com",
+      "replacement_for": null,
+      "site_status": "blocked",
+      "http_status": 403,
+      "final_url": "https://www.npmjs.com",
+      "score": 99,
+      "runtime_s": 10.19,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "PyPI",
+      "category": "dev",
+      "url": "https://pypi.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://pypi.org",
+      "score": 100,
+      "runtime_s": 12.67,
+      "findings": [],
+      "tp": 0,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "Docker",
+      "category": "dev",
+      "url": "https://www.docker.com",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.docker.com",
+      "score": 87,
+      "runtime_s": 11.37,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt present but has no Contact field",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "Kubernetes",
+      "category": "dev",
+      "url": "https://kubernetes.io",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://kubernetes.io",
+      "score": 82,
+      "runtime_s": 12.0,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS certificate expires in 32 days (< 45-day window)",
+          "severity": "medium",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 7,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "W3C",
+      "category": "standards",
+      "url": "https://www.w3.org",
+      "replacement_for": null,
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.w3.org",
+      "score": 99,
+      "runtime_s": 79.67,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 5,
+      "fn_notes": []
+    },
+    {
+      "site": "IETF",
+      "category": "standards",
+      "url": "https://www.ietf.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.ietf.org",
+      "score": 99,
+      "runtime_s": 40.63,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 2,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "ICANN",
+      "category": "standards",
+      "url": "https://www.icann.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.icann.org",
+      "score": 99,
+      "runtime_s": 96.65,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "ISO",
+      "category": "standards",
+      "url": "https://www.iso.org",
+      "replacement_for": null,
+      "site_status": "blocked",
+      "http_status": 403,
+      "final_url": "https://www.iso.org",
+      "score": 99,
+      "runtime_s": 44.56,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "Unicode",
+      "category": "standards",
+      "url": "https://www.unicode.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.unicode.org",
+      "score": 86,
+      "runtime_s": 94.35,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "https-redirect",
+          "title": "Site serves content over HTTP without redirecting to HTTPS",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP sets neither default-src nor script-src",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 6,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "Apache Software Foundation",
+      "category": "standards",
+      "url": "https://www.apache.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.apache.org",
+      "score": 87,
+      "runtime_s": 114.97,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 6,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "GNU",
+      "category": "standards",
+      "url": "https://www.gnu.org",
+      "replacement_for": null,
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.gnu.org",
+      "score": 99,
+      "runtime_s": 84.88,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "Wikipedia",
+      "category": "reference",
+      "url": "https://www.wikipedia.org",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.wikipedia.org",
+      "score": 86,
+      "runtime_s": 68.21,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn_notes": [
+        "cookie 'WMF-Last-Access' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'WMF-Last-Access-Global' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GeoIP' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'GeoIP' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'NetworkProbeLimit' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cacheable response with Set-Cookie not reported (possible case-sensitive 'public' miss)"
+      ]
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "category": "ours",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "replacement_for": null,
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://2t2ot.github.io/aegisops/",
+      "score": 81,
+      "runtime_s": 90.07,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS certificate expires in 22 days (< 45-day window)",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 8,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "IRS",
+      "category": "gov",
+      "url": "https://www.irs.gov",
+      "replacement_for": "USA.gov",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.irs.gov",
+      "score": 85,
+      "runtime_s": 11.21,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "Authenticated response marked cacheable",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 6,
+      "fp": 1,
+      "fn_notes": [
+        "cookie '_abck' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie '_abck' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'bm_sz' missing secure not reported (tool examines only the first cookie name / substring)",
+        "cookie 'bm_sz' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie 'bm_sz' missing samesite not reported (tool examines only the first cookie name / substring)"
+      ]
+    },
+    {
+      "site": "Weather.gov",
+      "category": "gov",
+      "url": "https://www.weather.gov",
+      "replacement_for": "Canada.ca",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.weather.gov",
+      "score": 81,
+      "runtime_s": 79.38,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP script source is wildcard (*)",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 6,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "University of Toronto",
+      "category": "edu",
+      "url": "https://www.utoronto.ca",
+      "replacement_for": "Oxford",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.utoronto.ca",
+      "score": 85,
+      "runtime_s": 104.68,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS certificate expires in 43 days (< 45-day window)",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 6,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "Best Buy",
+      "category": "commerce",
+      "url": "https://www.bestbuy.com",
+      "replacement_for": "eBay",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.bestbuy.com",
+      "score": 99,
+      "runtime_s": 85.74,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 0,
+      "fp": 5,
+      "fn_notes": []
+    },
+    {
+      "site": "Newegg",
+      "category": "commerce",
+      "url": "https://www.newegg.com",
+      "replacement_for": "Etsy",
+      "site_status": "blocked",
+      "http_status": 403,
+      "final_url": "https://www.newegg.com",
+      "score": 99,
+      "runtime_s": 52.49,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 3,
+      "fn_notes": []
+    },
+    {
+      "site": "France 24",
+      "category": "news",
+      "url": "https://www.france24.com",
+      "replacement_for": "Reuters",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.france24.com",
+      "score": 99,
+      "runtime_s": 12.81,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "Euronews",
+      "category": "news",
+      "url": "https://www.euronews.com",
+      "replacement_for": "AP News",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.euronews.com",
+      "score": 99,
+      "runtime_s": 13.61,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "Cloudflare",
+      "category": "dev",
+      "url": "https://www.cloudflare.com",
+      "replacement_for": "Stack Overflow",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.cloudflare.com",
+      "score": 92,
+      "runtime_s": 44.79,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "cookies",
+          "title": "Cookie '_ga' missing Secure flag",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn_notes": [
+        "cookie '_ga' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cookie '_ga' missing samesite not reported (tool examines only the first cookie name / substring)",
+        "cookie 'kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity' missing httponly not reported (tool examines only the first cookie name / substring)",
+        "cacheable response with Set-Cookie not reported (possible case-sensitive 'public' miss)"
+      ]
+    },
+    {
+      "site": "Mozilla",
+      "category": "dev",
+      "url": "https://www.mozilla.org",
+      "replacement_for": "npm",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.mozilla.org",
+      "score": 87,
+      "runtime_s": 46.57,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt present but has no Contact field",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS certificate expires in 42 days (< 45-day window)",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 5,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "Debian",
+      "category": "standards",
+      "url": "https://www.debian.org",
+      "replacement_for": "W3C",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.debian.org",
+      "score": 91,
+      "runtime_s": 18.3,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "Kernel.org",
+      "category": "standards",
+      "url": "https://www.kernel.org",
+      "replacement_for": "ISO",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.kernel.org",
+      "score": 97,
+      "runtime_s": 21.89,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "EFF",
+      "category": "standards",
+      "url": "https://www.eff.org",
+      "replacement_for": "GNU",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.eff.org",
+      "score": 82,
+      "runtime_s": 34.14,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS certificate expires in 41 days (< 45-day window)",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS 1.3 not offered",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 7,
+      "fp": 0,
+      "fn_notes": []
+    },
+    {
+      "site": "Costco",
+      "category": "commerce",
+      "url": "https://www.costco.com",
+      "replacement_for": "Best Buy",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.costco.com",
+      "score": 99,
+      "runtime_s": 85.79,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "Netflix",
+      "category": "commerce",
+      "url": "https://www.netflix.com",
+      "replacement_for": "Newegg",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.netflix.com",
+      "score": 99,
+      "runtime_s": 85.33,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "NPR",
+      "category": "news",
+      "url": "https://www.npr.org",
+      "replacement_for": "France 24",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.npr.org",
+      "score": 99,
+      "runtime_s": 85.52,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "CNN",
+      "category": "news",
+      "url": "https://www.cnn.com",
+      "replacement_for": "Euronews",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.cnn.com",
+      "score": 99,
+      "runtime_s": 85.23,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "Spotify",
+      "category": "commerce",
+      "url": "https://www.spotify.com",
+      "replacement_for": "Costco",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.spotify.com",
+      "score": 99,
+      "runtime_s": 85.93,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "Adobe",
+      "category": "commerce",
+      "url": "https://www.adobe.com",
+      "replacement_for": "Netflix",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.adobe.com",
+      "score": 99,
+      "runtime_s": 84.98,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "PBS",
+      "category": "news",
+      "url": "https://www.pbs.org",
+      "replacement_for": "NPR",
+      "site_status": "unreachable",
+      "http_status": 0,
+      "final_url": "https://www.pbs.org",
+      "score": 99,
+      "runtime_s": 84.87,
+      "findings": [
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "TP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn_notes": []
+    },
+    {
+      "site": "National University of Singapore",
+      "category": "edu",
+      "url": "https://www.nus.edu.sg",
+      "replacement_for": "CNN",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.nus.edu.sg",
+      "score": 88,
+      "runtime_s": 28.72,
+      "findings": [
+        {
+          "check": "tls",
+          "title": "TLS certificate expires in 19 days",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt present but has no Contact field",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-txt",
+          "title": "security.txt missing Expires field",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "cookies",
+          "title": "cookies posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "cache",
+          "title": "cache posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "security-headers posture inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 1,
+      "fp": 5,
+      "fn_notes": [
+        "cookie 'incap_ses_183_1988262' missing httponly not reported (tool examines only the first cookie name / substring)"
+      ]
+    },
+    {
+      "site": "PHP.net",
+      "category": "dev",
+      "url": "https://www.php.net",
+      "replacement_for": "Spotify",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.php.net",
+      "score": 88,
+      "runtime_s": 107.85,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "FP"
+        },
+        {
+          "check": "tls",
+          "title": "TLS check inconclusive",
+          "severity": "info",
+          "verdict": "FP"
+        }
+      ],
+      "tp": 4,
+      "fp": 2,
+      "fn_notes": []
+    },
+    {
+      "site": "example.com",
+      "category": "reference",
+      "url": "https://example.com",
+      "replacement_for": "Adobe",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://example.com",
+      "score": 79,
+      "runtime_s": 32.61,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "Missing Content-Security-Policy header",
+          "severity": "high",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Strict-Transport-Security header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Frame-Options header",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "https-redirect",
+          "title": "Site serves content over HTTP without redirecting to HTTPS",
+          "severity": "medium",
+          "verdict": "FP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Referrer-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing X-Content-Type-Options header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 7,
+      "fp": 1,
+      "fn_notes": []
+    },
+    {
+      "site": "WHO",
+      "category": "gov",
+      "url": "https://www.who.int",
+      "replacement_for": "PBS",
+      "site_status": "measured",
+      "http_status": 200,
+      "final_url": "https://www.who.int",
+      "score": 91,
+      "runtime_s": 34.56,
+      "findings": [
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "CSP allows 'unsafe-inline' scripts",
+          "severity": "medium",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "HSTS missing includeSubDomains",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-headers",
+          "title": "Missing Permissions-Policy header",
+          "severity": "low",
+          "verdict": "TP"
+        },
+        {
+          "check": "security-txt",
+          "title": "No security.txt disclosure contact",
+          "severity": "low",
+          "verdict": "TP"
+        }
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn_notes": []
+    }
+  ]
+}

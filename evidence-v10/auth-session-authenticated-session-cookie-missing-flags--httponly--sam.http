@@ -1,0 +1,22 @@
+# AegisOps evidence bundle
+# Finding: Authenticated session cookie missing flags: HttpOnly, SameSite
+# Severity: medium · Check: auth-session
+# Bundle sha256: b641d95c695cb73daab08c24ccf23cac229190545681f7dc0acff9578d975a36
+
+POST http://127.0.0.1:8765/login HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+Content-Type: application/json
+
+{"username": "alice", "password": "wonderland"}
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 12:00:40 GMT
+Content-Type: application/json
+Set-Cookie: __Host-session=demo-session; Path=/, user=alice; Path=/
+
+{"ok": true, "user": "alice"}
+
+--- reproducible curl ---
+curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{"username": "alice", "password": "wonderland"}'
+

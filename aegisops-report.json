@@ -1,5 +1,5 @@
 {
-  "score": 10,
+  "score": 13,
   "findings": [
     {
       "check": "exposed-files",
@@ -9,7 +9,7 @@
       "evidence": "HTTP 200, 43 bytes served",
       "why": "Secrets/source exposure leads directly to compromise.",
       "fix": "Block the path at the edge and rotate any exposed secrets.",
-      "priority": 105
+      "priority": 130
     },
     {
       "check": "exposed-files",
@@ -19,7 +19,77 @@
       "evidence": "HTTP 200, 36 bytes served",
       "why": "Secrets/source exposure leads directly to compromise.",
       "fix": "Block the path at the edge and rotate any exposed secrets.",
-      "priority": 105
+      "priority": 130
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /server-status",
+      "target": "http://127.0.0.1:8765/server-status",
+      "evidence": "HTTP 200, 40 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "priority": 130
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /actuator/env",
+      "target": "http://127.0.0.1:8765/actuator/env",
+      "evidence": "HTTP 200, 83 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "priority": 130
+    },
+    {
+      "check": "dependencies",
+      "severity": "high",
+      "title": "lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9",
+      "target": "npm:lodash@4.17.20",
+      "evidence": "",
+      "why": "Known-vulnerable dependency in production.",
+      "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+      "priority": 88
+    },
+    {
+      "check": "dependencies",
+      "severity": "high",
+      "title": "lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm",
+      "target": "npm:lodash@4.17.20",
+      "evidence": "",
+      "why": "Known-vulnerable dependency in production.",
+      "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+      "priority": 88
+    },
+    {
+      "check": "dependencies",
+      "severity": "high",
+      "title": "lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc",
+      "target": "npm:lodash@4.17.20",
+      "evidence": "",
+      "why": "Known-vulnerable dependency in production.",
+      "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+      "priority": 88
+    },
+    {
+      "check": "dependencies",
+      "severity": "high",
+      "title": "express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx",
+      "target": "npm:express@4.17.1",
+      "evidence": "",
+      "why": "Known-vulnerable dependency in production.",
+      "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+      "priority": 88
+    },
+    {
+      "check": "dependencies",
+      "severity": "high",
+      "title": "express 4.17.1 affected by GHSA-rv95-896h-c2vc",
+      "target": "npm:express@4.17.1",
+      "evidence": "",
+      "why": "Known-vulnerable dependency in production.",
+      "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+      "priority": 88
     },
     {
       "check": "security-headers",
@@ -30,6 +100,16 @@
       "why": "Missing CSP allows XSS impact amplification.",
       "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
       "priority": 85
+    },
+    {
+      "check": "cors",
+      "severity": "high",
+      "title": "CORS allows any origin with credentials",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Access-Control-Allow-Origin: * + Allow-Credentials: true",
+      "why": "Any site can read authenticated responses cross-origin.",
+      "fix": "Reflect only allow-listed origins; never combine * with credentials.",
+      "priority": 72
     },
     {
       "check": "security-headers",
@@ -50,6 +130,36 @@
       "why": "Missing frame protection enables clickjacking.",
       "fix": "Add header: X-Frame-Options (see README hardening snippets).",
       "priority": 55
+    },
+    {
+      "check": "cookies",
+      "severity": "medium",
+      "title": "Cookie 'session' missing HttpOnly flag",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "session=demo-session; Path=/",
+      "why": "Script-readable cookies turn any XSS into session theft.",
+      "fix": "Set HttpOnly on session/auth cookies.",
+      "priority": 40
+    },
+    {
+      "check": "reflection",
+      "severity": "medium",
+      "title": "User input reflected unescaped (XSS candidate)",
+      "target": "http://127.0.0.1:8765/search",
+      "evidence": "Canary aegisops7f3a<probe> reflected verbatim",
+      "why": "Unescaped reflection is the classic reflected-XSS sink.",
+      "fix": "Context-encode all reflected input; add CSP as defense-in-depth.",
+      "priority": 40
+    },
+    {
+      "check": "open-redirect",
+      "severity": "medium",
+      "title": "Open redirect to arbitrary external URL",
+      "target": "http://127.0.0.1:8765/redirect",
+      "evidence": "HTTP 302 Location: https://example.com/aegisops-probe",
+      "why": "Open redirects power phishing and OAuth token theft chains.",
+      "fix": "Allow-list redirect destinations (relative paths only).",
+      "priority": 38
     },
     {
       "check": "security-headers",
@@ -82,6 +192,56 @@
       "priority": 35
     },
     {
+      "check": "http-methods",
+      "severity": "medium",
+      "title": "HTTP TRACE method enabled",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE",
+      "why": "TRACE enables cross-site tracing (XST) header reflection.",
+      "fix": "Disable TRACE at the server/proxy layer.",
+      "priority": 35
+    },
+    {
+      "check": "cache",
+      "severity": "medium",
+      "title": "Authenticated response marked cacheable",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Cache-Control: public, max-age=3600 with Set-Cookie present",
+      "why": "Shared caches may store and replay private responses.",
+      "fix": "Send Cache-Control: private, no-store on authenticated responses.",
+      "priority": 30
+    },
+    {
+      "check": "directory-listing",
+      "severity": "medium",
+      "title": "Directory listing exposed: /files/",
+      "target": "http://127.0.0.1:8765/files/",
+      "evidence": "Autoindex page served (HTTP 200)",
+      "why": "Listings enumerate files attackers should never see.",
+      "fix": "Disable autoindex; serve explicit routes only.",
+      "priority": 30
+    },
+    {
+      "check": "cookies",
+      "severity": "low",
+      "title": "Cookie 'session' missing SameSite attribute",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "session=demo-session; Path=/",
+      "why": "Missing SameSite weakens CSRF defenses.",
+      "fix": "Set SameSite=Lax (or Strict for auth cookies).",
+      "priority": 20
+    },
+    {
+      "check": "http-methods",
+      "severity": "low",
+      "title": "Potentially risky HTTP methods advertised: PUT, DELETE",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE",
+      "why": "Write methods on read surfaces widen the attack surface.",
+      "fix": "Restrict methods per route; default-deny unused verbs.",
+      "priority": 15
+    },
+    {
       "check": "info-leak",
       "severity": "low",
       "title": "X-Powered-By header discloses stack",
@@ -89,6 +249,16 @@
       "evidence": "DemoStack/0.9",
       "why": "Version disclosure speeds up attacker fingerprinting.",
       "fix": "Remove X-Powered-By at the server/framework layer.",
+      "priority": 10
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
       "priority": 10
     }
   ],
@@ -105,8 +275,48 @@
     },
     {
       "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /server-status",
+      "body": "**Target:** http://127.0.0.1:8765/server-status\n**Severity:** critical\n**Evidence:** HTTP 200, 40 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /actuator/env",
+      "body": "**Target:** http://127.0.0.1:8765/actuator/env\n**Severity:** critical\n**Evidence:** HTTP 200, 83 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9",
+      "body": "**Target:** npm:lodash@4.17.20\n**Severity:** high\n**Evidence:** \n**Why it matters:** Known-vulnerable dependency in production.\n**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm",
+      "body": "**Target:** npm:lodash@4.17.20\n**Severity:** high\n**Evidence:** \n**Why it matters:** Known-vulnerable dependency in production.\n**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc",
+      "body": "**Target:** npm:lodash@4.17.20\n**Severity:** high\n**Evidence:** \n**Why it matters:** Known-vulnerable dependency in production.\n**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx",
+      "body": "**Target:** npm:express@4.17.1\n**Severity:** high\n**Evidence:** \n**Why it matters:** Known-vulnerable dependency in production.\n**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] express 4.17.1 affected by GHSA-rv95-896h-c2vc",
+      "body": "**Target:** npm:express@4.17.1\n**Severity:** high\n**Evidence:** \n**Why it matters:** Known-vulnerable dependency in production.\n**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
       "title": "[AegisOps] Missing Content-Security-Policy header",
       "body": "**Target:** http://127.0.0.1:8765\n**Severity:** high\n**Evidence:** Response headers lack Content-Security-Policy\n**Why it matters:** Missing CSP allows XSS impact amplification.\n**Fix:** Add header: Content-Security-Policy (see README hardening snippets).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] CORS allows any origin with credentials",
+      "body": "**Target:** http://127.0.0.1:8765\n**Severity:** high\n**Evidence:** Access-Control-Allow-Origin: * + Allow-Credentials: true\n**Why it matters:** Any site can read authenticated responses cross-origin.\n**Fix:** Reflect only allow-listed origins; never combine * with credentials.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
     },
     {
       "type": "header-snippet",
@@ -132,6 +342,21 @@
       "type": "header-snippet",
       "title": "Missing Permissions-Policy header",
       "body": "Add header: Permissions-Policy (see README hardening snippets)."
+    },
+    {
+      "type": "nginx-snippet",
+      "title": "Hardening headers (nginx)",
+      "body": "add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header X-Frame-Options \"DENY\" always;"
+    },
+    {
+      "type": "apache-snippet",
+      "title": "Hardening headers (Apache)",
+      "body": "Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\nHeader always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\nHeader always set Referrer-Policy \"no-referrer\"\nHeader always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\nHeader always set X-Content-Type-Options \"nosniff\"\nHeader always set X-Frame-Options \"DENY\""
+    },
+    {
+      "type": "fix-plan",
+      "title": "Prioritized fix plan + retest",
+      "body": "Fix in priority order:\n1. [CRITICAL] Sensitive file publicly reachable: /.env \u2014 Block the path at the edge and rotate any exposed secrets.\n2. [CRITICAL] Sensitive file publicly reachable: /.git/config \u2014 Block the path at the edge and rotate any exposed secrets.\n3. [CRITICAL] Sensitive file publicly reachable: /server-status \u2014 Block the path at the edge and rotate any exposed secrets.\n4. [CRITICAL] Sensitive file publicly reachable: /actuator/env \u2014 Block the path at the edge and rotate any exposed secrets.\n5. [HIGH] lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9 \u2014 Upgrade to a fixed version; re-run AegisOps to verify.\n6. [HIGH] lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm \u2014 Upgrade to a fixed version; re-run AegisOps to verify.\n7. [HIGH] lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc \u2014 Upgrade to a fixed version; re-run AegisOps to verify.\n8. [HIGH] express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx \u2014 Upgrade to a fixed version; re-run AegisOps to verify.\n9. [HIGH] express 4.17.1 affected by GHSA-rv95-896h-c2vc \u2014 Upgrade to a fixed version; re-run AegisOps to verify.\n10. [HIGH] Missing Content-Security-Policy header \u2014 Add header: Content-Security-Policy (see README hardening snippets).\n11. [HIGH] CORS allows any origin with credentials \u2014 Reflect only allow-listed origins; never combine * with credentials.\n12. [MEDIUM] Missing Strict-Transport-Security header \u2014 Add header: Strict-Transport-Security (see README hardening snippets).\n13. [MEDIUM] Missing X-Frame-Options header \u2014 Add header: X-Frame-Options (see README hardening snippets).\n14. [MEDIUM] Cookie 'session' missing HttpOnly flag \u2014 Set HttpOnly on session/auth cookies.\n15. [MEDIUM] User input reflected unescaped (XSS candidate) \u2014 Context-encode all reflected input; add CSP as defense-in-depth.\n16. [MEDIUM] Open redirect to arbitrary external URL \u2014 Allow-list redirect destinations (relative paths only).\n17. [LOW] Missing X-Content-Type-Options header \u2014 Add header: X-Content-Type-Options (see README hardening snippets).\n18. [LOW] Missing Referrer-Policy header \u2014 Add header: Referrer-Policy (see README hardening snippets).\n19. [LOW] Missing Permissions-Policy header \u2014 Add header: Permissions-Policy (see README hardening snippets).\n20. [MEDIUM] HTTP TRACE method enabled \u2014 Disable TRACE at the server/proxy layer.\n21. [MEDIUM] Authenticated response marked cacheable \u2014 Send Cache-Control: private, no-store on authenticated responses.\n22. [MEDIUM] Directory listing exposed: /files/ \u2014 Disable autoindex; serve explicit routes only.\n23. [LOW] Cookie 'session' missing SameSite attribute \u2014 Set SameSite=Lax (or Strict for auth cookies).\n24. [LOW] Potentially risky HTTP methods advertised: PUT, DELETE \u2014 Restrict methods per route; default-deny unused verbs.\n25. [LOW] X-Powered-By header discloses stack \u2014 Remove X-Powered-By at the server/framework layer.\n26. [LOW] No security.txt disclosure contact \u2014 Publish /.well-known/security.txt with a monitored contact (RFC 9116).\n\nRetest:\npython -m aegisops.agent http://127.0.0.1:8765"
     }
   ],
   "trace": [
@@ -145,19 +370,72 @@
     },
     {
       "phase": "PERCEIVE",
-      "message": "  -> HTTP 200, 4 headers"
+      "message": "  -> HTTP 200, 8 headers"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Checking 2 dependencies against OSV"
     },
     {
       "phase": "PLAN",
-      "message": "9 findings ranked; top: Sensitive file publicly reachable: /.env"
+      "message": "26 findings ranked; top: Sensitive file publicly reachable: /.env"
     },
     {
       "phase": "ACT",
-      "message": "Generated 8 remediation artifacts (3 issue drafts)"
+      "message": "Generated 19 remediation artifacts (11 issue drafts)"
     },
     {
       "phase": "DONE",
-      "message": "Posture score: 10/100"
+      "message": "Posture score: 13/100"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing http://127.0.0.1:8766"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 11 headers"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Checking 2 dependencies against OSV"
+    },
+    {
+      "phase": "VERIFY",
+      "message": "post-fix deployment: 21 findings resolved, 5 still open, 0 newly introduced"
     }
-  ]
+  ],
+  "verify": {
+    "resolved": [
+      "Authenticated response marked cacheable",
+      "CORS allows any origin with credentials",
+      "Cookie 'session' missing HttpOnly flag",
+      "Cookie 'session' missing SameSite attribute",
+      "Directory listing exposed: /files/",
+      "HTTP TRACE method enabled",
+      "Missing Content-Security-Policy header",
+      "Missing Permissions-Policy header",
+      "Missing Referrer-Policy header",
+      "Missing Strict-Transport-Security header",
+      "Missing X-Content-Type-Options header",
+      "Missing X-Frame-Options header",
+      "No security.txt disclosure contact",
+      "Open redirect to arbitrary external URL",
+      "Potentially risky HTTP methods advertised: PUT, DELETE",
+      "Sensitive file publicly reachable: /.env",
+      "Sensitive file publicly reachable: /.git/config",
+      "Sensitive file publicly reachable: /actuator/env",
+      "Sensitive file publicly reachable: /server-status",
+      "User input reflected unescaped (XSS candidate)",
+      "X-Powered-By header discloses stack"
+    ],
+    "still_open": [
+      "express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx",
+      "express 4.17.1 affected by GHSA-rv95-896h-c2vc",
+      "lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9",
+      "lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm",
+      "lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc"
+    ],
+    "new": []
+  }
 }

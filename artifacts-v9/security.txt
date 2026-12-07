@@ -1,0 +1,5 @@
+# RFC 9116 — replace the placeholder contact with a monitored mailbox,
+# then publish at /.well-known/security.txt
+Contact: mailto:security@example.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en

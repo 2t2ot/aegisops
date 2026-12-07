@@ -1,0 +1,207 @@
+{
+  "site": "Debian",
+  "category": "standards",
+  "url": "https://www.debian.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 91,
+  "runtime_s": 18.3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 82.55
+    },
+    {
+      "attempt": 2,
+      "main_status": 200,
+      "runtime_s": 18.3
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Date": "Mon, 07 Dec 2026 13:24:47 GMT",
+    "Server": "Apache",
+    "Content-Location": "index.en.html",
+    "Vary": "negotiate,accept-language,Accept-Encoding,cookie",
+    "TCN": "choice",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "sameorigin",
+    "Referrer-Policy": "no-referrer",
+    "X-Xss-Protection": "1",
+    "Permissions-Policy": "interest-cohort=()",
+    "Strict-Transport-Security": "max-age=15552000",
+    "Upgrade": "h2,h2c",
+    "Connection": "Upgrade, close",
+    "Last-Modified": "Fri, 04 Dec 2026 23:28:34 GMT",
+    "ETag": "\"3df6-661d73c1c51d5\"",
+    "Accept-Ranges": "bytes",
+    "Content-Length": "15862",
+    "Cache-Control": "max-age=86400",
+    "Expires": "Tue, 08 Dec 2026 13:24:47 GMT",
+    "X-Clacks-Overhead": "GNU Terry Pratchett",
+    "Content-Type": "text/html",
+    "Content-Language": "en"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.debian.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.debian.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.debian.org",
+      "seconds": 1.2872,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.debian.org",
+      "seconds": 0.0001,
+      "findings": 2
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.debian.org",
+      "seconds": 2.7859,
+      "findings": 0
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.debian.org",
+      "seconds": 11.567,
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://www.debian.org",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 65,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "HSTS missing includeSubDomains",
+      "target": "https://www.debian.org",
+      "evidence": "Strict-Transport-Security: max-age=15552000",
+      "why": "Subdomains remain downgradeable without includeSubDomains.",
+      "fix": "Add includeSubDomains (after verifying every subdomain supports HTTPS).",
+      "priority": 15,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.debian.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 13:24:47 GMT",
+        "Server": "Apache",
+        "Content-Location": "index.en.html",
+        "Vary": "negotiate,accept-language,Accept-Encoding,cookie",
+        "TCN": "choice",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "sameorigin",
+        "Referrer-Policy": "no-referrer",
+        "X-Xss-Protection": "1",
+        "Permissions-Policy": "interest-cohort=()",
+        "Strict-Transport-Security": "max-age=15552000",
+        "Upgrade": "h2,h2c",
+        "Connection": "Upgrade, close",
+        "Last-Modified": "Fri, 04 Dec 2026 23:28:34 GMT",
+        "ETag": "\"3df6-661d73c1c51d5\"",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "15862",
+        "Cache-Control": "max-age=86400",
+        "Expires": "Tue, 08 Dec 2026 13:24:47 GMT",
+        "X-Clacks-Overhead": "GNU Terry Pratchett",
+        "Content-Type": "text/html",
+        "Content-Language": "en"
+      },
+      "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Debian -- The Universal Operating System </title>\n  <link rel=\"author\" href=\"mailto:webmaster@debian.org\">\n  <meta name=\"Description\" content=\"Debian is an operating system and a distribution of Free Software. It is maintained and updated through the work of many users who volunteer their time and effort.\">\n  <meta name=\"Generator\" content=\"WML 2.32.0\">\n  <meta name=\"Modified\" content=\"2026-12-04 23:28:33\">\n  <meta name=\"viewport\" content=\"width=device-width\">\n  <meta name=\"mobileoptimized\" content=\"300\">\n  <meta name=\"HandheldFriendly\" content=\"true\">\n<link rel=\"alternate\" type=\"application/rss+xml\"\n title=\"Debian News\" href=\"News/news\">\n<link rel=\"alternate\" type=\"application/rss+xml\"\n title=\"Debian Project News\" href=\"News/weekly/dwn\">\n<link rel=\"alternate\" type=\"application/rss+xml\"\n title=\"Debian Security Advisories (titles only)\" href=\"security/dsa\">\n<link rel=\"alternate\" type=\"application/rss+xml\"\n title=\"Debian Security Advisories (summaries)\" href=\"security/dsa-long\">\n<link href=\"./debhome.css\" rel=\"stylesheet\" type=\"text/css\">\n   <link href=\"./startpage.css\" rel=\"stylesheet\" type=\"text/css\">\n   <link href=\"./5img-carousel-slider.css\" rel=\"stylesheet\" type=\"text/css\">\n  <link href=\"./debian-en.css\" rel=\"stylesheet\" type=\"text/css\" media=\"all\">\n  <link rel=\"shortcut icon\" href=\"./favicon.ico\">\n  <meta name=\"Keywords\" content=\"debian, GNU, linux, unix, open source, free, DFSG\">\n<link rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Debian website search\" href=\"./search.en.xml\">\n</head>\n<body>\n<div id=\"header\">\n  <div id=\"upperheader\">\n    <div id=\"logo\">\n    <a href=\"./\" title=\"Debian Home\"><img src=\"./Pics/openlogo-50.png\" alt=\"Debian\" width=\"50\" height=\"61\"></a>\n    </div> <!-- end logo -->\n    <div id=\"searchbox\">\n      <form name=\"p\" method=\"get\" action=\"https://search.debian.org/cgi-bin/omega\">\n      <p>\n<input type=\"hidden\" name=\"DB\" value=\"en\">\n        <input name=\"P\" value=\"\" size=\"14\">\n        <input type=\"submit\" value=\"Search\">\n      </p>\n      </form>\n    </div>   <!-- end sitetools -->\n  </div> <!-- end upperheader -->\n  <!--UdmComment-->\n  <div id=\"navbar\">\n    <p class=\"hidecss\"><a href=\"#content\">Skip Quicknav</a></p>\n    <ul>\n      <!-- Link to Debian's own Social Media resources -->\n      <li><a href=\"https://bits.debian.org/\" title=\"Bits from Debian\">Blog</a></li>\n      <li><a href=\"https://micronews.debian.org\" title=\"Micronews from Debian\">Micronews</a></li>\n      <li><a href=\"https://planet.debian.org/\" title=\"The Planet of Debian\">Planet</a></li>\n      <li><a href=\"https://wiki.debian.org/\" title=\"The Debian Wiki\">Wiki</a></li>\n    </ul>\n  </div> <!-- end navbar -->\n  <p id=\"breadcrumbs\">&nbsp; </p>\n</div> <!-- end header -->\n<!--/UdmComment-->\n<section>\n<div id=\"splash\">\n  <h1>Debian</h1>\n</div>\n<!-- The first row of columns on the site. -->\n<div class=\"row\">\n  <div class=\"column column-left\">\n    <div style=\"text-align: center\">\n      <h1>The Community</h1>\n      <h2>Debian is a Community of People!</h2>\n<!-- The following div is containing the static image carousel.\n     Currently made of five images. -->\n<div class=\"wrapper\">\n  <input checked type=\"radio\" name=\"slider\" id=\"slide1\">\n  <input type=\"radio\" name=\"slider\" id=\"slide2\">\n  <input type=\"radio\" name=\"slider\" id=\"slide3\">\n  <input type=\"radio\" name=\"slider\" id=\"slide4\">\n  <input type=\"radio\" name=\"slider\" id=\"slide5\">\n  <input type=\"radio\" name=\"slider\" id=\"slide6\">\n  <div class=\"slider-wrapper\">\n    <div class=\"inner\">\n     <article>\n      <div class=\"info top-left\">\n       <h3>DC26 Group Photo</h3>\n      </div>\n      <img src=\"Pics/debconf26_group_photo.jpg\" alt=\"DebConf26 Group Photo\" width=\"1024\" height=\"751\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>MiniDebConf Hamburg 2026</h3>\n      </div>\n      <img src=\"Pics/mini-dc26-hamburg.jpg\" alt=\"Group photo of the MiniDebConf Hamburg 2026\" width=\"933\" height=\"576\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>MiniDebConf Campinas 2026</h3>\n      </div>\n      <img src=\"Pics/mini-dc26-campinas.jpg\" alt=\"Group photo of the MiniDebConf Campinas 2026\" width=\"1024\" height=\"575\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>Screenshot Calamares Installer</h3>\n      </div>\n      <img src=\"Pics/calamares-installer.png\" alt=\"Screenshot from the Calamares installer\" width=\"1282\" height=\"777\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>Debian is like a Swiss Army Knife</h3>\n      </div>\n      <img src=\"Pics/debian-swiss-knife-hands-1024x576.jpg\" alt=\"Debian is like a Swiss Army Knife\" width=\"1024\" height=\"576\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>People have fun with Debian</h3>\n      </div>\n      <img src=\"Pics/debian-funny-people-1024x576.jpg\" alt=\"Debian people at Debconf18 in Hsinchu really having fun\" width=\"1024\" height=\"576\">\n     </article>\n    </div>  <!-- .inner -->\n  </div>  <!-- .slider-wrapper -->\n  <div class=\"slider-prev-next-control\">\n   <label for=\"slide1\"></label>\n   <label for=\"slide2\"></label>\n   <label for=\"slide3\"></label>\n   <label for=\"slide4\"></label>\n   <label for=\"slide5\"></label>\n   <label for=\"slide6\"></label>\n  </div>  <!-- .slider-prev-next-control -->\n  <div class=\"slider-dot-control\">\n   <label for=\"slide1\"></label>\n   <label for=\"slide2\"></label>\n   <label for=\"slide3\"></label>\n   <label for=\"slide4\"></label>\n   <label for=\"slide5\"></label>\n   <label for=\"slide6\"></label>\n  </div>  <!-- .slider-dot-control -->\n </div>\n</div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"intro/people\" aria-hidden=\"true\">\n          <img src=\"Pics/users.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"intro/people\">People</a></h2>\n        <p>Who we are and what we do</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"intro/philosophy\" aria-hidden=\"true\">\n          <img src=\"Pics/heartbeat.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"intro/philosophy\">Our Philosophy</a></h2>\n        <p>Why we do it, and how we do it</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"devel/join/\" aria-hidden=\"true\">\n          <img src=\"Pics/user-plus.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"devel/join/\">Get Involved, Contribute</a></h2>\n        <p>How you can join us!</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"intro/index#community\" aria-hidden=\"true\">\n          <img src=\"Pics/list.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"intro/index#community\">More...</a></h2>\n        <p>Additional information about the Debian community</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"column column-right\">\n    <div style=\"text-align: center\">\n      <h1>The Operating System</h1>\n      <h2>Debian is a complete Free Operating System!</h2>\n      <div class=\"os-img-container\">\n        <img src=\"Pics/debian-logo-1024x576.png\" alt=\"Debian\" width=\"1024\" height=\"576\">\n        <a href=\"https://cdi",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.debian.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 302,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 13:25:03 GMT",
+        "Server": "Apache",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "sameorigin",
+        "Referrer-Policy": "no-referrer",
+        "X-Xss-Protection": "1",
+        "Permissions-Policy": "interest-cohort=()",
+        "Location": "https://www.debian.org/",
+        "Content-Type": "text/html; charset=iso-8859-1",
+        "connection": "close",
+        "Content-Length": "311"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.debian.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 13:24:50 GMT",
+        "Server": "Apache",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "sameorigin",
+        "Referrer-Policy": "no-referrer",
+        "X-Xss-Protection": "1",
+        "Permissions-Policy": "interest-cohort=()",
+        "Strict-Transport-Security": "max-age=15552000",
+        "Upgrade": "h2,h2c",
+        "Connection": "Upgrade, close",
+        "Last-Modified": "Sat, 02 May 2026 09:43:33 GMT",
+        "ETag": "\"f2-650d287e4571f\"",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "242",
+        "Vary": "Accept-Encoding,cookie",
+        "X-Clacks-Overhead": "GNU Terry Pratchett",
+        "Content-Type": "text/plain"
+      },
+      "response_body": "Contact: mailto:team@security.debian.org\nExpires: 2026-12-31T22:59:00.000Z\nEncryption: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x0d59d2b15144766a14d241c66baf400b05c3e651\nPolicy: https://www.debian.org/security/disclosure-policy\n",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

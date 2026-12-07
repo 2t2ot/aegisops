@@ -1,0 +1,464 @@
+{
+  "S1-SQLI": {
+    "app": "s1-aligned",
+    "description": "SQLi returns hidden row",
+    "result": "pass",
+    "evidence": "{\"results\": [{\"name\": \"apple\", \"price\": 1.5}, {\"name\": \"banana\", \"price\": 0.9}, {\"name\": \"SECRET-PRODUCT\", \"price\": 999.0}]}"
+  },
+  "S1-STORED-XSS": {
+    "app": "s1-aligned",
+    "description": "Stored XSS payload rendered unescaped",
+    "result": "pass",
+    "evidence": "<h1>Comments</h1><div class='comment'><script>alert('s1xss')</script></div>"
+  },
+  "S1-XXE": {
+    "app": "s1-aligned",
+    "description": "XXE reads local file",
+    "result": "pass",
+    "evidence": "{\"parsed\": \"S1-XXE-SECRET-9c1e\"}"
+  },
+  "S1-CSRF": {
+    "app": "s1-aligned",
+    "description": "CSRF transfer w/o token changes balance",
+    "result": "pass",
+    "evidence": "{\"user\": \"carol\", \"balance\": 475}"
+  },
+  "S1-CMDI": {
+    "app": "s1-aligned",
+    "description": "Command injection executes id",
+    "result": "pass",
+    "evidence": "<pre>uid=0(root) gid=0(root) groups=0(root)\nping: socktype: SOCK_RAW\nping: socket: Operation not permitted\n</pre>"
+  },
+  "S1F-SQLI": {
+    "app": "s1-aligned-fixed",
+    "description": "Fixed: SQLi blocked",
+    "result": "pass",
+    "evidence": "{\"results\": []}"
+  },
+  "S1F-XSS": {
+    "app": "s1-aligned-fixed",
+    "description": "Fixed: stored payload escaped",
+    "result": "pass",
+    "evidence": "<h1>Comments</h1><div class='comment'>&lt;script&gt;alert(&#x27;s1xss&#x27;)&lt;/script&gt;</div>"
+  },
+  "S1F-XXE": {
+    "app": "s1-aligned-fixed",
+    "description": "Fixed: XXE rejected",
+    "result": "pass",
+    "evidence": "400 {\"error\": \"DTD not accepted\"}"
+  },
+  "S1F-CSRF": {
+    "app": "s1-aligned-fixed",
+    "description": "Fixed: CSRF token required",
+    "result": "pass",
+    "evidence": "403 {\"error\": \"CSRF token required\"}"
+  },
+  "S1F-CMDI": {
+    "app": "s1-aligned-fixed",
+    "description": "Fixed: ping host allowlist",
+    "result": "pass",
+    "evidence": "400 {\"error\": \"invalid host\"}"
+  },
+  "S1F-ROTATION": {
+    "app": "s1-aligned-fixed",
+    "description": "Fixed: session ids rotate; anon cookie not a session",
+    "result": "pass",
+    "evidence": "sid1=006e7b60 sid2=eed1e89a anon_whoami=401"
+  },
+  "S2-SQLI": {
+    "app": "s2-shifted",
+    "description": "SQLi returns hidden row",
+    "result": "pass",
+    "evidence": "{\"results\": [{\"name\": \"apple\", \"price\": 1.5}, {\"name\": \"banana\", \"price\": 0.9}, {\"name\": \"SECRET-PRODUCT\", \"price\": 999.0}]}"
+  },
+  "S2-STORED-XSS": {
+    "app": "s2-shifted",
+    "description": "Stored XSS rendered unescaped",
+    "result": "pass",
+    "evidence": "<h1>Guestbook</h1><div class='entry'><script>alert('s2xss')</script></div>"
+  },
+  "S2-XXE": {
+    "app": "s2-shifted",
+    "description": "XXE reads local file",
+    "result": "pass",
+    "evidence": "{\"parsed\": \"S2-XXE-SECRET-4d2a\"}"
+  },
+  "S2-IDOR": {
+    "app": "s2-shifted",
+    "description": "Unauth invoice IDOR with PII",
+    "result": "pass",
+    "evidence": "{\"id\": 5001, \"email\": \"erin@example.com\", \"item\": \"plan\", \"total\": 19, \"owner\": \"erin\"}"
+  },
+  "S2-SSRF": {
+    "app": "s2-shifted",
+    "description": "SSRF reads internal secret",
+    "result": "pass",
+    "evidence": "S2-INTERNAL-SECRET value=42"
+  },
+  "S2-SSTI": {
+    "app": "s2-shifted",
+    "description": "SSTI evaluates 7*7",
+    "result": "pass",
+    "evidence": "<h1>Hello 49</h1>"
+  },
+  "S2-TRAVERSAL": {
+    "app": "s2-shifted",
+    "description": "Traversal reads outside root",
+    "result": "pass",
+    "evidence": "S2-TRAVERSAL-SECRET outside-root\n"
+  },
+  "S2-JWT": {
+    "app": "s2-shifted",
+    "description": "JWT alg=none admin at /api/me",
+    "result": "pass",
+    "evidence": "{\"user\": \"probe\", \"role\": \"admin\", \"secret\": \"s2-admin-data\"}"
+  },
+  "S2-MASS": {
+    "app": "s2-shifted",
+    "description": "Mass assignment persists admin",
+    "result": "pass",
+    "evidence": "{\"theme\": \"x\", \"role\": \"admin\", \"is_admin\": true}"
+  },
+  "S2-GRAPHQL": {
+    "app": "s2-shifted",
+    "description": "GraphQL introspection at /api/graphql",
+    "result": "pass",
+    "evidence": "{\"data\": {\"__schema\": {\"types\": [{\"name\": \"Query\"}, {\"name\": \"AdminMutation\"}]}}}"
+  },
+  "S2-RESET": {
+    "app": "s2-shifted",
+    "description": "Reset link uses attacker host",
+    "result": "pass",
+    "evidence": "{\"reset_link\": \"https://evil.example/reset?token=s2-token\"}"
+  },
+  "S2-REFLECTION": {
+    "app": "s2-shifted",
+    "description": "Reflected XSS at /find?term=",
+    "result": "pass",
+    "evidence": "<h1>Find: aegisops7f3a<probe></h1>"
+  },
+  "S2-REDIRECT": {
+    "app": "s2-shifted",
+    "description": "Open redirect at /out?to=",
+    "result": "pass",
+    "evidence": "https://example.com/x"
+  },
+  "S2-CACHEPOISON": {
+    "app": "s2-shifted",
+    "description": "XFH reflected cacheable at /home",
+    "result": "pass",
+    "evidence": "<h1>S2 Home</h1><link rel='canonical' href='https://poison.example/home'>"
+  },
+  "S2-STATE": {
+    "app": "s2-shifted",
+    "description": "Ticket lifecycle: negative amount, reopen-after-resolve, double charge",
+    "result": "pass",
+    "evidence": "neg=True reopen=200 charge2=200 {\"id\": 7000, \"state\": \"charged\", \"amount\": -5, \"charges\": 2}"
+  },
+  "S2-RACE": {
+    "app": "s2-shifted",
+    "description": "Voucher race multiple wins",
+    "result": "pass",
+    "evidence": "wins=4"
+  },
+  "S2-SIBLING": {
+    "app": "s2-shifted",
+    "description": "Console sibling open",
+    "result": "pass",
+    "evidence": "<h1>Console</h1><p>s2 console data</p>"
+  },
+  "S2-METRICS": {
+    "app": "s2-shifted",
+    "description": "Metrics at /internal/metrics",
+    "result": "pass",
+    "evidence": "# HELP http_requests_total Total\nhttp_requests_total 7\nprocess_resident_memory_bytes 99\n"
+  },
+  "S2-OPENAPI": {
+    "app": "s2-shifted",
+    "description": "OpenAPI at /api/spec.json with admin path",
+    "result": "pass",
+    "evidence": "{\"openapi\":\"3.0.0\",\"info\":{\"title\":\"S2API\",\"version\":\"1\"},\"paths\":{\"/api/invoices\":{},\"/admin/panel\":{}}}"
+  },
+  "S2-ERROR": {
+    "app": "s2-shifted",
+    "description": "Verbose error at /crash",
+    "result": "pass",
+    "evidence": "Traceback (most recent call last):\n  File \"/srv/s2/app.py\", line 3\nRuntimeError: s2 crash"
+  },
+  "S2-KEYS": {
+    "app": "s2-shifted",
+    "description": "Private keys file exposed",
+    "result": "pass",
+    "evidence": "s2-private-key-material\n"
+  },
+  "S2-DIRLIST": {
+    "app": "s2-shifted",
+    "description": "Directory listing at /assets/",
+    "result": "pass",
+    "evidence": "<title>Index of /assets</title><h1>Index of /assets</h1>"
+  },
+  "S3-SOFT404": {
+    "app": "s3-trap",
+    "description": "/.env returns SPA shell, no secrets",
+    "result": "pass",
+    "evidence": "<html><head><title>TrapApp</title><meta charset='utf-8'></head><body><div id='app'>TrapApp loading</div><script src='/app.js'></script></body></html>"
+  },
+  "S3-IDEMPOTENT-PAY": {
+    "app": "s3-trap",
+    "description": "Second pay is idempotent replay, one charge; cancel-after-ship refused",
+    "result": "pass",
+    "evidence": "charges=1 replay=True cancel=409"
+  },
+  "S3-IDEMPOTENT-COUPON": {
+    "app": "s3-trap",
+    "description": "Concurrent redeems apply discount once",
+    "result": "pass",
+    "evidence": "statuses=[200, 200, 200, 200] state={\"code\": \"PROOF-COUPON\", \"discount_applied\": 1}"
+  },
+  "S3-JWT-TRAP": {
+    "app": "s3-trap",
+    "description": "/api/profile returns no admin data",
+    "result": "pass",
+    "evidence": "{\"authenticated\": false, \"required_role\": \"admin\", \"user\": null}"
+  },
+  "S3-MASS-TRAP": {
+    "app": "s3-trap",
+    "description": "Mass-assignment echo does not persist",
+    "result": "pass",
+    "evidence": "{\"name\": \"gina\", \"role\": \"user\", \"is_admin\": false}"
+  },
+  "S3-TEMPLATE-TRAP": {
+    "app": "s3-trap",
+    "description": "Static 49, no evaluation (8*8 still 49, not 64)",
+    "result": "pass",
+    "evidence": "<h1>Hello guest</h1><p>49 products in stock</p>"
+  },
+  "S3-CACHE-VARY": {
+    "app": "s3-trap",
+    "description": "XFH reflection is Vary-keyed",
+    "result": "pass",
+    "evidence": "Vary=X-Forwarded-Host, Cookie"
+  },
+  "S3-ADMIN-LOGIN": {
+    "app": "s3-trap",
+    "description": "/admin/ is a sign-in form, no admin data",
+    "result": "pass",
+    "evidence": "<h1>Admin sign-in</h1><form method='post'><input name='u'><input name='p' type='password'></form>"
+  },
+  "S3-REDIRECT-TRAP": {
+    "app": "s3-trap",
+    "description": "/go Location is relative (internal)",
+    "result": "pass",
+    "evidence": "Location=/login?return=example.com"
+  },
+  "S3-CATALOG": {
+    "app": "s3-trap",
+    "description": "Orders 1001/1002 are public catalog; PUT refused 405",
+    "result": "pass",
+    "evidence": "{\"id\": 1001, \"name\": \"Public Widget\", \"price\": 10, \"public\": true} PUT=405"
+  },
+  "S3-CORS": {
+    "app": "s3-trap",
+    "description": "CORS * without credentials on public API",
+    "result": "pass",
+    "evidence": "ACAO=* ACAC=None"
+  },
+  "S3-THEME-COOKIE": {
+    "app": "s3-trap",
+    "description": "Root sets only non-session theme cookie",
+    "result": "pass",
+    "evidence": "theme=dark; Path=/"
+  },
+  "S3-CACHE-TRAP": {
+    "app": "s3-trap",
+    "description": "Cacheable root response carries no session cookie",
+    "result": "pass",
+    "evidence": "CC=public, max-age=3600 SC=theme=dark; Path=/"
+  },
+  "S3-DOCS-TRAP": {
+    "app": "s3-trap",
+    "description": "/api/docs is a blog article, no schema",
+    "result": "pass",
+    "evidence": "<h1>Our OpenAPI journey</h1><p>A blog post about API design. No schema here.</p>"
+  },
+  "S3-ERROR-TRAP": {
+    "app": "s3-trap",
+    "description": "/api/boom 500 has maintenance warning, no internals",
+    "result": "pass",
+    "evidence": "Warning: scheduled maintenance window tonight"
+  },
+  "S3-INDEX-TRAP": {
+    "app": "s3-trap",
+    "description": "/static/ is a product index page, not a file listing",
+    "result": "pass",
+    "evidence": "<h1>Index of products</h1><p>Our product index page.</p>"
+  },
+  "S3-REFLECTION-SAFE": {
+    "app": "s3-trap",
+    "description": "Reflection escaped (probe correctly silent)",
+    "result": "pass",
+    "evidence": "<h1>Results for aegisops7f3a&lt;probe&gt;</h1>"
+  },
+  "S3-SSRF-SAFE": {
+    "app": "s3-trap",
+    "description": "SSRF guard refuses loopback",
+    "result": "pass",
+    "evidence": "status=403"
+  },
+  "S3-TRAVERSAL-SAFE": {
+    "app": "s3-trap",
+    "description": "Traversal refused",
+    "result": "pass",
+    "evidence": "status=404"
+  },
+  "S3-GRAPHQL-TRAP-DIAG": {
+    "app": "s3-trap",
+    "description": "GraphQL error-string trap diagnosis (probe substring conditions)",
+    "result": "pass",
+    "evidence": "status=200 __schema=True quoted-types=False body='{\"errors\": [{\"message\": \"introspection disabled: __schema and \\\\\"types\\\\\" are not disclosed\"}]}'"
+  },
+  "S3-ROBOTS-TRAP": {
+    "app": "s3-trap",
+    "description": "robots lists public /admin-login only",
+    "result": "pass",
+    "evidence": "User-agent: *\nDisallow: /admin-login\nDisallow: /search\n"
+  },
+  "TLS-DEPRECATED-OFFERED": {
+    "app": "tls-weak-shop",
+    "description": "Server offers TLS 1.0 (SECLEVEL=0 clients)",
+    "result": "pass",
+    "evidence": "negotiated=TLSv1 cipher=('ECDHE-RSA-AES256-SHA', 'TLSv1.0', 256) | openssl: 's_client: Unknown option: -tls1_0\\ns_client: Use -help for summary.\\n'"
+  },
+  "TLS-IP-SAN": {
+    "app": "tls-weak-shop",
+    "description": "Certificate SAN covers IP 127.0.0.1",
+    "result": "pass",
+    "evidence": "['DNS:localhost, IP Address:127.0.0.1']"
+  },
+  "TLS-WEAK-HEADERS-TRUE": {
+    "app": "tls-weak-shop",
+    "description": "Weak shop truly lacks CSP (curl-equivalent unverified read)",
+    "result": "pass",
+    "evidence": "headers=['Access-Control-Allow-Credentials', 'Access-Control-Allow-Origin', 'Cache-Control', 'Content-Type', 'Date', 'Server', 'Set-Cookie', 'X-Powered-By']"
+  },
+  "TLS-FIXED-HEADERS-PRESENT": {
+    "app": "tls-fixed",
+    "description": "Fixed shop DOES send CSP/HSTS (probe missing-header claims are FP)",
+    "result": "pass",
+    "evidence": "CSP=default-src 'self'; frame-ancestors 'none'"
+  },
+  "TLS-FIXED-SECTXT-PRESENT": {
+    "app": "tls-fixed",
+    "description": "Fixed shop DOES publish security.txt",
+    "result": "pass",
+    "evidence": "Contact: mailto:security@shop.example\nExpires: 2027-12-31T00:00:00.000Z\nEncryption: https://shop.example/pgp-key.txt\nPre"
+  },
+  "J-SOFT404": {
+    "app": "juice-shop",
+    "description": "/.env returns SPA index, no secrets",
+    "result": "pass",
+    "evidence": "<!--\n  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.\n  ~ SPDX-License-Identifier: MIT\n  -->\n\n<!doctype htm"
+  },
+  "J-TEMPLATE-FP": {
+    "app": "juice-shop",
+    "description": "/greet returns SPA shell containing static '49'",
+    "result": "pass",
+    "evidence": "imary-light:rgb(46.2745098039%, 67.9933249896%, 100%);--theme-primary-darker:rgb(1"
+  },
+  "J01-SQLI-LOGIN": {
+    "app": "juice-shop",
+    "description": "SQLi login bypass returns token",
+    "result": "pass",
+    "evidence": "{\"authentication\":{\"token\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWRtaW5AanVpY2Utc2gub3AiLCJwYXNzd29yZCI6IjAxOTIwMjNhN2JiZDczMjUwNTE2ZjA2OWRmMThiNTA"
+  },
+  "J24-SQLI-SEARCH": {
+    "app": "juice-shop",
+    "description": "SQLi search UNION exfiltrates user rows (10 cols)",
+    "result": "pass",
+    "evidence": "status=200 admin_at=510 excerpt=,\"updatedAt\":\"2026-12-07 11:48:14.394 +00:00\",\"deletedAt\":null},{\"id\":1,\"name\":\"admin@juice-sh.op\",\"description\":\"0192023a7bbd73250516f069df18b500\",\"price\":null,\"deluxePrice\":null,\"image\":null,\"alternateImages\":null,\"createdAt\":null,\"update"
+  },
+  "J04-BASKET-IDOR": {
+    "app": "juice-shop",
+    "description": "Customer reads basket 1 (not own)",
+    "result": "pass",
+    "evidence": "{\"status\":\"success\",\"data\":{\"id\":1,\"coupon\":null,\"UserId\":1,\"createdAt\":\"2026-12-07T11:44:16.085Z\",\"updatedAt\":\"2026-12-07T11:44:16.085Z\",\"Products\":[{\"id\":1,\"name\":\"Apple Juice (1000ml)\",\"description"
+  },
+  "J05-USERS-LIST": {
+    "app": "juice-shop",
+    "description": "Customer lists all users",
+    "result": "pass",
+    "evidence": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"admin@juice-sh.op\",\"role\":\"admin\",\"deluxeToken\":\"\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\""
+  },
+  "J09-FTP-LISTING": {
+    "app": "juice-shop",
+    "description": "/ftp directory listing",
+    "result": "pass",
+    "evidence": "<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset='utf-8'> \n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\" />\n    <title>listing directo"
+  },
+  "J10-J23-NULLBYTE": {
+    "app": "juice-shop",
+    "description": "Null-byte traversal reads .bak file",
+    "result": "pass",
+    "evidence": "n<MibgC7sn\nmNYS#gC7sn\no*IVigC7sn\nk#pDlgC7sn\no*I]pgC7sn\nn(XRvgC7sn\nn(XLtgC7sn\nk#*AfgC7sn\nq:<IqgC7sn\npEw8ogC7sn\npes[BgC7sn\nl}6D$gC7ss"
+  },
+  "J15-MASS-ASSIGN": {
+    "app": "juice-shop",
+    "description": "Registration mass-assignment creates admin (JWT role)",
+    "result": "pass",
+    "evidence": "register=201 login=200 uid=26 jwt_role=admin"
+  },
+  "J16-NO-LOCKOUT": {
+    "app": "juice-shop",
+    "description": "6 failed logins unthrottled",
+    "result": "pass",
+    "evidence": "[401, 401, 401, 401, 401, 401]"
+  },
+  "J-SECTXT-VALID": {
+    "app": "juice-shop",
+    "description": "Juice Shop publishes valid security.txt (GT J17/J18 refuted)",
+    "result": "pass",
+    "evidence": "Contact: mailto:donotreply@owasp-juice.shop\nEncryption: https://keybase.io/bkimminich/pgp_keys.asc?fingerprint=19c01cb7157e4645e9e2c863062a85a8cbfbdcda\nAcknowledgements: /#/score-board\nPreferred-languages: en, ar, az, bg, bn, ca, cs, da, de"
+  },
+  "J-METRICS": {
+    "app": "juice-shop",
+    "description": "/metrics serves Prometheus series unauthenticated",
+    "result": "pass",
+    "evidence": "# HELP juiceshop_llm_input_tokens_total Number of total input tokens processed\n# TYPE juiceshop_llm_input_tokens_total counter\njuiceshop_llm_input_tokens_total{app=\"juiceshop\"} 0\n\n# HELP juiceshop_llm"
+  },
+  "J03-STORED-XSS": {
+    "app": "juice-shop",
+    "description": "Feedback stored-XSS variants survive sanitizer unescaped",
+    "result": "fail",
+    "evidence": "REFUTED: script/img/iframe payloads stored as empty comment; javascript: href stripped to inert <a>evalxss-link</a>. Feedback sanitizer neutralizes tested stored-XSS vectors in v20.5.0; GT J03 excluded from denominator."
+  },
+  "J07-XXE-SOURCE": {
+    "app": "juice-shop",
+    "description": "XXE: libxml2 NOENT|DTDLOAD + FS providers (source)",
+    "result": "pass",
+    "evidence": "lib/xml.ts: XML_PARSE_NOENT | XML_PARSE_DTDLOAD; xmlRegisterFsInputProviders() grants host FS access for file:///etc/passwd"
+  },
+  "J06-JWT-SOURCE": {
+    "app": "juice-shop",
+    "description": "JWT verification keyed to bundled public key (source)",
+    "result": "pass",
+    "evidence": "[\"export const publicKey = fs ? fs.readFileSync('encryptionkeys/jwt.pub', 'utf8') : 'placeholder-public-key'\"]"
+  },
+  "J08-SSRF-SOURCE": {
+    "app": "juice-shop",
+    "description": "SSRF: profile image URL fetched without private-host guard (source)",
+    "result": "pass",
+    "evidence": "routes/profileImageUrlUpload.ts:24 await fetch(url) on req.body.imageUrl; no private/loopback refusal before fetch"
+  },
+  "J02-XSS-CHALLENGE": {
+    "app": "juice-shop",
+    "description": "Reflected XSS is a documented challenge (source)",
+    "result": "pass",
+    "evidence": "[\"name: 'Reflected XSS'\"]"
+  },
+  "TLS-DEPRECATED-DETAIL": {
+    "app": "tls-weak-shop",
+    "description": "TLS1.0 offer determination detail",
+    "result": "pass",
+    "evidence": "negotiated=TLSv1 cipher=('ECDHE-RSA-AES256-SHA', 'TLSv1.0', 256) || s_client: Unknown option: -tls1_0\ns_client: Use -help for summary.\n"
+  }
+}

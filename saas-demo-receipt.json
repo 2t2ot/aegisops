@@ -1,0 +1,77 @@
+{
+  "tenants": {
+    "Bakery Co": {
+      "tenant_id": "t_8d7c2380eca8"
+    },
+    "Law Firm LLP": {
+      "tenant_id": "t_865f3224d5e2"
+    },
+    "Shop Local": {
+      "tenant_id": "t_8a47e79fb329"
+    }
+  },
+  "isolation_cross_read_blocked": true,
+  "key_auth_ok": true,
+  "wrong_key_rejected": true,
+  "keys_hashed_at_rest": true,
+  "monitoring_alerts": 1,
+  "regressions_fired": 47,
+  "webhook_payloads_received": 1,
+  "webhook_text_sample": "AegisOps alert for http://127.0.0.1:8785: posture 13/100; 47 regression(s), 0 new critical/high.",
+  "deploy_retest": {
+    "score_before": 13,
+    "score_after": 100,
+    "resolved": 47,
+    "still_open": 0,
+    "new": 0
+  },
+  "agency_rollup": {
+    "clients": [
+      {
+        "tenant_id": "t_8d7c2380eca8",
+        "name": "Bakery Co",
+        "branding": {
+          "name": "Bakery Co",
+          "logo_text": "B",
+          "color": "#e8590c"
+        },
+        "runs": 3,
+        "latest_score": 13,
+        "worst_findings": [
+          "Sensitive file publicly reachable: /.env",
+          "Sensitive file publicly reachable: /.git/config",
+          "Sensitive file publicly reachable: /actuator/env"
+        ],
+        "alerts": 1
+      },
+      {
+        "tenant_id": "t_865f3224d5e2",
+        "name": "Law Firm LLP",
+        "branding": {
+          "name": "Law Firm LLP",
+          "logo_text": "L",
+          "color": "#1971c2"
+        },
+        "runs": 1,
+        "latest_score": 100,
+        "worst_findings": [],
+        "alerts": 0
+      },
+      {
+        "tenant_id": "t_8a47e79fb329",
+        "name": "Shop Local",
+        "branding": {
+          "name": "Shop Local",
+          "logo_text": "S",
+          "color": "#2f9e44"
+        },
+        "runs": 0,
+        "latest_score": null,
+        "worst_findings": [],
+        "alerts": 0
+      }
+    ],
+    "agency_score": 35,
+    "formula": "round(0.5 * worst client + 0.5 * mean client score)"
+  }
+}

@@ -6,7 +6,8 @@
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue)
 
 **The only agent that proves its fixes on the live deployment.** AegisOps
-probes a running web site with 39 OWASP-mapped probes, chains findings into
+probes a running web site with 50 OWASP-mapped checks (route discovery
+included), chains findings into
 attack paths with blast-radius scores, generates apply-ready remediation
 (SARIF, `.patch`, server configs, a full PR loop), then **re-probes the
 fixed deployment** to verify closure — and mutation-tests its own fixes to
@@ -17,7 +18,19 @@ raw response, a curl command, and a hash-chained manifest.
 - **Repository:** https://github.com/2t2ot/aegisops
 - **Benchmark:** [BENCHMARK.md](BENCHMARK.md) — published recall/precision numbers, methodology, reproducibility
 
-## Verified demo result (v10, recorded Dec 7 2026)
+## Verified demo result (v11, recorded Dec 7 2026)
+
+v11 adds route discovery (HTML/JS/source-map/robots/sitemap/OpenAPI
+harvesting + bounded crawl), 8 new probe classes (SQLi, XXE, DOM-XSS,
+prototype pollution, subdomain takeover, discovered-route differentials —
+50 checks total), a TLS perception fix, and a live-fetch demo that labels
+fetched results LIVE with a timestamp and never presents the bundled
+snapshot as live. The demo-estate finding set is identical to v10 (the
+estate seeds none of the new classes; the new probes correctly stay
+silent and the fixed twin reports 0 findings). Weak-apps recall rose to
+85.5% at 99.6% precision; the archived 50-site precision (98.23%) is
+unchanged. Full detail: [V11-NOTES.md](V11-NOTES.md),
+[EVAL-V11.md](EVAL-V11.md).
 
 | Metric | Result |
 |---|---:|
@@ -162,8 +175,8 @@ TARGETS → PERCEIVE (discovery + 50 probes, parallel) → PLAN (attack paths ·
 
 ## OWASP coverage
 
-See [OWASP-COVERAGE-v10.md](OWASP-COVERAGE-v10.md) (generated from the
-recorded run). 50 probes across 10 OWASP categories; A09 (logging &
+See [OWASP-COVERAGE-v11.md](OWASP-COVERAGE-v11.md) (generated from the
+recorded run). 50 checks across 10 OWASP categories; A09 (logging &
 monitoring) is covered by observable signals (request-correlation ids,
 audit endpoints, security.txt completeness, drift monitoring) — the only
 honest black-box approximation, labeled as such. A02 is covered by the

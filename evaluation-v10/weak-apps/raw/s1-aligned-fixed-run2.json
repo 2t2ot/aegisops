@@ -1,0 +1,472 @@
+{
+  "score": 92,
+  "findings": [
+    {
+      "check": "authz-boundary",
+      "severity": "high",
+      "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+      "target": "http://127.0.0.1:19202/api/orders/1002",
+      "evidence": "matrix: carol PUT /api/orders/1002 with no-op values {'item': 'lamp', 'total': 87} -> 200 (expected 403/404); probe is reversible: it rewrites the object's current values, changing nothing",
+      "why": "Write-side authorization is missing: any authenticated account can modify other customers' objects (authenticated IDOR, write).",
+      "fix": "Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19202/api/orders/1002",
+        "check": "authz-boundary",
+        "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+        "severity": "high",
+        "target": "http://127.0.0.1:19202/api/orders/1002",
+        "evidence": "matrix: carol PUT /api/orders/1002 with no-op values {'item': 'lamp', 'total': 87} -> 200 (expected 403/404); probe is reversible: it rewrites the object's current values, changing nothing",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19202/api/orders/1002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=540617bb20e8965e2b626ebbdf00325a"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:11 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "no-referrer",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "Cache-Control": "private, no-store",
+              "Vary": "Cookie, Origin",
+              "X-Request-Id": "req-eval-fixed",
+              "Set-Cookie": "session=anon; Path=/; Secure; HttpOnly; SameSite=Lax"
+            },
+            "response_body": "{\"id\": 1002, \"email\": \"dave@example.com\", \"item\": \"lamp\", \"total\": 87, \"state\": \"placed\", \"owner\": \"dave\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19202/api/orders/1002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=fccdd0640bb437a4132ac8b65555781d"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 403,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:11 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "no-referrer",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "Cache-Control": "private, no-store",
+              "Vary": "Cookie, Origin",
+              "X-Request-Id": "req-eval-fixed",
+              "Set-Cookie": "session=anon; Path=/; Secure; HttpOnly; SameSite=Lax"
+            },
+            "response_body": "",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19202/api/orders/1002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=540617bb20e8965e2b626ebbdf00325a"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:11 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "no-referrer",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "Cache-Control": "private, no-store",
+              "Vary": "Cookie, Origin",
+              "X-Request-Id": "req-eval-fixed",
+              "Set-Cookie": "session=anon; Path=/; Secure; HttpOnly; SameSite=Lax"
+            },
+            "response_body": "{\"id\": 1002, \"email\": \"dave@example.com\", \"item\": \"lamp\", \"total\": 87, \"state\": \"placed\", \"owner\": \"dave\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "PUT",
+            "url": "http://127.0.0.1:19202/api/orders/1002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=fccdd0640bb437a4132ac8b65555781d",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"item\": \"lamp\", \"total\": 87}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:42:11 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "no-referrer",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "Cache-Control": "private, no-store",
+              "Vary": "Cookie, Origin",
+              "X-Request-Id": "req-eval-fixed",
+              "Set-Cookie": "session=anon; Path=/; Secure; HttpOnly; SameSite=Lax"
+            },
+            "response_body": "{\"updated\": true}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19202/api/orders/1002 -H 'Cookie: session=540617bb20e8965e2b626ebbdf00325a'",
+          "curl -i http://127.0.0.1:19202/api/orders/1002 -H 'Cookie: session=fccdd0640bb437a4132ac8b65555781d'",
+          "curl -i http://127.0.0.1:19202/api/orders/1002 -H 'Cookie: session=540617bb20e8965e2b626ebbdf00325a'",
+          "curl -i -X PUT http://127.0.0.1:19202/api/orders/1002 -H 'Cookie: session=fccdd0640bb437a4132ac8b65555781d' -H 'Content-Type: application/json' --data '{\"item\": \"lamp\", \"total\": 87}'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19202/api/orders/1002 -H 'Cookie: session=540617bb20e8965e2b626ebbdf00325a'",
+          "curl -i http://127.0.0.1:19202/api/orders/1002 -H 'Cookie: session=fccdd0640bb437a4132ac8b65555781d'",
+          "curl -i http://127.0.0.1:19202/api/orders/1002 -H 'Cookie: session=540617bb20e8965e2b626ebbdf00325a'",
+          "curl -i -X PUT http://127.0.0.1:19202/api/orders/1002 -H 'Cookie: session=fccdd0640bb437a4132ac8b65555781d' -H 'Content-Type: application/json' --data '{\"item\": \"lamp\", \"total\": 87}'"
+        ],
+        "sha256": "679e21591c4e97c88d7467c8082e27329a15cbb3fc67b22ecc3bc0364f0fec41"
+      },
+      "priority": 74,
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-862 Missing Authorization (Authenticated IDOR)",
+      "cis": [
+        "CIS 6.1",
+        "CIS 6.2"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1078 Valid Accounts",
+      "kev": {
+        "kev": "class",
+        "exemplars": [
+          "CVE-2023-27350"
+        ],
+        "note": "Actively exploited weakness class: KEV-listed exemplars include CVE-2023-27350 (PaperCut MF/NG authentication bypass) (offline subset captured 2026-12-07)."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Cross-account write accepted: user modifies another user's object (reversible probe)",
+      "body": "**Target:** http://127.0.0.1:19202/api/orders/1002\n**Severity:** high\n**Evidence:** matrix: carol PUT /api/orders/1002 with no-op values {'item': 'lamp', 'total': 87} -> 200 (expected 403/404); probe is reversible: it rewrites the object's current values, changing nothing\n**Why it matters:** Write-side authorization is missing: any authenticated account can modify other customers' objects (authenticated IDOR, write).\n**Fix:** Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "fix-plan",
+      "title": "Prioritized fix plan + retest",
+      "body": "Fix in priority order:\n1. [HIGH] Cross-account write accepted: user modifies another user's object (reversible probe) \u2014 Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.\n\nRetest:\npython -m aegisops.agent http://127.0.0.1:19202"
+    }
+  ],
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing http://127.0.0.1:19202"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 13 headers"
+    },
+    {
+      "phase": "PLAN",
+      "message": "1 findings ranked; top: Cross-account write accepted: user modifies another user's object (reversible probe)"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 2 remediation artifacts (1 issue drafts)"
+    },
+    {
+      "phase": "PLAN",
+      "message": "1 attack path(s) chained; worst blast radius 63"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 92/100"
+    }
+  ],
+  "probeTimings": [
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0114,
+      "findings": 0
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.1285,
+      "findings": 0
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.3709,
+      "findings": 1
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0342,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0802,
+      "findings": 0
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0615,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0067,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0202,
+      "findings": 0
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.003,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0416,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0077,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0911,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.005,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.002,
+      "findings": 0
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.005,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.2151,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.072,
+      "findings": 0
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.012,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0227,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0195,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0029,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.004,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0002,
+      "findings": 0
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0527,
+      "findings": 0
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.1636,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0052,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0074,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0667,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0077,
+      "findings": 0
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0061,
+      "findings": 0
+    }
+  ],
+  "attackPaths": [
+    {
+      "steps": [
+        "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19202/api/orders/1002"
+      ],
+      "checks": [
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "any-account",
+      "blast_radius": 63,
+      "narrative": "Cross-account write accepted: user modifies another user's object (reversible probe) \u2192 PII",
+      "scenario": "Any registered user chains cross-account IDOR \u2192 customer-data theft."
+    }
+  ],
+  "risk": {
+    "paths": [
+      {
+        "impact": "pii",
+        "entry": "any-account",
+        "blast_radius": 63,
+        "checks": [
+          "authz-boundary"
+        ],
+        "low_usd": 1690,
+        "high_usd": 591500,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.1,
+          0.35
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      }
+    ],
+    "estate": {
+      "low_usd": 1690,
+      "high_usd": 591500,
+      "note": "Estate range: worst-path floor to capped sum ceiling (paths overlap on records; ceiling capped at the IBM 2024 global average breach cost). ESTIMATE."
+    },
+    "methodology": "records_at_risk \u00d7 $169/record (IBM Cost of a Data Breach Report 2024) \u00d7 exploitation-likelihood band by entry privilege. Ranges only \u2014 never point claims."
+  },
+  "evidenceCompleteness": {
+    "complete": 1,
+    "total": 1,
+    "percent": 100.0,
+    "missing": []
+  },
+  "halted": false,
+  "evalMeta": {
+    "url": "http://127.0.0.1:19202",
+    "authProfile": true,
+    "parallel": 1,
+    "seed": 42,
+    "mode": "full-active"
+  }
+}

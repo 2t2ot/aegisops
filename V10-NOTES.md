@@ -1,0 +1,1 @@
+## ashly 16:59 EET: Live fetch APPROVED for live demo with v10 — fetch latest published results JSON at load, fallback to bundled static snapshot, label live numbers with timestamp, never present static as live. Zero-cost (GitHub Pages + repo JSON).

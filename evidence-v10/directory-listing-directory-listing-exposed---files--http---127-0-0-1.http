@@ -1,0 +1,23 @@
+# AegisOps evidence bundle
+# Finding: Directory listing exposed: /files/
+# Severity: medium · Check: directory-listing
+# Bundle sha256: 8a5b3b1fbd3a9fa3e1374a354975c095b871b9e8a2ee2ff94e238040bdf83e67
+
+GET http://127.0.0.1:8765/files/ HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 12:00:40 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+<title>Index of /files</title><h1>Index of /files</h1><a href='backup.sql'>backup.sql</a>
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/files/
+

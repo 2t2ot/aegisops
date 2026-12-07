@@ -1,0 +1,279 @@
+{
+  "site": "Mozilla",
+  "category": "dev",
+  "url": "https://www.mozilla.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 87,
+  "runtime_s": 46.57,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 46.57
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Connection": "close",
+    "Content-Length": "48536",
+    "expires": "Mon, 07 Dec 2026 13:25:12 GMT",
+    "content-type": "text/html; charset=utf-8",
+    "x-clacks-overhead": "GNU Terry Pratchett",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "via": "1.1 google, 1.1 varnish, 1.1 varnish",
+    "content-security-policy": "form-action 'self' https://abdri3ttkb.execute-api.us-east-2.amazonaws.com https://accounts.firefox.com/ https://basket.mozilla.org; base-uri 'none'; upgrade-insecure-requests; img-src 'self' blog.mozilla.org data: https://gtm.mozilla.org images.ctfassets.net www.google-analytics.com www.googletagmanager.com www.mozilla.org; connect-src 'self' *.analytics.google.com *.google-analytics.com *.googletagmanager.com analytics.google.com google-analytics.com googletagmanager.com gtm.mozilla.org https://abdri3ttkb.execute-api.us-east-2.amazonaws.com https://accounts.firefox.com/ https://basket.mozilla.org https://gtm.mozilla.org o1069899.ingest.sentry.io o1069899.sentry.io region1.google-analytics.com; script-src 'self' 'unsafe-eval' 'unsafe-inline' *.google-analytics.com *.googletagmanager.com google-analytics.com googletagmanager.com https://gtm.mozilla.org js.stripe.com s.ytimg.com tagmanager.google.com www.mozilla.org www.youtube.com; font-src 'self' www.mozilla.org; object-src 'none'; style-src 'self' 'unsafe-inline' www.mozilla.org; frame-ancestors 'none'; default-src 'self' *.mozilla.org; media-src 'self' assets.mozilla.net videos.cdn.mozilla.net www.mozilla.org; frame-src 'self' accounts.firefox.com gtm.mozilla.org https://gtm.mozilla.org js.stripe.com www.google-analytics.com www.googletagmanager.com www.youtube.com",
+    "x-frame-options": "DENY",
+    "server": "granian",
+    "x-content-type-options": "nosniff",
+    "etag": "\"b0198dabc316331f0d600a8474689e30\"",
+    "cross-origin-opener-policy": "same-origin",
+    "x-backend-server": "bedrock-dbc48ff77-ldf6t.gcp-us-west1",
+    "cache-control": "max-age=600",
+    "strict-transport-security": "max-age=31536000",
+    "Accept-Ranges": "bytes",
+    "Date": "Mon, 07 Dec 2026 13:22:09 GMT",
+    "Age": "417",
+    "X-Served-By": "cache-iad-kiad7000139-IAD, cache-iad-kiad7000139-IAD, cache-iad-kiad7000130-IAD",
+    "X-Cache": "MISS, HIT",
+    "X-Cache-Hits": "0, 3",
+    "X-Timer": "S1796649729.400453,VS0,VE0",
+    "Vary": "Accept-Language, Accept-Encoding"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.mozilla.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.mozilla.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.mozilla.org",
+      "seconds": 3.8864,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.mozilla.org",
+      "seconds": 0.0002,
+      "findings": 4
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.mozilla.org",
+      "seconds": 3.9102,
+      "findings": 2
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.mozilla.org",
+      "seconds": 35.9257,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-eval'",
+      "target": "https://www.mozilla.org",
+      "evidence": "Content-Security-Policy: form-action 'self' https://abdri3ttkb.execute-api.us-east-2.amazonaws.com https://accounts.firefox.com/ https://basket.mozilla.org; base-uri 'none'; upgrade-ins",
+      "why": "'unsafe-eval' permits eval()-style code execution, widening XSS impact.",
+      "fix": "Remove 'unsafe-eval'; refactor dynamic code evaluation out of the client.",
+      "priority": 45,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "target": "https://www.mozilla.org",
+      "evidence": "Content-Security-Policy: form-action 'self' https://abdri3ttkb.execute-api.us-east-2.amazonaws.com https://accounts.firefox.com/ https://basket.mozilla.org; base-uri 'none'; upgrade-ins",
+      "why": "'unsafe-inline' re-enables inline script execution, defeating CSP's XSS mitigation.",
+      "fix": "Remove 'unsafe-inline'; use nonces or hashes for inline scripts.",
+      "priority": 45,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "medium",
+      "title": "security.txt present but has no Contact field",
+      "target": "https://www.mozilla.org/.well-known/security.txt",
+      "evidence": "fields present: none",
+      "why": "RFC 9116 requires Contact; without it the file gives researchers no route to report.",
+      "fix": "Add a monitored Contact: mailto: (or https:) line.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "medium",
+      "title": "TLS certificate expires in 42 days (< 45-day window)",
+      "target": "www.mozilla.org",
+      "evidence": "Jan 19 01:53:20 2027 GMT",
+      "why": "Inside 45 days, a failed renewal becomes an outage; short-lived certs need automation headroom.",
+      "fix": "Renew within this window and automate renewal (ACME).",
+      "priority": 30,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "HSTS missing includeSubDomains",
+      "target": "https://www.mozilla.org",
+      "evidence": "Strict-Transport-Security: max-age=31536000",
+      "why": "Subdomains remain downgradeable without includeSubDomains.",
+      "fix": "Add includeSubDomains (after verifying every subdomain supports HTTPS).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.mozilla.org",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "security.txt missing Expires field",
+      "target": "https://www.mozilla.org/.well-known/security.txt",
+      "evidence": "no Expires line (RFC 9116 requires it)",
+      "why": "Without Expires, researchers cannot tell whether the contact is still maintained.",
+      "fix": "Add Expires with a date < 1 year out; calendar the refresh.",
+      "priority": 15,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.mozilla.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Connection": "close",
+        "Content-Length": "48536",
+        "expires": "Mon, 07 Dec 2026 13:25:12 GMT",
+        "content-type": "text/html; charset=utf-8",
+        "x-clacks-overhead": "GNU Terry Pratchett",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "via": "1.1 google, 1.1 varnish, 1.1 varnish",
+        "content-security-policy": "form-action 'self' https://abdri3ttkb.execute-api.us-east-2.amazonaws.com https://accounts.firefox.com/ https://basket.mozilla.org; base-uri 'none'; upgrade-insecure-requests; img-src 'self' blog.mozilla.org data: https://gtm.mozilla.org images.ctfassets.net www.google-analytics.com www.googletagmanager.com www.mozilla.org; connect-src 'self' *.analytics.google.com *.google-analytics.com *.googletagmanager.com analytics.google.com google-analytics.com googletagmanager.com gtm.mozilla.org https://abdri3ttkb.execute-api.us-east-2.amazonaws.com https://accounts.firefox.com/ https://basket.mozilla.org https://gtm.mozilla.org o1069899.ingest.sentry.io o1069899.sentry.io region1.google-analytics.com; script-src 'self' 'unsafe-eval' 'unsafe-inline' *.google-analytics.com *.googletagmanager.com google-analytics.com googletagmanager.com https://gtm.mozilla.org js.stripe.com s.ytimg.com tagmanager.google.com www.mozilla.org www.youtube.com; font-src 'self' www.mozilla.org; object-src 'none'; style-src 'self' 'unsafe-inline' www.mozilla.org; frame-ancestors 'none'; default-src 'self' *.mozilla.org; media-src 'self' assets.mozilla.net videos.cdn.mozilla.net www.mozilla.org; frame-src 'self' accounts.firefox.com gtm.mozilla.org https://gtm.mozilla.org js.stripe.com www.google-analytics.com www.googletagmanager.com www.youtube.com",
+        "x-frame-options": "DENY",
+        "server": "granian",
+        "x-content-type-options": "nosniff",
+        "etag": "\"b0198dabc316331f0d600a8474689e30\"",
+        "cross-origin-opener-policy": "same-origin",
+        "x-backend-server": "bedrock-dbc48ff77-ldf6t.gcp-us-west1",
+        "cache-control": "max-age=600",
+        "strict-transport-security": "max-age=31536000",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 13:22:09 GMT",
+        "Age": "417",
+        "X-Served-By": "cache-iad-kiad7000139-IAD, cache-iad-kiad7000139-IAD, cache-iad-kiad7000130-IAD",
+        "X-Cache": "MISS, HIT",
+        "X-Cache-Hits": "0, 3",
+        "X-Timer": "S1796649729.400453,VS0,VE0",
+        "Vary": "Accept-Language, Accept-Encoding"
+      },
+      "response_body": "\n\n\n\n\n\n<!doctype html>\n\n<html class=\"windows no-js\" lang=\"en-GB\" dir=\"ltr\" data-country-code=\"US\" data-needs-consent=\"False\" data-latest-firefox=\"161.0.1\" data-esr-versions=\"153.8.0\" data-gtm-container-id=\"GTM-MW3R8V\" data-gtm-server-url=\"https://gtm.mozilla.org\" data-gtm-server-path=\"/script/\" data-stub-attribution-rate=\"1.0\" data-sentry-dsn=\"https://c3ab8514873549d5b3785ebc7fb83c80@o1069899.ingest.sentry.io/6260331\" >\n  <head>\n    <meta charset=\"utf-8\">\n\n    <!--[if !IE]><!-->\n    <script src=\"https://www.mozilla.org/media/js/site.c6d6f1fa36a4.js\"></script>\n\n    \n    <!--<![endif]-->\n\n    <!--[if IE 9]>\n    <script src=\"https://www.mozilla.org/media/js/site-ie.419ec4b57d17.js\"></script>\n    <![endif]-->\n\n<!--\n\n\n             _.-~-.\n           7''  Q..\\\n        _7         (_\n      _7  _/    _q.  /\n    _7 . ___  /VVvv-'_                                            .\n   7/ / /~- \\_\\\\      '-._     .-'                      /       //\n  ./ ( /-~-/||'=.__  '::. '-~'' {             ___   /  //     ./{\n V   V-~-~| ||   __''_   ':::.   ''~-~.___.-'' _/  // / {_   /  {  /\n  VV/-~-~-|/ \\ .'__'. '.    '::                     _ _ _        ''.\n  / /~~~~||VVV/ /  \\ )  \\        _ __ ___   ___ ___(_) | | __ _   .::'\n / (~-~-~\\\\.-' /    \\'   \\::::. | '_ ` _ \\ / _ \\_  / | | |/ _` | :::'\n/..\\    /..\\__/      '     '::: | | | | | | (_) / /| | | | (_| | ::'\nvVVv    vVVv                 ': |_| |_| |_|\\___/___|_|_|_|\\__,_| ''\n\nHi there, nice to meet you!\n\nInterested in having a direct impact on hundreds of millions of users? Join\nMozilla, and become part of a global community that\u2019s helping to build a\nbrighter future for the Web.\n\nVisit https://www.mozilla.org/careers to learn about our current job openings.\nVisit https://www.mozilla.org/contribute for more ways to get involved and\nhelp support Mozilla.\n-->\n\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \n\n    \n    <title>Internet for people, not profit \u2014 Mozilla Global</title>\n    <meta name=\"description\" content=\"Mozilla is the not-for-profit behind the lightning fast Firefox browser. We put people over profit to give everyone more power online.\">\n    <meta property=\"og:type\" content=\"website\">\n    <meta property=\"og:site_name\" content=\"Mozilla\">\n    <meta property=\"og:locale\" content=\"en_GB\">\n    <meta property=\"og:url\" content=\"https://www.mozilla.org/en-GB/\">\n    <meta property=\"og:image\" content=\"https://www.mozilla.org/media/img/m24/og.3a69dffad83e.png\">\n    <meta property=\"og:title\" content=\"Internet for people, not profit\">\n    <meta property=\"og:description\" content=\"Mozilla is the not-for-profit behind the lightning fast Firefox browser. We put people over profit to give everyone more power online.\">\n    <meta property=\"fb:page_id\" content=\"262134952380\">\n    <meta name=\"twitter:card\" content=\"summary\">\n    <meta name=\"twitter:site\" content=\"@mozilla\">\n    <meta name=\"twitter:domain\" content=\"mozilla.org\">\n    <meta name=\"twitter:app:name:googleplay\" content=\"Firefox\">\n    <meta name=\"twitter:app:id:googleplay\" content=\"org.mozilla.firefox\">\n    <meta name=\"twitter:app:name:iphone\" content=\"Firefox\">\n    <meta name=\"twitter:app:id:iphone\" content=\"989804926\">\n    <meta name=\"twitter:app:name:ipad\" content=\"Firefox\">\n    <meta name=\"twitter:app:id:ipad\" content=\"989804926\">\n    <link rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"180x180\" href=\"https://www.mozilla.org/media/img/favicons/mozilla/apple-touch-icon.05aa000f6748.png\">\n    <link rel=\"icon\" type=\"image/png\" sizes=\"196x196\" href=\"https://www.mozilla.org/media/img/favicons/mozilla/favicon-196x196.e143075360ea.png\">\n    <link rel=\"shortcut icon\" href=\"https://www.mozilla.org/media/img/favicons/mozilla/favicon.d0be64e474b1.ico\">\n    \n  \n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://www.mozilla.org/\">\n    \n      <link rel=\"alternate\" hreflang=\"ach\" href=\"https://www.mozilla.org/ach/\" title=\"Acholi\">\n    \n      <link rel=\"alternate\" hreflang=\"ar\" href=\"https://www.mozilla.org/ar/\" title=\"\u0639\u0631\u0628\u064a\">\n    \n      <link rel=\"alternate\" hreflang=\"ast\" href=\"https://www.mozilla.org/ast/\" title=\"Asturianu\">\n    \n      <link rel=\"alternate\" hreflang=\"be\" href=\"https://www.mozilla.org/be/\" title=\"\u0411\u0435\u043b\u0430\u0440\u0443\u0441\u043a\u0430\u044f\">\n    \n      <link rel=\"alternate\" hreflang=\"bg\" href=\"https://www.mozilla.org/bg/\" title=\"\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438\">\n    \n      <link rel=\"alternate\" hreflang=\"br\" href=\"https://www.mozilla.org/br/\" title=\"Brezhoneg\">\n    \n      <link rel=\"alternate\" hreflang=\"bs\" href=\"https://www.mozilla.org/bs/\" title=\"Bosanski\">\n    \n      <link rel=\"alternate\" hreflang=\"ca\" href=\"https://www.mozilla.org/ca/\" title=\"Catal\u00e0\">\n    \n      <link rel=\"alternate\" hreflang=\"cak\" href=\"https://www.mozilla.org/cak/\" title=\"Maya Kaqchikel\">\n    \n      <link rel=\"alternate\" hreflang=\"cs\" href=\"https://www.mozilla.org/cs/\" title=\"\u010ce\u0161tina\">\n    \n      <link rel=\"alternate\" hreflang=\"cy\" href=\"https://www.mozilla.org/cy/\" title=\"Cymraeg\">\n    \n      <link rel=\"alternate\" hreflang=\"da\" href=\"https://www.mozilla.org/da/\" title=\"Dansk\">\n    \n      <link rel=\"alternate\" hreflang=\"de\" href=\"https://www.mozilla.org/de/\" title=\"Deutsch\">\n    \n      <link rel=\"alternate\" hreflang=\"dsb\" href=\"https://www.mozilla.org/dsb/\" title=\"Dolnoserb\u0161\u0107ina\">\n    \n      <link rel=\"alternate\" hreflang=\"el\" href=\"https://www.mozilla.org/el/\" title=\"\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac\">\n    \n      <link rel=\"alternate\" hreflang=\"en-CA\" href=\"https://www.mozilla.org/en-CA/\" title=\"English (Canadian)\">\n    \n      <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://www.mozilla.org/en-GB/\" title=\"English (British)\">\n    \n      <link rel=\"alternate\" hreflang=\"en-US\" href=\"https://www.mozilla.org/en-US/\" title=\"English (US)\">\n    \n      <link rel=\"alternate\" hreflang=\"eo\" href=\"https://www.mozilla.org/eo/\" title=\"Esperanto\">\n    \n      <link rel=\"alternate\" hreflang=\"es-AR\" href=\"https://www.mozilla.org/es-AR/\" title=\"Espa\u00f1ol (de Argentina)\">\n    \n      <link rel=\"alternate\" hreflang=\"es-CL\" href=\"https://www.mozilla.org/es-CL/\" title=\"Espa\u00f1ol (de Chile)\">\n    \n      <link rel=\"alternate\" hreflang=\"es-ES\" href=\"https://www.mozilla.org/es-ES/\" title=\"Espa\u00f1ol (de Espa\u00f1a)\">\n    \n      <link rel=\"alternate\" hreflang=\"es-MX\" href=\"https://www.mozilla.org/es-MX/\" title=\"Espa\u00f1ol (de M\u00e9xico)\">\n    \n      <link rel=\"alternate\" hreflang=\"eu\" href=\"https://www.mozilla.org/eu/\" title=\"Euskara\">\n    \n      <link rel=\"alternate\" hreflang=\"fa\" href=\"https://www.mozilla.org/fa/\" title=\"\u0641\u0627\u0631\u0633\u06cc\">\n    \n      <link rel=\"alternate\" hreflang=\"fi\" href=\"https://www.mozilla.org/fi/\" title=\"suomi\">\n    \n      <link rel=\"alternate\" hreflang=\"fr\" href=\"https://www.mozilla.org/fr/\" title=\"Fran\u00e7ais\">\n    \n      <link rel=\"alternate\" hreflang=\"fy-NL\" href=\"https://www.mozilla.org/fy-NL/\" title=\"Frysk\">\n    \n      <link rel=\"alternate\" hreflang=\"gd\" href=\"https://www.mozilla.org/gd/\" title=\"G\u00e0idhlig\">\n    \n      <link rel=\"alternate\" hreflang=\"gl\" href=\"https://www.mozilla.org/gl/\" title=\"Galego\">\n    \n      <link rel=\"alternate\" hreflang=\"gn\" href=\"https://www.mozilla.org/gn/\" title=\"Ava\u00f1e&#39;\u1ebd\">\n    \n      <link rel=\"alternate\" hreflang=\"he\" href=\"https://www.mozilla.org/he/\" title=\"\u05e2\u05d1\u05e8\u05d9\u05ea\">\n    \n      <link rel=\"alternate\" hreflang=\"hi-IN\" href=\"https://www.mozilla.org/hi-IN/\" title=\"\u0939\u093f\u0928\u094d\u0926\u0940 (\u092d\u093e\u0930\u0924)\">\n    \n      <link rel=\"alternate\" hreflang=\"hr\" href=\"https://www.mozilla.org/hr/\" title=\"Hrvatski\">\n    \n      <link rel=\"alternate\" hreflang=\"hsb\" href=\"https://www.mozilla.org/hsb/\" title=\"Hornjoserbsce\">\n    \n      <link rel=\"alternate\" hreflang=\"hu\" href=\"https://www.mozilla.org/hu/\" title=\"magyar\">\n    \n      <link rel=\"alternate\" hreflang=\"ia\" href=\"https://www.mozilla.org/ia/\" title=\"Interlingua\">\n    \n      <link rel=\"alternate\" hreflang=\"id\" href=\"https://www.mozilla.org/id/\" title=\"Bahasa Indonesia\">\n    \n      <link rel=\"alternate\" hreflang=\"is\" href=\"https://www.mozilla.org/is/\" title=\"\u00edslenska\">\n    \n      <link rel=\"alternate\" hreflang=\"it\" href=\"https://www.mozilla.org/it/\" title=\"Italiano\">\n    \n      <link rel=\"alternate\" hreflang=\"ja\" href=\"https://www.mozilla.org/ja/\" title=\"\u65e5\u672c\u8a9e\">\n    \n      <link rel=\"alternate\" hreflang=\"ka\" href=\"https://www.mozilla.org/ka/\" title=\"\u10e5\u10d0\u10e0\u10d7\u10e3\u10da\u10d8\">\n    \n      <link rel=\"alternate\" hreflang=\"kab\" href=\"https://www.mozilla.org/kab/\" title=\"Taqbaylit\">\n    \n      <link rel=\"alternate\" hreflang=\"kk\" href=\"https://www.mozilla.org/kk/\" title=\"\u049a\u0430\u0437\u0430\u049b\">\n    \n      <link rel=\"alternate\" hreflang=\"km\" href=\"https://www.mozilla.org/km/\" title=\"\u1781\u17d2\u1798\u17c2\u179a\">\n    \n      <link rel=\"alternate\" hreflang=\"ko\" href=\"https://www.mozilla.org/ko/\" title=\"\ud55c\uad6d\uc5b4\">\n    \n      <link rel=\"alternate\" hreflang=\"lo\" href=\"https://www.mozilla.org/lo/\" title=\"\u0e9e\u0eb2\u0eaa\u0eb2\u0ea5\u0eb2\u0ea7\">\n    \n      <link rel=\"alternate\" hreflang=\"lv\" href=\"https://www.mozilla.org/lv/\" title=\"Latvie\u0161u\">\n    \n      <link rel=\"alternate\" hreflang=\"mk\" href=\"https://www.mozilla.org/mk/\" title=\"\u041c\u0430\u043a\u0435\u0434\u043e\u043d\u0441\u043a\u0438\">\n    \n      <link rel=\"alternate\" hreflang=\"ml\" href=\"https://www.mozilla.org/ml/\" title=\"\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02\">\n    \n      <link rel=\"alternate\" hreflang=\"ms\" href=\"https://www.mozilla.org/ms/\" title=\"Melayu\">\n    \n      <link rel=\"alternate\" hreflang=\"my\" href=\"https://www.mozilla.org/my/\" title=\"\u1019\u103c\u1014\u103a\u1019\u102c\u1018\u102c\u101e\u102c\">\n    \n      <link rel=\"alternate\" hreflang=\"nb-NO\" href=\"https://www.mozilla.org/nb-NO/\" title=\"Norsk bokm\u00e5l\">\n    \n      <link rel=\"alternate\" hreflang=\"nl\" href=\"https://www.mozilla.org/nl/\" title=\"Nederlands\">\n    \n      <link rel=\"alternate\" hreflang=\"nn-NO\" href=\"https://www.mozilla.org/nn-NO/\" title=\"Norsk nynorsk\">\n    \n      <link rel=\"alternate\" hreflang=\"pa-IN\" href=\"https://www.mozilla.org/pa-IN/\" title=\"\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40 (\u0a2d\u0a3e\u0a30\u0a24)\">\n    \n      <link rel=\"alternate\" hreflang=\"pl\" href=\"https://www.mozilla.org/pl/\" title=\"Polski\">\n    \n      <link rel=\"alternate\" hreflang=\"pt-BR\" href=\"https://www.mozilla.org/pt-BR/\" title=\"Portugu\u00eas (do\u00a0Brasil)\">\n    \n      <link rel=\"alternate\" hreflang=\"pt-PT\" href=\"https://www.mozilla.org/pt-PT/\" title=\"Portugu\u00eas (Europeu)\">\n    \n      <link rel=\"alternate\" hreflang=\"rm\" href=\"https://www.mozilla.org/rm/\" title=\"rumantsch\">\n    \n      <link rel=\"alternate\" hreflang=\"ro\" href=\"https://www.mozilla.org/ro/\" title=\"Rom\u00e2n\u0103\">\n    \n      <link rel=\"alternate\" hreflang=\"ru\" href=\"https://www.mozilla.org/ru/\" title=\"\u0420\u0443\u0441\u0441\u043a\u0438\u0439\">\n    \n      <link rel=\"alternate\" hreflang=\"scn\" href=\"https://www.mozilla.org/scn/\" title=\"Sicilianu\">\n    \n      <link rel=\"alternate\" hreflang=\"sco\" href=\"https://www.mozilla.org/sco/\" title=\"Scots\">\n    \n      <link rel=\"alternate\" hreflang=\"si\" href=\"https://www.mozilla.org/si/\" title=\"\u0dc3\u0dd2\u0d82\u0dc4\u0dbd\">\n    \n      <link rel=\"alternate\" hreflang=\"sk\" href=\"https://www.mozilla.org/sk/\" title=\"sloven\u010dina\">\n    \n      <link rel=\"alternate\" hreflang=\"skr\" href=\"https://www.mozilla.org/skr/\" title=\"\u0633\u0631\u0627\u0626\u06cc\u06a9\u06cc\">\n    \n      <link rel=\"alternate\" hreflang=\"sl\" href=\"https://www.mozilla.org/sl/\" title=\"S",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.mozilla.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "X-Cache-Hits": "0",
+        "X-Cache": "HIT",
+        "Server": "Varnish",
+        "Retry-After": "0",
+        "Location": "https://www.mozilla.org/",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 13:22:52 GMT",
+        "Via": "1.1 varnish",
+        "X-Served-By": "cache-bfi-krnt7300070-BFI",
+        "Connection": "close",
+        "Content-Length": "0"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.mozilla.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Connection": "close",
+        "Content-Length": "351",
+        "expires": "Mon, 07 Dec 2026 13:32:13 GMT",
+        "content-type": "text/plain",
+        "x-clacks-overhead": "GNU Terry Pratchett",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "via": "1.1 google, 1.1 varnish, 1.1 varnish",
+        "content-language": "en-US",
+        "content-security-policy": "script-src 'self' 'unsafe-eval' 'unsafe-inline' *.google-analytics.com *.googletagmanager.com google-analytics.com googletagmanager.com https://gtm.mozilla.org js.stripe.com s.ytimg.com tagmanager.google.com www.mozilla.org www.youtube.com; base-uri 'none'; object-src 'none'; font-src 'self' www.mozilla.org; upgrade-insecure-requests; media-src 'self' assets.mozilla.net videos.cdn.mozilla.net www.mozilla.org; style-src 'self' 'unsafe-inline' www.mozilla.org; connect-src 'self' *.analytics.google.com *.google-analytics.com *.googletagmanager.com analytics.google.com google-analytics.com googletagmanager.com gtm.mozilla.org https://abdri3ttkb.execute-api.us-east-2.amazonaws.com https://accounts.firefox.com/ https://basket.mozilla.org https://gtm.mozilla.org o1069899.ingest.sentry.io o1069899.sentry.io region1.google-analytics.com; img-src 'self' blog.mozilla.org data: https://gtm.mozilla.org images.ctfassets.net www.google-analytics.com www.googletagmanager.com www.mozilla.org; frame-src 'self' accounts.firefox.com gtm.mozilla.org https://gtm.mozilla.org js.stripe.com www.google-analytics.com www.googletagmanager.com www.youtube.com; default-src 'self' *.mozilla.org; frame-ancestors 'none'; form-action 'self' https://abdri3ttkb.execute-api.us-east-2.amazonaws.com https://accounts.firefox.com/ https://basket.mozilla.org",
+        "x-frame-options": "DENY",
+        "server": "granian",
+        "etag": "\"5f52e50b791a8976e36b8edfcd3fb555\"",
+        "x-content-type-options": "nosniff",
+        "cross-origin-opener-policy": "same-origin",
+        "x-backend-server": "bedrock-dbc48ff77-89grt.gcp-us-west1",
+        "cache-control": "max-age=600",
+        "strict-transport-security": "max-age=31536000",
+        "Accept-Ranges": "bytes",
+        "Age": "0",
+        "Date": "Mon, 07 Dec 2026 13:22:13 GMT",
+        "X-Served-By": "cache-lga-kjfk8660026-LGA, cache-lga-kjfk8660026-LGA, cache-lga-kjfk8660043-LGA",
+        "X-Cache": "MISS, MISS",
+        "X-Cache-Hits": "0, 0",
+        "X-Timer": "S1796649733.011742,VS0,VE123",
+        "Vary": "Accept-Language, Accept-Encoding"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

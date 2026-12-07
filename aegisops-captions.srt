@@ -1,0 +1,40 @@
+1
+00:00:00,500 --> 00:00:03,519
+AegisOps. Autonomous Security-Posture Agent.
+
+2
+00:00:05,519 --> 00:00:14,934
+Meet AegisOps, an autonomous security agent. Not another scanner: it finds, prioritizes, files the fix, and verifies closure.
+
+3
+00:00:20,934 --> 00:00:29,154
+We point it at a demo shop with real-world mistakes: an exposed environment file, a public git folder, and no security headers.
+
+4
+00:00:35,155 --> 00:00:42,828
+Watch the loop: perceive with real tools, plan by severity and exposure, act by generating remediation artifacts.
+
+5
+00:00:48,834 --> 00:00:56,404
+Two criticals first. Secrets and source code are publicly reachable. Every finding ships evidence, impact, and a concrete fix.
+
+6
+00:01:02,410 --> 00:01:08,541
+The agent drafts the GitHub issues and the exact header snippets. A human approves. The agent does the legwork.
+
+7
+00:01:14,530 --> 00:01:22,379
+It also audits dependencies against the live OSV database. Here it catches known-vulnerable lodash and express versions.
+
+8
+00:01:28,377 --> 00:01:35,587
+After fixes, AegisOps re-checks and reports what actually closed. All nine findings resolved. The loop is the product.
+
+9
+00:01:41,587 --> 00:01:48,913
+Posture score, drift alerts, one-click fix pull requests next. AegisOps: security that runs itself.
+
+10
+00:01:50,413 --> 00:01:57,483
+AegisOps: security that runs itself. Try the live demo, explore the repository, and see the full loop in action.
+

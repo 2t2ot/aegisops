@@ -1,0 +1,24 @@
+# AegisOps evidence bundle
+# Finding: Potentially risky HTTP methods advertised: PUT, DELETE
+# Severity: low · Check: http-methods
+# Bundle sha256: a1258969e09fd0f90dde3223f4887f6ef69c3e9020757787589a44b0d3a97c32
+
+OPTIONS http://127.0.0.1:8765 HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 12:00:40 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE
+
+
+
+--- reproducible curl ---
+curl -i -X OPTIONS http://127.0.0.1:8765
+

@@ -1,0 +1,117 @@
+{
+  "url": "https://127.0.0.1:8831",
+  "score": 70,
+  "tls_findings": [
+    {
+      "check": "tls",
+      "severity": "high",
+      "title": "TLS certificate expires in 9 days",
+      "target": "127.0.0.1",
+      "evidence": "Dec 17 11:04:41 2026 GMT",
+      "why": "Expired certificates break trust and availability.",
+      "fix": "Renew now and automate renewal (ACME).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "tls|TLS certificate expires in 9 days|127.0.0.1",
+        "check": "tls",
+        "title": "TLS certificate expires in 9 days",
+        "severity": "high",
+        "target": "127.0.0.1",
+        "evidence": "Dec 17 11:04:41 2026 GMT",
+        "exchanges": [
+          {
+            "method": "TLS",
+            "url": "https://127.0.0.1:8831",
+            "request_headers": {},
+            "request_body": "TLS handshake probe to 127.0.0.1:443",
+            "status": 200,
+            "response_headers": {},
+            "response_body": "{\n  \"host\": \"127.0.0.1\",\n  \"versions\": {\n    \"TLSv1\": false,\n    \"TLSv1.1\": false,\n    \"TLSv1.2\": true,\n    \"TLSv1.3\": true\n  },\n  \"days_to_expiry\": 9,\n  \"not_after\": \"Dec 17 11:04:41 2026 GMT\",\n  \"self_signed\": true,\n  \"hostname_match\": true,\n  \"negotiated\": \"TLSv1.3\"\n}"
+          }
+        ],
+        "curl": [
+          "curl -i -X TLS https://127.0.0.1:8831 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "reproduce": [
+          "curl -i -X TLS https://127.0.0.1:8831 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "sha256": "c362535cfac68f8ed2f123201883b5ebd95a19441f55072c26d4684c2da7da53"
+      },
+      "priority": 65,
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1557 Adversary-in-the-Middle",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "tls",
+      "severity": "medium",
+      "title": "Self-signed TLS certificate in production path",
+      "target": "127.0.0.1",
+      "evidence": "issuer == subject on leaf certificate",
+      "why": "Self-signed certificates cannot be chain-validated by clients and normalize warning click-through.",
+      "fix": "Install a publicly trusted certificate (ACME) or distribute the internal CA to all clients.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "tls|Self-signed TLS certificate in production path|127.0.0.1",
+        "check": "tls",
+        "title": "Self-signed TLS certificate in production path",
+        "severity": "medium",
+        "target": "127.0.0.1",
+        "evidence": "issuer == subject on leaf certificate",
+        "exchanges": [
+          {
+            "method": "TLS",
+            "url": "https://127.0.0.1:8831",
+            "request_headers": {},
+            "request_body": "TLS handshake probe to 127.0.0.1:443",
+            "status": 200,
+            "response_headers": {},
+            "response_body": "{\n  \"host\": \"127.0.0.1\",\n  \"versions\": {\n    \"TLSv1\": false,\n    \"TLSv1.1\": false,\n    \"TLSv1.2\": true,\n    \"TLSv1.3\": true\n  },\n  \"days_to_expiry\": 9,\n  \"not_after\": \"Dec 17 11:04:41 2026 GMT\",\n  \"self_signed\": true,\n  \"hostname_match\": true,\n  \"negotiated\": \"TLSv1.3\"\n}"
+          }
+        ],
+        "curl": [
+          "curl -i -X TLS https://127.0.0.1:8831 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "reproduce": [
+          "curl -i -X TLS https://127.0.0.1:8831 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "sha256": "8ca1e69121699065a1e183f819e8af84daaa7df67363a29dfb4b8a886c94ccc5"
+      },
+      "priority": 35,
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1557 Adversary-in-the-Middle",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    }
+  ],
+  "total_findings": 10
+}

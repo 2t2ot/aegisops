@@ -1,0 +1,24 @@
+{
+  "s3": {
+    "score": 94,
+    "findings": 4,
+    "titles": [
+      "auth-session: Authenticated session cookie missing flags: SameSite",
+      "cors: CORS allows any origin (*)",
+      "security-headers: Referrer-Policy is unsafe-url",
+      "info-leak: X-Powered-By header discloses stack"
+    ]
+  },
+  "juice": {
+    "score": 83,
+    "findings": 6,
+    "titles": [
+      "security-headers: Missing Content-Security-Policy header",
+      "security-headers: Missing Strict-Transport-Security header",
+      "monitoring: Monitoring metrics exposed unauthenticated (/metrics)",
+      "cors: CORS allows any origin (*)",
+      "security-headers: Missing Referrer-Policy header",
+      "monitoring: Responses carry no request-correlation id"
+    ]
+  }
+}

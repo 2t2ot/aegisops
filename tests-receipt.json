@@ -1,0 +1,26 @@
+{
+  "count": 1048,
+  "runtime_s": 249.6,
+  "runs": [
+    {
+      "tests": 1048,
+      "suite_s": 232.588,
+      "wall_s": 235.0,
+      "ok": true
+    },
+    {
+      "tests": 1048,
+      "suite_s": 272.895,
+      "wall_s": 276.4,
+      "ok": true
+    },
+    {
+      "tests": 1048,
+      "suite_s": 249.565,
+      "wall_s": 254.7,
+      "ok": true
+    }
+  ],
+  "command": "python3 -m unittest discover -s tests",
+  "date": "2026-12-07"
+}

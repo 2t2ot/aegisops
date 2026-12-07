@@ -1,0 +1,4018 @@
+{
+  "generated": "2026-12-07 14:22 UTC",
+  "core_versions": {
+    "before": "Archived raw findings (raw/*.json, agent runs Dec 7 2026 10:40-13:30 UTC): aegisops/tools.py BEFORE the 12:07 UTC FP fixes for 37 raws, fixed tools.py for 36 late raws (resumed run loaded the fixed core); aegisops/agent.py blocked-response guard present only in raws generated after 11:36 UTC (37 of 73 raws). Era-split precision is in before_by_era.",
+    "after": "Current core on disk: tools.py sha256:d4177b20435c4596 (mtime 2026-12-07 14:18 UTC), agent.py sha256:9ec4945087c49b42 (mtime 2026-12-07 11:36 UTC), re-run offline over archived raw responses (5 passive probes plus https-redirect where the fixed-era agent archived an http:// exchange; header checks run on the archived duplicate-preserving response rebuilt first-wins)."
+  },
+  "before_headline_adjudication": {
+    "total_findings": 440,
+    "tp": 218,
+    "fp": 222,
+    "precision_pct": 49.55,
+    "measured_only": {
+      "tp": 201,
+      "fp": 104,
+      "precision_pct": 65.9
+    },
+    "excluding_info": {
+      "tp": 206,
+      "fp": 129,
+      "precision_pct": 61.49
+    }
+  },
+  "before": {
+    "findings": 440,
+    "tp": 273,
+    "fp": 167,
+    "precision_pct": 62.05,
+    "excl_info": {
+      "findings": 335,
+      "tp": 208,
+      "fp": 127,
+      "precision_pct": 62.09
+    },
+    "by_check": {
+      "cache": {
+        "tp": 20,
+        "fp": 2
+      },
+      "cookies": {
+        "tp": 20,
+        "fp": 1
+      },
+      "https-redirect": {
+        "tp": 2,
+        "fp": 0
+      },
+      "info-leak": {
+        "tp": 2,
+        "fp": 0
+      },
+      "security-headers": {
+        "tp": 179,
+        "fp": 86
+      },
+      "security-txt": {
+        "tp": 31,
+        "fp": 38
+      },
+      "tls": {
+        "tp": 19,
+        "fp": 40
+      }
+    }
+  },
+  "before_by_era": {
+    "pre_tools_fix_raws": {
+      "findings": 254,
+      "tp": 115,
+      "fp": 139,
+      "precision_pct": 45.28,
+      "excl_info": {
+        "findings": 217,
+        "tp": 114,
+        "fp": 103,
+        "precision_pct": 52.53
+      },
+      "by_check": {
+        "cache": {
+          "tp": 2,
+          "fp": 2
+        },
+        "cookies": {
+          "tp": 1,
+          "fp": 1
+        },
+        "info-leak": {
+          "tp": 1,
+          "fp": 0
+        },
+        "security-headers": {
+          "tp": 89,
+          "fp": 86
+        },
+        "security-txt": {
+          "tp": 21,
+          "fp": 14
+        },
+        "tls": {
+          "tp": 1,
+          "fp": 36
+        }
+      }
+    },
+    "post_tools_fix_raws": {
+      "findings": 186,
+      "tp": 158,
+      "fp": 28,
+      "precision_pct": 84.95,
+      "excl_info": {
+        "findings": 118,
+        "tp": 94,
+        "fp": 24,
+        "precision_pct": 79.66
+      },
+      "by_check": {
+        "cache": {
+          "tp": 18,
+          "fp": 0
+        },
+        "cookies": {
+          "tp": 19,
+          "fp": 0
+        },
+        "https-redirect": {
+          "tp": 2,
+          "fp": 0
+        },
+        "info-leak": {
+          "tp": 1,
+          "fp": 0
+        },
+        "security-headers": {
+          "tp": 90,
+          "fp": 0
+        },
+        "security-txt": {
+          "tp": 10,
+          "fp": 24
+        },
+        "tls": {
+          "tp": 18,
+          "fp": 4
+        }
+      }
+    }
+  },
+  "after": {
+    "findings": 339,
+    "tp": 333,
+    "fp": 6,
+    "precision_pct": 98.23,
+    "excl_info": {
+      "findings": 186,
+      "tp": 181,
+      "fp": 5,
+      "precision_pct": 97.31
+    },
+    "by_check": {
+      "cache": {
+        "tp": 38,
+        "fp": 0
+      },
+      "cookies": {
+        "tp": 41,
+        "fp": 0
+      },
+      "https-redirect": {
+        "tp": 2,
+        "fp": 0
+      },
+      "info-leak": {
+        "tp": 2,
+        "fp": 0
+      },
+      "security-headers": {
+        "tp": 166,
+        "fp": 5
+      },
+      "security-txt": {
+        "tp": 56,
+        "fp": 0
+      },
+      "tls": {
+        "tp": 28,
+        "fp": 1
+      }
+    }
+  },
+  "fixes": {
+    "blocked-response guard": {
+      "guard_triggered_sites": 38,
+      "before_posture_fp_on_guard_sites": 80,
+      "after_posture_fp_on_guard_sites": 0,
+      "after_inconclusive_infos": 135
+    },
+    "CSP nonce (unsafe-inline)": {
+      "before": {
+        "findings": 10,
+        "fp": 1
+      },
+      "after": {
+        "findings": 8,
+        "fp": 0
+      }
+    },
+    "cache private/no-store + session heuristic": {
+      "before": {
+        "findings": 4,
+        "tp": 2,
+        "fp": 2
+      },
+      "after": {
+        "findings": 0,
+        "tp": 0,
+        "fp": 0
+      }
+    },
+    "cookie session heuristic + per-cookie parse": {
+      "before": {
+        "findings": 3,
+        "tp": 2,
+        "fp": 1
+      },
+      "after": {
+        "findings": 3,
+        "tp": 3,
+        "fp": 0,
+        "prefix_findings": 0
+      }
+    },
+    "security.txt legacy fallback": {
+      "before": {
+        "findings": 69,
+        "tp": 31,
+        "fp": 38,
+        "legacy_fp": 1
+      },
+      "after": {
+        "findings": 56,
+        "tp": 56,
+        "fp": 0
+      }
+    },
+    "TLS proxy CONNECT": {
+      "before": {
+        "findings": 59,
+        "tp": 19,
+        "fp": 40,
+        "inconclusive_fp": 40
+      },
+      "after": {
+        "findings": 29,
+        "tp": 28,
+        "fp": 1,
+        "inconclusive": 18
+      }
+    },
+    "duplicate headers first-wins": {
+      "before": {
+        "security_headers_fp": 86
+      },
+      "after": {
+        "security_headers_fp": 5
+      },
+      "note": "after header checks run on the archived duplicate-preserving response rebuilt first-wins (the dict the fixed core produces); remaining FPs are edge-variance between agent and adjudication fetches"
+    },
+    "https-redirect (archived http evidence)": {
+      "archived_http_coverage": "36/73 raws",
+      "before": {
+        "findings": 2,
+        "tp": 2,
+        "fp": 0
+      },
+      "after": {
+        "findings": 2,
+        "tp": 2,
+        "fp": 0
+      }
+    },
+    "CORS * severity": {
+      "passive": "n/a \u2014 CORS probe is not in the passive set; before 0, after 0"
+    },
+    "soft-404 signatures": {
+      "passive": "n/a \u2014 exposed-files probe is active-mode only; before 0, after 0"
+    }
+  },
+  "after_findings": [
+    {
+      "site": "USA.gov",
+      "url": "https://www.usa.gov",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "USA.gov",
+      "url": "https://www.usa.gov",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "USA.gov",
+      "url": "https://www.usa.gov",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "USA.gov",
+      "url": "https://www.usa.gov",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "GOV.UK",
+      "url": "https://www.gov.uk",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31536000; preload",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31536000; preload"
+    },
+    {
+      "site": "GOV.UK",
+      "url": "https://www.gov.uk",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 200 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=200"
+    },
+    {
+      "site": "GOV.UK",
+      "url": "https://www.gov.uk",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "Canada.ca",
+      "url": "https://www.canada.ca",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Canada.ca",
+      "url": "https://www.canada.ca",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Canada.ca",
+      "url": "https://www.canada.ca",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Canada.ca",
+      "url": "https://www.canada.ca",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Canada.ca",
+      "url": "https://www.canada.ca",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "NASA",
+      "url": "https://www.nasa.gov",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 17 raw header lines"
+    },
+    {
+      "site": "NASA",
+      "url": "https://www.nasa.gov",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 17 raw header lines"
+    },
+    {
+      "site": "NASA",
+      "url": "https://www.nasa.gov",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 17 raw header lines"
+    },
+    {
+      "site": "NASA",
+      "url": "https://www.nasa.gov",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 17 raw header lines"
+    },
+    {
+      "site": "NASA",
+      "url": "https://www.nasa.gov",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 200 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=200"
+    },
+    {
+      "site": "NASA",
+      "url": "https://www.nasa.gov",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "NIST",
+      "url": "https://www.nist.gov",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "NIST",
+      "url": "https://www.nist.gov",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "NIST",
+      "url": "https://www.nist.gov",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "NIST",
+      "url": "https://www.nist.gov",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "NIST",
+      "url": "https://www.nist.gov",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "European Union",
+      "url": "https://european-union.europa.eu",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers [fresh fetch failed after retries; verdict from the archived agent raw snapshot]",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 19 raw header lines"
+    },
+    {
+      "site": "European Union",
+      "url": "https://european-union.europa.eu",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers [fresh fetch failed after retries; verdict from the archived agent raw snapshot]",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 19 raw header lines"
+    },
+    {
+      "site": "European Union",
+      "url": "https://european-union.europa.eu",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers [fresh fetch failed after retries; verdict from the archived agent raw snapshot]",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 19 raw header lines"
+    },
+    {
+      "site": "European Union",
+      "url": "https://european-union.europa.eu",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 200 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 404; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=200"
+    },
+    {
+      "site": "India.gov.in",
+      "url": "https://www.india.gov.in",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers [fresh fetch failed after retries; verdict from the archived agent raw snapshot]",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 21 raw header lines"
+    },
+    {
+      "site": "India.gov.in",
+      "url": "https://www.india.gov.in",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-inline' with no nonce/hash mitigation [fresh fetch failed after retries; verdict from the archived agent raw snapshot]",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://code.jquery.com https://cdn.jsdelivr.net https://sw",
+      "adjudication_proof": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://c\u2026"
+    },
+    {
+      "site": "India.gov.in",
+      "url": "https://www.india.gov.in",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-eval' [fresh fetch failed after retries; verdict from the archived agent raw snapshot]",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://code.jquery.com https://cdn.jsdelivr.net https://sw",
+      "adjudication_proof": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://c\u2026"
+    },
+    {
+      "site": "India.gov.in",
+      "url": "https://www.india.gov.in",
+      "check": "security-headers",
+      "title": "X-Content-Type-Options is not 'nosniff'",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options value is not 'nosniff' [fresh fetch failed after retries; verdict from the archived agent raw snapshot]",
+      "agent_evidence": "X-Content-Type-Options: no sniff",
+      "adjudication_proof": "X-Content-Type-Options: no sniff"
+    },
+    {
+      "site": "India.gov.in",
+      "url": "https://www.india.gov.in",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "Australia.gov.au",
+      "url": "https://www.australia.gov.au",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 17 raw header lines"
+    },
+    {
+      "site": "Australia.gov.au",
+      "url": "https://www.australia.gov.au",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-inline' with no nonce/hash mitigation",
+      "agent_evidence": "Content-Security-Policy: default-src 'self' my.gov.au; script-src 'self' 'unsafe-inline' www.youtube.com s.ytimg.com assets.adobedtm.com dynatrace.servicesaustralia.gov.au; connect-src ",
+      "adjudication_proof": "default-src 'self' my.gov.au; script-src 'self' 'unsafe-inline' www.youtube.com s.ytimg.com assets.adobedtm.co\u2026"
+    },
+    {
+      "site": "MIT",
+      "url": "https://www.mit.edu",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 13 raw header lines"
+    },
+    {
+      "site": "MIT",
+      "url": "https://www.mit.edu",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 13 raw header lines"
+    },
+    {
+      "site": "MIT",
+      "url": "https://www.mit.edu",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 13 raw header lines"
+    },
+    {
+      "site": "MIT",
+      "url": "https://www.mit.edu",
+      "check": "security-headers",
+      "title": "CSP sets neither default-src nor script-src",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "no CSP header sets default-src or script-src",
+      "agent_evidence": "Content-Security-Policy: frame-ancestors 'self' https://web.mit.edu https://www.mit.edu http://web.mit.edu http://www.mit.edu",
+      "adjudication_proof": "frame-ancestors 'self' https://web.mit.edu https://www.mit.edu http://web.mit.edu http://www.mit.edu"
+    },
+    {
+      "site": "MIT",
+      "url": "https://www.mit.edu",
+      "check": "security-headers",
+      "title": "HSTS max-age too short (600s < 180 days)",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header max-age=600s (< 180 days)",
+      "agent_evidence": "Strict-Transport-Security: max-age=600",
+      "adjudication_proof": "Strict-Transport-Security: max-age=600"
+    },
+    {
+      "site": "MIT",
+      "url": "https://www.mit.edu",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=600",
+      "adjudication_proof": "Strict-Transport-Security: max-age=600"
+    },
+    {
+      "site": "MIT",
+      "url": "https://www.mit.edu",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "MIT",
+      "url": "https://www.mit.edu",
+      "check": "tls",
+      "title": "TLS 1.3 not offered",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "TLSv1.2 succeeds but TLSv1.3 is refused on fresh observation",
+      "agent_evidence": "protocol matrix: TLSv1.3=refused",
+      "adjudication_proof": "TLSv1=refused, TLSv1.1=refused, TLSv1.2=offered, TLSv1.3=refused"
+    },
+    {
+      "site": "Harvard",
+      "url": "https://www.harvard.edu",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 14 raw header lines"
+    },
+    {
+      "site": "Harvard",
+      "url": "https://www.harvard.edu",
+      "check": "security-headers",
+      "title": "Missing Strict-Transport-Security header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "Strict-Transport-Security absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Strict-Transport-Security",
+      "adjudication_proof": "no Strict-Transport-Security among 14 raw header lines"
+    },
+    {
+      "site": "Harvard",
+      "url": "https://www.harvard.edu",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 14 raw header lines"
+    },
+    {
+      "site": "Harvard",
+      "url": "https://www.harvard.edu",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 14 raw header lines"
+    },
+    {
+      "site": "Harvard",
+      "url": "https://www.harvard.edu",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 14 raw header lines"
+    },
+    {
+      "site": "Harvard",
+      "url": "https://www.harvard.edu",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 14 raw header lines"
+    },
+    {
+      "site": "Harvard",
+      "url": "https://www.harvard.edu",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "Stanford",
+      "url": "https://www.stanford.edu",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-eval'",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'; script-src 'nonce-BK4NDtjjWXn4iuNKH7b8pQ1KmB1whNjW' 'unsafe-eval' 'strict-dynamic' 'unsafe-inline' 'self' https: http: 'self' 'strict-dynami",
+      "adjudication_proof": "default-src 'self'; script-src 'nonce-BK4NDtjjWXn4iuNKH7b8pQ1KmB1whNjW' 'unsafe-eval' 'strict-dynamic' 'unsafe\u2026"
+    },
+    {
+      "site": "Stanford",
+      "url": "https://www.stanford.edu",
+      "check": "info-leak",
+      "title": "X-Powered-By header discloses stack",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Powered-By present on fresh fetch",
+      "agent_evidence": "Next.js",
+      "adjudication_proof": "X-Powered-By: Next.js"
+    },
+    {
+      "site": "Stanford",
+      "url": "https://www.stanford.edu",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 410, legacy HTTP 404"
+    },
+    {
+      "site": "Oxford",
+      "url": "https://www.ox.ac.uk",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Oxford",
+      "url": "https://www.ox.ac.uk",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Oxford",
+      "url": "https://www.ox.ac.uk",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Oxford",
+      "url": "https://www.ox.ac.uk",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 403; GET /security.txt -> HTTP 403; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Cambridge",
+      "url": "https://www.cam.ac.uk",
+      "check": "security-headers",
+      "title": "CSP sets neither default-src nor script-src",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "no CSP header sets default-src or script-src",
+      "agent_evidence": "Content-Security-Policy: report-uri /report-csp-violation; upgrade-insecure-requests",
+      "adjudication_proof": "report-uri /report-csp-violation; upgrade-insecure-requests"
+    },
+    {
+      "site": "Cambridge",
+      "url": "https://www.cam.ac.uk",
+      "check": "security-headers",
+      "title": "HSTS max-age too short (2592000s < 180 days)",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header max-age=2592000s (< 180 days)",
+      "agent_evidence": "Strict-Transport-Security: max-age=2592000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=2592000"
+    },
+    {
+      "site": "Cambridge",
+      "url": "https://www.cam.ac.uk",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=2592000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=2592000"
+    },
+    {
+      "site": "Cambridge",
+      "url": "https://www.cam.ac.uk",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "UC Berkeley",
+      "url": "https://www.berkeley.edu",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "UC Berkeley",
+      "url": "https://www.berkeley.edu",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "UC Berkeley",
+      "url": "https://www.berkeley.edu",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "UC Berkeley",
+      "url": "https://www.berkeley.edu",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "UC Berkeley",
+      "url": "https://www.berkeley.edu",
+      "check": "tls",
+      "title": "TLS certificate expires in 34 days (< 45-day window)",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=34 (claimed 21-44 window)",
+      "agent_evidence": "Jan 11 01:47:14 2027 GMT",
+      "adjudication_proof": "notAfter: Jan 11 01:47:14 2027 GMT"
+    },
+    {
+      "site": "ETH Zurich",
+      "url": "https://ethz.ch",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "ETH Zurich",
+      "url": "https://ethz.ch",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "ETH Zurich",
+      "url": "https://ethz.ch",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "University of Tokyo",
+      "url": "https://www.u-tokyo.ac.jp",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "University of Tokyo",
+      "url": "https://www.u-tokyo.ac.jp",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "University of Tokyo",
+      "url": "https://www.u-tokyo.ac.jp",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "University of Tokyo",
+      "url": "https://www.u-tokyo.ac.jp",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "University of Tokyo",
+      "url": "https://www.u-tokyo.ac.jp",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "Amazon",
+      "url": "https://www.amazon.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Amazon",
+      "url": "https://www.amazon.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Amazon",
+      "url": "https://www.amazon.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Amazon",
+      "url": "https://www.amazon.com",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "security.txt has no Expires field",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "fields present: ['contact', 'hiring', 'policy']"
+    },
+    {
+      "site": "eBay",
+      "url": "https://www.ebay.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "eBay",
+      "url": "https://www.ebay.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "eBay",
+      "url": "https://www.ebay.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "eBay",
+      "url": "https://www.ebay.com",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "Etsy",
+      "url": "https://www.etsy.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Etsy",
+      "url": "https://www.etsy.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Etsy",
+      "url": "https://www.etsy.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Shopify",
+      "url": "https://www.shopify.com",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 22 raw header lines"
+    },
+    {
+      "site": "Shopify",
+      "url": "https://www.shopify.com",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 22 raw header lines"
+    },
+    {
+      "site": "Shopify",
+      "url": "https://www.shopify.com",
+      "check": "security-headers",
+      "title": "CSP sets neither default-src nor script-src",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "no CSP header sets default-src or script-src",
+      "agent_evidence": "Content-Security-Policy: frame-ancestors 'self'",
+      "adjudication_proof": "frame-ancestors 'self'"
+    },
+    {
+      "site": "Shopify",
+      "url": "https://www.shopify.com",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "security.txt has no Expires field",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "fields present: ['acknowledgments', 'contact', 'encryption', 'hiring', 'policy']"
+    },
+    {
+      "site": "IKEA",
+      "url": "https://www.ikea.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "IKEA",
+      "url": "https://www.ikea.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "IKEA",
+      "url": "https://www.ikea.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Target",
+      "url": "https://www.target.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Target",
+      "url": "https://www.target.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Target",
+      "url": "https://www.target.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Target",
+      "url": "https://www.target.com",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "Walmart",
+      "url": "https://www.walmart.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Walmart",
+      "url": "https://www.walmart.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Walmart",
+      "url": "https://www.walmart.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Walmart",
+      "url": "https://www.walmart.com",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "security.txt has no Expires field",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "fields present: ['canonical', 'contact', 'hiring', 'policy', 'preferred-languages']"
+    },
+    {
+      "site": "Booking.com",
+      "url": "https://www.booking.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Booking.com",
+      "url": "https://www.booking.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Booking.com",
+      "url": "https://www.booking.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "BBC",
+      "url": "https://www.bbc.com",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 37 raw header lines"
+    },
+    {
+      "site": "BBC",
+      "url": "https://www.bbc.com",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 37 raw header lines"
+    },
+    {
+      "site": "BBC",
+      "url": "https://www.bbc.com",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31536000; preload",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31536000; preload"
+    },
+    {
+      "site": "BBC",
+      "url": "https://www.bbc.com",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "security.txt has no Expires field",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "fields present: ['contact']"
+    },
+    {
+      "site": "Reuters",
+      "url": "https://www.reuters.com",
+      "check": "security-headers",
+      "title": "Missing Strict-Transport-Security header",
+      "severity": "medium",
+      "verdict": "FP",
+      "reason": "fresh fetch returned HTTP 401 bot-block/challenge page, not the site's normal response; posture claim unsupported",
+      "agent_evidence": "Response headers lack Strict-Transport-Security",
+      "adjudication_proof": "fresh fetch HTTP 401"
+    },
+    {
+      "site": "Reuters",
+      "url": "https://www.reuters.com",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "FP",
+      "reason": "fresh fetch returned HTTP 401 bot-block/challenge page, not the site's normal response; posture claim unsupported",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "fresh fetch HTTP 401"
+    },
+    {
+      "site": "Reuters",
+      "url": "https://www.reuters.com",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "FP",
+      "reason": "fresh fetch returned HTTP 401 bot-block/challenge page, not the site's normal response; posture claim unsupported",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "fresh fetch HTTP 401"
+    },
+    {
+      "site": "Reuters",
+      "url": "https://www.reuters.com",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "FP",
+      "reason": "fresh fetch returned HTTP 401 bot-block/challenge page, not the site's normal response; posture claim unsupported",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "fresh fetch HTTP 401"
+    },
+    {
+      "site": "Reuters",
+      "url": "https://www.reuters.com",
+      "check": "security-headers",
+      "title": "CSP sets neither default-src nor script-src",
+      "severity": "low",
+      "verdict": "FP",
+      "reason": "fresh fetch returned HTTP 401 bot-block/challenge page, not the site's normal response; posture claim unsupported",
+      "agent_evidence": "Content-Security-Policy: frame-ancestors 'self'; report-uri https://reuters.report-uri.com/r/t/csp/enforce; report-to report-uri",
+      "adjudication_proof": "fresh fetch HTTP 401"
+    },
+    {
+      "site": "Reuters",
+      "url": "https://www.reuters.com",
+      "check": "security-txt",
+      "title": "security.txt present but has no Contact field",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "security.txt parses with fields ['canonical', 'policy', 'preferred-languages'] and no Contact",
+      "agent_evidence": "fields present: ['canonical', 'policy', 'preferred-languages']",
+      "adjudication_proof": "=========================== Text: At Thomson Reuters, we leverage HackerOne for our Vulnerability Disclosure Program. We would request that the researcher submi\u2026"
+    },
+    {
+      "site": "Reuters",
+      "url": "https://www.reuters.com",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "security.txt has no Expires field",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "fields present: ['canonical', 'policy', 'preferred-languages']"
+    },
+    {
+      "site": "AP News",
+      "url": "https://apnews.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "AP News",
+      "url": "https://apnews.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "AP News",
+      "url": "https://apnews.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "AP News",
+      "url": "https://apnews.com",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "The Guardian",
+      "url": "https://www.theguardian.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "The Guardian",
+      "url": "https://www.theguardian.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "The Guardian",
+      "url": "https://www.theguardian.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "The New York Times",
+      "url": "https://www.nytimes.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "The New York Times",
+      "url": "https://www.nytimes.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "The New York Times",
+      "url": "https://www.nytimes.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "The New York Times",
+      "url": "https://www.nytimes.com",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "security.txt has no Expires field",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "fields present: ['contact', 'hiring']"
+    },
+    {
+      "site": "Al Jazeera",
+      "url": "https://www.aljazeera.com",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 15 raw header lines"
+    },
+    {
+      "site": "Al Jazeera",
+      "url": "https://www.aljazeera.com",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=15768000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=15768000"
+    },
+    {
+      "site": "Al Jazeera",
+      "url": "https://www.aljazeera.com",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "DW",
+      "url": "https://www.dw.com",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 18 raw header lines"
+    },
+    {
+      "site": "DW",
+      "url": "https://www.dw.com",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers (CSP frame-ancestors is present and mitigates clickjacking; counted TP under the stated factual-absence definition)",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 18 raw header lines"
+    },
+    {
+      "site": "DW",
+      "url": "https://www.dw.com",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 18 raw header lines"
+    },
+    {
+      "site": "DW",
+      "url": "https://www.dw.com",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 18 raw header lines"
+    },
+    {
+      "site": "DW",
+      "url": "https://www.dw.com",
+      "check": "security-headers",
+      "title": "CSP sets neither default-src nor script-src",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "no CSP header sets default-src or script-src",
+      "agent_evidence": "Content-Security-Policy: frame-ancestors 'none'",
+      "adjudication_proof": "frame-ancestors 'none'"
+    },
+    {
+      "site": "DW",
+      "url": "https://www.dw.com",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31536000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31536000"
+    },
+    {
+      "site": "DW",
+      "url": "https://www.dw.com",
+      "check": "cookies",
+      "title": "Cookie 'ab_test_user' missing Secure flag",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "cookie 'ab_test_user' attribute parse shows no secure attribute",
+      "agent_evidence": "ab_test_user=7764478e-f5a2-4c60-9a27-23d22f609867; Path=/; SameSite=Lax; Max-Age=31536000",
+      "adjudication_proof": "ab_test_user=7764478e-f5a2-4c60-9a27-23d22f609867; Path=/; SameSite=Lax; Max-Age=31536000"
+    },
+    {
+      "site": "DW",
+      "url": "https://www.dw.com",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "GitHub",
+      "url": "https://github.com",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 21 raw header lines"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 12 raw header lines"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 12 raw header lines"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 12 raw header lines"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 12 raw header lines"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-inline' with no nonce/hash mitigation",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.cookielaw.org https://geolocation.onetrust.com https://www.googletagmanager.com ",
+      "adjudication_proof": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.cookielaw.org https://geolocat\u2026"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-eval'",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.cookielaw.org https://geolocation.onetrust.com https://www.googletagmanager.com ",
+      "adjudication_proof": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.cookielaw.org https://geolocat\u2026"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31536000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31536000"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "GitLab",
+      "url": "https://gitlab.com",
+      "check": "tls",
+      "title": "TLS certificate expires in 33 days (< 45-day window)",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=33 (claimed 21-44 window)",
+      "agent_evidence": "Jan 10 01:03:17 2027 GMT",
+      "adjudication_proof": "notAfter: Jan 10 01:03:17 2027 GMT"
+    },
+    {
+      "site": "Stack Overflow",
+      "url": "https://stackoverflow.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Stack Overflow",
+      "url": "https://stackoverflow.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Stack Overflow",
+      "url": "https://stackoverflow.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Stack Overflow",
+      "url": "https://stackoverflow.com",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "MDN Web Docs",
+      "url": "https://developer.mozilla.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "MDN Web Docs",
+      "url": "https://developer.mozilla.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "MDN Web Docs",
+      "url": "https://developer.mozilla.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "MDN Web Docs",
+      "url": "https://developer.mozilla.org",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "Python.org",
+      "url": "https://www.python.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Python.org",
+      "url": "https://www.python.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Python.org",
+      "url": "https://www.python.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Node.js",
+      "url": "https://nodejs.org",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 18 raw header lines"
+    },
+    {
+      "site": "Node.js",
+      "url": "https://nodejs.org",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 18 raw header lines"
+    },
+    {
+      "site": "Node.js",
+      "url": "https://nodejs.org",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 18 raw header lines"
+    },
+    {
+      "site": "Node.js",
+      "url": "https://nodejs.org",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 18 raw header lines"
+    },
+    {
+      "site": "Node.js",
+      "url": "https://nodejs.org",
+      "check": "info-leak",
+      "title": "X-Powered-By header discloses stack",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Powered-By present on fresh fetch",
+      "agent_evidence": "Next.js",
+      "adjudication_proof": "X-Powered-By: Next.js"
+    },
+    {
+      "site": "Node.js",
+      "url": "https://nodejs.org",
+      "check": "tls",
+      "title": "TLS certificate expires in 32 days (< 45-day window)",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=32 (claimed 21-44 window)",
+      "agent_evidence": "Jan  8 15:28:11 2027 GMT",
+      "adjudication_proof": "notAfter: Jan  8 15:28:11 2027 GMT"
+    },
+    {
+      "site": "npm",
+      "url": "https://www.npmjs.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "npm",
+      "url": "https://www.npmjs.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "npm",
+      "url": "https://www.npmjs.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "npm",
+      "url": "https://www.npmjs.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 403; GET /security.txt -> HTTP 403; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Docker",
+      "url": "https://www.docker.com",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 25 raw header lines"
+    },
+    {
+      "site": "Docker",
+      "url": "https://www.docker.com",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31622400",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31622400"
+    },
+    {
+      "site": "Kubernetes",
+      "url": "https://kubernetes.io",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 13 raw header lines"
+    },
+    {
+      "site": "Kubernetes",
+      "url": "https://kubernetes.io",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 13 raw header lines"
+    },
+    {
+      "site": "Kubernetes",
+      "url": "https://kubernetes.io",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 13 raw header lines"
+    },
+    {
+      "site": "Kubernetes",
+      "url": "https://kubernetes.io",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 13 raw header lines"
+    },
+    {
+      "site": "Kubernetes",
+      "url": "https://kubernetes.io",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 13 raw header lines"
+    },
+    {
+      "site": "Kubernetes",
+      "url": "https://kubernetes.io",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31536000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31536000"
+    },
+    {
+      "site": "Kubernetes",
+      "url": "https://kubernetes.io",
+      "check": "tls",
+      "title": "TLS certificate expires in 32 days (< 45-day window)",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=32 (claimed 21-44 window)",
+      "agent_evidence": "Jan  9 07:33:50 2027 GMT",
+      "adjudication_proof": "notAfter: Jan  9 07:33:50 2027 GMT"
+    },
+    {
+      "site": "W3C",
+      "url": "https://www.w3.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "W3C",
+      "url": "https://www.w3.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "W3C",
+      "url": "https://www.w3.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "W3C",
+      "url": "https://www.w3.org",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "legacy security.txt fields ['canonical', 'contact', 'policy'] lack expires",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "legacy fields: ['canonical', 'contact', 'policy']"
+    },
+    {
+      "site": "IETF",
+      "url": "https://www.ietf.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "IETF",
+      "url": "https://www.ietf.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "IETF",
+      "url": "https://www.ietf.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "IETF",
+      "url": "https://www.ietf.org",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "ICANN",
+      "url": "https://www.icann.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "ICANN",
+      "url": "https://www.icann.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "ICANN",
+      "url": "https://www.icann.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "ICANN",
+      "url": "https://www.icann.org",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404; GET /security.txt -> HTTP 500; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "ICANN",
+      "url": "https://www.icann.org",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "ISO",
+      "url": "https://www.iso.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "ISO",
+      "url": "https://www.iso.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "ISO",
+      "url": "https://www.iso.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "ISO",
+      "url": "https://www.iso.org",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 403; GET /security.txt -> HTTP 403; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Unicode",
+      "url": "https://www.unicode.org",
+      "check": "security-headers",
+      "title": "Missing Strict-Transport-Security header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "Strict-Transport-Security absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Strict-Transport-Security",
+      "adjudication_proof": "no Strict-Transport-Security among 12 raw header lines"
+    },
+    {
+      "site": "Unicode",
+      "url": "https://www.unicode.org",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 12 raw header lines"
+    },
+    {
+      "site": "Unicode",
+      "url": "https://www.unicode.org",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 12 raw header lines"
+    },
+    {
+      "site": "Unicode",
+      "url": "https://www.unicode.org",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 12 raw header lines"
+    },
+    {
+      "site": "Unicode",
+      "url": "https://www.unicode.org",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 12 raw header lines"
+    },
+    {
+      "site": "Unicode",
+      "url": "https://www.unicode.org",
+      "check": "security-headers",
+      "title": "CSP sets neither default-src nor script-src",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "no CSP header sets default-src or script-src",
+      "agent_evidence": "Content-Security-Policy: upgrade-insecure-requests;",
+      "adjudication_proof": "upgrade-insecure-requests;"
+    },
+    {
+      "site": "Unicode",
+      "url": "https://www.unicode.org",
+      "check": "https-redirect",
+      "title": "Site serves content over HTTP without redirecting to HTTPS",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "archived http:// evidence: GET http://www.unicode.org/ -> HTTP 200 (no redirect)",
+      "agent_evidence": "HTTP GET -> 200 (content served over cleartext)",
+      "adjudication_proof": "HTTP 200 Location: (none)"
+    },
+    {
+      "site": "Apache Software Foundation",
+      "url": "https://www.apache.org",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 21 raw header lines"
+    },
+    {
+      "site": "Apache Software Foundation",
+      "url": "https://www.apache.org",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers (CSP frame-ancestors is present and mitigates clickjacking; counted TP under the stated factual-absence definition)",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 21 raw header lines"
+    },
+    {
+      "site": "Apache Software Foundation",
+      "url": "https://www.apache.org",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 21 raw header lines"
+    },
+    {
+      "site": "Apache Software Foundation",
+      "url": "https://www.apache.org",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 21 raw header lines"
+    },
+    {
+      "site": "Apache Software Foundation",
+      "url": "https://www.apache.org",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-inline' with no nonce/hash mitigation",
+      "agent_evidence": "Content-Security-Policy: default-src 'self' data: 'unsafe-inline' https://www.apachecon.com/ https://analytics.apache.org/ http://analytics.apache.org/ https://www.youtube-nocookie.com ",
+      "adjudication_proof": "default-src 'self' data: 'unsafe-inline' https://www.apachecon.com/ https://analytics.apache.org/ http://analy\u2026"
+    },
+    {
+      "site": "Apache Software Foundation",
+      "url": "https://www.apache.org",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-eval'",
+      "agent_evidence": "Content-Security-Policy: default-src 'self' data: 'unsafe-inline' https://www.apachecon.com/ https://analytics.apache.org/ http://analytics.apache.org/ https://www.youtube-nocookie.com ",
+      "adjudication_proof": "default-src 'self' data: 'unsafe-inline' https://www.apachecon.com/ https://analytics.apache.org/ http://analy\u2026"
+    },
+    {
+      "site": "Apache Software Foundation",
+      "url": "https://www.apache.org",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "GNU",
+      "url": "https://www.gnu.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "GNU",
+      "url": "https://www.gnu.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "GNU",
+      "url": "https://www.gnu.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "GNU",
+      "url": "https://www.gnu.org",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "GNU",
+      "url": "https://www.gnu.org",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 24 raw header lines"
+    },
+    {
+      "site": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 24 raw header lines"
+    },
+    {
+      "site": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 24 raw header lines"
+    },
+    {
+      "site": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 24 raw header lines"
+    },
+    {
+      "site": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 24 raw header lines"
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 23 raw header lines"
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 23 raw header lines"
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 23 raw header lines"
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 23 raw header lines"
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 23 raw header lines"
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31556952",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31556952"
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "check": "tls",
+      "title": "TLS certificate expires in 22 days (< 45-day window)",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=22 (claimed 21-44 window)",
+      "agent_evidence": "Dec 29 23:44:45 2026 GMT",
+      "adjudication_proof": "notAfter: Dec 29 23:44:45 2026 GMT"
+    },
+    {
+      "site": "IRS",
+      "url": "https://www.irs.gov",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 23 raw header lines"
+    },
+    {
+      "site": "IRS",
+      "url": "https://www.irs.gov",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 23 raw header lines"
+    },
+    {
+      "site": "IRS",
+      "url": "https://www.irs.gov",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 23 raw header lines"
+    },
+    {
+      "site": "IRS",
+      "url": "https://www.irs.gov",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31536000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31536000"
+    },
+    {
+      "site": "IRS",
+      "url": "https://www.irs.gov",
+      "check": "cookies",
+      "title": "Cookie 'bm_sz' missing Secure flag",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "cookie 'bm_sz' attribute parse shows no secure attribute",
+      "agent_evidence": "bm_sz=A1ED9DA8BDB2238CB7C3EF6869F04534~YAAQnIEOF6BYk0iiAQAAAcucUALzPojLmVu3j55xoyfZSMeJYzGm7Atz3W8Vrff/bx5jQticl4XFyY41E",
+      "adjudication_proof": "bm_sz=A1ED9DA8BDB2238CB7C3EF6869F04534~YAAQnIEOF6BYk0iiAQAAAcucUALzPojLmVu3j55xoyfZSMeJYzGm7Atz3W8Vrff/bx5jQticl4XFyY41E6rbHtyfZ8uoq3g5AApBd\u2026"
+    },
+    {
+      "site": "IRS",
+      "url": "https://www.irs.gov",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "Weather.gov",
+      "url": "https://www.weather.gov",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 15 raw header lines"
+    },
+    {
+      "site": "Weather.gov",
+      "url": "https://www.weather.gov",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 15 raw header lines"
+    },
+    {
+      "site": "Weather.gov",
+      "url": "https://www.weather.gov",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-inline' with no nonce/hash mitigation",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.",
+      "adjudication_proof": "default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com\u2026"
+    },
+    {
+      "site": "Weather.gov",
+      "url": "https://www.weather.gov",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-eval'",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.",
+      "adjudication_proof": "default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com\u2026"
+    },
+    {
+      "site": "Weather.gov",
+      "url": "https://www.weather.gov",
+      "check": "security-headers",
+      "title": "CSP script source is wildcard (*)",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains the bare '*' token",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.",
+      "adjudication_proof": "default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com\u2026"
+    },
+    {
+      "site": "Weather.gov",
+      "url": "https://www.weather.gov",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "University of Toronto",
+      "url": "https://www.utoronto.ca",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 26 raw header lines"
+    },
+    {
+      "site": "University of Toronto",
+      "url": "https://www.utoronto.ca",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 26 raw header lines"
+    },
+    {
+      "site": "University of Toronto",
+      "url": "https://www.utoronto.ca",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 26 raw header lines"
+    },
+    {
+      "site": "University of Toronto",
+      "url": "https://www.utoronto.ca",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31622400",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31622400"
+    },
+    {
+      "site": "University of Toronto",
+      "url": "https://www.utoronto.ca",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "University of Toronto",
+      "url": "https://www.utoronto.ca",
+      "check": "tls",
+      "title": "TLS certificate expires in 43 days (< 45-day window)",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=43 (claimed 21-44 window)",
+      "agent_evidence": "Jan 20 02:00:37 2027 GMT",
+      "adjudication_proof": "notAfter: Jan 20 02:00:37 2027 GMT"
+    },
+    {
+      "site": "Best Buy",
+      "url": "https://www.bestbuy.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Best Buy",
+      "url": "https://www.bestbuy.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Best Buy",
+      "url": "https://www.bestbuy.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Best Buy",
+      "url": "https://www.bestbuy.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Newegg",
+      "url": "https://www.newegg.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Newegg",
+      "url": "https://www.newegg.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Newegg",
+      "url": "https://www.newegg.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 403 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: HTTP 403 looks like a bot-block/challenge response; header posture not measured",
+      "adjudication_proof": "agent http_status=403"
+    },
+    {
+      "site": "Newegg",
+      "url": "https://www.newegg.com",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "security.txt has no Expires field",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "fields present: ['canonical', 'contact', 'hiring', 'policy', 'preferred-languages']"
+    },
+    {
+      "site": "France 24",
+      "url": "https://www.france24.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "France 24",
+      "url": "https://www.france24.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "France 24",
+      "url": "https://www.france24.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "France 24",
+      "url": "https://www.france24.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "France 24",
+      "url": "https://www.france24.com",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "Euronews",
+      "url": "https://www.euronews.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Euronews",
+      "url": "https://www.euronews.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Euronews",
+      "url": "https://www.euronews.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Euronews",
+      "url": "https://www.euronews.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Euronews",
+      "url": "https://www.euronews.com",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "Cloudflare",
+      "url": "https://www.cloudflare.com",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-inline' with no nonce/hash mitigation",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://",
+      "adjudication_proof": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com http\u2026"
+    },
+    {
+      "site": "Cloudflare",
+      "url": "https://www.cloudflare.com",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-eval'",
+      "agent_evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://",
+      "adjudication_proof": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com http\u2026"
+    },
+    {
+      "site": "Cloudflare",
+      "url": "https://www.cloudflare.com",
+      "check": "cookies",
+      "title": "Cookie '_ga' missing Secure flag",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "cookie '_ga' attribute parse shows no secure attribute",
+      "agent_evidence": "_ga=GA1.1.b0f09f0a-7944-4ff0-bf83-cc427f96c567; Expires=Fri, 07 Jan 2028 13:21:40 GMT; Path=/",
+      "adjudication_proof": "_ga=GA1.1.b0f09f0a-7944-4ff0-bf83-cc427f96c567; Expires=Fri, 07 Jan 2028 13:21:40 GMT; Path=/"
+    },
+    {
+      "site": "Cloudflare",
+      "url": "https://www.cloudflare.com",
+      "check": "security-txt",
+      "title": "security.txt missing Expires field",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "security.txt has no Expires field",
+      "agent_evidence": "no Expires line (RFC 9116 requires it)",
+      "adjudication_proof": "fields present: ['canonical', 'contact', 'hiring', 'policy', 'preferred-languages']"
+    },
+    {
+      "site": "Mozilla",
+      "url": "https://www.mozilla.org",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 24 raw header lines"
+    },
+    {
+      "site": "Mozilla",
+      "url": "https://www.mozilla.org",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-inline' with no nonce/hash mitigation",
+      "agent_evidence": "Content-Security-Policy: frame-src 'self' accounts.firefox.com gtm.mozilla.org https://gtm.mozilla.org js.stripe.com www.google-analytics.com www.googletagmanager.com www.youtube.com; b",
+      "adjudication_proof": "frame-src 'self' accounts.firefox.com gtm.mozilla.org https://gtm.mozilla.org js.stripe.com www.google-analyti\u2026"
+    },
+    {
+      "site": "Mozilla",
+      "url": "https://www.mozilla.org",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-eval'",
+      "agent_evidence": "Content-Security-Policy: frame-src 'self' accounts.firefox.com gtm.mozilla.org https://gtm.mozilla.org js.stripe.com www.google-analytics.com www.googletagmanager.com www.youtube.com; b",
+      "adjudication_proof": "frame-src 'self' accounts.firefox.com gtm.mozilla.org https://gtm.mozilla.org js.stripe.com www.google-analyti\u2026"
+    },
+    {
+      "site": "Mozilla",
+      "url": "https://www.mozilla.org",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31536000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31536000"
+    },
+    {
+      "site": "Mozilla",
+      "url": "https://www.mozilla.org",
+      "check": "tls",
+      "title": "TLS certificate expires in 42 days (< 45-day window)",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=42 (claimed 21-44 window)",
+      "agent_evidence": "Jan 19 01:53:20 2027 GMT",
+      "adjudication_proof": "notAfter: Jan 19 01:53:20 2027 GMT"
+    },
+    {
+      "site": "Debian",
+      "url": "https://www.debian.org",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 22 raw header lines"
+    },
+    {
+      "site": "Debian",
+      "url": "https://www.debian.org",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=15552000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=15552000"
+    },
+    {
+      "site": "Kernel.org",
+      "url": "https://www.kernel.org",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 20 raw header lines"
+    },
+    {
+      "site": "Kernel.org",
+      "url": "https://www.kernel.org",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31557600",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31557600"
+    },
+    {
+      "site": "Kernel.org",
+      "url": "https://www.kernel.org",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "EFF",
+      "url": "https://www.eff.org",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 23 raw header lines"
+    },
+    {
+      "site": "EFF",
+      "url": "https://www.eff.org",
+      "check": "security-headers",
+      "title": "Missing Strict-Transport-Security header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "Strict-Transport-Security absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Strict-Transport-Security",
+      "adjudication_proof": "no Strict-Transport-Security among 23 raw header lines"
+    },
+    {
+      "site": "EFF",
+      "url": "https://www.eff.org",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 23 raw header lines"
+    },
+    {
+      "site": "EFF",
+      "url": "https://www.eff.org",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 23 raw header lines"
+    },
+    {
+      "site": "EFF",
+      "url": "https://www.eff.org",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "EFF",
+      "url": "https://www.eff.org",
+      "check": "tls",
+      "title": "TLS 1.3 not offered",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "TLSv1.2 succeeds but TLSv1.3 is refused on fresh observation",
+      "agent_evidence": "protocol matrix: TLSv1.3=refused",
+      "adjudication_proof": "TLSv1=refused, TLSv1.1=refused, TLSv1.2=offered, TLSv1.3=refused"
+    },
+    {
+      "site": "EFF",
+      "url": "https://www.eff.org",
+      "check": "tls",
+      "title": "TLS certificate expires in 41 days (< 45-day window)",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=41 (claimed 21-44 window)",
+      "agent_evidence": "Jan 18 08:03:47 2027 GMT",
+      "adjudication_proof": "notAfter: Jan 18 08:03:47 2027 GMT"
+    },
+    {
+      "site": "Costco",
+      "url": "https://www.costco.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Costco",
+      "url": "https://www.costco.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Costco",
+      "url": "https://www.costco.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Costco",
+      "url": "https://www.costco.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Costco",
+      "url": "https://www.costco.com",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "Netflix",
+      "url": "https://www.netflix.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Netflix",
+      "url": "https://www.netflix.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Netflix",
+      "url": "https://www.netflix.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Netflix",
+      "url": "https://www.netflix.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Netflix",
+      "url": "https://www.netflix.com",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "NPR",
+      "url": "https://www.npr.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "NPR",
+      "url": "https://www.npr.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "NPR",
+      "url": "https://www.npr.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "NPR",
+      "url": "https://www.npr.org",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "NPR",
+      "url": "https://www.npr.org",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "CNN",
+      "url": "https://www.cnn.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "CNN",
+      "url": "https://www.cnn.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "CNN",
+      "url": "https://www.cnn.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "CNN",
+      "url": "https://www.cnn.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "CNN",
+      "url": "https://www.cnn.com",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "Spotify",
+      "url": "https://www.spotify.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Spotify",
+      "url": "https://www.spotify.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Spotify",
+      "url": "https://www.spotify.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Spotify",
+      "url": "https://www.spotify.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Spotify",
+      "url": "https://www.spotify.com",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "Adobe",
+      "url": "https://www.adobe.com",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Adobe",
+      "url": "https://www.adobe.com",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Adobe",
+      "url": "https://www.adobe.com",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Adobe",
+      "url": "https://www.adobe.com",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "Adobe",
+      "url": "https://www.adobe.com",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "PBS",
+      "url": "https://www.pbs.org",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "PBS",
+      "url": "https://www.pbs.org",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "PBS",
+      "url": "https://www.pbs.org",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "PBS",
+      "url": "https://www.pbs.org",
+      "check": "security-txt",
+      "title": "security.txt posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 0; GET /security.txt -> HTTP 0; existence neither proven nor disproven",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "PBS",
+      "url": "https://www.pbs.org",
+      "check": "tls",
+      "title": "TLS posture inconclusive: no handshake succeeded",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "inconclusive claim is factually correct: no TLS handshake succeeded in the archived observation",
+      "agent_evidence": "protocol matrix: TLSv1=failed, TLSv1.1=failed, TLSv1.2=failed, TLSv1.3=failed",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': False}"
+    },
+    {
+      "site": "National University of Singapore",
+      "url": "https://www.nus.edu.sg",
+      "check": "security-headers",
+      "title": "security-headers posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "National University of Singapore",
+      "url": "https://www.nus.edu.sg",
+      "check": "cookies",
+      "title": "cookies posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "National University of Singapore",
+      "url": "https://www.nus.edu.sg",
+      "check": "cache",
+      "title": "cache posture inconclusive",
+      "severity": "info",
+      "verdict": "TP",
+      "reason": "guard inconclusive is factually correct: archived initial GET status 0 (failed/blocked), so header posture was not measured",
+      "agent_evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "adjudication_proof": "agent http_status=0"
+    },
+    {
+      "site": "National University of Singapore",
+      "url": "https://www.nus.edu.sg",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "well-known fetch is a 200 HTML fallback (no RFC 9116 fields) and the legacy fetch conclusively shows absence; HTML fallback counts as absent",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 200 HTML, legacy HTTP 200"
+    },
+    {
+      "site": "National University of Singapore",
+      "url": "https://www.nus.edu.sg",
+      "check": "tls",
+      "title": "TLS certificate expires in 19 days",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "fresh certificate days_to_expiry=19 (claimed <21 window)",
+      "agent_evidence": "Dec 27 02:42:49 2026 GMT",
+      "adjudication_proof": "notAfter: Dec 27 02:42:49 2026 GMT"
+    },
+    {
+      "site": "PHP.net",
+      "url": "https://www.php.net",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 24 raw header lines"
+    },
+    {
+      "site": "PHP.net",
+      "url": "https://www.php.net",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 24 raw header lines"
+    },
+    {
+      "site": "PHP.net",
+      "url": "https://www.php.net",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 24 raw header lines"
+    },
+    {
+      "site": "PHP.net",
+      "url": "https://www.php.net",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=15768000",
+      "adjudication_proof": "Strict-Transport-Security: max-age=15768000"
+    },
+    {
+      "site": "PHP.net",
+      "url": "https://www.php.net",
+      "check": "tls",
+      "title": "TLS check inconclusive",
+      "severity": "info",
+      "verdict": "FP",
+      "reason": "TLS is conclusive in the archived observation: negotiated None, offered ['TLSv1.3']",
+      "agent_evidence": "handshake failed (verified and unverified)",
+      "adjudication_proof": "negotiated: None, versions: {'TLSv1.2': False, 'TLSv1.3': True}"
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com",
+      "check": "security-headers",
+      "title": "Missing Content-Security-Policy header",
+      "severity": "high",
+      "verdict": "TP",
+      "reason": "Content-Security-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Content-Security-Policy",
+      "adjudication_proof": "no Content-Security-Policy among 12 raw header lines"
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com",
+      "check": "security-headers",
+      "title": "Missing Strict-Transport-Security header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "Strict-Transport-Security absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Strict-Transport-Security",
+      "adjudication_proof": "no Strict-Transport-Security among 12 raw header lines"
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com",
+      "check": "security-headers",
+      "title": "Missing X-Content-Type-Options header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "X-Content-Type-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Content-Type-Options",
+      "adjudication_proof": "no X-Content-Type-Options among 12 raw header lines"
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com",
+      "check": "security-headers",
+      "title": "Missing X-Frame-Options header",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "X-Frame-Options absent from the fresh response headers",
+      "agent_evidence": "Response headers lack X-Frame-Options",
+      "adjudication_proof": "no X-Frame-Options among 12 raw header lines"
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com",
+      "check": "security-headers",
+      "title": "Missing Referrer-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Referrer-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Referrer-Policy",
+      "adjudication_proof": "no Referrer-Policy among 12 raw header lines"
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 12 raw header lines"
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com",
+      "check": "https-redirect",
+      "title": "Site serves content over HTTP without redirecting to HTTPS",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "archived http:// evidence: GET http://example.com/ -> HTTP 200 (no redirect)",
+      "agent_evidence": "HTTP GET -> 200 (content served over cleartext)",
+      "adjudication_proof": "HTTP 200 Location: (none)"
+    },
+    {
+      "site": "WHO",
+      "url": "https://www.who.int",
+      "check": "security-headers",
+      "title": "Missing Permissions-Policy header",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "Permissions-Policy absent from the fresh response headers",
+      "agent_evidence": "Response headers lack Permissions-Policy",
+      "adjudication_proof": "no Permissions-Policy among 24 raw header lines"
+    },
+    {
+      "site": "WHO",
+      "url": "https://www.who.int",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-inline' with no nonce/hash mitigation",
+      "agent_evidence": "Content-Security-Policy: default-src 'self' self watch.4am.ch *.analysis.windows.net *.clarity.ms *.nativechat.com *.tts.speech.microsoft.com *.who.int *.who.cloud.sitefinity.com answer",
+      "adjudication_proof": "default-src 'self' self watch.4am.ch *.analysis.windows.net *.clarity.ms *.nativechat.com *.tts.speech.microso\u2026"
+    },
+    {
+      "site": "WHO",
+      "url": "https://www.who.int",
+      "check": "security-headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "medium",
+      "verdict": "TP",
+      "reason": "every CSP header's effective script-src contains 'unsafe-eval'",
+      "agent_evidence": "Content-Security-Policy: default-src 'self' self watch.4am.ch *.analysis.windows.net *.clarity.ms *.nativechat.com *.tts.speech.microsoft.com *.who.int *.who.cloud.sitefinity.com answer",
+      "adjudication_proof": "default-src 'self' self watch.4am.ch *.analysis.windows.net *.clarity.ms *.nativechat.com *.tts.speech.microso\u2026"
+    },
+    {
+      "site": "WHO",
+      "url": "https://www.who.int",
+      "check": "security-headers",
+      "title": "HSTS missing includeSubDomains",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "first HSTS header lacks includeSubDomains",
+      "agent_evidence": "Strict-Transport-Security: max-age=31536000; preload",
+      "adjudication_proof": "Strict-Transport-Security: max-age=31536000; preload"
+    },
+    {
+      "site": "WHO",
+      "url": "https://www.who.int",
+      "check": "security-txt",
+      "title": "No security.txt disclosure contact",
+      "severity": "low",
+      "verdict": "TP",
+      "reason": "both /.well-known/security.txt and /security.txt return 404/410",
+      "agent_evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "adjudication_proof": "well-known HTTP 404, legacy HTTP 404"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# AegisOps evidence bundle
+# Finding: Dockerfile base image unpinned: python:latest
+# Severity: medium · Check: config-dockerfile
+# Bundle sha256: 8cf36ca4e85fef04f62cceb58ad3855460180a0d70a37a89c14ba67d2a98cccc
+
+SCAN Dockerfile HTTP/1.1
+
+python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans Dockerfile; finding: Dockerfile base image unpinned: python:latest
+
+HTTP/1.1 200
+Content-Type: text/plain
+
+# Demo shop image (weak) — config-as-code scan target.
+FROM python:latest
+WORKDIR /app
+COPY .env /app/.env
+COPY . /app
+RUN curl -sL https://example.com/install.sh | sh
+EXPOSE 8765
+CMD ["python3", "app.py"]
+
+
+--- reproducible curl ---
+curl -i -X SCAN Dockerfile --data 'python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans Dockerfile; finding: Dockerfile base image unpinned: python:latest'
+

@@ -1,0 +1,281 @@
+<!doctype html><html><head><meta charset=utf-8>
+<title>AegisOps Report — 13/100</title>
+<style>body{font-family:system-ui;background:#0b1220;color:#e6edf3;margin:2rem;max-width:1100px}
+.card{background:#131c30;border:1px solid #26324d;border-radius:12px;padding:1rem;margin:1rem 0}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #26324d;padding:.5rem;text-align:left;vertical-align:top}
+.sev-critical{color:#ff6b6b;font-weight:700}.sev-high{color:#ffa94d;font-weight:700}
+.sev-medium{color:#ffd43b}.sev-low{color:#8ce99a}.sev-info{color:#9db2d5}
+pre{white-space:pre-wrap;font-size:.85em;color:#c9d8f2}small{color:#9db2d5}
+.score{font-size:2.2rem;font-weight:800}</style></head><body>
+<h1>AegisOps Security Posture Report</h1>
+<div class='card'><span class='score'>13/100</span><p>critical: 7 · high: 18 · medium: 11 · low: 7 · info: 0</p></div>
+<div class='card'><h2>Agent trace</h2><ul><li><code>[START]</code> AegisOps run over 1 target(s)</li><li><code>[PERCEIVE]</code> Probing http://127.0.0.1:8765</li><li><code>[PERCEIVE]</code>   -&gt; HTTP 200, 8 headers</li><li><code>[PERCEIVE]</code> Checking 2 dependencies against OSV</li><li><code>[PLAN]</code> 43 findings ranked; top: Sensitive file publicly reachable: /.env</li><li><code>[ACT]</code> Generated 37 remediation artifacts (25 issue drafts)</li><li><code>[DONE]</code> Posture score: 13/100</li><li><code>[PERCEIVE]</code> Probing http://127.0.0.1:8766</li><li><code>[PERCEIVE]</code>   -&gt; HTTP 200, 12 headers</li><li><code>[PERCEIVE]</code> Checking 2 dependencies against OSV</li><li><code>[VERIFY]</code> post-fix deployment: 38 findings resolved, 5 still open, 0 newly introduced</li></ul></div>
+<div class='card'><h2>Findings (43)</h2>
+<table><tr><th>Severity</th><th>Finding</th><th>Evidence</th><th>Fix</th></tr><tr><td class='sev-critical'>CRITICAL</td><td>Sensitive file publicly reachable: /.env<br><small>http://127.0.0.1:8765/.env</small></td><td>HTTP 200, 43 bytes served</td><td>Block the path at the edge and rotate any exposed secrets.</td></tr><tr><td class='sev-critical'>CRITICAL</td><td>Sensitive file publicly reachable: /.git/config<br><small>http://127.0.0.1:8765/.git/config</small></td><td>HTTP 200, 36 bytes served</td><td>Block the path at the edge and rotate any exposed secrets.</td></tr><tr><td class='sev-critical'>CRITICAL</td><td>Sensitive file publicly reachable: /server-status<br><small>http://127.0.0.1:8765/server-status</small></td><td>HTTP 200, 40 bytes served</td><td>Block the path at the edge and rotate any exposed secrets.</td></tr><tr><td class='sev-critical'>CRITICAL</td><td>Sensitive file publicly reachable: /actuator/env<br><small>http://127.0.0.1:8765/actuator/env</small></td><td>HTTP 200, 83 bytes served</td><td>Block the path at the edge and rotate any exposed secrets.</td></tr><tr><td class='sev-critical'>CRITICAL</td><td>SSRF: URL-fetch endpoint reads internal service (guard fail-open)<br><small>http://127.0.0.1:8765/fetch?url=</small></td><td>internal canary returned via http://127.0.0.1:8765/internal-canary; http://localhost:8765/internal-canary</td><td>Resolve the host, refuse private/loopback/link-local results (all spellings), pin the vetted IP for the connection, re-validate redirects, and fail closed on resolver errors.</td></tr><tr><td class='sev-critical'>CRITICAL</td><td>JWT alg=none accepted: unsigned token authenticates as admin<br><small>http://127.0.0.1:8765/api/profile</small></td><td>alg=none token (role=admin) -&gt; HTTP 200 {&quot;user&quot;: &quot;aegisops-probe&quot;, &quot;role&quot;: &quot;admin&quot;, &quot;secret&quot;: &quot;demo-admin-data&quot;}</td><td>Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures.</td></tr><tr><td class='sev-critical'>CRITICAL</td><td>Unauthenticated IDOR: sequential order objects readable and writable<br><small>http://127.0.0.1:8765/api/orders/{id}</small></td><td>GET /api/orders/1001 and /1002 -&gt; 200 unauthenticated, distinct bodies containing email PII; PUT /api/orders/1001 -&gt; HTTP 200</td><td>Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.</td></tr><tr><td class='sev-high'>HIGH</td><td>lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9<br><small>npm:lodash@4.17.20</small></td><td></td><td>Upgrade to a fixed version; re-run AegisOps to verify.</td></tr><tr><td class='sev-high'>HIGH</td><td>lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm<br><small>npm:lodash@4.17.20</small></td><td></td><td>Upgrade to a fixed version; re-run AegisOps to verify.</td></tr><tr><td class='sev-high'>HIGH</td><td>lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc<br><small>npm:lodash@4.17.20</small></td><td></td><td>Upgrade to a fixed version; re-run AegisOps to verify.</td></tr><tr><td class='sev-high'>HIGH</td><td>express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx<br><small>npm:express@4.17.1</small></td><td></td><td>Upgrade to a fixed version; re-run AegisOps to verify.</td></tr><tr><td class='sev-high'>HIGH</td><td>express 4.17.1 affected by GHSA-rv95-896h-c2vc<br><small>npm:express@4.17.1</small></td><td></td><td>Upgrade to a fixed version; re-run AegisOps to verify.</td></tr><tr><td class='sev-high'>HIGH</td><td>Missing Content-Security-Policy header<br><small>http://127.0.0.1:8765</small></td><td>Response headers lack Content-Security-Policy</td><td>Add header: Content-Security-Policy (see README hardening snippets).</td></tr><tr><td class='sev-high'>HIGH</td><td>Spurious state transition: shipped order can be cancelled<br><small>http://127.0.0.1:8765/api/orders/{id}/cancel</small></td><td>order 2000: ship -&gt; 200, then cancel -&gt; 200 (expected 409)</td><td>Enforce an explicit transition table server-side; reject out-of-order transitions with 409.</td></tr><tr><td class='sev-high'>HIGH</td><td>Double payment accepted (no idempotency on pay transition)<br><small>http://127.0.0.1:8765/api/orders/{id}/pay</small></td><td>order 2000: pay -&gt; 200 twice (expected second 409)</td><td>Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support.</td></tr><tr><td class='sev-high'>HIGH</td><td>Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)<br><small>http://127.0.0.1:8765/</small></td><td>X-Forwarded-Host: aegisops-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: (absent)</td><td>Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public.</td></tr><tr><td class='sev-high'>HIGH</td><td>Incomplete-fix sibling: /admin/ bypasses /admin guard<br><small>http://127.0.0.1:8765/admin/</small></td><td>GET /admin -&gt; 403 (guard holds) but GET /admin/ -&gt; 200 admin page</td><td>Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings.</td></tr><tr><td class='sev-high'>HIGH</td><td>Mass assignment: profile update accepts privileged role fields<br><small>http://127.0.0.1:8765/api/profile/update</small></td><td>POST {name, role:admin, is_admin:true} -&gt; HTTP 200 {&quot;name&quot;: &quot;aegisops-probe&quot;, &quot;role&quot;: &quot;admin&quot;, &quot;is_admin&quot;: true}</td><td>Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths.</td></tr><tr><td class='sev-high'>HIGH</td><td>CORS allows any origin with credentials<br><small>http://127.0.0.1:8765</small></td><td>Access-Control-Allow-Origin: * + Allow-Credentials: true</td><td>Reflect only allow-listed origins; never combine * with credentials.</td></tr><tr><td class='sev-high'>HIGH</td><td>Server-side template injection (expression evaluated)<br><small>http://127.0.0.1:8765/greet?name=</small></td><td>{{7*7}} rendered as 49</td><td>Never render user input as a template; pass it as data with autoescaping on.</td></tr><tr><td class='sev-high'>HIGH</td><td>Path traversal: file endpoint escapes public root (secret read)<br><small>http://127.0.0.1:8765/files?name=</small></td><td>control public.txt -&gt; HTTP 200; traversal canary returned via ../secret.txt; ..%2fsecret.txt; ....//secret.txt</td><td>Canonicalize the resolved path and require it to stay under the public root; serve an allowlist of basenames; reject .. and encoded separators.</td></tr><tr><td class='sev-high'>HIGH</td><td>Object injection: serialized gadget object reaches wakeup hook<br><small>http://127.0.0.1:8765/api/import-profile</small></td><td>benign array import -&gt; HTTP 200 (no canary); O:11:&quot;AdminExport&quot; payload -&gt; HTTP 200 with AEGISOPS-OBJECT-INJECTION-CANARY</td><td>Never deserialize untrusted serialized objects; accept JSON with a strict schema, and sign any serialized state that must round-trip.</td></tr><tr><td class='sev-high'>HIGH</td><td>Password-reset host-header poisoning (reset link uses attacker host)<br><small>http://127.0.0.1:8765/api/password-reset</small></td><td>X-Forwarded-Host: aegisops-poison.example -&gt; reset link {&quot;reset_link&quot;: &quot;https://aegisops-poison.example/reset?token=demo-token&quot;}</td><td>Build reset links from a configured canonical base URL; ignore Host/X-Forwarded-Host for link generation (or allow-list it at a trusted proxy).</td></tr><tr><td class='sev-high'>HIGH</td><td>Race condition: single-use coupon redeemed 4 times concurrently<br><small>http://127.0.0.1:8765/api/coupons/redeem</small></td><td>4 concurrent redeems -&gt; 4 x HTTP 200 (expected exactly 1)</td><td>Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.</td></tr><tr><td class='sev-high'>HIGH</td><td>GraphQL introspection enabled (full schema disclosed)<br><small>http://127.0.0.1:8765/graphql</small></td><td>introspection query -&gt; HTTP 200 schema types {&quot;data&quot;: {&quot;__schema&quot;: {&quot;types&quot;: [{&quot;name&quot;: &quot;Query&quot;}, {&quot;name&quot;: &quot;User&quot;}, {&quot;name&quot;: &quot;Order&quot;}, {&quot;name&quot;: &quot;AdminMutation&quot;}, {&quot;name&quot;: &quot;PasswordReset&quot;}]}}}</td><td>Disable introspection in production (or gate it behind admin auth); keep a persisted-query allowlist for public clients.</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Missing Strict-Transport-Security header<br><small>http://127.0.0.1:8765</small></td><td>Response headers lack Strict-Transport-Security</td><td>Add header: Strict-Transport-Security (see README hardening snippets).</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Missing X-Frame-Options header<br><small>http://127.0.0.1:8765</small></td><td>Response headers lack X-Frame-Options</td><td>Add header: X-Frame-Options (see README hardening snippets).</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Negative quantity accepted on order creation<br><small>http://127.0.0.1:8765/api/orders</small></td><td>POST /api/orders {qty: -5} -&gt; success (expected 400)</td><td>Validate qty &gt; 0 server-side on every order-mutating path.</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Cacheable response sets cookies without Vary: Cookie<br><small>http://127.0.0.1:8765/</small></td><td>Cache-Control: public, max-age=3600; Set-Cookie present; Vary: (absent)</td><td>Send Cache-Control: private, no-store on cookie-setting responses, or Vary: Cookie where caching is required.</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Redirect guard sibling: protocol-relative // URL bypasses prefix check<br><small>http://127.0.0.1:8765/go?next=</small></td><td>GET /go?next=//example.com/... -&gt; HTTP 302 Location: //example.com/aegisops-probe</td><td>Parse and allow-list redirect targets (relative paths only); reject // and backslash spellings.</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Cookie &#x27;session&#x27; missing HttpOnly flag<br><small>http://127.0.0.1:8765</small></td><td>session=demo-session; Path=/</td><td>Set HttpOnly on session/auth cookies.</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>User input reflected unescaped (XSS candidate)<br><small>http://127.0.0.1:8765/search</small></td><td>Canary aegisops7f3a&lt;probe&gt; reflected verbatim</td><td>Context-encode all reflected input; add CSP as defense-in-depth.</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Open redirect to arbitrary external URL<br><small>http://127.0.0.1:8765/redirect</small></td><td>HTTP 302 Location: https://example.com/aegisops-probe</td><td>Allow-list redirect destinations (relative paths only).</td></tr><tr><td class='sev-low'>LOW</td><td>Missing X-Content-Type-Options header<br><small>http://127.0.0.1:8765</small></td><td>Response headers lack X-Content-Type-Options</td><td>Add header: X-Content-Type-Options (see README hardening snippets).</td></tr><tr><td class='sev-low'>LOW</td><td>Missing Referrer-Policy header<br><small>http://127.0.0.1:8765</small></td><td>Response headers lack Referrer-Policy</td><td>Add header: Referrer-Policy (see README hardening snippets).</td></tr><tr><td class='sev-low'>LOW</td><td>Missing Permissions-Policy header<br><small>http://127.0.0.1:8765</small></td><td>Response headers lack Permissions-Policy</td><td>Add header: Permissions-Policy (see README hardening snippets).</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>HTTP TRACE method enabled<br><small>http://127.0.0.1:8765</small></td><td>Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE</td><td>Disable TRACE at the server/proxy layer.</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Authenticated response marked cacheable<br><small>http://127.0.0.1:8765</small></td><td>Cache-Control: public, max-age=3600 with Set-Cookie present</td><td>Send Cache-Control: private, no-store on authenticated responses.</td></tr><tr><td class='sev-medium'>MEDIUM</td><td>Directory listing exposed: /files/<br><small>http://127.0.0.1:8765/files/</small></td><td>Autoindex page served (HTTP 200)</td><td>Disable autoindex; serve explicit routes only.</td></tr><tr><td class='sev-low'>LOW</td><td>Cookie &#x27;session&#x27; missing SameSite attribute<br><small>http://127.0.0.1:8765</small></td><td>session=demo-session; Path=/</td><td>Set SameSite=Lax (or Strict for auth cookies).</td></tr><tr><td class='sev-low'>LOW</td><td>Potentially risky HTTP methods advertised: PUT, DELETE<br><small>http://127.0.0.1:8765</small></td><td>Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE</td><td>Restrict methods per route; default-deny unused verbs.</td></tr><tr><td class='sev-low'>LOW</td><td>X-Powered-By header discloses stack<br><small>http://127.0.0.1:8765</small></td><td>DemoStack/0.9</td><td>Remove X-Powered-By at the server/framework layer.</td></tr><tr><td class='sev-low'>LOW</td><td>No security.txt disclosure contact<br><small>http://127.0.0.1:8765</small></td><td>GET /.well-known/security.txt -&gt; HTTP 404</td><td>Publish /.well-known/security.txt with a monitored contact (RFC 9116).</td></tr></table></div>
+<div class='card'><h2>Verification loop</h2><p>Resolved: 38 · Still open: 5 · Newly introduced: 0</p></div>
+<h2>Remediation artifacts</h2><div class='card'><h3>github-issue: [AegisOps] Sensitive file publicly reachable: /.env</h3><pre>**Target:** http://127.0.0.1:8765/.env
+**Severity:** critical
+**Evidence:** HTTP 200, 43 bytes served
+**Why it matters:** Secrets/source exposure leads directly to compromise.
+**Fix:** Block the path at the edge and rotate any exposed secrets.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Sensitive file publicly reachable: /.git/config</h3><pre>**Target:** http://127.0.0.1:8765/.git/config
+**Severity:** critical
+**Evidence:** HTTP 200, 36 bytes served
+**Why it matters:** Secrets/source exposure leads directly to compromise.
+**Fix:** Block the path at the edge and rotate any exposed secrets.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Sensitive file publicly reachable: /server-status</h3><pre>**Target:** http://127.0.0.1:8765/server-status
+**Severity:** critical
+**Evidence:** HTTP 200, 40 bytes served
+**Why it matters:** Secrets/source exposure leads directly to compromise.
+**Fix:** Block the path at the edge and rotate any exposed secrets.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Sensitive file publicly reachable: /actuator/env</h3><pre>**Target:** http://127.0.0.1:8765/actuator/env
+**Severity:** critical
+**Evidence:** HTTP 200, 83 bytes served
+**Why it matters:** Secrets/source exposure leads directly to compromise.
+**Fix:** Block the path at the edge and rotate any exposed secrets.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] SSRF: URL-fetch endpoint reads internal service (guard fail-open)</h3><pre>**Target:** http://127.0.0.1:8765/fetch?url=
+**Severity:** critical
+**Evidence:** internal canary returned via http://127.0.0.1:8765/internal-canary; http://localhost:8765/internal-canary
+**Why it matters:** Server-side fetch of attacker URLs reaches loopback/internal services and cloud metadata; read-back turns SSRF into credential theft.
+**Fix:** Resolve the host, refuse private/loopback/link-local results (all spellings), pin the vetted IP for the connection, re-validate redirects, and fail closed on resolver errors.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] JWT alg=none accepted: unsigned token authenticates as admin</h3><pre>**Target:** http://127.0.0.1:8765/api/profile
+**Severity:** critical
+**Evidence:** alg=none token (role=admin) -&gt; HTTP 200 {&quot;user&quot;: &quot;aegisops-probe&quot;, &quot;role&quot;: &quot;admin&quot;, &quot;secret&quot;: &quot;demo-admin-data&quot;}
+**Why it matters:** If the verifier trusts the token&#x27;s own alg header, anyone mints an admin token with no key at all — full authentication bypass.
+**Fix:** Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Unauthenticated IDOR: sequential order objects readable and writable</h3><pre>**Target:** http://127.0.0.1:8765/api/orders/{id}
+**Severity:** critical
+**Evidence:** GET /api/orders/1001 and /1002 -&gt; 200 unauthenticated, distinct bodies containing email PII; PUT /api/orders/1001 -&gt; HTTP 200
+**Why it matters:** Anyone can enumerate other customers&#x27; orders by incrementing the id; write access turns disclosure into tampering.
+**Fix:** Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9</h3><pre>**Target:** npm:lodash@4.17.20
+**Severity:** high
+**Evidence:** 
+**Why it matters:** Known-vulnerable dependency in production.
+**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm</h3><pre>**Target:** npm:lodash@4.17.20
+**Severity:** high
+**Evidence:** 
+**Why it matters:** Known-vulnerable dependency in production.
+**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc</h3><pre>**Target:** npm:lodash@4.17.20
+**Severity:** high
+**Evidence:** 
+**Why it matters:** Known-vulnerable dependency in production.
+**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx</h3><pre>**Target:** npm:express@4.17.1
+**Severity:** high
+**Evidence:** 
+**Why it matters:** Known-vulnerable dependency in production.
+**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] express 4.17.1 affected by GHSA-rv95-896h-c2vc</h3><pre>**Target:** npm:express@4.17.1
+**Severity:** high
+**Evidence:** 
+**Why it matters:** Known-vulnerable dependency in production.
+**Fix:** Upgrade to a fixed version; re-run AegisOps to verify.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Missing Content-Security-Policy header</h3><pre>**Target:** http://127.0.0.1:8765
+**Severity:** high
+**Evidence:** Response headers lack Content-Security-Policy
+**Why it matters:** Missing CSP allows XSS impact amplification.
+**Fix:** Add header: Content-Security-Policy (see README hardening snippets).
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Spurious state transition: shipped order can be cancelled</h3><pre>**Target:** http://127.0.0.1:8765/api/orders/{id}/cancel
+**Severity:** high
+**Evidence:** order 2000: ship -&gt; 200, then cancel -&gt; 200 (expected 409)
+**Why it matters:** Illegal lifecycle transitions enable refund-after-delivery and inventory/accounting corruption.
+**Fix:** Enforce an explicit transition table server-side; reject out-of-order transitions with 409.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Double payment accepted (no idempotency on pay transition)</h3><pre>**Target:** http://127.0.0.1:8765/api/orders/{id}/pay
+**Severity:** high
+**Evidence:** order 2000: pay -&gt; 200 twice (expected second 409)
+**Why it matters:** Retries and double-submits double-charge customers; payment transitions must be idempotent.
+**Fix:** Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)</h3><pre>**Target:** http://127.0.0.1:8765/
+**Severity:** high
+**Evidence:** X-Forwarded-Host: aegisops-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: (absent)
+**Why it matters:** Attacker-controlled host is baked into a shared-cacheable page; one poisoned response is served to all visitors (stored XSS / redirect / defacement at scale).
+**Fix:** Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Incomplete-fix sibling: /admin/ bypasses /admin guard</h3><pre>**Target:** http://127.0.0.1:8765/admin/
+**Severity:** high
+**Evidence:** GET /admin -&gt; 403 (guard holds) but GET /admin/ -&gt; 200 admin page
+**Why it matters:** The fix covered one spelling of the route; sibling spellings reach the same privileged surface.
+**Fix:** Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Mass assignment: profile update accepts privileged role fields</h3><pre>**Target:** http://127.0.0.1:8765/api/profile/update
+**Severity:** high
+**Evidence:** POST {name, role:admin, is_admin:true} -&gt; HTTP 200 {&quot;name&quot;: &quot;aegisops-probe&quot;, &quot;role&quot;: &quot;admin&quot;, &quot;is_admin&quot;: true}
+**Why it matters:** Binding request fields straight onto the user record lets any user self-promote to admin — privilege escalation without an exploit chain.
+**Fix:** Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] CORS allows any origin with credentials</h3><pre>**Target:** http://127.0.0.1:8765
+**Severity:** high
+**Evidence:** Access-Control-Allow-Origin: * + Allow-Credentials: true
+**Why it matters:** Any site can read authenticated responses cross-origin.
+**Fix:** Reflect only allow-listed origins; never combine * with credentials.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Server-side template injection (expression evaluated)</h3><pre>**Target:** http://127.0.0.1:8765/greet?name=
+**Severity:** high
+**Evidence:** {{7*7}} rendered as 49
+**Why it matters:** Template evaluation of user input escalates to sandbox escape and remote code execution in most engines.
+**Fix:** Never render user input as a template; pass it as data with autoescaping on.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Path traversal: file endpoint escapes public root (secret read)</h3><pre>**Target:** http://127.0.0.1:8765/files?name=
+**Severity:** high
+**Evidence:** control public.txt -&gt; HTTP 200; traversal canary returned via ../secret.txt; ..%2fsecret.txt; ....//secret.txt
+**Why it matters:** Uncanonicalized file paths read arbitrary files (config, credentials, source) outside the web root.
+**Fix:** Canonicalize the resolved path and require it to stay under the public root; serve an allowlist of basenames; reject .. and encoded separators.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Object injection: serialized gadget object reaches wakeup hook</h3><pre>**Target:** http://127.0.0.1:8765/api/import-profile
+**Severity:** high
+**Evidence:** benign array import -&gt; HTTP 200 (no canary); O:11:&quot;AdminExport&quot; payload -&gt; HTTP 200 with AEGISOPS-OBJECT-INJECTION-CANARY
+**Why it matters:** Deserializing attacker-controlled objects triggers magic methods (__wakeup/__unserialize) in gadget classes — property-oriented programming to file write or code execution.
+**Fix:** Never deserialize untrusted serialized objects; accept JSON with a strict schema, and sign any serialized state that must round-trip.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Password-reset host-header poisoning (reset link uses attacker host)</h3><pre>**Target:** http://127.0.0.1:8765/api/password-reset
+**Severity:** high
+**Evidence:** X-Forwarded-Host: aegisops-poison.example -&gt; reset link {&quot;reset_link&quot;: &quot;https://aegisops-poison.example/reset?token=demo-token&quot;}
+**Why it matters:** Victims receive genuine reset emails whose links point at the attacker&#x27;s host; one click leaks the reset token and the account.
+**Fix:** Build reset links from a configured canonical base URL; ignore Host/X-Forwarded-Host for link generation (or allow-list it at a trusted proxy).
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] Race condition: single-use coupon redeemed 4 times concurrently</h3><pre>**Target:** http://127.0.0.1:8765/api/coupons/redeem
+**Severity:** high
+**Evidence:** 4 concurrent redeems -&gt; 4 x HTTP 200 (expected exactly 1)
+**Why it matters:** Check-then-act without atomicity lets one single-use coupon (or balance, or seat) be spent many times.
+**Fix:** Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>github-issue: [AegisOps] GraphQL introspection enabled (full schema disclosed)</h3><pre>**Target:** http://127.0.0.1:8765/graphql
+**Severity:** high
+**Evidence:** introspection query -&gt; HTTP 200 schema types {&quot;data&quot;: {&quot;__schema&quot;: {&quot;types&quot;: [{&quot;name&quot;: &quot;Query&quot;}, {&quot;name&quot;: &quot;User&quot;}, {&quot;name&quot;: &quot;Order&quot;}, {&quot;name&quot;: &quot;AdminMutation&quot;}, {&quot;name&quot;: &quot;PasswordReset&quot;}]}}}
+**Why it matters:** Introspection hands attackers the complete API map — every type, mutation and admin surface — turning blind probing into targeted exploitation.
+**Fix:** Disable introspection in production (or gate it behind admin auth); keep a persisted-query allowlist for public clients.
+
+_Filed autonomously by AegisOps; re-run to verify closure._</pre></div><div class='card'><h3>header-snippet: Missing Strict-Transport-Security header</h3><pre>Add header: Strict-Transport-Security (see README hardening snippets).</pre></div><div class='card'><h3>header-snippet: Missing X-Frame-Options header</h3><pre>Add header: X-Frame-Options (see README hardening snippets).</pre></div><div class='card'><h3>header-snippet: Missing X-Content-Type-Options header</h3><pre>Add header: X-Content-Type-Options (see README hardening snippets).</pre></div><div class='card'><h3>header-snippet: Missing Referrer-Policy header</h3><pre>Add header: Referrer-Policy (see README hardening snippets).</pre></div><div class='card'><h3>header-snippet: Missing Permissions-Policy header</h3><pre>Add header: Permissions-Policy (see README hardening snippets).</pre></div><div class='card'><h3>nginx-snippet: Hardening headers (nginx)</h3><pre>add_header Content-Security-Policy &quot;default-src &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;&quot; always;
+add_header Permissions-Policy &quot;camera=(), microphone=(), geolocation=()&quot; always;
+add_header Referrer-Policy &quot;no-referrer&quot; always;
+add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
+add_header X-Content-Type-Options &quot;nosniff&quot; always;
+add_header X-Frame-Options &quot;DENY&quot; always;</pre></div><div class='card'><h3>apache-snippet: Hardening headers (Apache)</h3><pre>Header always set Content-Security-Policy &quot;default-src &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;&quot;
+Header always set Permissions-Policy &quot;camera=(), microphone=(), geolocation=()&quot;
+Header always set Referrer-Policy &quot;no-referrer&quot;
+Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;
+Header always set X-Content-Type-Options &quot;nosniff&quot;
+Header always set X-Frame-Options &quot;DENY&quot;</pre></div><div class='card'><h3>fix-plan: Prioritized fix plan + retest</h3><pre>Fix in priority order:
+1. [CRITICAL] Sensitive file publicly reachable: /.env — Block the path at the edge and rotate any exposed secrets.
+2. [CRITICAL] Sensitive file publicly reachable: /.git/config — Block the path at the edge and rotate any exposed secrets.
+3. [CRITICAL] Sensitive file publicly reachable: /server-status — Block the path at the edge and rotate any exposed secrets.
+4. [CRITICAL] Sensitive file publicly reachable: /actuator/env — Block the path at the edge and rotate any exposed secrets.
+5. [CRITICAL] SSRF: URL-fetch endpoint reads internal service (guard fail-open) — Resolve the host, refuse private/loopback/link-local results (all spellings), pin the vetted IP for the connection, re-validate redirects, and fail closed on resolver errors.
+6. [CRITICAL] JWT alg=none accepted: unsigned token authenticates as admin — Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures.
+7. [CRITICAL] Unauthenticated IDOR: sequential order objects readable and writable — Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.
+8. [HIGH] lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9 — Upgrade to a fixed version; re-run AegisOps to verify.
+9. [HIGH] lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm — Upgrade to a fixed version; re-run AegisOps to verify.
+10. [HIGH] lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc — Upgrade to a fixed version; re-run AegisOps to verify.
+11. [HIGH] express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx — Upgrade to a fixed version; re-run AegisOps to verify.
+12. [HIGH] express 4.17.1 affected by GHSA-rv95-896h-c2vc — Upgrade to a fixed version; re-run AegisOps to verify.
+13. [HIGH] Missing Content-Security-Policy header — Add header: Content-Security-Policy (see README hardening snippets).
+14. [HIGH] Spurious state transition: shipped order can be cancelled — Enforce an explicit transition table server-side; reject out-of-order transitions with 409.
+15. [HIGH] Double payment accepted (no idempotency on pay transition) — Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support.
+16. [HIGH] Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning) — Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public.
+17. [HIGH] Incomplete-fix sibling: /admin/ bypasses /admin guard — Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings.
+18. [HIGH] Mass assignment: profile update accepts privileged role fields — Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths.
+19. [HIGH] CORS allows any origin with credentials — Reflect only allow-listed origins; never combine * with credentials.
+20. [HIGH] Server-side template injection (expression evaluated) — Never render user input as a template; pass it as data with autoescaping on.
+21. [HIGH] Path traversal: file endpoint escapes public root (secret read) — Canonicalize the resolved path and require it to stay under the public root; serve an allowlist of basenames; reject .. and encoded separators.
+22. [HIGH] Object injection: serialized gadget object reaches wakeup hook — Never deserialize untrusted serialized objects; accept JSON with a strict schema, and sign any serialized state that must round-trip.
+23. [HIGH] Password-reset host-header poisoning (reset link uses attacker host) — Build reset links from a configured canonical base URL; ignore Host/X-Forwarded-Host for link generation (or allow-list it at a trusted proxy).
+24. [HIGH] Race condition: single-use coupon redeemed 4 times concurrently — Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.
+25. [HIGH] GraphQL introspection enabled (full schema disclosed) — Disable introspection in production (or gate it behind admin auth); keep a persisted-query allowlist for public clients.
+26. [MEDIUM] Missing Strict-Transport-Security header — Add header: Strict-Transport-Security (see README hardening snippets).
+27. [MEDIUM] Missing X-Frame-Options header — Add header: X-Frame-Options (see README hardening snippets).
+28. [MEDIUM] Negative quantity accepted on order creation — Validate qty &gt; 0 server-side on every order-mutating path.
+29. [MEDIUM] Cacheable response sets cookies without Vary: Cookie — Send Cache-Control: private, no-store on cookie-setting responses, or Vary: Cookie where caching is required.
+30. [MEDIUM] Redirect guard sibling: protocol-relative // URL bypasses prefix check — Parse and allow-list redirect targets (relative paths only); reject // and backslash spellings.
+31. [MEDIUM] Cookie &#x27;session&#x27; missing HttpOnly flag — Set HttpOnly on session/auth cookies.
+32. [MEDIUM] User input reflected unescaped (XSS candidate) — Context-encode all reflected input; add CSP as defense-in-depth.
+33. [MEDIUM] Open redirect to arbitrary external URL — Allow-list redirect destinations (relative paths only).
+34. [LOW] Missing X-Content-Type-Options header — Add header: X-Content-Type-Options (see README hardening snippets).
+35. [LOW] Missing Referrer-Policy header — Add header: Referrer-Policy (see README hardening snippets).
+36. [LOW] Missing Permissions-Policy header — Add header: Permissions-Policy (see README hardening snippets).
+37. [MEDIUM] HTTP TRACE method enabled — Disable TRACE at the server/proxy layer.
+38. [MEDIUM] Authenticated response marked cacheable — Send Cache-Control: private, no-store on authenticated responses.
+39. [MEDIUM] Directory listing exposed: /files/ — Disable autoindex; serve explicit routes only.
+40. [LOW] Cookie &#x27;session&#x27; missing SameSite attribute — Set SameSite=Lax (or Strict for auth cookies).
+41. [LOW] Potentially risky HTTP methods advertised: PUT, DELETE — Restrict methods per route; default-deny unused verbs.
+42. [LOW] X-Powered-By header discloses stack — Remove X-Powered-By at the server/framework layer.
+43. [LOW] No security.txt disclosure contact — Publish /.well-known/security.txt with a monitored contact (RFC 9116).
+
+Retest:
+python -m aegisops.agent http://127.0.0.1:8765</pre></div><div class='card'><h3>nginx-config: aegisops-nginx-hardening.conf</h3><pre># AegisOps hardening — include inside the server {} block.
+# Generated from live findings; review before deploying.
+add_header Content-Security-Policy &quot;default-src &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;&quot; always;
+add_header Permissions-Policy &quot;camera=(), microphone=(), geolocation=()&quot; always;
+add_header Referrer-Policy &quot;no-referrer&quot; always;
+add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
+add_header X-Content-Type-Options &quot;nosniff&quot; always;
+add_header X-Frame-Options &quot;DENY&quot; always;
+
+# Block sensitive paths AegisOps found publicly reachable:
+location = /.env { return 404; }
+location = /.git/config { return 404; }
+location = /actuator/env { return 404; }
+location = /server-status { return 404; }
+location ~ /\.(env|git|svn|aws) { return 404; }
+</pre></div><div class='card'><h3>apache-config: aegisops-apache-hardening.conf</h3><pre># AegisOps hardening — place in the VirtualHost or .htaccess.
+# Generated from live findings; review before deploying.
+&lt;IfModule mod_headers.c&gt;
+  Header always set Content-Security-Policy &quot;default-src &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;&quot;
+  Header always set Permissions-Policy &quot;camera=(), microphone=(), geolocation=()&quot;
+  Header always set Referrer-Policy &quot;no-referrer&quot;
+  Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;
+  Header always set X-Content-Type-Options &quot;nosniff&quot;
+  Header always set X-Frame-Options &quot;DENY&quot;
+&lt;/IfModule&gt;
+
+# Block sensitive paths AegisOps found publicly reachable:
+&lt;LocationMatch &quot;^/.env$&quot;&gt;
+  Require all denied
+&lt;/LocationMatch&gt;
+&lt;LocationMatch &quot;^/.git/config$&quot;&gt;
+  Require all denied
+&lt;/LocationMatch&gt;
+&lt;LocationMatch &quot;^/actuator/env$&quot;&gt;
+  Require all denied
+&lt;/LocationMatch&gt;
+&lt;LocationMatch &quot;^/server-status$&quot;&gt;
+  Require all denied
+&lt;/LocationMatch&gt;
+</pre></div><div class='card'><h3>patch: aegisops-hardening.patch</h3><pre>--- a/nginx.conf
++++ b/nginx.conf
+@@ server block: add AegisOps hardening headers @@
++    add_header Content-Security-Policy &quot;default-src &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;&quot; always;
++    add_header Permissions-Policy &quot;camera=(), microphone=(), geolocation=()&quot; always;
++    add_header Referrer-Policy &quot;no-referrer&quot; always;
++    add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
++    add_header X-Content-Type-Options &quot;nosniff&quot; always;
++    add_header X-Frame-Options &quot;DENY&quot; always;
++    location = /.env { return 404; }
++    location = /.git/config { return 404; }
++    location = /actuator/env { return 404; }
++    location = /server-status { return 404; }
+</pre></div><div class='card'><h3>security-txt: security.txt</h3><pre># RFC 9116 — replace the placeholder contact with a monitored mailbox,
+# then publish at /.well-known/security.txt
+Contact: mailto:security@example.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+</pre></div>
+<p><small>Generated autonomously by AegisOps. Re-run after fixes to verify closure.</small></p>
+</body></html>

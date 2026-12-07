@@ -1,0 +1,209 @@
+{
+  "site": "Walmart",
+  "category": "commerce",
+  "url": "https://www.walmart.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 82,
+  "runtime_s": 10.54,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 13.14
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 10.54
+    }
+  ],
+  "http_status": 0,
+  "headers_snapshot": {},
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.walmart.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.walmart.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.walmart.com",
+      "seconds": 0.0,
+      "findings": 6
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.walmart.com",
+      "seconds": 2.3928,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.walmart.com",
+      "seconds": 0.0787,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://www.walmart.com",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 85,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "https://www.walmart.com",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://www.walmart.com",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.walmart.com",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.walmart.com",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "https://www.walmart.com",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "security.txt missing Expires field",
+      "target": "https://www.walmart.com/.well-known/security.txt",
+      "evidence": "no Expires line (RFC 9116 requires it)",
+      "why": "Without Expires, researchers cannot tell whether the contact is still maintained.",
+      "fix": "Add Expires with a date < 1 year out; calendar the refresh.",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.walmart.com",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.walmart.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.walmart.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Accept-Ranges": "bytes",
+        "Content-Length": "247",
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-EdgeConnect-MidMile-RTT": "24",
+        "X-EdgeConnect-Origin-MEX-Latency": "77",
+        "Expires": "Mon, 07 Dec 2026 11:27:08 GMT",
+        "Cache-Control": "max-age=0, no-cache, no-store",
+        "Pragma": "no-cache",
+        "Date": "Mon, 07 Dec 2026 11:27:08 GMT",
+        "Connection": "close",
+        "Set-Cookie": "TS012768cf=0108c5bdce9aa48c45cb48349defe98df68896516f9fbb815e2c1bf22178856be22e631be01da680efded282e9e0be7846f381633d; Path=/; Domain=.www.walmart.com, isoLoc=US_CA_t3; path=/; domain=.www.walmart.com",
+        "Cache-Status": "Miss",
+        "Server-Timing": "ak_p; desc=\"1796642827949_399898537_979448835_15642_12236_289_102_-\";dur=1",
+        "Origin-EX": "",
+        "Origin-CC": "",
+        "Permissions-Policy": "ch-dpr=(self \"https://i5.walmartimages.com\"), ch-device-memory=(self \"https://i5.walmartimages.com\")",
+        "Accept-CH": "Sec-CH-DPR, DPR, Sec-CH-Device-Memory, Device-Memory, Downlink",
+        "Strict-Transport-Security": "max-age=31536000"
+      },
+      "response_body": "Contact: https://corporate.walmart.com/article/responsible-disclosure-policy\nPreferred-Languages: en\nCanonical: https://walmart.com/.well-known/security.txt\nPolicy: https://corporate.walmart.com/privacy-security\nHiring: https://careers.walmart.com",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "unreachable"
+}

@@ -1,0 +1,257 @@
+{
+  "site": "Node.js",
+  "category": "dev",
+  "url": "https://nodejs.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 83,
+  "runtime_s": 50.16,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 25.36
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 52.24
+    },
+    {
+      "attempt": 3,
+      "main_status": 200,
+      "runtime_s": 50.16
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Date": "Mon, 07 Dec 2026 12:26:17 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "CF-Ray": "a66384920bc575b7-LAX",
+    "CF-Cache-Status": "DYNAMIC",
+    "Age": "12",
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Server": "cloudflare",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, accept-encoding",
+    "X-Content-Type-Options": "nosniff",
+    "x-matched-path": "/[locale]",
+    "x-nextjs-prerender": "1",
+    "x-nextjs-stale-time": "300",
+    "x-powered-by": "Next.js",
+    "x-vercel-cache": "HIT",
+    "x-vercel-id": "sfo1::icn1::mcs6g-1796646377299-61289560b407"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://nodejs.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://nodejs.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://nodejs.org",
+      "seconds": 0.889,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://nodejs.org",
+      "seconds": 0.0003,
+      "findings": 5
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://nodejs.org",
+      "seconds": 4.9143,
+      "findings": 0
+    },
+    {
+      "probe": "tls",
+      "target": "https://nodejs.org",
+      "seconds": 31.6959,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://nodejs.org",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 75,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://nodejs.org",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 45,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "tls",
+      "severity": "medium",
+      "title": "TLS certificate expires in 32 days (< 45-day window)",
+      "target": "nodejs.org",
+      "evidence": "Jan  8 15:28:11 2027 GMT",
+      "why": "Inside 45 days, a failed renewal becomes an outage; short-lived certs need automation headroom.",
+      "fix": "Renew within this window and automate renewal (ACME).",
+      "priority": 30,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://nodejs.org",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://nodejs.org",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "info-leak",
+      "severity": "low",
+      "title": "X-Powered-By header discloses stack",
+      "target": "https://nodejs.org",
+      "evidence": "Next.js",
+      "why": "Version disclosure speeds up attacker fingerprinting.",
+      "fix": "Remove X-Powered-By at the server/framework layer.",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200 Exposure of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://nodejs.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:26:17 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "CF-Ray": "a66384920bc575b7-LAX",
+        "CF-Cache-Status": "DYNAMIC",
+        "Age": "12",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Server": "cloudflare",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, accept-encoding",
+        "X-Content-Type-Options": "nosniff",
+        "x-matched-path": "/[locale]",
+        "x-nextjs-prerender": "1",
+        "x-nextjs-stale-time": "300",
+        "x-powered-by": "Next.js",
+        "x-vercel-cache": "HIT",
+        "x-vercel-id": "sfo1::icn1::mcs6g-1796646377299-61289560b407"
+      },
+      "response_body": "<!DOCTYPE html><html data-dpl-id=\"dpl_5eqgTnQMbx8NdvA56nbkjZJwLnT2\" class=\"_3uH8Nq_variable pAAqPq_variable\" dir=\"ltr\" lang=\"en-GB\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/><link rel=\"preload\" href=\"/_next/static/immutable/media/ibm_plex_mono-s.p.3b79ptryv7i2h.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/immutable/media/open_sans-s.p.1fv0ljb2xxwp5.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/3yw064nwti5-2.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/3chmj2xy1nd4o.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/3y8cnrd-sqz5s.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/2_tg0dmgo27we.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/immutable/chunks/2-q0ynemukrru.js\"/><script src=\"/_next/static/immutable/chunks/14q3zu23cx_pu.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/3oa0936jfojlb.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/2lwo6_85daw0j.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/turbopack-3h_ctkfaeun7f.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/3kv83mo-0yn2w.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/2-o0xfo9zny4h.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/0h-l7jgkugosw.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/3qoiyndo6j195.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/2sksqvqust4g_.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/2r0-i8cphehq1.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/09nta0c7jbm5o.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/2ojn2rq18t7w4.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/2lf3yhr4a2xz7.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/2_y18ice97f_0.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/0r_sa-eq0f75u.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/41q08-c_hjm_z.js\" async=\"\"></script><meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\"/><meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\"/><meta name=\"next-size-adjust\" content=\"\"/><title>Node.js \u2014 Run JavaScript Everywhere</title><meta name=\"description\" content=\"Node.js\u00ae is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts.\"/><meta name=\"robots\" content=\"index, follow\"/><link rel=\"canonical\" href=\"https://nodejs.org/en\"/><link rel=\"alternate\" hrefLang=\"x-default\" href=\"https://nodejs.org/en\"/><link rel=\"alternate\" hrefLang=\"en\" href=\"https://nodejs.org/en\"/><link rel=\"alternate\" hrefLang=\"es\" href=\"https://nodejs.org/es\"/><link rel=\"alternate\" hrefLang=\"fr\" href=\"https://nodejs.org/fr\"/><link rel=\"alternate\" hrefLang=\"id\" href=\"https://nodejs.org/id\"/><link rel=\"alternate\" hrefLang=\"ja\" href=\"https://nodejs.org/ja\"/><link rel=\"alternate\" hrefLang=\"ko\" href=\"https://nodejs.org/ko\"/><link rel=\"alternate\" hrefLang=\"pt-br\" href=\"https://nodejs.org/pt-br\"/><link rel=\"alternate\" hrefLang=\"pt\" href=\"https://nodejs.org/pt\"/><link rel=\"alternate\" hrefLang=\"ro\" href=\"https://nodejs.org/ro\"/><link rel=\"alternate\" hrefLang=\"ta\" href=\"https://nodejs.org/ta\"/><link rel=\"alternate\" hrefLang=\"tr\" href=\"https://nodejs.org/tr\"/><link rel=\"alternate\" hrefLang=\"uk\" href=\"https://nodejs.org/uk\"/><link rel=\"alternate\" hrefLang=\"zh-cn\" href=\"https://nodejs.org/zh-cn\"/><link rel=\"alternate\" hrefLang=\"zh-tw\" href=\"https://nodejs.org/zh-tw\"/><link rel=\"alternate\" type=\"application/rss+xml\" href=\"https://nodejs.org/en/feed/blog.xml\"/><meta property=\"og:title\" content=\"Node.js \u2014 Run JavaScript Everywhere\"/><meta property=\"og:description\" content=\"Node.js\u00ae is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts.\"/><meta property=\"og:image\" content=\"https://nodejs.org/en/next-data/og/announcement/Node.js%20%E2%80%94%20Run%20JavaScript%20Everywhere\"/><meta name=\"twitter:card\" content=\"summary\"/><meta name=\"twitter:creator\" content=\"@nodejs\"/><meta name=\"twitter:title\" content=\"Node.js \u2014 Run JavaScript Everywhere\"/><meta name=\"twitter:description\" content=\"Node.js\u00ae is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts.\"/><meta name=\"twitter:image\" content=\"https://nodejs.org/static/images/logo-hexagon-card.png\"/><meta name=\"twitter:image:alt\" content=\"The Node.js Hexagon Logo\"/><link rel=\"icon\" href=\"/static/images/favicons/favicon.png\"/><script src=\"/_next/static/immutable/chunks/0c0hxoamwjsbw.js\" noModule=\"\"></script></head><body><div hidden=\"\"><!--$--><!--/$--></div><script>((a,b,c,d,e,f,g,h)=>{let i=document.documentElement,j=[\"light\",\"dark\"];function k(b){var c;(Array.isArray(a)?a:[a]).forEach(a=>{let c=\"class\"===a,d=c&&f?e.map(a=>f[a]||a):e;c?(i.classList.remove(...d),i.classList.add(f&&f[b]?f[b]:b)):i.setAttribute(a,b)}),c=b,h&&j.includes(c)&&(i.style.colorScheme=c)}if(d)k(d);else try{let a=localStorage.getItem(b)||c,d=g&&\"system\"===a?window.matchMedia(\"(prefers-color-scheme: dark)\").matches?\"dark\":\"light\":a;k(d)}catch(a){}})(\"data-theme\",\"theme\",\"system\",null,[\"light\",\"dark\"],null,true,true)</script><div class=\"mzYk8q_baseLayout\"><div><a href=\"#main\" class=\"wVBY_W_skipToContent\">Skip to content</a><nav class=\"HIXkoW_container\"><div class=\"HIXkoW_innerContainer\"><div class=\"HIXkoW_nodeIconAndMobileItemsToggler\"><a class=\"HIXkoW_nodeIconWrapper\" aria-label=\"Home\" href=\"/en\"><svg width=\"267\" height=\"80\" viewBox=\"0 0 267 80\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fill-[#333333] dark:fill-white Ox_xaa_nodejsLogo\" aria-label=\"Node.js logo\"><mask id=\"a\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"267\" height=\"80\" style=\"mask-type:luminance\"><path d=\"M267 0H0v79.378h267z\" fill=\"#fff\"></path></mask><g mask=\"url(#a)\"><path d=\"M234.983 78.755a4 4 0 0 1-1.933-.51l-6.121-3.658c-.921-.51-.46-.695-.184-.787 1.242-.417 1.472-.51 2.761-1.25.138-.093.322-.047.46.046l4.694 2.825c.184.092.414.092.552 0l18.363-10.698c.183-.092.277-.277.277-.509V42.867c0-.232-.094-.417-.277-.51l-18.363-10.65c-.184-.093-.414-.093-.552 0l-18.362 10.65c-.184.093-.276.324-.276.51v21.347c0 .186.092.417.276.51l5.016 2.917c2.715 1.39 4.418-.232 4.418-1.852v-21.07c0-.278.23-.556.553-.556h2.347c.276 0 .552.232.552.556v21.07c0 3.658-1.979 5.788-5.431 5.788-1.058 0-1.886 0-4.234-1.157l-4.832-2.779a3.91 3.91 0 0 1-1.933-3.38V42.912c0-1.39.737-2.686 1.933-3.38l18.363-10.697c1.15-.649 2.715-.649 3.865 0l18.363 10.696a3.91 3.91 0 0 1 1.932 3.381V64.26c0 1.39-.736 2.686-1.932 3.381l-18.363 10.697c-.552.232-1.242.417-1.932.417\" fill=\"#5FA04E\"></path><path d=\"M240.69 64.075c-8.055 0-9.712-3.705-9.712-6.854 0-.277.23-.555.552-.555h2.393c.277 0 .507.185.507.463.368 2.454 1.426 3.658 6.305 3.658 3.866 0 5.523-.88 5.523-2.963 0-1.204-.462-2.084-6.49-2.686-5.016-.51-8.146-1.621-8.146-5.65 0-3.75 3.13-5.974 8.376-5.974 5.892 0 8.791 2.038 9.159 6.484a.76.76 0 0 1-.137.416c-.094.093-.231.186-.371.186h-2.439a.54.54 0 0 1-.505-.417c-.553-2.547-1.98-3.38-5.753-3.38-4.234 0-4.74 1.481-4.74 2.593 0 1.342.598 1.76 6.305 2.5 5.66.741 8.33 1.806 8.33 5.788 0 4.076-3.36 6.391-9.157 6.391m26.51-22.413c0 1.945-1.612 3.566-3.546 3.566a3.556 3.556 0 0 1-3.543-3.566 3.556 3.556 0 0 1 3.543-3.565c1.888 0 3.546 1.574 3.546 3.565m-6.536 0c0 1.667 1.335 3.01 2.944 3.01 1.658 0 2.993-1.39 2.993-3.01 0-1.667-1.335-2.963-2.993-2.963a2.975 2.975 0 0 0-2.944 2.963m1.657-1.991h1.381c.46 0 1.381 0 1.381 1.065 0 .74-.462.88-.739.973.554.046.599.416.645.926.046.324.094.88.185 1.065h-.83c0-.186-.137-1.204-.137-1.25-.045-.232-.137-.325-.413-.325h-.691v1.62h-.782zm.736 1.76h.597c.508 0 .599-.37.599-.556 0-.556-.368-.556-.599-.556h-.642v1.112z\" fill=\"#5FA04E\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M43.674 41.954c0-.834-.46-1.62-1.197-2.038L23.01 28.572c-.322-.185-.69-.278-1.058-.324h-.184c-.368 0-.736.139-1.059.324l-19.512 11.3A2.38 2.38 0 0 0 0 41.953l.046 30.378c0 .416.23.833.598 1.018.368.232.829.232 1.15 0l11.598-6.668a2.36 2.36 0 0 0 1.197-2.037V50.428c0-.833.46-1.62 1.196-2.037l4.924-2.871a2.2 2.2 0 0 1 1.197-.325c.414 0 .828.093 1.15.325l4.925 2.87a2.36 2.36 0 0 1 1.196 2.038v14.217c0 .833.46 1.62 1.197 2.037l11.505 6.668c.368.232.828.232 1.197 0 .368-.185.598-.602.598-1.018zM137.465.139c-.369-.185-.829-.185-1.151 0-.368.231-.598.602-.598 1.019v30.1a.89.89 0 0 1-.415.74.88.88 0 0 1-.828 0l-4.878-2.825a2.36 2.36 0 0 0-2.347 0L107.735 40.52a2.36 2.36 0 0 0-1.196 2.037V65.2c0 .834.46 1.621 1.196 2.038l19.513 11.345a2.36 2.36 0 0 0 2.347 0l19.513-11.345a2.36 2.36 0 0 0 1.196-2.038V8.752c0-.88-.46-1.667-1.196-2.084zm-1.795 57.606c0 .232-.092.417-.276.51l-6.674 3.89a.68.68 0 0 1-.598 0l-6.673-3.89c-.184-.093-.276-.325-.276-.51v-7.78c0-.231.092-.416.276-.509l6.673-3.89a.68.68 0 0 1 .598 0l6.674 3.89c.184.093.276.324.276.51zm66.728-7.965c.737-.417 1.151-1.204 1.151-2.038v-5.51c0-.834-.46-1.62-1.151-2.037l-19.375-11.3a2.36 2.36 0 0 0-2.347 0l-19.512 11.346a2.36 2.36 0 0 0-1.197 2.037v22.645c0 .833.46 1.62 1.197 2.037l19.374 11.114c.737.416 1.611.416 2.301 0l11.736-6.576c.368-.185.598-.602.598-1.019s-.23-.833-.598-1.018L174.97 58.115c-.368-.231-.598-.602-.598-1.018v-7.085c0-.417.23-.834.598-1.02l6.121-3.518a1.12 1.12 0 0 1 1.196 0l6.121 3.519c.368.231.598.602.598 1.019v5.557c0 .416.23.833.599 1.018.368.232.828.232 1.196 0z\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M181.551 48.716a.42.42 0 0 1 .461 0l3.727 2.176c.138.092.23.231.23.417v4.352a.49.49 0 0 1-.23.417l-3.727 2.177a.42.42 0 0 1-.461 0l-3.727-2.177a.49.49 0 0 1-.23-.417V51.31c0-.185.092-.325.23-.417z\" fill=\"#5FA04E\"></path><g transform=\"translate(53.428, 28.628)\"><g opacity=\"1\"><path fill=\"url(#b)\" d=\"M22.873.417a2.36 2.36 0 0 0-2.348 0L1.151 11.669C.414 12.086 0 12.873 0 13.707v22.551c0 .834.46 1.621 1.15 2.038l19.375 11.253a2.36 2.36 0 0 0 2.348 0l19.374-11.253c.737-.417 1.15-1.204 1.15-2.038V13.707c0-.834-.46-1.62-1.15-2.038z\"></path><path fill=\"url(#c)\" clip-path=\"url(#d)\" d=\"m21.699-1.047 21.506 12.995L21.7 51.073.153 38.055z\"></path><path fill=\"url(#e)\" clip-path=\"url(#d)\" d=\"M21.699-1.047.153 11.948l21.546 39.125 21.506-13.018z\"></path></g></g></g><defs><linearGradient id=\"b\" x1=\"30.33\" y1=\"8.56\" x2=\"14.9\" y2=\"44.7\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#3F8B3D\"></stop><stop offset=\"0.64\" stop-color=\"#3F873F\"></stop><stop offset=\"0.93\" stop-color=\"#3DA92E\"></stop><stop offset=\"1\" stop-color=\"#3DAE2B\"></stop></linearGradient><linearGradient id=\"c\" x1=\"18.8\" y1=\"26.8\" x2=\"68\" y2=\"0.4\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0.14\" stop-color=\"#3F873F\"></stop><stop offset=\"0.4\" stop-color=\"#52A044\"></stop><stop offset=\"0.71\" stop-color=\"#64B749\"></stop><stop offset=\"0.91\" stop-color=\"#6ABF4B\"></stop></linearGradient><linearGradient id=\"e\" x1=\"0.25\" y1=\"24.5\" x2=\"44\" y2=\"24.5\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0.09\" stop-color=\"#6ABF4B\"></stop><stop offset=\"0.29\" stop-color=\"#64B749\"></stop><stop offset=\"0.6\" stop-color=\"#52A044\"></stop><stop offset=\"0.86\" stop-color=\"#3F873F\"></stop></linearGradient><clipPath id=\"d\"><path d=\"M22.873.417a2.36 2.36 0 0 0-2.348 0L1.151 11.669C.414 12.086 0 12.873 0 13.707v22.551c0 .834.46 1.621 1.15 2.038l19.375 11.253a2.36 2.36 0 0 0 2.348 0l19.374-11.253c.737-.417 1.15-1.204 1.15-2.038V13.707c0-.834-.46-1.62-1.15-2.038z\"></path></clipPath></defs></svg></a><label class=\"HIXkoW_sidebarItemTogglerLabel\" for=\"sidebarItemToggler\" role=\"button\" aria-label=\"Toggle navigation menu\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" class=\"HIXkoW_navInteractionIcon\"><path fill-rule=\"evenodd\" d=\"M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z\" clip-rule=\"evenodd\"></path></svg></label></div><input class=\"peer HIXkoW_sidebarItemToggler\" id=\"sidebarItemToggler\" type=\"checkbox\" aria-label=\"Toggle navigation menu\" tabindex=\"-1\"/><div class=\"HIXkoW_main hidden peer-checked:flex\"><div class=\"HIXkoW_navItems\"><a href=\"https://nodejs.org/learn\" class=\"EJ526G_navItem EJ526G_nav\"><span class=\"EJ526G_label\">Learn</span></a><a class=\"EJ526G_navItem EJ526G_nav\" href=\"/en/about\"><span class=\"EJ526G_label\">About</span></a><a class=\"EJ526G_navItem EJ526G_nav\" href=\"/en/download\"><span class=\"EJ526G_label\">Download</span></a><a class=\"EJ526G_navItem EJ526G_nav\" href=\"/en/blog\"><span class=\"EJ526G_label\">Blog</span></a><a href=\"https://nodejs.org/docs/latest/api/\" class=\"EJ526G_navItem EJ526G_nav\"><span class=\"EJ526G_label\">Docs</span></a><a href=\"https://beta.docs.nodejs.org/\" class=\"EJ526G_navItem EJ526G_nav EJ526G_accent\" target=\"_blank\"><span class=\"EJ526G_label\">Beta Docs</span><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" class=\"EJ526G_icon\"><path fill-rule=\"evenodd\" d=\"M8.25 3.75H19.5a.75.75 0 0 1 .75.75v11.25a.75.75 0 0 1-1.5 0V6.31L5.03 20.03a.75.75 0 0 1-1.06-1.06L17.69 5.25H8.25a.75.75 0 0 1 0-1.5Z\" clip-rule=\"evenodd\"></path></svg></a><a href=\"https://github.com/nodejs/node/blob/main/CONTRIBUTING.md\" class=\"EJ526G_navItem EJ526G_nav\" target=\"_blank\"><span class=\"EJ526G_label\">Contribute</span><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" class=\"EJ526G_icon\"><path fill-rule=\"evenodd\" d=\"M8.25 3.75H19.5a.75.75 0 0 1 .75.75v11.25a.75.75 0 0 1-1.5 0V6.31L5.03 20.03a.75.75 0 0 1-1.06-1.06L17.69 5.25H8.25a.75.75 0 0 1 0-1.5Z\" clip-rule=\"evenodd\"></path></svg></a></div><div class=\"HIXkoW_actionsWrapper\"><div class=\"KyipdG_searchboxContainer\"><button type=\"button\" class=\"KyipdG_searchButton\"><div class=\"KyipdG_searchButtonContent\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\"><path fill-rule=\"evenodd\" d=\"M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z\" clip-rule=\"evenodd\"></path></svg>Start typing...</div><span class=\"KyipdG_searchButtonShortcut\">\u2318 K</span></button></div><!--$!--><template data-dgst=\"\"></template><span tabindex=\"-1\" aria-hidden=\"true\" class=\"_5a3v7W_skeleton HIXkoW_themeToggleSkeleton\" data-inline-skeleton=\"true\"></span><!--/$--><button class=\"UfrQlW_languageDropdown\" aria-label=\"Choose Language\" type=\"button\" id=\"radix-_R_7fanpivb_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-state=\"closed\"><svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" height=\"20\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m10.5 21 5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 0 1 6-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 0 1-3.827-5.802\"></path></svg></button><a href=\"https://github.com/nodejs/node\" aria-label=\"Node.js Github\" class=\"HIXkoW_ghIconWrapper\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path d=\"M10 1.25C5.16562 1.25 1.25 5.16562 1.25 10C1.25 13.8719 3.75469 17.1422 7.23281 18.3016C7.67031 18.3781 7.83437 18.1156 7.83437 17.8859C7.83437 17.6781 7.82344 16.9891 7.82344 16.2563C5.625 16.6609 5.05625 15.7203 4.88125 15.2281C4.78281 14.9766 4.35625 14.2 3.98438 13.9922C3.67812 13.8281 3.24063 13.4234 3.97344 13.4125C4.6625 13.4016 5.15469 14.0469 5.31875 14.3094C6.10625 15.6328 7.36406 15.2609 7.86719 15.0312C7.94375 14.4625 8.17344 14.0797 8.425 13.8609C6.47813 13.6422 4.44375 12.8875 4.44375 9.54062C4.44375 8.58906 4.78281 7.80156 5.34062 7.18906C5.25313 6.97031 4.94687 6.07344 5.42812 4.87031C5.42812 4.87031 6.16094 4.64063 7.83437 5.76719C8.53438 5",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "http://nodejs.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 308,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:26:55 GMT",
+        "Content-Type": "text/plain",
+        "X-Content-Type-Options": "nosniff",
+        "Server": "cloudflare",
+        "Location": "https://nodejs.org/",
+        "CF-Ray": "a66385808c3f0d77-LAX",
+        "CF-Cache-Status": "DYNAMIC",
+        "Refresh": "0;url=https://nodejs.org/",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://nodejs.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:26:22 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Length": "136",
+        "Connection": "close",
+        "CF-Ray": "a66384b4d8e13c9c-ORD",
+        "CF-Cache-Status": "DYNAMIC",
+        "Accept-Ranges": "bytes",
+        "Access-Control-Allow-Origin": "*",
+        "Age": "0",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Disposition": "inline; filename=\"security.txt\"",
+        "ETag": "\"3907f05cea06bbd5f16e9c089db35dd3\"",
+        "Last-Modified": "Mon, 07 Dec 2026 12:26:22 GMT",
+        "Server": "cloudflare",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "X-Content-Type-Options": "nosniff",
+        "x-matched-path": "/.well-known/security.txt",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "cle1::vvh9p-1796646382866-0e74f27862c1"
+      },
+      "response_body": "Contact: https://hackerone.com/nodejs\nExpires: 2027-06-30T23:59:59.000Z\nPolicy: https://github.com/nodejs/node/security/policy#security\n",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

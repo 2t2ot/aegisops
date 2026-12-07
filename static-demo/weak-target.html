@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo Shop — bundled weak target (recorded)</title>
+<style>body{font-family:system-ui;background:#0b1220;color:#e6edf3;margin:2rem;max-width:900px}
+.card{background:#131c30;border:1px solid #26324d;border-radius:12px;padding:1rem;margin:1rem 0}
+code{color:#9db2d5} a{color:#6ea8fe}</style>
+</head>
+<body>
+<h1>Demo Shop</h1>
+<p>This static page ships with the AegisOps demo as the <b>weak-target preset</b>. The real weak target is the loopback server in <code>demo/target_server.py</code> — a deliberately vulnerable shop (exposed secrets, SSRF, IDOR, JWT alg=none, path traversal, mass assignment, object injection model, GraphQL introspection, reset poisoning, race conditions, and more). A static page cannot reproduce those server behaviors, so the preset in the <a href="index.html">interactive demo</a> replays the <b>recorded agent run</b> against the real loopback target — labeled as recorded, never faked as live.</p>
+<div class="card">
+<h2>Run it for real (60 seconds)</h2>
+<pre><code>git clone https://github.com/2t2ot/aegisops
+cd aegisops
+python3 demo/run_demo_v9.py        # weak target → 43 findings → verify loop
+python3 demo/run_drift.py          # drift monitoring diff
+python3 -m aegisops.agent https://your-own-site --format sarif --artifacts-dir out/</code></pre>
+<p>Recorded run results: posture 13/100 weak → 100/100 fixed · 43 findings (7 critical, 18 high, 11 medium, 7 low) · verify: 38 resolved, 5 still open (dependency advisories), 0 newly introduced.</p>
+</div>
+<p><a href="index.html">← Back to the interactive demo (Judge Mode)</a></p>
+</body>
+</html>

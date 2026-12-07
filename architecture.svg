@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#050a14"/>
+<text x="96" y="100" font-family="sans-serif" font-size="42" font-weight="bold" fill="#e6edf3">AegisOps — Live Web Posture Agent</text>
+<text x="96" y="140" font-family="sans-serif" font-size="24" fill="#9db2d5">perceive → plan → act → verify → drift-monitor</text>
+<g font-family="sans-serif">
+  <g><rect x="96" y="220" width="380" height="300" rx="18" fill="#0d1628" stroke="#26324d" stroke-width="2"/>
+  <text x="120" y="270" font-size="28" font-weight="bold" fill="#6ea8fe">TARGETS</text>
+  <text x="120" y="320" font-size="22" fill="#e6edf3">Live web deployments</text>
+  <text x="120" y="352" font-size="22" fill="#e6edf3">Bundled weak/fixed twins</text>
+  <text x="120" y="384" font-size="22" fill="#e6edf3">Passive: 14 real sites</text>
+  <text x="120" y="416" font-size="22" fill="#e6edf3">OSV dependency feed</text></g>
+  <g><rect x="556" y="220" width="400" height="300" rx="18" fill="#0d1628" stroke="#26324d" stroke-width="2"/>
+  <text x="580" y="270" font-size="28" font-weight="bold" fill="#6ea8fe">PERCEIVE · 26 probes</text>
+  <text x="580" y="320" font-size="22" fill="#e6edf3">Headers/TLS/cookies/CORS</text>
+  <text x="580" y="352" font-size="22" fill="#e6edf3">SSRF · IDOR · race · SSTI</text>
+  <text x="580" y="384" font-size="22" fill="#e6edf3">JWT · traversal · mass-assign</text>
+  <text x="580" y="416" font-size="22" fill="#e6edf3">GraphQL · reset poisoning</text></g>
+  <g><rect x="1036" y="220" width="380" height="300" rx="18" fill="#0d1628" stroke="#26324d" stroke-width="2"/>
+  <text x="1060" y="270" font-size="28" font-weight="bold" fill="#6ea8fe">PLAN</text>
+  <text x="1060" y="320" font-size="22" fill="#e6edf3">Severity × exposure rank</text>
+  <text x="1060" y="352" font-size="22" fill="#e6edf3">OWASP 2021 + CWE tags</text>
+  <text x="1060" y="384" font-size="22" fill="#e6edf3">Dedupe + priority score</text>
+  <text x="1060" y="416" font-size="22" fill="#e6edf3">Agent trace recorded</text></g>
+  <g><rect x="1496" y="220" width="330" height="300" rx="18" fill="#0d1628" stroke="#26324d" stroke-width="2"/>
+  <text x="1520" y="270" font-size="28" font-weight="bold" fill="#6ea8fe">ACT</text>
+  <text x="1520" y="320" font-size="22" fill="#e6edf3">SARIF 2.1.0</text>
+  <text x="1520" y="352" font-size="22" fill="#e6edf3">.patch + configs</text>
+  <text x="1520" y="384" font-size="22" fill="#e6edf3">Issue drafts</text>
+  <text x="1520" y="416" font-size="22" fill="#e6edf3">Fix plan + retest</text></g>
+  <g><rect x="1036" y="620" width="380" height="260" rx="18" fill="#0d1628" stroke="#26324d" stroke-width="2"/>
+  <text x="1060" y="670" font-size="28" font-weight="bold" fill="#6ea8fe">VERIFY</text>
+  <text x="1060" y="720" font-size="22" fill="#e6edf3">Re-probe fixed deployment</text>
+  <text x="1060" y="752" font-size="22" fill="#e6edf3">38 resolved · 5 open · 0 new</text>
+  <text x="1060" y="784" font-size="22" fill="#e6edf3">Score 13 → 100</text></g>
+  <g><rect x="556" y="620" width="400" height="260" rx="18" fill="#0d1628" stroke="#26324d" stroke-width="2"/>
+  <text x="580" y="670" font-size="28" font-weight="bold" fill="#6ea8fe">DRIFT MONITOR</text>
+  <text x="580" y="720" font-size="22" fill="#e6edf3">Scheduled re-probes</text>
+  <text x="580" y="752" font-size="22" fill="#e6edf3">Run-to-run diff</text>
+  <text x="580" y="784" font-size="22" fill="#e6edf3">New/resolved/drifted alerts</text></g>
+  <g><rect x="96" y="620" width="380" height="260" rx="18" fill="#0d1628" stroke="#26324d" stroke-width="2"/>
+  <text x="120" y="670" font-size="28" font-weight="bold" fill="#6ea8fe">JUDGE MODE</text>
+  <text x="120" y="720" font-size="22" fill="#e6edf3">60s walkthrough, zero setup</text>
+  <text x="120" y="752" font-size="22" fill="#e6edf3">Run-on-your-URL live checks</text>
+  <text x="120" y="784" font-size="22" fill="#e6edf3">Before/after probe flips</text></g>
+  <g stroke="#6ea8fe" stroke-width="5">
+    <line x1="476" y1="370" x2="556" y2="370"/><line x1="956" y1="370" x2="1036" y2="370"/>
+    <line x1="1416" y1="370" x2="1496" y2="370"/><line x1="1660" y1="520" x2="1416" y2="700"/>
+    <line x1="1036" y1="750" x2="956" y2="750"/><line x1="556" y1="750" x2="476" y2="750"/>
+  </g>
+</g>
+</svg>

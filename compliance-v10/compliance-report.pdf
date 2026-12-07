@@ -1,0 +1,482 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 3835 >>
+stream
+BT
+/F1 10 Tf
+40 800 Td
+13 TL
+(Security Posture Compliance Evidence Report) Tj
+T*
+(Organization: Demo organization   Date: 2026-12-07) Tj
+T*
+(Posture score: 13/100   Findings: 67) Tj
+T*
+() Tj
+T*
+(Each row lists controls for which probe evidence was collected.) Tj
+T*
+(A finding means the control area needs attention; absence of a) Tj
+T*
+(finding is not a compliance certification. Methodology: BENCHMARK.md.) Tj
+T*
+() Tj
+T*
+(OWASP Top 10 \(2021\) | A01:2021 Broken Access Control | findings: 9 | attention required) Tj
+T*
+(  Evidence: Cross-account write accepted: user modifies another user's object \(reversible probe\);) Tj
+T*
+(  Horizontal authorization bypass: authenticated user reads another user's object; Incomplete-fix) Tj
+T*
+(  sibling: /admin/ bypasses /admin guard; Mass assignment: profile update accepts privileged role) Tj
+T*
+(  fields; Open redirect) Tj
+T*
+(OWASP Top 10 \(2021\) | A03:2021 Injection | findings: 2 | attention required) Tj
+T*
+(  Evidence: Server-side template injection \(expression evaluated\); User input reflected unescaped \(XSS) Tj
+T*
+(  candidate\)) Tj
+T*
+(OWASP Top 10 \(2021\) | A04:2021 Insecure Design | findings: 7 | attention required) Tj
+T*
+(  Evidence: Cacheable response sets cookies without Vary: Cookie; Double payment accepted \(no) Tj
+T*
+(  idempotency on pay transition\); Negative quantity accepted on order creation; Race condition:) Tj
+T*
+(  single-use coupon redeemed 8 times concurrently; Response sets cookies and is shared-cacheable;) Tj
+T*
+(  Spurious state transition: s) Tj
+T*
+(OWASP Top 10 \(2021\) | A05:2021 Security Misconfiguration | findings: 29 | attention required) Tj
+T*
+(  Evidence: CORS allows any origin \(*\); CORS allows any origin with credentials; CORS reflects null) Tj
+T*
+(  origin with credentials; Directory listing exposed: /files/; Dockerfile base image unpinned:) Tj
+T*
+(  python:latest; Dockerfile copies secrets into the image; Dockerfile pipes remote script into a) Tj
+T*
+(  shell; Dockerfile runs a) Tj
+T*
+(OWASP Top 10 \(2021\) | A06:2021 Vulnerable and Outdated Components | findings: 5 | attention required) Tj
+T*
+(  Evidence: express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx; express 4.17.1 affected by GHSA-) Tj
+T*
+(  rv95-896h-c2vc; lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9; lodash 4.17.20 affected by) Tj
+T*
+(  GHSA-35jh-r3h4-6jhm; lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc) Tj
+T*
+(OWASP Top 10 \(2021\) | A07:2021 Identification and Authentication Failures | findings: 11 | attention required) Tj
+T*
+(  Evidence: Authenticated session cookie missing flags: HttpOnly, SameSite; Cookie '__Host-session') Tj
+T*
+(  missing HttpOnly flag; Cookie '__Host-session' missing SameSite attribute; Cookie '__Host-session') Tj
+T*
+(  violates __Host- prefix rules; JWT alg=none accepted: unsigned token authenticates as admin; JWT kid) Tj
+T*
+(  path travers) Tj
+T*
+(OWASP Top 10 \(2021\) | A08:2021 Software and Data Integrity Failures | findings: 1 | attention required) Tj
+T*
+(  Evidence: Object injection: serialized gadget object reaches wakeup hook) Tj
+T*
+(OWASP Top 10 \(2021\) | A09:2021 Security Logging and Monitoring Failures | findings: 2 | attention required) Tj
+T*
+(  Evidence: Monitoring metrics exposed unauthenticated \(/metrics\); Responses carry no request-) Tj
+T*
+(  correlation id) Tj
+T*
+(OWASP Top 10 \(2021\) | A10:2021 Server-Side Request Forgery | findings: 1 | attention required) Tj
+T*
+(  Evidence: SSRF: URL-fetch endpoint reads internal service \(guard fail-open\)) Tj
+T*
+(CIS Controls v8 | CIS 13.4 | findings: 1 | attention required) Tj
+T*
+(  Evidence: SSRF: URL-fetch endpoint reads internal service \(guard fail-open\)) Tj
+T*
+(CIS Controls v8 | CIS 16.1 | findings: 31 | attention required) Tj
+T*
+(  Evidence: CORS allows any origin \(*\); CORS allows any origin with credentials; CORS reflects null) Tj
+T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 7 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 3857 >>
+stream
+BT
+/F1 10 Tf
+40 800 Td
+13 TL
+(  origin with credentials; Cacheable response sets cookies without Vary: Cookie; Cookie '__Host-) Tj
+T*
+(  session' missing HttpOnly flag; Cookie '__Host-session' missing SameSite attribute; Cookie '__Host-) Tj
+T*
+(  session' violates _) Tj
+T*
+(CIS Controls v8 | CIS 16.10 | findings: 4 | attention required) Tj
+T*
+(  Evidence: Double payment accepted \(no idempotency on pay transition\); Negative quantity accepted on) Tj
+T*
+(  order creation; Race condition: single-use coupon redeemed 8 times concurrently; Spurious state) Tj
+T*
+(  transition: shipped order can be cancelled) Tj
+T*
+(CIS Controls v8 | CIS 17.1 | findings: 1 | attention required) Tj
+T*
+(  Evidence: No security.txt disclosure contact) Tj
+T*
+(CIS Controls v8 | CIS 2.2 | findings: 9 | attention required) Tj
+T*
+(  Evidence: Dockerfile base image unpinned: python:latest; Dockerfile copies secrets into the image;) Tj
+T*
+(  Dockerfile pipes remote script into a shell; Dockerfile runs as root \(no non-root USER\); express) Tj
+T*
+(  4.17.1 affected by GHSA-qw6h-vgh9-j6wx; express 4.17.1 affected by GHSA-rv95-896h-c2vc; lodash) Tj
+T*
+(  4.17.20 affected by) Tj
+T*
+(CIS Controls v8 | CIS 3.10 | findings: 4 | attention required) Tj
+T*
+(  Evidence: Cookie '__Host-session' missing HttpOnly flag; Cookie '__Host-session' missing SameSite) Tj
+T*
+(  attribute; Cookie '__Host-session' violates __Host- prefix rules; Response sets cookies and is) Tj
+T*
+(  shared-cacheable) Tj
+T*
+(CIS Controls v8 | CIS 3.3 | findings: 10 | attention required) Tj
+T*
+(  Evidence: Directory listing exposed: /files/; JavaScript source map publicly served \(original source) Tj
+T*
+(  disclosed\); OpenAPI schema publicly served \(full API map disclosed\); Sensitive file publicly) Tj
+T*
+(  reachable: /.env; Sensitive file publicly reachable: /.git/config; Sensitive file publicly) Tj
+T*
+(  reachable: /actuator/env;) Tj
+T*
+(CIS Controls v8 | CIS 4.1 | findings: 23 | attention required) Tj
+T*
+(  Evidence: Cacheable response sets cookies without Vary: Cookie; Directory listing exposed: /files/;) Tj
+T*
+(  Dockerfile base image unpinned: python:latest; Dockerfile copies secrets into the image; Dockerfile) Tj
+T*
+(  pipes remote script into a shell; Dockerfile runs as root \(no non-root USER\); GraphQL introspection) Tj
+T*
+(  enabled \(f) Tj
+T*
+(CIS Controls v8 | CIS 5.4 | findings: 5 | attention required) Tj
+T*
+(  Evidence: Authenticated session cookie missing flags: HttpOnly, SameSite; Login user enumeration:) Tj
+T*
+(  known and unknown users get different errors; Logout does not invalidate the session \(reuse) Tj
+T*
+(  accepted\); No login rate limiting \(6 failed attempts unthrottled\); Session fixation: session id) Tj
+T*
+(  unchanged after login) Tj
+T*
+(CIS Controls v8 | CIS 6.1 | findings: 20 | attention required) Tj
+T*
+(  Evidence: Authenticated session cookie missing flags: HttpOnly, SameSite; CORS allows any origin) Tj
+T*
+(  \(*\); CORS allows any origin with credentials; CORS reflects null origin with credentials; Cross-) Tj
+T*
+(  account write accepted: user modifies another user's object \(reversible probe\); GraphQL) Tj
+T*
+(  introspection enabled \(full s) Tj
+T*
+(CIS Controls v8 | CIS 6.2 | findings: 3 | attention required) Tj
+T*
+(  Evidence: Cross-account write accepted: user modifies another user's object \(reversible probe\);) Tj
+T*
+(  Horizontal authorization bypass: authenticated user reads another user's object) Tj
+T*
+(CIS Controls v8 | CIS 7.1 | findings: 5 | attention required) Tj
+T*
+(  Evidence: express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx; express 4.17.1 affected by GHSA-) Tj
+T*
+(  rv95-896h-c2vc; lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9; lodash 4.17.20 affected by) Tj
+T*
+(  GHSA-35jh-r3h4-6jhm; lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc) Tj
+T*
+(CIS Controls v8 | CIS 8.2 | findings: 2 | attention required) Tj
+T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 9 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3829 >>
+stream
+BT
+/F1 10 Tf
+40 800 Td
+13 TL
+(  Evidence: Monitoring metrics exposed unauthenticated \(/metrics\); Responses carry no request-) Tj
+T*
+(  correlation id) Tj
+T*
+(CIS Controls v8 | CIS 8.5 | findings: 2 | attention required) Tj
+T*
+(  Evidence: Monitoring metrics exposed unauthenticated \(/metrics\); Responses carry no request-) Tj
+T*
+(  correlation id) Tj
+T*
+(SOC 2 | SOC 2 CC6.1 | findings: 49 | attention required) Tj
+T*
+(  Evidence: Authenticated session cookie missing flags: HttpOnly, SameSite; Cacheable response sets) Tj
+T*
+(  cookies without Vary: Cookie; Cookie '__Host-session' missing HttpOnly flag; Cookie '__Host-session') Tj
+T*
+(  missing SameSite attribute; Cookie '__Host-session' violates __Host- prefix rules; Cross-account) Tj
+T*
+(  write accepted) Tj
+T*
+(SOC 2 | SOC 2 CC6.6 | findings: 15 | attention required) Tj
+T*
+(  Evidence: CORS allows any origin \(*\); CORS allows any origin with credentials; CORS reflects null) Tj
+T*
+(  origin with credentials; Cacheable response sets cookies without Vary: Cookie; HTTP TRACE method) Tj
+T*
+(  enabled; Missing Content-Security-Policy header; Missing Permissions-Policy header; Missing) Tj
+T*
+(  Referrer-Policy header;) Tj
+T*
+(SOC 2 | SOC 2 CC6.7 | findings: 11 | attention required) Tj
+T*
+(  Evidence: Cookie '__Host-session' missing HttpOnly flag; Cookie '__Host-session' missing SameSite) Tj
+T*
+(  attribute; Cookie '__Host-session' violates __Host- prefix rules; Path traversal: file endpoint) Tj
+T*
+(  escapes public root \(secret read\); Response sets cookies and is shared-cacheable; Sensitive file) Tj
+T*
+(  publicly reachable:) Tj
+T*
+(SOC 2 | SOC 2 CC7.1 | findings: 10 | attention required) Tj
+T*
+(  Evidence: Dockerfile base image unpinned: python:latest; Dockerfile copies secrets into the image;) Tj
+T*
+(  Dockerfile pipes remote script into a shell; Dockerfile runs as root \(no non-root USER\); Object) Tj
+T*
+(  injection: serialized gadget object reaches wakeup hook; express 4.17.1 affected by GHSA-) Tj
+T*
+(  qw6h-vgh9-j6wx; express 4.) Tj
+T*
+(SOC 2 | SOC 2 CC7.2 | findings: 3 | attention required) Tj
+T*
+(  Evidence: Monitoring metrics exposed unauthenticated \(/metrics\); No login rate limiting \(6 failed) Tj
+T*
+(  attempts unthrottled\); Responses carry no request-correlation id) Tj
+T*
+(SOC 2 | SOC 2 CC7.3 | findings: 3 | attention required) Tj
+T*
+(  Evidence: Monitoring metrics exposed unauthenticated \(/metrics\); No security.txt disclosure contact;) Tj
+T*
+(  Responses carry no request-correlation id) Tj
+T*
+(SOC 2 | SOC 2 CC8.1 | findings: 9 | attention required) Tj
+T*
+(  Evidence: Dockerfile base image unpinned: python:latest; Dockerfile copies secrets into the image;) Tj
+T*
+(  Dockerfile pipes remote script into a shell; Dockerfile runs as root \(no non-root USER\); express) Tj
+T*
+(  4.17.1 affected by GHSA-qw6h-vgh9-j6wx; express 4.17.1 affected by GHSA-rv95-896h-c2vc; lodash) Tj
+T*
+(  4.17.20 affected by) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.5.15 Access control | findings: 16 | attention required) Tj
+T*
+(  Evidence: CORS allows any origin \(*\); CORS allows any origin with credentials; CORS reflects null) Tj
+T*
+(  origin with credentials; Cross-account write accepted: user modifies another user's object) Tj
+T*
+(  \(reversible probe\); Horizontal authorization bypass: authenticated user reads another user's object;) Tj
+T*
+(  Incomplete-fix sibli) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.5.17 Authentication information | findings: 6 | attention required) Tj
+T*
+(  Evidence: Authenticated session cookie missing flags: HttpOnly, SameSite; JWT alg=none accepted:) Tj
+T*
+(  unsigned token authenticates as admin; JWT kid path traversal: empty-key token authenticates as) Tj
+T*
+(  admin; Logout does not invalidate the session \(reuse accepted\); Password-reset host-header poisoning) Tj
+T*
+(  \(reset link uses) Tj
+T*
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 11 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 4225 >>
+stream
+BT
+/F1 10 Tf
+40 800 Td
+13 TL
+(ISO/IEC 27001 Annex A | ISO A.5.21 Managing information security in the ICT supply chain | findings: 5 | atten) Tj
+T*
+(  Evidence: express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx; express 4.17.1 affected by GHSA-) Tj
+T*
+(  rv95-896h-c2vc; lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9; lodash 4.17.20 affected by) Tj
+T*
+(  GHSA-35jh-r3h4-6jhm; lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.5.24 Information security incident management planning | findings: 1 | attention) Tj
+T*
+(  Evidence: No security.txt disclosure contact) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.6.8 Information security event reporting | findings: 1 | attention required) Tj
+T*
+(  Evidence: No security.txt disclosure contact) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.15 Logging | findings: 2 | attention required) Tj
+T*
+(  Evidence: Monitoring metrics exposed unauthenticated \(/metrics\); Responses carry no request-) Tj
+T*
+(  correlation id) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.16 Monitoring activities | findings: 2 | attention required) Tj
+T*
+(  Evidence: Monitoring metrics exposed unauthenticated \(/metrics\); Responses carry no request-) Tj
+T*
+(  correlation id) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.2 Privileged access rights | findings: 1 | attention required) Tj
+T*
+(  Evidence: Mass assignment: profile update accepts privileged role fields) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.22 Segregation of networks | findings: 1 | attention required) Tj
+T*
+(  Evidence: SSRF: URL-fetch endpoint reads internal service \(guard fail-open\)) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.24 Use of cryptography | findings: 5 | attention required) Tj
+T*
+(  Evidence: Cookie '__Host-session' missing HttpOnly flag; Cookie '__Host-session' missing SameSite) Tj
+T*
+(  attribute; Cookie '__Host-session' violates __Host- prefix rules; JWT kid path traversal: empty-key) Tj
+T*
+(  token authenticates as admin; Response sets cookies and is shared-cacheable) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.26 Application security requirements | findings: 21 | attention required) Tj
+T*
+(  Evidence: CORS allows any origin \(*\); CORS allows any origin with credentials; CORS reflects null) Tj
+T*
+(  origin with credentials; Cacheable response sets cookies without Vary: Cookie; Double payment) Tj
+T*
+(  accepted \(no idempotency on pay transition\); HTTP TRACE method enabled; Missing Content-Security-) Tj
+T*
+(  Policy header; Missin) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.28 Secure coding | findings: 11 | attention required) Tj
+T*
+(  Evidence: Dockerfile base image unpinned: python:latest; Dockerfile copies secrets into the image;) Tj
+T*
+(  Dockerfile pipes remote script into a shell; Dockerfile runs as root \(no non-root USER\); JavaScript) Tj
+T*
+(  source map publicly served \(original source disclosed\); Object injection: serialized gadget object) Tj
+T*
+(  reaches wake) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.3 Information access restriction | findings: 18 | attention required) Tj
+T*
+(  Evidence: Cross-account write accepted: user modifies another user's object \(reversible probe\);) Tj
+T*
+(  Directory listing exposed: /files/; GraphQL introspection enabled \(full schema disclosed\);) Tj
+T*
+(  Horizontal authorization bypass: authenticated user reads another user's object; Incomplete-fix) Tj
+T*
+(  sibling: /admin/ bypasses /) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.5 Secure authentication | findings: 11 | attention required) Tj
+T*
+(  Evidence: Authenticated session cookie missing flags: HttpOnly, SameSite; Cookie '__Host-session') Tj
+T*
+(  missing HttpOnly flag; Cookie '__Host-session' missing SameSite attribute; Cookie '__Host-session') Tj
+T*
+(  violates __Host- prefix rules; JWT alg=none accepted: unsigned token authenticates as admin; JWT kid) Tj
+T*
+(  path travers) Tj
+T*
+(ISO/IEC 27001 Annex A | ISO A.8.8 Management of technical vulnerabilities | findings: 5 | attention required) Tj
+T*
+(  Evidence: express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx; express 4.17.1 affected by GHSA-) Tj
+T*
+(  rv95-896h-c2vc; lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9; lodash 4.17.20 affected by) Tj
+T*
+(  GHSA-35jh-r3h4-6jhm; lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc) Tj
+T*
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 13 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 683 >>
+stream
+BT
+/F1 10 Tf
+40 800 Td
+13 TL
+(ISO/IEC 27001 Annex A | ISO A.8.9 Configuration management | findings: 22 | attention required) Tj
+T*
+(  Evidence: Cacheable response sets cookies without Vary: Cookie; Directory listing exposed: /files/;) Tj
+T*
+(  Dockerfile base image unpinned: python:latest; Dockerfile copies secrets into the image; Dockerfile) Tj
+T*
+(  pipes remote script into a shell; Dockerfile runs as root \(no non-root USER\); HTTP TRACE method) Tj
+T*
+(  enabled; Missi) Tj
+T*
+() Tj
+T*
+(Frameworks: OWASP Top 10 \(2021\), CIS Controls v8, SOC 2,) Tj
+T*
+(ISO/IEC 27001:2022 Annex A. Full evidence: AegisOps JSON report) Tj
+T*
+(+ sha256 hash-chained evidence bundles.) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000141 00000 n 
+0000000211 00000 n 
+0000000337 00000 n 
+0000004224 00000 n 
+0000004350 00000 n 
+0000008259 00000 n 
+0000008385 00000 n 
+0000012266 00000 n 
+0000012394 00000 n 
+0000016672 00000 n 
+0000016800 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+17535
+%%EOF

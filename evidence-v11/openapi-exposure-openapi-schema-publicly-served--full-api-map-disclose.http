@@ -1,0 +1,23 @@
+# AegisOps evidence bundle
+# Finding: OpenAPI schema publicly served (full API map disclosed)
+# Severity: high · Check: openapi-exposure
+# Bundle sha256: 6f32e1246fec47840a85dda2bb172b0a954a5897fd1dca492f2565652828db5f
+
+GET http://127.0.0.1:8765/openapi.json HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 20:52:04 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+{"openapi":"3.0.0","info":{"title":"Demo Shop API","version":"1.0"},"paths":{"/api/orders":{"get":{}},"/admin/users":{"get":{}},"/internal/metrics":{"get":{}}}}
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/openapi.json
+

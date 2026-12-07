@@ -1,0 +1,274 @@
+{
+  "site": "Apache Software Foundation",
+  "category": "standards",
+  "url": "https://www.apache.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 87,
+  "runtime_s": 114.97,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 114.97
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Vary": "Accept-Encoding",
+    "Server": "Apache",
+    "Last-Modified": "Mon, 07 Dec 2026 12:27:23 GMT",
+    "ETag": "W/\"bf4a-6620a590ad61f\"",
+    "Cache-Control": "max-age=3600",
+    "Expires": "Mon, 07 Dec 2026 13:27:23 GMT",
+    "Access-Control-Allow-Origin": "*",
+    "Content-Security-Policy": "default-src 'self' data: 'unsafe-inline' https://www.apachecon.com/ https://analytics.apache.org/ http://analytics.apache.org/ https://www.youtube-nocookie.com https://www.youtube.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.apachecon.com/ https://analytics.apache.org/ http://analytics.apache.org/ https://www.youtube-nocookie.com https://www.youtube.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; img-src 'self' data: https://www.apache.org/ https://www.apachecon.com/;",
+    "Access-Control-Expose-Headers": "Content-Security-Policy",
+    "Content-Type": "text/html",
+    "Via": "1.1 varnish, 1.1 varnish",
+    "Accept-Ranges": "bytes",
+    "Date": "Mon, 07 Dec 2026 12:54:09 GMT",
+    "Age": "1606",
+    "X-Served-By": "cache-hel1410034-HEL, cache-sjc10072-SJC",
+    "X-Cache": "HIT, HIT",
+    "X-Cache-Hits": "5, 1",
+    "X-Timer": "S1796648050.932601,VS0,VE1",
+    "Connection": "close",
+    "Content-Length": "48970"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.apache.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.apache.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.apache.org",
+      "seconds": 3.7834,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.apache.org",
+      "seconds": 0.0002,
+      "findings": 6
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.apache.org",
+      "seconds": 10.028,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.apache.org",
+      "seconds": 88.5871,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-eval'",
+      "target": "https://www.apache.org",
+      "evidence": "Content-Security-Policy: default-src 'self' data: 'unsafe-inline' https://www.apachecon.com/ https://analytics.apache.org/ http://analytics.apache.org/ https://www.youtube-nocookie.com ",
+      "why": "'unsafe-eval' permits eval()-style code execution, widening XSS impact.",
+      "fix": "Remove 'unsafe-eval'; refactor dynamic code evaluation out of the client.",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "target": "https://www.apache.org",
+      "evidence": "Content-Security-Policy: default-src 'self' data: 'unsafe-inline' https://www.apachecon.com/ https://analytics.apache.org/ http://analytics.apache.org/ https://www.youtube-nocookie.com ",
+      "why": "'unsafe-inline' re-enables inline script execution, defeating CSP's XSS mitigation.",
+      "fix": "Remove 'unsafe-inline'; use nonces or hashes for inline scripts.",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://www.apache.org",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.apache.org",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.apache.org",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "https://www.apache.org",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.apache.org",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.apache.org",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.apache.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "Vary": "Accept-Encoding",
+        "Server": "Apache",
+        "Last-Modified": "Mon, 07 Dec 2026 12:27:23 GMT",
+        "ETag": "W/\"bf4a-6620a590ad61f\"",
+        "Cache-Control": "max-age=3600",
+        "Expires": "Mon, 07 Dec 2026 13:27:23 GMT",
+        "Access-Control-Allow-Origin": "*",
+        "Content-Security-Policy": "default-src 'self' data: 'unsafe-inline' https://www.apachecon.com/ https://analytics.apache.org/ http://analytics.apache.org/ https://www.youtube-nocookie.com https://www.youtube.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.apachecon.com/ https://analytics.apache.org/ http://analytics.apache.org/ https://www.youtube-nocookie.com https://www.youtube.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; img-src 'self' data: https://www.apache.org/ https://www.apachecon.com/;",
+        "Access-Control-Expose-Headers": "Content-Security-Policy",
+        "Content-Type": "text/html",
+        "Via": "1.1 varnish, 1.1 varnish",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 12:54:09 GMT",
+        "Age": "1606",
+        "X-Served-By": "cache-hel1410034-HEL, cache-sjc10072-SJC",
+        "X-Cache": "HIT, HIT",
+        "X-Cache-Hits": "5, 1",
+        "X-Timer": "S1796648050.932601,VS0,VE1",
+        "Connection": "close",
+        "Content-Length": "48970"
+      },
+      "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"apple-touch-icon\" sizes=\"57x57\" href=\"/favicons/apple-touch-icon-57x57.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"60x60\" href=\"/favicons/apple-touch-icon-60x60.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"/favicons/apple-touch-icon-72x72.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"76x76\" href=\"/favicons/apple-touch-icon-76x76.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"/favicons/apple-touch-icon-114x114.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"/favicons/apple-touch-icon-120x120.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"144x144\" href=\"/favicons/apple-touch-icon-144x144.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"/favicons/apple-touch-icon-152x152.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/favicons/apple-touch-icon-180x180.png\">\n  <link rel=\"icon\" type=\"image/png\" href=\"/favicons/favicon-32x32.png\" sizes=\"32x32\">\n  <link rel=\"icon\" type=\"image/png\" href=\"/favicons/favicon-194x194.png\" sizes=\"194x194\">\n  <link rel=\"icon\" type=\"image/png\" href=\"/favicons/favicon-96x96.png\" sizes=\"96x96\">\n  <link rel=\"icon\" type=\"image/png\" href=\"/favicons/android-chrome-192x192.png\" sizes=\"192x192\">\n  <link rel=\"icon\" type=\"image/png\" href=\"/favicons/favicon-16x16.png\" sizes=\"16x16\">\n  <link rel=\"manifest\" href=\"/favicons/manifest.json\">\n  <link rel=\"shortcut icon\" href=\"/favicons/favicon.png\">\n  <meta name=\"msapplication-TileColor\" content=\"#603cba\">\n  <meta name=\"msapplication-TileImage\" content=\"/favicons/mstile-144x144.png\">\n  <meta name=\"msapplication-config\" content=\"/favicons/browserconfig.xml\">\n  <meta name=\"theme-color\" content=\"#282661\">\n\n  <title>Welcome to The Apache Software Foundation | Apache Software Foundation</title>\n  <link href=\"/css/Montserrat-300-600-800.css\" async rel=\"stylesheet\">\n  <link href=\"/css/OpenSans.css\" async rel=\"stylesheet\">\n  <link href=\"/css/min.bootstrap.css\" async rel=\"stylesheet\">\n  <link href=\"/css/styles.css\" async rel=\"stylesheet\">\n  <link href=\"/css/new-ui.css\" async rel=\"stylesheet\">\n  <script src=\"https://www.apachecon.com/event-images/snippet.js\" async></script>\n  <style>\n.headerlink {\n  visibility: hidden;\n}\ndt:hover > .headerlink, p:hover > .headerlink, td:hover > .headerlink, h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover > .headerlink, h5:hover > .headerlink, h6:hover > .headerlink {\n  visibility: visible\n}  </style>\n\n  <!-- pagefind search -->\n  <link href=\"/_pagefind/pagefind-ui.css\" rel=\"stylesheet\">\n  <script src=\"/_pagefind/pagefind-ui.js\" defer></script>\n  <script>\n    window.addEventListener('DOMContentLoaded', (event) => {\n        new PagefindUI({ element: \"#pagefind-search\" });\n    });\n    var pageTitle = 'Welcome to The Apache Software Foundation';\n    if(pageTitle === '404'){\n      window.addEventListener('DOMContentLoaded', (event) => {\n          new PagefindUI({ element: \"#page-404-search\" });\n      });\n    }\n  </script>\n  \n\n  <!-- Matomo -->\n  <script>\n    var pageTitle = 'Welcome to The Apache Software Foundation';\n    var _paq = window._paq = window._paq || [];\n    /* tracker methods like \"setCustomDimension\" should be called before\n\"trackPageView\" */\n    /* We explicitly disable cookie tracking to avoid privacy issues */\n    _paq.push(['disableCookies']);\n    if(pageTitle === '404'){\n      /* Track 404 page hits */\n      _paq.push(['setDocumentTitle',  '404/URL = ' +  encodeURIComponent(document.location.pathname+document.location.search) + '/From = ' + encodeURIComponent(document.referrer)]);\n    }\n    /* Measure a visit to flink.apache.org and nightlies.apache.org/flink\nas the same visit */\n    _paq.push(['trackPageView']);\n    _paq.push(['enableLinkTracking']);\n    (function() {\n      var u=\"//analytics.apache.org/\";\n      _paq.push(['setTrackerUrl', u+'matomo.php']);\n      _paq.push(['setSiteId', '37']);\n      var d=document, g=d.createElement('script'),\ns=d.getElementsByTagName('script')[0];\n      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);\n    })();\n  </script>\n  <!-- End Matomo Code -->\n    <script src=\"/js/jquery.min.js\"></script>\n</head>\n\n<body id=\"home\" >\n  \n  <!-- Navigation -->\n  <header id=\"top-header\" data-pagefind-ignore=\"all\">\n    <div class=\"header-banner hidden\">\n        <div class=\"inner text-center\">\n            <p>Introducing The ASF\u2019s New Logo <a href=\"https://news.apache.org/foundation/entry/introducing-the-asfs-new-logo\" target=\"_blank\">Read Now</a></p>\n        </div>\n    </div>\n    <div class=\"logo-row \">\n        <div class=\"inner text-center py-medium\">\n            <a href=\"/\" id=\"logo\"><img src=\"/images/asflogo_horizontal_color.svg\" alt=\"Apache Software Foundation Logo\" class=\"logo\"></a>\n        </div>\n    </div>\n    <div class=\"lower-header\">\n        <div class=\"inner\">\n            <div class=\"navbar-header\">\n                <button class=\"navbar-toggle\" type=\"button\" data-toggle=\"collapse\" data-target=\"#mainnav-collapse\">\n                    <span class=\"sr-only\">Toggle navigation</span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                    <span class=\"icon-bar\"></span>\n                </button>\n            </div>\n            <div class=\"collapse navbar-collapse\" id=\"mainnav-collapse\">\n            \n            <ul class=\"nav navbar-nav navbar-justified n-navbar-padding\">\n                <li class=\"dropdown\">\n                <a href=\"#\" class=\"dropdown-toggle\" data-toggle=\"dropdown\" role=\"button\">Community&nbsp;<span class=\"caret\"></span></a>\n                <ul class=\"dropdown-menu\" role=\"menu\">\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://community.apache.org/\" target=\"_blank\">Contributor Getting Started</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://community.apache.org/contributors/\" target=\"_blank\">Becoming a Committer</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/policies/conduct\">Code of Conduct</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/community-resources/\">Community Resources</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://communityovercode.org/\" target=\"_blank\">Community Over Code</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://events.apache.org/\" target=\"_blank\">Events</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/buy_stuff\">ASF Merchandise</a></li>\n                </ul>\n                </li>\n                <li class=\"dropdown\">\n                <a href=\"#\" class=\"dropdown-toggle\" data-toggle=\"dropdown\" role=\"button\">Projects&nbsp;<span class=\"caret\"></span></a>\n                <ul class=\"dropdown-menu\" role=\"menu\">\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/projects\">Projects</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://incubator.apache.org/\" target=\"_blank\">Incubator Projects</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://projects.apache.org/\" target=\"_blank\">Projects Directory </a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/mailinglists\">Mailing Lists </a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/security\">Report a Vulnerability</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://attic.apache.org/\" target=\"_blank\">The Apache Attic</a></li>\n                </ul>\n                </li>\n                <li class=\"dropdown\">\n                <a href=\"#\" class=\"dropdown-toggle\" data-toggle=\"dropdown\" role=\"button\">Downloads&nbsp;<span class=\"caret\"></span></a>\n                <ul class=\"dropdown-menu\" role=\"menu\">\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://downloads.apache.org/\" target=\"_blank\">Distributions</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://projects.apache.org/releases.html\" target=\"_blank\">Releases</a></li>\n                </ul>\n                </li>\n                <li class=\"dropdown\">\n                <a href=\"#\" class=\"dropdown-toggle\" data-toggle=\"dropdown\" role=\"button\">Learn&nbsp;<span class=\"caret\"></span></a>\n                <ul class=\"dropdown-menu\" role=\"menu\">\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://news.apache.org/\" target=\"_blank\">Blog</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/how-it-works\">How the ASF Works</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/theapacheway/\">The Apache Way</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/legal/\">Legal &amp; Trademark</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/licenses\">Licenses</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/glossary\">Glossary</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/faq\">FAQ</a></li>\n                </ul>\n                </li>\n                <li class=\"dropdown\">\n                <a href=\"#\" class=\"dropdown-toggle\" data-toggle=\"dropdown\" role=\"button\">Resources &amp; Tools&nbsp;<span class=\"caret\"></span></a>\n                <ul class=\"dropdown-menu\" role=\"menu\">\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/dev/\">Developer Information</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://ospo.apache.org/\" target=\"_blank\">ASF OSPO</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://cwiki.apache.org/\" target=\"_blank\" >Wiki</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://issues.apache.org/\" target=\"_blank\" >Issues</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://infra.apache.org/slack.html\" target=\"_blank\" >Slack</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://selfserve.apache.org/\" target=\"_blank\" >Self Serve Portal</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://infra.apache.org/\" target=\"_blank\" >Infrastructure</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://status.apache.org/\" target=\"_blank\">Infrastructure Status</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://infra-reports.apache.org/#uptime\" target=\"_blank\">Infrastructure Statistics</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://whimsy.apache.org/\" target=\"_blank\" >Whimsy</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/press/kit/\">Brand Guidelines</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/logos/\">Project Logos</a></li>\n                </ul>\n                </li>\n                <li class=\"dropdown\">\n                <a href=\"#\" class=\"dropdown-toggle\" data-toggle=\"dropdown\" role=\"button\">About&nbsp;<span class=\"caret\"></span></a>\n                <ul class=\"dropdown-menu\" role=\"menu\">\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/\">About</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/sponsors\">Our Sponsors</a></li>\n            <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/sponsorship\">Corporate Sponsorship</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/individual-supporters\">Individual Supporters</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/leadership\">Leadership</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/members\">Members</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"https://diversity.apache.org/\" target=\"_blank\">Diversity & Inclusion</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/press/\">Newsroom</a></li>\n                    <li role=\"none\"><a role=\"menuitem\" href=\"/foundation/contact\">Contact</a></li>\n                </ul>\n                </li>\n                \n            \n                <li><a href=\"/foundation/sponsorship\" class=\"btn\">Sponsor</a></li>\n                <li class=\"dropdown\">\n                <a href=\"#\" class=\"dropdown-toggle hidden-xs\" data-toggle=\"dropdown\" role=\"button\"><span class=\"glyphicon glyphicon-search\"\n                    aria-hidden=\"true\"></span><span class=\"sr-only\">Search</span></a>\n                <ul class=\"dropdown-menu search-form\" role=\"search\">\n                    <li>\n                    <div id=\"pagefind-search\" class=\"input-group\" style=\"width: 100%; padding: 0 5px;\"></div>\n                    </li>\n                </ul>\n                </li>\n            </ul>\n            </div>\n        </div>\n    </div>\n  </header>\n     <!-- Script is to make the input field ready as soon as user click the search button-->\n      <!-- script could be simplified and shorten in length bootstrap framework  -->\n     <script>\n        document.addEventListener('DOMContentLoaded', function () {\n            // Using Bootstrap's event system for dropdowns\n            $(document).on('shown.bs.dropdown', '.dropdown', function () {\n                // Check if this is the search dropdown\n                if ($(this).find('.glyphicon-search').length > 0) {\n                    // Find and focus the search input\n                    setTimeout(function() {\n                        $('.pagefind-ui__search-input').focus();\n                    }, 50); // Small delay to ensure input is ready\n                }\n            });\n        });\n    </script>\n    <!-- \n         Default Page Hero section\n         Home page is excluded because it has a more custom design\n     -->\n\n  <main id=\"maincontent\">\n    <section class=\"home-hero\" id=\"parallax\">\n<!-- update -->\n<div class=\"inner flex\">\n<div class=\"w66 py-xl flex flex-column flex-justify-center pr-medium\">\n<h1 id=\"software-for-the-public-good\">Software For The Public Good<a class=\"headerlink\" href=\"#software-for-the-public-good\" title=\"Permalink\">&para;</a></h1>\n<p>The Apache&reg; Software Foundation (ASF) provides software for the public good, guided by community over code. Like the enduring oak tree, our projects thrive through the contributions of thousands worldwide.</p>\n<p><a class=\"btn\" href=\"/projects/\">See Projects</a></p>\n</div>\n<div class=\"w33 relative scrolling-logos\">\n<div \"=\"\" class=\"home-hero-parallax\" id=\"para-1\">\n<img alt=\"Logo\" class=\"object-fit-contain\" loading=\"lazy\" src=\"https://www.apache.org/logos/res/echarts/default.png\"/>\n</div>\n<div class=\"home-hero-parallax\" id=\"para-2\">\n<img alt=\"Logo\" class=\"object-fit-contain\" loading=\"lazy\" src=\"https://www.apache.org/logos/res/roller/default.png\"/>\n</div>\n<div class=\"home-hero-parallax\" id=\"para-3\">\n<img alt=\"Logo\" class=\"object-fit-contain\" loading=\"lazy\" src=\"https://www.apache.org/logos/res/xalan/default.png\"/>\n</div>\n<div class=\"home-hero-parallax pad-0\" id=\"para-4\">\n<img alt=\"Logo\" class=\"object-fit-contain\" loading=\"lazy\" src=\"images/parallax-4.webp\"/>\n</div>\n<div class=\"home-hero-parallax pad-0\" id=\"para-5\">\n<img alt=\"Logo\" class=\"object-fit-contain\" loading=\"lazy\" src=\"images/parallax-5.webp\"/>\n</div>\n<div class=\"home-hero-parallax pad-0\" id=\"para-6\">\n<img alt=\"Logo\" class=\"object-fit-contain\" loading=\"lazy\" src=\"images/parallax-8.webp\"/>\n</div>\n<div class=\"home-hero-parallax\" id=\"para-7\">\n<img alt=\"Logo\" class=\"object-fit-contain\" loading=\"lazy\" src=\"https://www.apache.org/logos/res/fluss/default.png\"/>\n</div>\n<div class=\"home-hero-parallax pad-0\" id=\"para-8\">\n<img alt=\"Logo\" class=\"object-fit-contain\" loading=\"lazy\" src=\"images/parallax-7.webp\"/>\n</div>\n</div>\n</div>\n</section>\n<p class=\"hidden\">\n<script>\n    // Parallax scrolling effect for the logos on the right side of the hero section\n    if (window.innerWidth > 600) {\n        // disable parallax on mobile\n        const parallax = document.getElementById('parallax');\n        const para1 = document.getElementById('para-1');\n        const para2 = document.getElementById('para-2');\n        const para3 = document.getElementById('para-3');\n        const para4 = document.getElementById('para-4');\n        const para5 = document.getElementById('para-5');\n        const pa",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "http://www.apache.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "X-Timer": "S1796648153.555100,VS0,VE1",
+        "X-Cache-Hits": "0",
+        "Server": "Varnish",
+        "Retry-After": "0",
+        "Location": "https://www.apache.org/",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 12:55:52 GMT",
+        "Via": "1.1 varnish",
+        "X-Served-By": "cache-iad-kiad7000099-IAD",
+        "X-Cache": "HIT",
+        "Connection": "close",
+        "Content-Length": "0"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.apache.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.apache.org/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

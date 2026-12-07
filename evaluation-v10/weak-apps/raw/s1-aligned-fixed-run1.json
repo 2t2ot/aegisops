@@ -1,0 +1,379 @@
+{
+  "score": 92,
+  "findings": [
+    {
+      "check": "auth-session",
+      "severity": "high",
+      "title": "Session fixation: session id unchanged after login",
+      "target": "http://127.0.0.1:19202/login",
+      "evidence": "pre-auth session id == post-auth session id (anon\u2026)",
+      "why": "If the session id survives authentication, an attacker who plants a session id rides the victim's authenticated session.",
+      "fix": "Rotate the session id on every privilege change (login, role elevation).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "auth-session|Session fixation: session id unchanged after login|http://127.0.0.1:19202/login",
+        "check": "auth-session",
+        "title": "Session fixation: session id unchanged after login",
+        "severity": "high",
+        "target": "http://127.0.0.1:19202/login",
+        "evidence": "pre-auth session id == post-auth session id (anon\u2026)",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19202/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"carol\", \"password\": \"carolpass\"}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 11:40:49 GMT",
+              "Content-Type": "application/json",
+              "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+              "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Referrer-Policy": "no-referrer",
+              "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+              "Cache-Control": "private, no-store",
+              "Vary": "Cookie, Origin",
+              "X-Request-Id": "req-eval-fixed",
+              "Set-Cookie": "session=anon; Path=/; Secure; HttpOnly; SameSite=Lax, session=265cebb94bdfd961eece6bfdb03e0e3e; Path=/; Secure; HttpOnly; SameSite=Lax"
+            },
+            "response_body": "{\"ok\": true, \"user\": \"carol\", \"csrf\": \"265cebb94bdfd961\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19202/login -H 'Content-Type: application/json' --data '{\"username\": \"carol\", \"password\": \"carolpass\"}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19202/login -H 'Content-Type: application/json' --data '{\"username\": \"carol\", \"password\": \"carolpass\"}'"
+        ],
+        "sha256": "eb2417b12860ce2f0b21fdc940048362affd74a1bad9a0ede6e6b08febaaef6a"
+      },
+      "priority": 73,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-384 Session Fixation",
+      "cis": [
+        "CIS 6.1",
+        "CIS 5.4"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.5.17 Authentication information"
+      ],
+      "attack": "T1563.002 Remote Service Session Hijacking",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Session fixation: session id unchanged after login",
+      "body": "**Target:** http://127.0.0.1:19202/login\n**Severity:** high\n**Evidence:** pre-auth session id == post-auth session id (anon\u2026)\n**Why it matters:** If the session id survives authentication, an attacker who plants a session id rides the victim's authenticated session.\n**Fix:** Rotate the session id on every privilege change (login, role elevation).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "fix-plan",
+      "title": "Prioritized fix plan + retest",
+      "body": "Fix in priority order:\n1. [HIGH] Session fixation: session id unchanged after login \u2014 Rotate the session id on every privilege change (login, role elevation).\n\nRetest:\npython -m aegisops.agent http://127.0.0.1:19202"
+    }
+  ],
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing http://127.0.0.1:19202"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 13 headers"
+    },
+    {
+      "phase": "PLAN",
+      "message": "1 findings ranked; top: Session fixation: session id unchanged after login"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 2 remediation artifacts (1 issue drafts)"
+    },
+    {
+      "phase": "PLAN",
+      "message": "1 attack path(s) chained; worst blast radius 60"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 92/100"
+    }
+  ],
+  "probeTimings": [
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0187,
+      "findings": 0
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.034,
+      "findings": 1
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.1685,
+      "findings": 0
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.1579,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0456,
+      "findings": 0
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0118,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0062,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0774,
+      "findings": 0
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0014,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0909,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0043,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0831,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0019,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.002,
+      "findings": 0
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.009,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.2354,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.01,
+      "findings": 0
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0058,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0113,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0552,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0009,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0013,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0002,
+      "findings": 0
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.004,
+      "findings": 0
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0862,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.005,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.003,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0089,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0059,
+      "findings": 0
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:19202",
+      "seconds": 0.0525,
+      "findings": 0
+    }
+  ],
+  "attackPaths": [
+    {
+      "steps": [
+        "auth-session|Session fixation: session id unchanged after login|http://127.0.0.1:19202/login"
+      ],
+      "checks": [
+        "auth-session"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "Session fixation: session id unchanged after login \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse \u2192 session hijacking."
+    }
+  ],
+  "risk": {
+    "paths": [
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "auth-session"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      }
+    ],
+    "estate": {
+      "low_usd": 3380,
+      "high_usd": 1014000,
+      "note": "Estate range: worst-path floor to capped sum ceiling (paths overlap on records; ceiling capped at the IBM 2024 global average breach cost). ESTIMATE."
+    },
+    "methodology": "records_at_risk \u00d7 $169/record (IBM Cost of a Data Breach Report 2024) \u00d7 exploitation-likelihood band by entry privilege. Ranges only \u2014 never point claims."
+  },
+  "evidenceCompleteness": {
+    "complete": 1,
+    "total": 1,
+    "percent": 100.0,
+    "missing": []
+  },
+  "halted": false,
+  "evalMeta": {
+    "url": "http://127.0.0.1:19202",
+    "authProfile": true,
+    "parallel": 1,
+    "seed": 42,
+    "mode": "full-active"
+  }
+}

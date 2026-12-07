@@ -1,0 +1,28 @@
+[resume] 43 checkpointed site(s) loaded
+[measured] ICANN score=99 findings=4 TP=0 FP=4 runtime=96.65s
+[blocked] ISO score=99 findings=4 TP=0 FP=4 runtime=44.56s
+[measured] Unicode score=86 findings=8 TP=6 FP=2 runtime=94.35s
+[measured] Apache Software Foundation score=87 findings=8 TP=6 FP=2 runtime=114.97s
+[unreachable] GNU score=99 findings=5 TP=1 FP=4 runtime=84.88s
+[measured] Wikipedia score=86 findings=5 TP=5 FP=0 runtime=68.21s
+[measured] AegisOps demo site (ours) score=81 findings=8 TP=8 FP=0 runtime=90.07s
+[reuse-raw] IRS https://www.irs.gov
+[measured] IRS score=85 findings=7 TP=6 FP=1 runtime=11.21s
+[measured] Weather.gov score=81 findings=6 TP=6 FP=0 runtime=79.38s
+[measured] University of Toronto score=85 findings=6 TP=6 FP=0 runtime=104.68s
+[unreachable] Best Buy score=99 findings=5 TP=0 FP=5 runtime=85.74s
+[blocked] Newegg score=99 findings=4 TP=1 FP=3 runtime=52.49s
+[unreachable] France 24 score=99 findings=5 TP=1 FP=4 runtime=12.81s
+[unreachable] Euronews score=99 findings=5 TP=1 FP=4 runtime=13.61s
+[measured] Cloudflare score=92 findings=4 TP=4 FP=0 runtime=44.79s
+[measured] Mozilla score=87 findings=7 TP=5 FP=2 runtime=46.57s
+[measured] Debian score=91 findings=2 TP=2 FP=0 runtime=18.3s
+[measured] Kernel.org score=97 findings=3 TP=3 FP=0 runtime=21.89s
+[measured] EFF score=82 findings=7 TP=7 FP=0 runtime=34.14s
+[unreachable] Costco score=99 findings=5 TP=1 FP=4 runtime=85.79s
+[unreachable] Netflix score=99 findings=5 TP=1 FP=4 runtime=85.33s
+[unreachable] NPR score=99 findings=5 TP=1 FP=4 runtime=85.52s
+[unreachable] CNN score=99 findings=5 TP=1 FP=4 runtime=85.23s
+[unreachable] Spotify score=99 findings=5 TP=1 FP=4 runtime=85.93s
+[unreachable] Adobe score=99 findings=5 TP=1 FP=4 runtime=84.98s
+[unreachable] PBS score=99 findings=5 TP=1 FP=4 runtime=84.87s

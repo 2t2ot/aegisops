@@ -1,0 +1,302 @@
+{
+  "site": "EFF",
+  "category": "standards",
+  "url": "https://www.eff.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 82,
+  "runtime_s": 34.14,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 44.67
+    },
+    {
+      "attempt": 2,
+      "main_status": 200,
+      "runtime_s": 34.14
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Connection": "close",
+    "Content-Length": "54484",
+    "Cache-Control": "public, max-age=300",
+    "Content-Language": "en",
+    "Content-Security-Policy-Report-Only": "default-src https: 'unsafe-inline' 'unsafe-eval' 'self' data:; img-src 'self' *.eff.org data:; report-uri https://sentry.eff.org/api/2/security/?sentry_key=f1118ad37b5e4afbabe3487ca42fe73e",
+    "Content-Type": "text/html; charset=utf-8",
+    "Link": "<https://www.eff.org/>; rel=\"canonical\",<https://www.eff.org/files/eff-og.png>; rel=\"image_src\",<https://www.eff.org/>; rel=\"shortlink\",<https://www.eff.org/>; rel=\"publisher\"",
+    "Server": "nginx",
+    "X-Content-Type-Options": "nosniff",
+    "X-Drupal-Cache": "HIT",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Ua-Compatible": "IE=edge,chrome=1",
+    "Accept-Ranges": "bytes",
+    "Date": "Mon, 07 Dec 2026 13:28:23 GMT",
+    "Via": "1.1 varnish",
+    "Age": "170",
+    "X-Served-By": "cache-lga-kjfk8660032-LGA",
+    "X-Cache": "HIT",
+    "X-Cache-Hits": "1",
+    "X-Timer": "S1796650103.999363,VS0,VE2",
+    "Vary": "Accept-Encoding, Cookie, Accept-Encoding"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.eff.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.eff.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.eff.org",
+      "seconds": 2.2699,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.eff.org",
+      "seconds": 0.0001,
+      "findings": 4
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.eff.org",
+      "seconds": 5.1059,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.eff.org",
+      "seconds": 24.1083,
+      "findings": 2
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://www.eff.org",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 75,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "https://www.eff.org",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "priority": 45,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "tls",
+      "severity": "medium",
+      "title": "TLS certificate expires in 41 days (< 45-day window)",
+      "target": "www.eff.org",
+      "evidence": "Jan 18 08:03:47 2027 GMT",
+      "why": "Inside 45 days, a failed renewal becomes an outage; short-lived certs need automation headroom.",
+      "fix": "Renew within this window and automate renewal (ACME).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.eff.org",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.eff.org",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "tls",
+      "severity": "low",
+      "title": "TLS 1.3 not offered",
+      "target": "www.eff.org",
+      "evidence": "protocol matrix: TLSv1.3=refused",
+      "why": "TLS 1.3 removes legacy handshake weaknesses and improves latency; its absence signals an aging terminator config.",
+      "fix": "Enable TLS 1.3 alongside 1.2 at the terminator.",
+      "priority": 15,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.eff.org",
+      "evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.eff.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Connection": "close",
+        "Content-Length": "54484",
+        "Cache-Control": "public, max-age=300",
+        "Content-Language": "en",
+        "Content-Security-Policy-Report-Only": "default-src https: 'unsafe-inline' 'unsafe-eval' 'self' data:; img-src 'self' *.eff.org data:; report-uri https://sentry.eff.org/api/2/security/?sentry_key=f1118ad37b5e4afbabe3487ca42fe73e",
+        "Content-Type": "text/html; charset=utf-8",
+        "Link": "<https://www.eff.org/>; rel=\"canonical\",<https://www.eff.org/files/eff-og.png>; rel=\"image_src\",<https://www.eff.org/>; rel=\"shortlink\",<https://www.eff.org/>; rel=\"publisher\"",
+        "Server": "nginx",
+        "X-Content-Type-Options": "nosniff",
+        "X-Drupal-Cache": "HIT",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Ua-Compatible": "IE=edge,chrome=1",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 13:28:23 GMT",
+        "Via": "1.1 varnish",
+        "Age": "170",
+        "X-Served-By": "cache-lga-kjfk8660032-LGA",
+        "X-Cache": "HIT",
+        "X-Cache-Hits": "1",
+        "X-Timer": "S1796650103.999363,VS0,VE2",
+        "Vary": "Accept-Encoding, Cookie, Accept-Encoding"
+      },
+      "response_body": "<!DOCTYPE html>\n<!--\n\n   /\\_____/\\\n  /  o   o  \\     E L E C T R O N I C\n ( ==  ^  == )    F R O N T I E R\n  \\_________/     F O U N D A T I O N\n\n-->\n  <!--[if IEMobile 7]><html class=\"no-js ie iem7\" lang=\"en\" dir=\"ltr\"><![endif]-->\n  <!--[if lte IE 6]><html class=\"no-js ie lt-ie9 lt-ie8 lt-ie7\" lang=\"en\" dir=\"ltr\"><![endif]-->\n  <!--[if (IE 7)&(!IEMobile)]><html class=\"no-js ie lt-ie9 lt-ie8\" lang=\"en\" dir=\"ltr\"><![endif]-->\n  <!--[if IE 8]><html class=\"no-js ie lt-ie9\" lang=\"en\" dir=\"ltr\"><![endif]-->\n  <!--[if (gte IE 9)|(gt IEMobile 7)]><html class=\"no-js ie\" lang=\"en\" dir=\"ltr\" prefix=\"fb: http://ogp.me/ns/fb# og: http://ogp.me/ns#\"><![endif]-->\n  <!--[if !IE]><!--><html class=\"no-js\" lang=\"en\" dir=\"ltr\" prefix=\"fb: http://ogp.me/ns/fb# og: http://ogp.me/ns#\"><!--<![endif]-->\n<head>\n  <meta charset=\"utf-8\" />\n<link href=\"https://www.eff.org/\" rel=\"alternate\" hreflang=\"en\" />\n<link rel=\"shortcut icon\" href=\"https://www.eff.org/sites/all/themes/frontier/favicon.ico\" type=\"image/vnd.microsoft.icon\" />\n<link rel=\"profile\" href=\"http://www.w3.org/1999/xhtml/vocab\" />\n<meta name=\"HandheldFriendly\" content=\"true\" />\n<meta name=\"MobileOptimized\" content=\"width\" />\n<meta http-equiv=\"cleartype\" content=\"on\" />\n<link rel=\"apple-touch-icon-precomposed\" href=\"https://www.eff.org/sites/all/themes/phoenix/apple-touch-icon-precomposed.png\" />\n<link rel=\"apple-touch-icon\" href=\"https://www.eff.org/sites/all/themes/phoenix/apple-touch-icon.png\" />\n<meta name=\"viewport\" content=\"width=device-width\" />\n<meta name=\"rights\" content=\"https://www.eff.org/copyright\" />\n<link rel=\"canonical\" href=\"https://www.eff.org/\" />\n<link rel=\"image_src\" href=\"https://www.eff.org/files/eff-og.png\" />\n<link rel=\"shortlink\" href=\"https://www.eff.org/\" />\n<meta property=\"og:site_name\" content=\"Electronic Frontier Foundation\" />\n<meta property=\"og:type\" content=\"website\" />\n<meta property=\"og:url\" content=\"https://www.eff.org/\" />\n<meta property=\"og:title\" content=\"Electronic Frontier Foundation\" />\n<meta property=\"og:description\" content=\"Defending your rights in the digital world\" />\n<meta property=\"og:image\" content=\"https://www.eff.org/files/eff-og.png\" />\n<meta property=\"og:image:url\" content=\"https://www.eff.org/files/eff-og.png\" />\n<meta property=\"og:image:secure_url\" content=\"https://www.eff.org/files/eff-og.png\" />\n<meta property=\"og:image:type\" content=\"image/png\" />\n<meta property=\"og:image:width\" content=\"1200\" />\n<meta property=\"og:image:height\" content=\"630\" />\n<meta name=\"twitter:card\" content=\"summary\" />\n<meta name=\"twitter:site\" content=\"@eff\" />\n<meta name=\"twitter:url\" content=\"https://www.eff.org/\" />\n<meta name=\"twitter:title\" content=\"Electronic Frontier Foundation\" />\n<meta name=\"twitter:description\" content=\"Defending your rights in the digital world\" />\n<meta name=\"twitter:image\" content=\"https://www.eff.org/files/eff-og.png\" />\n<meta name=\"twitter:image:width\" content=\"1200\" />\n<meta name=\"twitter:image:height\" content=\"630\" />\n<meta property=\"article:publisher\" content=\"https://www.facebook.com/eff\" />\n<meta itemprop=\"name\" content=\"Electronic Frontier Foundation\" />\n<meta itemprop=\"description\" content=\"Defending your rights in the digital world\" />\n<meta itemprop=\"image\" content=\"https://www.eff.org/files/eff-og.png\" />\n<link rel=\"publisher\" href=\"https://www.eff.org/\" />\n  <title>Electronic Frontier Foundation | Defending your rights in the digital world</title>\n  <link type=\"text/css\" rel=\"stylesheet\" href=\"https://www.eff.org/files/css/css_ys5BgHL2TNyP6_lBf6AQ-QeeC9qTVIuIwGCz7AJJrJA.css\" media=\"all\" />\n<link type=\"text/css\" rel=\"stylesheet\" href=\"https://www.eff.org/files/css/css_bfmLPgVlG5AZD2ntOSQkbXiHdk7UxsjfID5l1Ff476g.css\" media=\"all\" />\n<link type=\"text/css\" rel=\"stylesheet\" href=\"https://www.eff.org/files/css/css_PoI312P8ptFLvM9vrwwHhuZaeZxHCci3k6s8GUIXLmg.css\" media=\"all\" />\n  <script>/**\n * @licstart The following is the entire license notice for the JavaScript\n * code in this page.\n *\n * Copyright (C) 2026  Electronic Frontier Foundation.\n *\n * The JavaScript code in this page is free software: you can redistribute\n * it and/or modify it under the terms of the GNU General Public License\n * (GNU GPL) as published by the Free Software Foundation, either version 3\n * of the License, or (at your option) any later version.  The code is\n * distributed WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU GPL\n * for more details.\n *\n * As additional permission under GNU GPL version 3 section 7, you may\n * distribute non-source (e.g., minimized or compacted) forms of that code\n * without the copy of the GNU GPL normally required by section 4, provided\n * you include this license notice and a URL through which recipients can\n * access the Corresponding Source.\n *\n * @licend The above is the entire license notice for the JavaScript code\n * in this page.\n */\n</script>\n<script src=\"https://www.eff.org/files/js/js_qd8BaywA4mj4edyGLb52Px4-BwFqScI7dgPymNmaueA.js\"></script>\n<script src=\"https://www.eff.org/files/js/js_x2A4oj9_rCj5CWR_dGMHrobZW14ZVI9ruZKCDG7yyfM.js\"></script>\n<script src=\"https://www.eff.org/files/js/js_SN-M68YPimsxjKBGXXDOXuxvMRFy2qulwK9OXflHVZo.js\"></script>\n<script src=\"https://www.eff.org/files/js/js_5qGuLqWqWhHAt7cjYTVS4LFz4Lwl-0kaX6U6Yr0wgkU.js\"></script>\n<script src=\"https://www.eff.org/files/js/js_2FILAggDHS_2RhgL_aP_Rg7nb-x9ae4CETvszwpVGP8.js\"></script>\n<script>jQuery.extend(Drupal.settings, {\"basePath\":\"\\/\",\"pathPrefix\":\"\",\"setHasJsCookie\":0,\"lightbox2\":{\"rtl\":\"0\",\"file_path\":\"\\/(\\\\w\\\\w\\/)public:\\/\",\"default_image\":\"\\/sites\\/all\\/modules\\/contrib\\/lightbox2\\/images\\/brokenimage.jpg\",\"border_size\":10,\"font_color\":\"000\",\"box_color\":\"fff\",\"top_position\":\"\",\"overlay_opacity\":\"0.8\",\"overlay_color\":\"000\",\"disable_close_click\":1,\"resize_sequence\":0,\"resize_speed\":10,\"fade_in_speed\":300,\"slide_down_speed\":10,\"use_alt_layout\":1,\"disable_resize\":0,\"disable_zoom\":1,\"force_show_nav\":0,\"show_caption\":1,\"loop_items\":1,\"node_link_text\":\"\",\"node_link_target\":0,\"image_count\":\"\",\"video_count\":\"\",\"page_count\":\"\",\"lite_press_x_close\":\"press \\u003Ca href=\\u0022#\\u0022 onclick=\\u0022hideLightbox(); return FALSE;\\u0022\\u003E\\u003Ckbd\\u003Ex\\u003C\\/kbd\\u003E\\u003C\\/a\\u003E to close\",\"download_link_text\":\"\",\"enable_login\":false,\"enable_contact\":false,\"keys_close\":\"c x 27\",\"keys_previous\":\"p 37\",\"keys_next\":\"n 39\",\"keys_zoom\":\"z\",\"keys_play_pause\":\"32\",\"display_image_size\":\"original\",\"image_node_sizes\":\"()\",\"trigger_lightbox_classes\":\"\",\"trigger_lightbox_group_classes\":\"\",\"trigger_slideshow_classes\":\"\",\"trigger_lightframe_classes\":\"\",\"trigger_lightframe_group_classes\":\"\",\"custom_class_handler\":0,\"custom_trigger_classes\":\"\",\"disable_for_gallery_lists\":true,\"disable_for_acidfree_gallery_lists\":true,\"enable_acidfree_videos\":true,\"slideshow_interval\":5000,\"slideshow_automatic_start\":true,\"slideshow_automatic_exit\":true,\"show_play_pause\":true,\"pause_on_next_click\":false,\"pause_on_previous_click\":true,\"loop_slides\":false,\"iframe_width\":600,\"iframe_height\":400,\"iframe_border\":1,\"enable_video\":0,\"useragent\":\"Mozilla\\/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident\\/5.0; CHKD 1.2; Akamai_Site_Analyzer)\"},\"responsive_menus\":[{\"selectors\":\"#header-sls-menu\",\"container\":\"body\",\"trigger_txt\":\"\\u003Cspan class=\\u0022mean-burger\\u0022 \\/\\u003E\\u003Cspan class=\\u0022mean-burger\\u0022 \\/\\u003E\\u003Cspan class=\\u0022mean-burger\\u0022 \\/\\u003E\",\"close_txt\":\"X\",\"close_size\":\"18px\",\"position\":\"right\",\"media_size\":\"480\",\"show_children\":\"1\",\"expand_children\":\"0\",\"expand_txt\":\"+\",\"contract_txt\":\"-\",\"remove_attrs\":\"1\",\"responsive_menus_style\":\"mean_menu\"}],\"effMatomoUrl\":\"https:\\/\\/anon-stats.eff.org\\/js\\/?idsite=1\\u0026rec=1\\u0026url=https%3A\\/\\/www.eff.org\\/\\u0026c_t=\\u0026c_p=\\u0026c_n=\\u0026c_i=\\u0026e_v=\\u0026e_n=\\u0026e_c=\\u0026e_a=\\u0026send_image=0\\u0026urlref=\",\"urlIsAjaxTrusted\":{\"\\/search\\/site\":true},\"piwikNoscript\":{\"image\":\"\\u003Cimg style=\\u0022position: absolute\\u0022 src=\\u0022https:\\/\\/anon-stats.eff.org\\/js\\/?idsite=1\\u0026amp;rec=1\\u0026amp;url=https%3A\\/\\/www.eff.org\\/\\u0026amp;action_name=\\u0026amp;urlref=\\u0022 width=\\u00220\\u0022 height=\\u00220\\u0022 alt=\\u0022\\u0022 \\/\\u003E\"}});</script>\n</head>\n<body class=\"html front not-logged-in i18n-en no-secondary-nav no-right-sidebar\">\n  <a href=\"#main-content\" class=\"element-invisible element-focusable\">Skip to main content</a>\n    \n<div id=\"mobile-nav\" class=\"navigation\">\n  <div>\n    <div class=\"panel-pane pane-main-nav-menu\">\n            <ul class=\"menu\"><li class=\"\"><a href=\"/about\" title=\"\">About</a><ul class=\"menu\"><li class=\"first leaf\"><a href=\"/about/contact\">Contact</a></li>\n<li class=\"leaf\"><a href=\"/press/contact\">Press</a></li>\n<li class=\"leaf\"><a href=\"/about/staff\" title=\"Details and contact information for the EFF&#039;s staff\">People</a></li>\n<li class=\"last leaf\"><a href=\"/about/opportunities\">Opportunities</a></li>\n</ul></li>\n<li class=\"\"><a href=\"/work\">Issues</a><ul class=\"menu\"><li class=\"first leaf\"><a href=\"/issues/free-speech\">Free Speech</a></li>\n<li class=\"leaf\"><a href=\"/issues/privacy\">Privacy</a></li>\n<li class=\"leaf\"><a href=\"/issues/innovation\">Creativity and Innovation</a></li>\n<li class=\"leaf\"><a href=\"/issues/transparency\">Transparency</a></li>\n<li class=\"leaf\"><a href=\"/issues/international\">International</a></li>\n<li class=\"leaf\"><a href=\"/issues/security\">Security</a></li>\n<li class=\"last leaf\"><a href=\"/issues/ai\" title=\"AI\">Artificial Intelligence</a></li>\n</ul></li>\n<li class=\"\"><a href=\"/updates\">Our Work</a><ul class=\"menu\"><li class=\"first leaf\"><a href=\"/deeplinks\">Deeplinks Blog</a></li>\n<li class=\"leaf\"><a href=\"/updates?type=press_release\">Press Releases</a></li>\n<li class=\"leaf\"><a href=\"https://www.eff.org/events/list?type=event&amp;type=event\" title=\"\">Events</a></li>\n<li class=\"leaf\"><a href=\"/pages/legal-cases\" title=\"\">Legal Cases</a></li>\n<li class=\"leaf\"><a href=\"/updates?type=whitepaper\">Whitepapers</a></li>\n<li class=\"leaf\"><a href=\"https://www.eff.org/pages/keep-digital-rights-eff-podcasts\" title=\"\">Podcasts</a></li>\n<li class=\"last leaf\"><a href=\"https://www.eff.org/about/annual-reports-and-financials\" title=\"\">Annual Reports</a></li>\n</ul></li>\n<li class=\"\"><a href=\"https://acteff.org/\" title=\"\">Take Action</a><ul class=\"menu\"><li class=\"first leaf\"><a href=\"https://acteff.org/\" title=\"\">Action Center</a></li>\n<li class=\"leaf\"><a href=\"/about/opportunities/volunteer\">Volunteer</a></li>\n<li class=\"last leaf\"><a href=\"https://www.eff.org/pages/where-find-eff\" title=\"\">Follow EFF</a></li>\n</ul></li>\n<li class=\"\"><a href=\"/pages/tools\">Tools</a><ul class=\"menu\"><li class=\"first leaf\"><a href=\"https://www.eff.org/pages/privacy-badger\" title=\"\">Privacy Badger</a></li>\n<li class=\"leaf\"><a href=\"https://www.eff.org/pages/surveillance-self-defense\" title=\"\">Surveillance Self-Defense</a></li>\n<li class=\"leaf\"><a href=\"https://www.eff.org/pages/certbot\" title=\"\">Certbot</a></li>\n<li class=\"leaf\"><a href=\"https://www.eff.org/pages/atlas-surveillance\" title=\"\">Atlas of Surveillance</a></li>\n<li class=\"leaf\"><a href=\"https://www.eff.org/pages/cover-your-tracks\" title=\"\">Cover Your Tracks</a></li>\n<li class=\"leaf\"><a href=\"https://sls.eff.org/\" title=\"\">Street Level Surveillance</a></li>\n<li class=\"last leaf\"><a href=\"/pages/apkeep\" title=\"\">apkeep</a></li>\n</ul></li>\n<li class=\"leaf\"><a href=\"https://shopeff.org\" title=\"\">Shop</a></li>\n<li class=\"\"><a href=\"https://supporters.eff.org/donate/join-eff-today\" title=\"Donate to EFF\">Donate</a><ul class=\"menu\"><li class=\"first leaf\"><a href=\"https://supporters.eff.org/donate/join-eff-today\">Donate to EFF</a></li>\n<li class=\"leaf\"><a href=\"https://shop.eff.org\">Shop</a></li>\n<li class=\"leaf\"><a href=\"/givingsociety\" title=\"\">Giving Societies</a></li>\n<li class=\"leaf\"><a href=\"https://www.eff.org/thanks#organizational_members\" title=\"\">Sponsorships</a></li>\n<li class=\"leaf\"><a href=\"https://www.eff.org/pages/other-ways-give-and-donor-support\" title=\"\">Other Ways to Give</a></li>\n<li class=\"last leaf\"><a href=\"/pages/membership-faq\" title=\"Frequently Asked Questions and other information about EFF Memberships.\">Membership FAQ</a></li>\n</ul></li>\n</ul>    </div>\n  </div>\n  <hr/>\n  <div id=\"mobile-signup\">\n    Email updates on news, actions,<br/>\n    and events in your area.\n  </div>\n  <div id=\"mobile-signup-button\">\n    <a  href=\"https://eff.org/signup\">Join EFF Lists</a>\n  </div>\n  <div id=\"mobile-footer-bottom\">\n    <div class=\"panel-pane pane-block pane-menu-menu-footer-bottom\">\n            <ul class=\"menu\"><li class=\"first leaf\"><a href=\"/copyright\">Copyright (CC BY)</a></li>\n<li class=\"leaf\"><a href=\"/pages/trademark-and-brand-usage-policy\" title=\"Trademark and Brand Usage Policy\">Trademark</a></li>\n<li class=\"leaf\"><a href=\"/policy\">Privacy Policy</a></li>\n<li class=\"last leaf\"><a href=\"/thanks\">Thanks</a></li>\n</ul>    </div>\n  </div>\n</div>\n\n<div id=\"masthead-mobile-wrapper\">\n  <div id=\"masthead-mobile\">\n    <div class=\"branding\">\n      <div class=\"panel-pane pane-page-site-name\">\n            <a href=\"/\" class=\"active\">Electronic Frontier Foundation</a>    </div>\n    </div>\n\n    <div class=\"hamburger\"></div>\n\n    <div class=\"donate\">\n      <a href=\"https://supporters.eff.org/donate/site-m--m\">Donate</a>\n    </div>\n  </div>\n</div>\n\n<div class=\"donate-banner-wrapper\" data-pane_id=\"donate-banner\" data-banner_type=\"image\">\n  <div class=\"donate-banner\" >\n    <img src=\"/sites/all/themes/phoenix/images/logo-monogram-white.svg\"><span>If you use technology, this fight is yours.</span><a href=\"https://supporters.eff.org/donate/pu--wssn\">Donate today</a>\n  </div>\n  <a class=\"close\" title=\"Close\"></a>\n</div>\n\n<div id=\"site_banner\">\n  <div data-pane_id=\"site_banner_111373\" data-banner_type=\"image\" class=\"panel-pane pane-site-banner\">\n            <a href=\"https://supporters.eff.org/donate/pu--SBD\" title=\"\" class=\"site-banner desktop\"><img src=\"https://www.eff.org/files/power-up-site-banner-desktop.png\" alt=\"\" /><span class=\"element-invisible\"></span>\n</a><a href=\"https://supporters.eff.org/donate/pu--SBM\" title=\"\" class=\"site-banner mobile\"><img src=\"https://www.eff.org/files/power-up-site-banner-mobile.png\" alt=\"\" /></a><a href=\"/\" class=\"dismiss\" title=\"Close\"></a>    </div>\n</div>\n\n<header id=\"header\">\n  <div id=\"page\">\n    <div id=\"masthead-wrapper\">\n      <div id=\"masthead\">\n        <div class=\"branding\">\n          <div class=\"panel-pane pane-page-site-name\">\n            <a href=\"/\" class=\"active\">Electronic Frontier Foundation</a>    </div>\n        </div>\n        <div id=\"main-menu-nav\" class=\"navigation\">\n          <div>\n            <div class=\"panel-pane pane-main-nav-menu\">\n            <ul class=\"menu\"><li class=\"\"><a href=\"/about\" title=\"\">About</a><ul class=\"menu\"><li class=\"first leaf\"><a href=\"/about/contact\">Contact</a></li>\n<li class=\"leaf\"><a href=\"/press/contact\">Press</a></li>\n<li class=\"leaf\"><a href=\"/about/staff\" title=\"Details and contact information for the EFF&#039;s staff\">People</a></li>\n<li class=\"last leaf\"><a href=\"/about/opportunities\">Opportunities</a></li>\n</ul></li>\n<li class=\"\"><a href=\"/work\">Issues</a><ul class=\"menu\"><li class=\"first leaf\"><a href=\"/is",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.eff.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "X-Timer": "S1796650135.529070,VS0,VE0",
+        "X-Cache-Hits": "0",
+        "Server": "Varnish",
+        "Retry-After": "0",
+        "Location": "https://www.eff.org/",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 13:28:54 GMT",
+        "Via": "1.1 varnish",
+        "X-Served-By": "cache-iad-kiad7000064-IAD",
+        "X-Cache": "HIT",
+        "Connection": "close",
+        "Content-Length": "0"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.eff.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 404,
+      "response_headers": {
+        "Connection": "close",
+        "Content-Length": "146",
+        "Content-Type": "text/html",
+        "Server": "nginx",
+        "Via": "1.1 varnish, 1.1 varnish",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 13:28:25 GMT",
+        "Age": "0",
+        "X-Served-By": "cache-lga-kjfk8660035-LGA, cache-mia-kfll1870047-MIA",
+        "X-Cache": "HIT, MISS",
+        "X-Cache-Hits": "1, 0",
+        "X-Timer": "S1796650106.711097,VS0,VE32",
+        "Vary": "Accept-Encoding"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.eff.org/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 404,
+      "response_headers": {
+        "Connection": "close",
+        "Content-Length": "19418",
+        "Cache-Control": "public, max-age=300",
+        "Content-Language": "en",
+        "Content-Security-Policy-Report-Only": "default-src https: 'unsafe-inline' 'unsafe-eval' 'self' data:; img-src 'self' *.eff.org data:; report-uri https://sentry.eff.org/api/2/security/?sentry_key=f1118ad37b5e4afbabe3487ca42fe73e",
+        "Content-Type": "text/html; charset=utf-8",
+        "Link": "<https://www.eff.org/files/eff-og.png>; rel=\"image_src\",<https://www.eff.org/>; rel=\"canonical\",<https://www.eff.org/>; rel=\"shortlink\",<https://www.eff.org/>; rel=\"publisher\"",
+        "Server": "nginx",
+        "X-Content-Type-Options": "nosniff",
+        "X-Drupal-Cache": "MISS",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Ua-Compatible": "IE=edge,chrome=1",
+        "Via": "1.1 varnish, 1.1 varnish",
+        "Accept-Ranges": "bytes",
+        "Age": "25",
+        "Date": "Mon, 07 Dec 2026 13:28:28 GMT",
+        "X-Served-By": "cache-lga-kjfk8660028-LGA, cache-den-kden1300089-DEN",
+        "X-Cache": "HIT, MISS",
+        "X-Cache-Hits": "1, 0",
+        "X-Timer": "S1796650108.128176,VS0,VE36",
+        "Vary": "Accept-Encoding, Cookie,fastly-ssl, Accept-Encoding"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

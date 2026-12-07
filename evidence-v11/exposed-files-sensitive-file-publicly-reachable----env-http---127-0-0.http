@@ -1,0 +1,44 @@
+# AegisOps evidence bundle
+# Finding: Sensitive file publicly reachable: /.env
+# Severity: critical · Check: exposed-files
+# Bundle sha256: b7278dcc8229e9daecd87dfb381af7515f26b62933971cbf8e2d9da70a0f269d
+
+GET http://127.0.0.1:8765/.env HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 20:52:04 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+DB_PASSWORD=demo-not-real
+API_KEY=demo-key
+AWS_ACCESS_KEY_ID=AKIA-AEGISOPS-CANARY-7f3a
+
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/.env
+
+GET http://127.0.0.1:8765/.env.bak HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 404
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 20:52:04 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+not found
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/.env.bak
+

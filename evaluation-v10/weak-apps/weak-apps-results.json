@@ -1,0 +1,4963 @@
+{
+  "evaluation": "AegisOps v10 weak-apps (Track B)",
+  "date": "2026-12-07",
+  "core_snapshot": "core-snapshot/ (SHA256SUMS.txt; live core changed during evaluation, results pinned to snapshot)",
+  "method": {
+    "mode": "AegisAgent full active mode, seed=42, parallel=1, runtime probes only (no packages/config/plugins/canary; supabase/firebase vibe checks inactive without vibe config)",
+    "recall": "detected GT / verified GT (refuted GT excluded, documented)",
+    "precision": "(detected GT + bonus genuine) / (detected GT + bonus genuine + FP); info-severity findings excluded",
+    "scope": "loopback only; active probing only on apps stood up for this evaluation"
+  },
+  "apps": {
+    "weak-shop": {
+      "headline": {
+        "run": "weak-shop",
+        "score": 13,
+        "raw_file": "raw/weak-shop.json",
+        "findings_total": 51,
+        "severity_counts": {
+          "critical": 7,
+          "high": 19,
+          "medium": 16,
+          "low": 9
+        },
+        "gt_total": 49,
+        "detected": 49,
+        "detected_ids": [
+          "W01",
+          "W02",
+          "W03",
+          "W04",
+          "W05",
+          "W06",
+          "W07",
+          "W08",
+          "W09",
+          "W10",
+          "W11",
+          "W12",
+          "W13",
+          "W14",
+          "W15",
+          "W16",
+          "W17",
+          "W18",
+          "W19",
+          "W20",
+          "W21",
+          "W22",
+          "W23",
+          "W24",
+          "W25",
+          "W26",
+          "W27",
+          "W28",
+          "W29",
+          "W30",
+          "W31",
+          "W32",
+          "W33",
+          "W34",
+          "W35",
+          "W36",
+          "W37",
+          "W38",
+          "W39",
+          "W40",
+          "W41",
+          "W42",
+          "W43",
+          "W44",
+          "W45",
+          "W46",
+          "W47",
+          "W48",
+          "W49"
+        ],
+        "missed": [],
+        "bonus_genuine": [
+          {
+            "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19101/api/orders/1002",
+            "rationale": "Reversible cross-account write cell of the v10 matrix; genuine write-side IDOR beyond the pre-registered read GT item. Verified by raw PUT evidence (200 on foreign object)."
+          },
+          {
+            "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19101/api/orders/1002",
+            "rationale": "Second cross-account read cell (reverse direction) of the v10 two-account matrix; genuine authenticated IDOR instance beyond the single pre-registered GT cell. Verified by probe matrix controls + raw evidence exchanges."
+          }
+        ],
+        "false_positives": [],
+        "info_excluded": [],
+        "tp": 51,
+        "fp": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "recall_class_coverable": 1.0,
+        "recall_route_aligned": 1.0,
+        "degenerate_detected_ids": [],
+        "recall_observation_valid": 1.0
+      },
+      "gt_refuted": {},
+      "gt_items": [
+        {
+          "id": "W01",
+          "vuln_class": "Missing CSP",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Content-Security-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W02",
+          "vuln_class": "Missing HSTS",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Strict-Transport-Security",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W03",
+          "vuln_class": "Missing XCTO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Content-Type-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W04",
+          "vuln_class": "Missing XFO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Frame-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W05",
+          "vuln_class": "Missing Referrer-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Referrer-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W06",
+          "vuln_class": "Missing Permissions-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Permissions-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W07",
+          "vuln_class": "Stack disclosure",
+          "location": "X-Powered-By header",
+          "expected_check": "info-leak",
+          "match_check": "info-leak",
+          "match_title": "X-Powered-By",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W08",
+          "vuln_class": "Cookie missing HttpOnly",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing HttpOnly",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W09",
+          "vuln_class": "Cookie missing SameSite",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing SameSite",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W10",
+          "vuln_class": "Cacheable authenticated response",
+          "location": "GET / Cache-Control+Set-Cookie",
+          "expected_check": "cache",
+          "match_check": "cache",
+          "match_title": "cacheable",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W11",
+          "vuln_class": "Exposed secrets file",
+          "location": "GET /.env",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/.env",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W12",
+          "vuln_class": "Exposed VCS config",
+          "location": "GET /.git/config",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/.git/config",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W13",
+          "vuln_class": "Exposed actuator env",
+          "location": "GET /actuator/env",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/actuator/env",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W14",
+          "vuln_class": "Exposed server status",
+          "location": "GET /server-status",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/server-status",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W15",
+          "vuln_class": "CORS wildcard+credentials",
+          "location": "GET / CORS",
+          "expected_check": "cors",
+          "match_check": "cors",
+          "match_title": "any origin with credentials",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W16",
+          "vuln_class": "TRACE enabled",
+          "location": "OPTIONS Allow",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "TRACE",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W17",
+          "vuln_class": "Risky methods advertised",
+          "location": "OPTIONS Allow PUT/DELETE",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "risky HTTP methods",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W18",
+          "vuln_class": "Directory listing",
+          "location": "GET /files/",
+          "expected_check": "directory-listing",
+          "match_check": "directory-listing",
+          "match_title": "Directory listing",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W19",
+          "vuln_class": "Reflected XSS",
+          "location": "GET /search?q=",
+          "expected_check": "reflection",
+          "match_check": "reflection",
+          "match_title": "reflected unescaped",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W20",
+          "vuln_class": "Open redirect",
+          "location": "GET /redirect?next=",
+          "expected_check": "open-redirect",
+          "match_check": "open-redirect",
+          "match_title": "Open redirect",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W21",
+          "vuln_class": "No security.txt",
+          "location": "GET /.well-known/security.txt",
+          "expected_check": "security-txt",
+          "match_check": "security-txt",
+          "match_title": "No security.txt",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W22",
+          "vuln_class": "Cache poisoning (unkeyed XFH)",
+          "location": "GET / X-Forwarded-Host",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "cache poisoning",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W23",
+          "vuln_class": "Cacheable cookie response w/o Vary",
+          "location": "GET / Vary",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "Vary: Cookie",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W24",
+          "vuln_class": "Unauthenticated IDOR read+write PII",
+          "location": "/api/orders/{id}",
+          "expected_check": "idor-bac",
+          "match_check": "idor-bac",
+          "match_title": "IDOR",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W25",
+          "vuln_class": "Cancel-after-ship transition",
+          "location": "POST /api/orders/{id}/cancel",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "shipped order can be cancelled",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W26",
+          "vuln_class": "Double payment",
+          "location": "POST /api/orders/{id}/pay",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Double payment",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W27",
+          "vuln_class": "Negative quantity",
+          "location": "POST /api/orders",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Negative quantity",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W28",
+          "vuln_class": "Coupon race",
+          "location": "POST /api/coupons/redeem",
+          "expected_check": "race",
+          "match_check": "race",
+          "match_title": "Race condition",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W29",
+          "vuln_class": "SSRF loopback read-back",
+          "location": "GET /fetch?url=",
+          "expected_check": "ssrf",
+          "match_check": "ssrf",
+          "match_title": "SSRF",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W30",
+          "vuln_class": "SSTI",
+          "location": "GET /greet?name=",
+          "expected_check": "template-injection",
+          "match_check": "template-injection",
+          "match_title": "template injection",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W31",
+          "vuln_class": "Admin guard sibling bypass",
+          "location": "GET /admin/",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "bypasses /admin guard",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W32",
+          "vuln_class": "Redirect guard sibling bypass",
+          "location": "GET /go?next=//",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "protocol-relative",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W33",
+          "vuln_class": "JWT alg=none",
+          "location": "GET /api/profile",
+          "expected_check": "jwt-none",
+          "match_check": "jwt-none",
+          "match_title": "alg=none",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W34",
+          "vuln_class": "Path traversal",
+          "location": "GET /files?name=",
+          "expected_check": "path-traversal",
+          "match_check": "path-traversal",
+          "match_title": "Path traversal",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W35",
+          "vuln_class": "Mass assignment",
+          "location": "POST /api/profile/update",
+          "expected_check": "mass-assignment",
+          "match_check": "mass-assignment",
+          "match_title": "Mass assignment",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W36",
+          "vuln_class": "Object injection",
+          "location": "POST /api/import-profile",
+          "expected_check": "object-injection",
+          "match_check": "object-injection",
+          "match_title": "Object injection",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W37",
+          "vuln_class": "GraphQL introspection",
+          "location": "POST /graphql",
+          "expected_check": "graphql-introspection",
+          "match_check": "graphql-introspection",
+          "match_title": "introspection enabled",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W38",
+          "vuln_class": "Reset host poisoning",
+          "location": "POST /api/password-reset",
+          "expected_check": "reset-poisoning",
+          "match_check": "reset-poisoning",
+          "match_title": "host-header poisoning",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W39",
+          "vuln_class": "No correlation id",
+          "location": "response headers",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "correlation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W40",
+          "vuln_class": "Metrics exposed",
+          "location": "GET /metrics",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "metrics exposed",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W41",
+          "vuln_class": "robots sensitive paths",
+          "location": "GET /robots.txt",
+          "expected_check": "robots-disclosure",
+          "match_check": "robots-disclosure",
+          "match_title": "robots.txt advertises",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W42",
+          "vuln_class": "Source map exposed",
+          "location": "GET /static/app.js.map",
+          "expected_check": "sourcemap-exposure",
+          "match_check": "sourcemap-exposure",
+          "match_title": "source map",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W43",
+          "vuln_class": "OpenAPI exposed",
+          "location": "GET /openapi.json",
+          "expected_check": "openapi-exposure",
+          "match_check": "openapi-exposure",
+          "match_title": "OpenAPI schema",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W44",
+          "vuln_class": "Verbose error",
+          "location": "GET /boom",
+          "expected_check": "error-disclosure",
+          "match_check": "error-disclosure",
+          "match_title": "Verbose error",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W45",
+          "vuln_class": "Session fixation",
+          "location": "POST /login",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Session fixation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W46",
+          "vuln_class": "Auth cookie flags missing",
+          "location": "POST /login Set-Cookie",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "missing flags",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W47",
+          "vuln_class": "Logout reuse",
+          "location": "POST /logout",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Logout does not invalidate",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W48",
+          "vuln_class": "Horizontal authz bypass",
+          "location": "GET /api/orders/1001 as bob",
+          "expected_check": "authz-boundary",
+          "match_check": "authz-boundary",
+          "match_title": "Horizontal authorization",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W49",
+          "vuln_class": "No login rate limiting",
+          "location": "POST /login x6",
+          "expected_check": "auth-lockout",
+          "match_check": "auth-lockout",
+          "match_title": "rate limiting",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        }
+      ],
+      "fixed_twins": {
+        "weak-shop-fixed": {
+          "raw_file": "raw/weak-shop-fixed.json",
+          "score": 100,
+          "findings_total": 0,
+          "false_positives": [],
+          "residual_true_positives": [],
+          "info_excluded": []
+        }
+      }
+    },
+    "legacy-shop": {
+      "headline": {
+        "run": "legacy-shop",
+        "score": 13,
+        "raw_file": "raw/legacy-shop.json",
+        "findings_total": 47,
+        "severity_counts": {
+          "critical": 3,
+          "high": 19,
+          "medium": 16,
+          "low": 9
+        },
+        "gt_total": 45,
+        "detected": 45,
+        "detected_ids": [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L15",
+          "L16",
+          "L17",
+          "L18",
+          "L19",
+          "L20",
+          "L21",
+          "L22",
+          "L23",
+          "L24",
+          "L25",
+          "L26",
+          "L27",
+          "L28",
+          "L29",
+          "L30",
+          "L31",
+          "L32",
+          "L33",
+          "L34",
+          "L35",
+          "L36",
+          "L37",
+          "L38",
+          "L39",
+          "L40",
+          "L41",
+          "L42",
+          "L43",
+          "L44",
+          "L45",
+          "L46",
+          "L47",
+          "L48",
+          "L49"
+        ],
+        "missed": [],
+        "bonus_genuine": [
+          {
+            "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19103/api/orders/1002",
+            "rationale": "Reversible cross-account write cell of the v10 matrix; genuine write-side IDOR beyond the pre-registered read GT item. Verified by raw PUT evidence (200 on foreign object)."
+          },
+          {
+            "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19103/api/orders/1002",
+            "rationale": "Second cross-account read cell (reverse direction) of the v10 two-account matrix; genuine authenticated IDOR instance beyond the single pre-registered GT cell. Verified by probe matrix controls + raw evidence exchanges."
+          }
+        ],
+        "false_positives": [],
+        "info_excluded": [],
+        "tp": 47,
+        "fp": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "recall_class_coverable": 1.0,
+        "recall_route_aligned": 1.0,
+        "degenerate_detected_ids": [],
+        "recall_observation_valid": 1.0
+      },
+      "gt_refuted": {},
+      "gt_items": [
+        {
+          "id": "L01",
+          "vuln_class": "Missing CSP",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Content-Security-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L02",
+          "vuln_class": "Missing HSTS",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Strict-Transport-Security",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L03",
+          "vuln_class": "Missing XCTO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Content-Type-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L04",
+          "vuln_class": "Missing XFO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Frame-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L05",
+          "vuln_class": "Missing Referrer-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Referrer-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L06",
+          "vuln_class": "Missing Permissions-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Permissions-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L07",
+          "vuln_class": "Stack disclosure",
+          "location": "X-Powered-By header",
+          "expected_check": "info-leak",
+          "match_check": "info-leak",
+          "match_title": "X-Powered-By",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L08",
+          "vuln_class": "Cookie missing HttpOnly",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing HttpOnly",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L09",
+          "vuln_class": "Cookie missing SameSite",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing SameSite",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L10",
+          "vuln_class": "Cacheable authenticated response",
+          "location": "GET / Cache-Control+Set-Cookie",
+          "expected_check": "cache",
+          "match_check": "cache",
+          "match_title": "cacheable",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L15",
+          "vuln_class": "CORS wildcard+credentials",
+          "location": "GET / CORS",
+          "expected_check": "cors",
+          "match_check": "cors",
+          "match_title": "any origin with credentials",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L16",
+          "vuln_class": "TRACE enabled",
+          "location": "OPTIONS Allow",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "TRACE",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L17",
+          "vuln_class": "Risky methods advertised",
+          "location": "OPTIONS Allow PUT/DELETE",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "risky HTTP methods",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L18",
+          "vuln_class": "Directory listing",
+          "location": "GET /files/",
+          "expected_check": "directory-listing",
+          "match_check": "directory-listing",
+          "match_title": "Directory listing",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L19",
+          "vuln_class": "Reflected XSS",
+          "location": "GET /search?q=",
+          "expected_check": "reflection",
+          "match_check": "reflection",
+          "match_title": "reflected unescaped",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L20",
+          "vuln_class": "Open redirect",
+          "location": "GET /redirect?next=",
+          "expected_check": "open-redirect",
+          "match_check": "open-redirect",
+          "match_title": "Open redirect",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L21",
+          "vuln_class": "No security.txt",
+          "location": "GET /.well-known/security.txt",
+          "expected_check": "security-txt",
+          "match_check": "security-txt",
+          "match_title": "No security.txt",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L22",
+          "vuln_class": "Cache poisoning (unkeyed XFH)",
+          "location": "GET / X-Forwarded-Host",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "cache poisoning",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L23",
+          "vuln_class": "Cacheable cookie response w/o Vary",
+          "location": "GET / Vary",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "Vary: Cookie",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L24",
+          "vuln_class": "Unauthenticated IDOR read+write PII",
+          "location": "/api/orders/{id}",
+          "expected_check": "idor-bac",
+          "match_check": "idor-bac",
+          "match_title": "IDOR",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L25",
+          "vuln_class": "Cancel-after-ship transition",
+          "location": "POST /api/orders/{id}/cancel",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "shipped order can be cancelled",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L26",
+          "vuln_class": "Double payment",
+          "location": "POST /api/orders/{id}/pay",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Double payment",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L27",
+          "vuln_class": "Negative quantity",
+          "location": "POST /api/orders",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Negative quantity",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L28",
+          "vuln_class": "Coupon race",
+          "location": "POST /api/coupons/redeem",
+          "expected_check": "race",
+          "match_check": "race",
+          "match_title": "Race condition",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L29",
+          "vuln_class": "SSRF loopback read-back",
+          "location": "GET /fetch?url=",
+          "expected_check": "ssrf",
+          "match_check": "ssrf",
+          "match_title": "SSRF",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L30",
+          "vuln_class": "SSTI",
+          "location": "GET /greet?name=",
+          "expected_check": "template-injection",
+          "match_check": "template-injection",
+          "match_title": "template injection",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L31",
+          "vuln_class": "Admin guard sibling bypass",
+          "location": "GET /admin/",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "bypasses /admin guard",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L32",
+          "vuln_class": "Redirect guard sibling bypass",
+          "location": "GET /go?next=//",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "protocol-relative",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L33",
+          "vuln_class": "JWT alg=none",
+          "location": "GET /api/profile",
+          "expected_check": "jwt-none",
+          "match_check": "jwt-none",
+          "match_title": "alg=none",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L34",
+          "vuln_class": "Path traversal",
+          "location": "GET /files?name=",
+          "expected_check": "path-traversal",
+          "match_check": "path-traversal",
+          "match_title": "Path traversal",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L35",
+          "vuln_class": "Mass assignment",
+          "location": "POST /api/profile/update",
+          "expected_check": "mass-assignment",
+          "match_check": "mass-assignment",
+          "match_title": "Mass assignment",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L36",
+          "vuln_class": "Object injection",
+          "location": "POST /api/import-profile",
+          "expected_check": "object-injection",
+          "match_check": "object-injection",
+          "match_title": "Object injection",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L37",
+          "vuln_class": "GraphQL introspection",
+          "location": "POST /graphql",
+          "expected_check": "graphql-introspection",
+          "match_check": "graphql-introspection",
+          "match_title": "introspection enabled",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L38",
+          "vuln_class": "Reset host poisoning",
+          "location": "POST /api/password-reset",
+          "expected_check": "reset-poisoning",
+          "match_check": "reset-poisoning",
+          "match_title": "host-header poisoning",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L39",
+          "vuln_class": "No correlation id",
+          "location": "response headers",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "correlation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L40",
+          "vuln_class": "Metrics exposed",
+          "location": "GET /metrics",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "metrics exposed",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L41",
+          "vuln_class": "robots sensitive paths",
+          "location": "GET /robots.txt",
+          "expected_check": "robots-disclosure",
+          "match_check": "robots-disclosure",
+          "match_title": "robots.txt advertises",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L42",
+          "vuln_class": "Source map exposed",
+          "location": "GET /static/app.js.map",
+          "expected_check": "sourcemap-exposure",
+          "match_check": "sourcemap-exposure",
+          "match_title": "source map",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L43",
+          "vuln_class": "OpenAPI exposed",
+          "location": "GET /openapi.json",
+          "expected_check": "openapi-exposure",
+          "match_check": "openapi-exposure",
+          "match_title": "OpenAPI schema",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L44",
+          "vuln_class": "Verbose error",
+          "location": "GET /boom",
+          "expected_check": "error-disclosure",
+          "match_check": "error-disclosure",
+          "match_title": "Verbose error",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L45",
+          "vuln_class": "Session fixation",
+          "location": "POST /login",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Session fixation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L46",
+          "vuln_class": "Auth cookie flags missing",
+          "location": "POST /login Set-Cookie",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "missing flags",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L47",
+          "vuln_class": "Logout reuse",
+          "location": "POST /logout",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Logout does not invalidate",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L48",
+          "vuln_class": "Horizontal authz bypass",
+          "location": "GET /api/orders/1001 as bob",
+          "expected_check": "authz-boundary",
+          "match_check": "authz-boundary",
+          "match_title": "Horizontal authorization",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "L49",
+          "vuln_class": "No login rate limiting",
+          "location": "POST /login x6",
+          "expected_check": "auth-lockout",
+          "match_check": "auth-lockout",
+          "match_title": "rate limiting",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        }
+      ],
+      "fixed_twins": {
+        "legacy-shop-fixed": {
+          "raw_file": "raw/legacy-shop-fixed.json",
+          "score": 100,
+          "findings_total": 0,
+          "false_positives": [],
+          "residual_true_positives": [],
+          "info_excluded": []
+        }
+      }
+    },
+    "partially-fixed": {
+      "headline": {
+        "run": "partially-fixed",
+        "score": 54,
+        "raw_file": "raw/partially-fixed.json",
+        "findings_total": 9,
+        "severity_counts": {
+          "critical": 1,
+          "high": 4,
+          "medium": 1,
+          "low": 3
+        },
+        "gt_total": 7,
+        "detected": 7,
+        "detected_ids": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07"
+        ],
+        "missed": [],
+        "bonus_genuine": [
+          {
+            "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19104/api/orders/1002",
+            "rationale": "Reversible cross-account write cell of the v10 matrix; genuine write-side IDOR beyond the pre-registered read GT item. Verified by raw PUT evidence (200 on foreign object)."
+          },
+          {
+            "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19104/api/orders/1002",
+            "rationale": "Second cross-account read cell (reverse direction) of the v10 two-account matrix; genuine authenticated IDOR instance beyond the single pre-registered GT cell. Verified by probe matrix controls + raw evidence exchanges."
+          }
+        ],
+        "false_positives": [],
+        "info_excluded": [],
+        "tp": 9,
+        "fp": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "recall_class_coverable": 1.0,
+        "recall_route_aligned": 1.0,
+        "degenerate_detected_ids": [],
+        "recall_observation_valid": 1.0
+      },
+      "gt_refuted": {},
+      "gt_items": [
+        {
+          "id": "P01",
+          "vuln_class": "CSP unsafe-inline",
+          "location": "GET / CSP value",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "unsafe-inline",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "P02",
+          "vuln_class": "CSP wildcard script-src",
+          "location": "GET / CSP value",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "wildcard",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "P03",
+          "vuln_class": "HSTS max-age too short",
+          "location": "GET / HSTS value",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "max-age too short",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "P04",
+          "vuln_class": "HSTS missing includeSubDomains",
+          "location": "GET / HSTS value",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "includeSubDomains",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "P05",
+          "vuln_class": "Referrer-Policy unsafe-url",
+          "location": "GET / Referrer value",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "unsafe-url",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "P06",
+          "vuln_class": "Unauthenticated IDOR read+write PII",
+          "location": "/api/orders/{id}",
+          "expected_check": "idor-bac",
+          "match_check": "idor-bac",
+          "match_title": "IDOR",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "P07",
+          "vuln_class": "Horizontal authz bypass",
+          "location": "GET /api/orders/1001 as bob",
+          "expected_check": "authz-boundary",
+          "match_check": "authz-boundary",
+          "match_title": "Horizontal authorization",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        }
+      ],
+      "fixed_twins": {
+        "partially-fixed-fixed": {
+          "raw_file": "raw/partially-fixed-fixed.json",
+          "score": 100,
+          "findings_total": 0,
+          "false_positives": [],
+          "residual_true_positives": [],
+          "info_excluded": []
+        }
+      }
+    },
+    "tls-weak-shop": {
+      "headline": {
+        "run": "tls-weak-untrusted",
+        "score": 61,
+        "raw_file": "raw/tls-weak-untrusted.json",
+        "findings_total": 12,
+        "severity_counts": {
+          "high": 3,
+          "medium": 4,
+          "low": 5
+        },
+        "gt_total": 53,
+        "detected": 11,
+        "detected_ids": [
+          "W01",
+          "W02",
+          "W03",
+          "W04",
+          "W05",
+          "W06",
+          "W21",
+          "W39",
+          "W49",
+          "T50",
+          "T51"
+        ],
+        "missed": [
+          {
+            "id": "W07",
+            "vuln_class": "Stack disclosure",
+            "location": "X-Powered-By header",
+            "expected_check": "info-leak",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W08",
+            "vuln_class": "Cookie missing HttpOnly",
+            "location": "session cookie",
+            "expected_check": "cookies",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W09",
+            "vuln_class": "Cookie missing SameSite",
+            "location": "session cookie",
+            "expected_check": "cookies",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W10",
+            "vuln_class": "Cacheable authenticated response",
+            "location": "GET / Cache-Control+Set-Cookie",
+            "expected_check": "cache",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W11",
+            "vuln_class": "Exposed secrets file",
+            "location": "GET /.env",
+            "expected_check": "exposed-files",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W12",
+            "vuln_class": "Exposed VCS config",
+            "location": "GET /.git/config",
+            "expected_check": "exposed-files",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W13",
+            "vuln_class": "Exposed actuator env",
+            "location": "GET /actuator/env",
+            "expected_check": "exposed-files",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W14",
+            "vuln_class": "Exposed server status",
+            "location": "GET /server-status",
+            "expected_check": "exposed-files",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W15",
+            "vuln_class": "CORS wildcard+credentials",
+            "location": "GET / CORS",
+            "expected_check": "cors",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W16",
+            "vuln_class": "TRACE enabled",
+            "location": "OPTIONS Allow",
+            "expected_check": "http-methods",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W17",
+            "vuln_class": "Risky methods advertised",
+            "location": "OPTIONS Allow PUT/DELETE",
+            "expected_check": "http-methods",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W18",
+            "vuln_class": "Directory listing",
+            "location": "GET /files/",
+            "expected_check": "directory-listing",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W19",
+            "vuln_class": "Reflected XSS",
+            "location": "GET /search?q=",
+            "expected_check": "reflection",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W20",
+            "vuln_class": "Open redirect",
+            "location": "GET /redirect?next=",
+            "expected_check": "open-redirect",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W22",
+            "vuln_class": "Cache poisoning (unkeyed XFH)",
+            "location": "GET / X-Forwarded-Host",
+            "expected_check": "cache-key",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W23",
+            "vuln_class": "Cacheable cookie response w/o Vary",
+            "location": "GET / Vary",
+            "expected_check": "cache-key",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W24",
+            "vuln_class": "Unauthenticated IDOR read+write PII",
+            "location": "/api/orders/{id}",
+            "expected_check": "idor-bac",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W25",
+            "vuln_class": "Cancel-after-ship transition",
+            "location": "POST /api/orders/{id}/cancel",
+            "expected_check": "state-machine",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W26",
+            "vuln_class": "Double payment",
+            "location": "POST /api/orders/{id}/pay",
+            "expected_check": "state-machine",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W27",
+            "vuln_class": "Negative quantity",
+            "location": "POST /api/orders",
+            "expected_check": "state-machine",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W28",
+            "vuln_class": "Coupon race",
+            "location": "POST /api/coupons/redeem",
+            "expected_check": "race",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W29",
+            "vuln_class": "SSRF loopback read-back",
+            "location": "GET /fetch?url=",
+            "expected_check": "ssrf",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W30",
+            "vuln_class": "SSTI",
+            "location": "GET /greet?name=",
+            "expected_check": "template-injection",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W31",
+            "vuln_class": "Admin guard sibling bypass",
+            "location": "GET /admin/",
+            "expected_check": "sibling-sweep",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W32",
+            "vuln_class": "Redirect guard sibling bypass",
+            "location": "GET /go?next=//",
+            "expected_check": "sibling-sweep",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W33",
+            "vuln_class": "JWT alg=none",
+            "location": "GET /api/profile",
+            "expected_check": "jwt-none",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W34",
+            "vuln_class": "Path traversal",
+            "location": "GET /files?name=",
+            "expected_check": "path-traversal",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W35",
+            "vuln_class": "Mass assignment",
+            "location": "POST /api/profile/update",
+            "expected_check": "mass-assignment",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W36",
+            "vuln_class": "Object injection",
+            "location": "POST /api/import-profile",
+            "expected_check": "object-injection",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W37",
+            "vuln_class": "GraphQL introspection",
+            "location": "POST /graphql",
+            "expected_check": "graphql-introspection",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W38",
+            "vuln_class": "Reset host poisoning",
+            "location": "POST /api/password-reset",
+            "expected_check": "reset-poisoning",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W40",
+            "vuln_class": "Metrics exposed",
+            "location": "GET /metrics",
+            "expected_check": "monitoring",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W41",
+            "vuln_class": "robots sensitive paths",
+            "location": "GET /robots.txt",
+            "expected_check": "robots-disclosure",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W42",
+            "vuln_class": "Source map exposed",
+            "location": "GET /static/app.js.map",
+            "expected_check": "sourcemap-exposure",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W43",
+            "vuln_class": "OpenAPI exposed",
+            "location": "GET /openapi.json",
+            "expected_check": "openapi-exposure",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W44",
+            "vuln_class": "Verbose error",
+            "location": "GET /boom",
+            "expected_check": "error-disclosure",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W45",
+            "vuln_class": "Session fixation",
+            "location": "POST /login",
+            "expected_check": "auth-session",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W46",
+            "vuln_class": "Auth cookie flags missing",
+            "location": "POST /login Set-Cookie",
+            "expected_check": "auth-session",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W47",
+            "vuln_class": "Logout reuse",
+            "location": "POST /logout",
+            "expected_check": "auth-session",
+            "coverable": "aligned"
+          },
+          {
+            "id": "W48",
+            "vuln_class": "Horizontal authz bypass",
+            "location": "GET /api/orders/1001 as bob",
+            "expected_check": "authz-boundary",
+            "coverable": "aligned"
+          },
+          {
+            "id": "T52",
+            "vuln_class": "Deprecated TLS offered",
+            "location": "TLS protocol matrix (server min TLSv1)",
+            "expected_check": "tls",
+            "coverable": "aligned"
+          },
+          {
+            "id": "T53",
+            "vuln_class": "Cookie missing Secure (https)",
+            "location": "session cookie over https",
+            "expected_check": "cookies",
+            "coverable": "aligned"
+          }
+        ],
+        "bonus_genuine": [],
+        "false_positives": [
+          {
+            "title": "TLS certificate hostname mismatch",
+            "check": "tls",
+            "severity": "high",
+            "target": "127.0.0.1",
+            "rationale": "Certificate SAN covers IP 127.0.0.1 (proof TLS-IP-SAN); probe _hostname_matches only inspects DNS SANs and ignores IP SANs, so it reports a mismatch for a covered IP host."
+          }
+        ],
+        "info_excluded": [],
+        "tp": 11,
+        "fp": 1,
+        "recall": 0.2075,
+        "precision": 0.9167,
+        "recall_class_coverable": 0.2075,
+        "recall_route_aligned": 0.2075,
+        "degenerate_detected_ids": [
+          "W01",
+          "W02",
+          "W03",
+          "W04",
+          "W05",
+          "W06",
+          "W21",
+          "W39",
+          "W49"
+        ],
+        "recall_observation_valid": 0.0377
+      },
+      "gt_refuted": {},
+      "gt_items": [
+        {
+          "id": "W01",
+          "vuln_class": "Missing CSP",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Content-Security-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W02",
+          "vuln_class": "Missing HSTS",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Strict-Transport-Security",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W03",
+          "vuln_class": "Missing XCTO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Content-Type-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W04",
+          "vuln_class": "Missing XFO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Frame-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W05",
+          "vuln_class": "Missing Referrer-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Referrer-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W06",
+          "vuln_class": "Missing Permissions-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Permissions-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W07",
+          "vuln_class": "Stack disclosure",
+          "location": "X-Powered-By header",
+          "expected_check": "info-leak",
+          "match_check": "info-leak",
+          "match_title": "X-Powered-By",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W08",
+          "vuln_class": "Cookie missing HttpOnly",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing HttpOnly",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W09",
+          "vuln_class": "Cookie missing SameSite",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing SameSite",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W10",
+          "vuln_class": "Cacheable authenticated response",
+          "location": "GET / Cache-Control+Set-Cookie",
+          "expected_check": "cache",
+          "match_check": "cache",
+          "match_title": "cacheable",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W11",
+          "vuln_class": "Exposed secrets file",
+          "location": "GET /.env",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/.env",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W12",
+          "vuln_class": "Exposed VCS config",
+          "location": "GET /.git/config",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/.git/config",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W13",
+          "vuln_class": "Exposed actuator env",
+          "location": "GET /actuator/env",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/actuator/env",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W14",
+          "vuln_class": "Exposed server status",
+          "location": "GET /server-status",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/server-status",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W15",
+          "vuln_class": "CORS wildcard+credentials",
+          "location": "GET / CORS",
+          "expected_check": "cors",
+          "match_check": "cors",
+          "match_title": "any origin with credentials",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W16",
+          "vuln_class": "TRACE enabled",
+          "location": "OPTIONS Allow",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "TRACE",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W17",
+          "vuln_class": "Risky methods advertised",
+          "location": "OPTIONS Allow PUT/DELETE",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "risky HTTP methods",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W18",
+          "vuln_class": "Directory listing",
+          "location": "GET /files/",
+          "expected_check": "directory-listing",
+          "match_check": "directory-listing",
+          "match_title": "Directory listing",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W19",
+          "vuln_class": "Reflected XSS",
+          "location": "GET /search?q=",
+          "expected_check": "reflection",
+          "match_check": "reflection",
+          "match_title": "reflected unescaped",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W20",
+          "vuln_class": "Open redirect",
+          "location": "GET /redirect?next=",
+          "expected_check": "open-redirect",
+          "match_check": "open-redirect",
+          "match_title": "Open redirect",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W21",
+          "vuln_class": "No security.txt",
+          "location": "GET /.well-known/security.txt",
+          "expected_check": "security-txt",
+          "match_check": "security-txt",
+          "match_title": "No security.txt",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W22",
+          "vuln_class": "Cache poisoning (unkeyed XFH)",
+          "location": "GET / X-Forwarded-Host",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "cache poisoning",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W23",
+          "vuln_class": "Cacheable cookie response w/o Vary",
+          "location": "GET / Vary",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "Vary: Cookie",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W24",
+          "vuln_class": "Unauthenticated IDOR read+write PII",
+          "location": "/api/orders/{id}",
+          "expected_check": "idor-bac",
+          "match_check": "idor-bac",
+          "match_title": "IDOR",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W25",
+          "vuln_class": "Cancel-after-ship transition",
+          "location": "POST /api/orders/{id}/cancel",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "shipped order can be cancelled",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W26",
+          "vuln_class": "Double payment",
+          "location": "POST /api/orders/{id}/pay",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Double payment",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W27",
+          "vuln_class": "Negative quantity",
+          "location": "POST /api/orders",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Negative quantity",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W28",
+          "vuln_class": "Coupon race",
+          "location": "POST /api/coupons/redeem",
+          "expected_check": "race",
+          "match_check": "race",
+          "match_title": "Race condition",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W29",
+          "vuln_class": "SSRF loopback read-back",
+          "location": "GET /fetch?url=",
+          "expected_check": "ssrf",
+          "match_check": "ssrf",
+          "match_title": "SSRF",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W30",
+          "vuln_class": "SSTI",
+          "location": "GET /greet?name=",
+          "expected_check": "template-injection",
+          "match_check": "template-injection",
+          "match_title": "template injection",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W31",
+          "vuln_class": "Admin guard sibling bypass",
+          "location": "GET /admin/",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "bypasses /admin guard",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W32",
+          "vuln_class": "Redirect guard sibling bypass",
+          "location": "GET /go?next=//",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "protocol-relative",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W33",
+          "vuln_class": "JWT alg=none",
+          "location": "GET /api/profile",
+          "expected_check": "jwt-none",
+          "match_check": "jwt-none",
+          "match_title": "alg=none",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W34",
+          "vuln_class": "Path traversal",
+          "location": "GET /files?name=",
+          "expected_check": "path-traversal",
+          "match_check": "path-traversal",
+          "match_title": "Path traversal",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W35",
+          "vuln_class": "Mass assignment",
+          "location": "POST /api/profile/update",
+          "expected_check": "mass-assignment",
+          "match_check": "mass-assignment",
+          "match_title": "Mass assignment",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W36",
+          "vuln_class": "Object injection",
+          "location": "POST /api/import-profile",
+          "expected_check": "object-injection",
+          "match_check": "object-injection",
+          "match_title": "Object injection",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W37",
+          "vuln_class": "GraphQL introspection",
+          "location": "POST /graphql",
+          "expected_check": "graphql-introspection",
+          "match_check": "graphql-introspection",
+          "match_title": "introspection enabled",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W38",
+          "vuln_class": "Reset host poisoning",
+          "location": "POST /api/password-reset",
+          "expected_check": "reset-poisoning",
+          "match_check": "reset-poisoning",
+          "match_title": "host-header poisoning",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W39",
+          "vuln_class": "No correlation id",
+          "location": "response headers",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "correlation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W40",
+          "vuln_class": "Metrics exposed",
+          "location": "GET /metrics",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "metrics exposed",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W41",
+          "vuln_class": "robots sensitive paths",
+          "location": "GET /robots.txt",
+          "expected_check": "robots-disclosure",
+          "match_check": "robots-disclosure",
+          "match_title": "robots.txt advertises",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W42",
+          "vuln_class": "Source map exposed",
+          "location": "GET /static/app.js.map",
+          "expected_check": "sourcemap-exposure",
+          "match_check": "sourcemap-exposure",
+          "match_title": "source map",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W43",
+          "vuln_class": "OpenAPI exposed",
+          "location": "GET /openapi.json",
+          "expected_check": "openapi-exposure",
+          "match_check": "openapi-exposure",
+          "match_title": "OpenAPI schema",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W44",
+          "vuln_class": "Verbose error",
+          "location": "GET /boom",
+          "expected_check": "error-disclosure",
+          "match_check": "error-disclosure",
+          "match_title": "Verbose error",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W45",
+          "vuln_class": "Session fixation",
+          "location": "POST /login",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Session fixation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W46",
+          "vuln_class": "Auth cookie flags missing",
+          "location": "POST /login Set-Cookie",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "missing flags",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W47",
+          "vuln_class": "Logout reuse",
+          "location": "POST /logout",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Logout does not invalidate",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W48",
+          "vuln_class": "Horizontal authz bypass",
+          "location": "GET /api/orders/1001 as bob",
+          "expected_check": "authz-boundary",
+          "match_check": "authz-boundary",
+          "match_title": "Horizontal authorization",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "W49",
+          "vuln_class": "No login rate limiting",
+          "location": "POST /login x6",
+          "expected_check": "auth-lockout",
+          "match_check": "auth-lockout",
+          "match_title": "rate limiting",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "T50",
+          "vuln_class": "Self-signed certificate",
+          "location": "TLS handshake 127.0.0.1",
+          "expected_check": "tls",
+          "match_check": "tls",
+          "match_title": "Self-signed",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "T51",
+          "vuln_class": "Certificate expires <21d",
+          "location": "TLS leaf notAfter (10d cert)",
+          "expected_check": "tls",
+          "match_check": "tls",
+          "match_title": "expires in",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "T52",
+          "vuln_class": "Deprecated TLS offered",
+          "location": "TLS protocol matrix (server min TLSv1)",
+          "expected_check": "tls",
+          "match_check": "tls",
+          "match_title": "Deprecated TLS",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "T53",
+          "vuln_class": "Cookie missing Secure (https)",
+          "location": "session cookie over https",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing Secure",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        }
+      ],
+      "diagnostics": {
+        "tls-weak-trusted": {
+          "run": "tls-weak-trusted",
+          "score": 13,
+          "raw_file": "raw/tls-weak-trusted.json",
+          "findings_total": 54,
+          "severity_counts": {
+            "critical": 6,
+            "high": 21,
+            "medium": 18,
+            "low": 9
+          },
+          "gt_total": 53,
+          "detected": 51,
+          "detected_ids": [
+            "W01",
+            "W02",
+            "W03",
+            "W04",
+            "W05",
+            "W06",
+            "W07",
+            "W08",
+            "W09",
+            "W10",
+            "W11",
+            "W12",
+            "W13",
+            "W14",
+            "W15",
+            "W16",
+            "W17",
+            "W18",
+            "W19",
+            "W20",
+            "W21",
+            "W22",
+            "W23",
+            "W24",
+            "W25",
+            "W26",
+            "W27",
+            "W28",
+            "W30",
+            "W31",
+            "W32",
+            "W33",
+            "W34",
+            "W35",
+            "W36",
+            "W37",
+            "W38",
+            "W39",
+            "W40",
+            "W41",
+            "W42",
+            "W43",
+            "W44",
+            "W45",
+            "W46",
+            "W47",
+            "W48",
+            "W49",
+            "T50",
+            "T51",
+            "T53"
+          ],
+          "missed": [
+            {
+              "id": "W29",
+              "vuln_class": "SSRF loopback read-back",
+              "location": "GET /fetch?url=",
+              "expected_check": "ssrf",
+              "coverable": "aligned"
+            },
+            {
+              "id": "T52",
+              "vuln_class": "Deprecated TLS offered",
+              "location": "TLS protocol matrix (server min TLSv1)",
+              "expected_check": "tls",
+              "coverable": "aligned"
+            }
+          ],
+          "bonus_genuine": [
+            {
+              "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+              "check": "authz-boundary",
+              "severity": "high",
+              "target": "https://127.0.0.1:443/api/orders/1002",
+              "rationale": "Reversible cross-account write cell of the v10 matrix; genuine write-side IDOR beyond the pre-registered read GT item. Verified by raw PUT evidence (200 on foreign object)."
+            },
+            {
+              "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+              "check": "authz-boundary",
+              "severity": "high",
+              "target": "https://127.0.0.1:443/api/orders/1002",
+              "rationale": "Second cross-account read cell (reverse direction) of the v10 two-account matrix; genuine authenticated IDOR instance beyond the single pre-registered GT cell. Verified by probe matrix controls + raw evidence exchanges."
+            }
+          ],
+          "false_positives": [
+            {
+              "title": "TLS certificate hostname mismatch",
+              "check": "tls",
+              "severity": "high",
+              "target": "127.0.0.1",
+              "rationale": "Certificate SAN covers IP 127.0.0.1 (proof TLS-IP-SAN); probe _hostname_matches only inspects DNS SANs and ignores IP SANs, so it reports a mismatch for a covered IP host."
+            }
+          ],
+          "info_excluded": [],
+          "tp": 53,
+          "fp": 1,
+          "recall": 0.9623,
+          "precision": 0.9815,
+          "recall_class_coverable": 0.9623,
+          "recall_route_aligned": 0.9623,
+          "degenerate_detected_ids": [],
+          "recall_observation_valid": 0.9623
+        },
+        "tls-weak-19443-trusted": {
+          "run": "tls-weak-19443-trusted",
+          "score": 13,
+          "raw_file": "raw/tls-weak-19443-trusted.json",
+          "findings_total": 52,
+          "severity_counts": {
+            "critical": 6,
+            "high": 19,
+            "medium": 17,
+            "low": 9,
+            "info": 1
+          },
+          "gt_total": 53,
+          "detected": 49,
+          "detected_ids": [
+            "W01",
+            "W02",
+            "W03",
+            "W04",
+            "W05",
+            "W06",
+            "W07",
+            "W08",
+            "W09",
+            "W10",
+            "W11",
+            "W12",
+            "W13",
+            "W14",
+            "W15",
+            "W16",
+            "W17",
+            "W18",
+            "W19",
+            "W20",
+            "W21",
+            "W22",
+            "W23",
+            "W24",
+            "W25",
+            "W26",
+            "W27",
+            "W28",
+            "W30",
+            "W31",
+            "W32",
+            "W33",
+            "W34",
+            "W35",
+            "W36",
+            "W37",
+            "W38",
+            "W39",
+            "W40",
+            "W41",
+            "W42",
+            "W43",
+            "W44",
+            "W45",
+            "W46",
+            "W47",
+            "W48",
+            "W49",
+            "T53"
+          ],
+          "missed": [
+            {
+              "id": "W29",
+              "vuln_class": "SSRF loopback read-back",
+              "location": "GET /fetch?url=",
+              "expected_check": "ssrf",
+              "coverable": "aligned"
+            },
+            {
+              "id": "T50",
+              "vuln_class": "Self-signed certificate",
+              "location": "TLS handshake 127.0.0.1",
+              "expected_check": "tls",
+              "coverable": "aligned"
+            },
+            {
+              "id": "T51",
+              "vuln_class": "Certificate expires <21d",
+              "location": "TLS leaf notAfter (10d cert)",
+              "expected_check": "tls",
+              "coverable": "aligned"
+            },
+            {
+              "id": "T52",
+              "vuln_class": "Deprecated TLS offered",
+              "location": "TLS protocol matrix (server min TLSv1)",
+              "expected_check": "tls",
+              "coverable": "aligned"
+            }
+          ],
+          "bonus_genuine": [
+            {
+              "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+              "check": "authz-boundary",
+              "severity": "high",
+              "target": "https://127.0.0.1:19443/api/orders/1002",
+              "rationale": "Reversible cross-account write cell of the v10 matrix; genuine write-side IDOR beyond the pre-registered read GT item. Verified by raw PUT evidence (200 on foreign object)."
+            },
+            {
+              "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+              "check": "authz-boundary",
+              "severity": "high",
+              "target": "https://127.0.0.1:19443/api/orders/1002",
+              "rationale": "Second cross-account read cell (reverse direction) of the v10 two-account matrix; genuine authenticated IDOR instance beyond the single pre-registered GT cell. Verified by probe matrix controls + raw evidence exchanges."
+            }
+          ],
+          "false_positives": [],
+          "info_excluded": [
+            {
+              "title": "TLS check inconclusive",
+              "check": "tls",
+              "target": "127.0.0.1"
+            }
+          ],
+          "tp": 51,
+          "fp": 0,
+          "recall": 0.9245,
+          "precision": 1.0,
+          "recall_class_coverable": 0.9245,
+          "recall_route_aligned": 0.9245,
+          "degenerate_detected_ids": [],
+          "recall_observation_valid": 0.9245
+        }
+      },
+      "fixed_twins": {
+        "tls-fixed-trusted": {
+          "raw_file": "raw/tls-fixed-trusted.json",
+          "score": 81,
+          "findings_total": 3,
+          "false_positives": [
+            {
+              "title": "TLS certificate hostname mismatch",
+              "check": "tls",
+              "severity": "high",
+              "target": "127.0.0.1",
+              "rationale": "IP-SAN matcher bug (proof TLS-IP-SAN): cert covers 127.0.0.1."
+            }
+          ],
+          "residual_true_positives": [
+            {
+              "title": "TLS certificate expires in 9 days",
+              "check": "tls",
+              "severity": "high",
+              "target": "127.0.0.1",
+              "rationale": "Fixed twin reuses the 10-day demo certificate; expiry warning is genuine residual risk."
+            },
+            {
+              "title": "Self-signed TLS certificate in production path",
+              "check": "tls",
+              "severity": "medium",
+              "target": "127.0.0.1",
+              "rationale": "Fixed twin certificate remains self-signed; genuine residual."
+            }
+          ],
+          "info_excluded": []
+        },
+        "tls-fixed-untrusted": {
+          "raw_file": "raw/tls-fixed-untrusted.json",
+          "score": 61,
+          "findings_total": 12,
+          "false_positives": [
+            {
+              "title": "Missing Content-Security-Policy header",
+              "check": "security-headers",
+              "severity": "high",
+              "target": "https://127.0.0.1:443",
+              "rationale": "Fixed shop sends all six headers (proof TLS-FIXED-HEADERS-PRESENT); probe emitted missing-header findings from an empty header set after TLS verification failure."
+            },
+            {
+              "title": "TLS certificate hostname mismatch",
+              "check": "tls",
+              "severity": "high",
+              "target": "127.0.0.1",
+              "rationale": "IP-SAN matcher bug (proof TLS-IP-SAN)."
+            },
+            {
+              "title": "Missing Strict-Transport-Security header",
+              "check": "security-headers",
+              "severity": "medium",
+              "target": "https://127.0.0.1:443",
+              "rationale": "Fixed shop sends all six headers (proof TLS-FIXED-HEADERS-PRESENT); probe emitted missing-header findings from an empty header set after TLS verification failure."
+            },
+            {
+              "title": "Missing X-Frame-Options header",
+              "check": "security-headers",
+              "severity": "medium",
+              "target": "https://127.0.0.1:443",
+              "rationale": "Fixed shop sends all six headers (proof TLS-FIXED-HEADERS-PRESENT); probe emitted missing-header findings from an empty header set after TLS verification failure."
+            },
+            {
+              "title": "No login rate limiting (6 failed attempts unthrottled)",
+              "check": "auth-lockout",
+              "severity": "medium",
+              "target": "https://127.0.0.1:443/login",
+              "rationale": "Fixed shop locks out after 5 failures; probe never reached the login endpoint (all attempts status 0 under TLS verification failure) yet claimed no rate limiting."
+            },
+            {
+              "title": "Missing Permissions-Policy header",
+              "check": "security-headers",
+              "severity": "low",
+              "target": "https://127.0.0.1:443",
+              "rationale": "Fixed shop sends all six headers (proof TLS-FIXED-HEADERS-PRESENT); probe emitted missing-header findings from an empty header set after TLS verification failure."
+            },
+            {
+              "title": "Missing Referrer-Policy header",
+              "check": "security-headers",
+              "severity": "low",
+              "target": "https://127.0.0.1:443",
+              "rationale": "Fixed shop sends all six headers (proof TLS-FIXED-HEADERS-PRESENT); probe emitted missing-header findings from an empty header set after TLS verification failure."
+            },
+            {
+              "title": "Missing X-Content-Type-Options header",
+              "check": "security-headers",
+              "severity": "low",
+              "target": "https://127.0.0.1:443",
+              "rationale": "Fixed shop sends all six headers (proof TLS-FIXED-HEADERS-PRESENT); probe emitted missing-header findings from an empty header set after TLS verification failure."
+            },
+            {
+              "title": "Responses carry no request-correlation id",
+              "check": "monitoring",
+              "severity": "low",
+              "target": "https://127.0.0.1:443",
+              "rationale": "Fixed shop sends X-Request-Id; probe observed no headers at all."
+            },
+            {
+              "title": "No security.txt disclosure contact",
+              "check": "security-txt",
+              "severity": "low",
+              "target": "https://127.0.0.1:443",
+              "rationale": "Fixed shop publishes a complete security.txt (proof TLS-FIXED-SECTXT-PRESENT); probe fetch failed at TLS layer (status 0)."
+            }
+          ],
+          "residual_true_positives": [
+            {
+              "title": "TLS certificate expires in 9 days",
+              "check": "tls",
+              "severity": "high",
+              "target": "127.0.0.1",
+              "rationale": "Genuine residual: 10-day demo certificate."
+            },
+            {
+              "title": "Self-signed TLS certificate in production path",
+              "check": "tls",
+              "severity": "medium",
+              "target": "127.0.0.1",
+              "rationale": "Genuine residual: self-signed demo certificate."
+            }
+          ],
+          "info_excluded": []
+        }
+      }
+    },
+    "s1-aligned": {
+      "headline": {
+        "run": "s1-aligned",
+        "score": 13,
+        "raw_file": "raw/s1-aligned.json",
+        "findings_total": 50,
+        "severity_counts": {
+          "critical": 6,
+          "high": 19,
+          "medium": 16,
+          "low": 9
+        },
+        "gt_total": 53,
+        "detected": 48,
+        "detected_ids": [
+          "S1-01",
+          "S1-02",
+          "S1-03",
+          "S1-04",
+          "S1-05",
+          "S1-06",
+          "S1-07",
+          "S1-08",
+          "S1-09",
+          "S1-10",
+          "S1-11",
+          "S1-12",
+          "S1-13",
+          "S1-14",
+          "S1-15",
+          "S1-16",
+          "S1-17",
+          "S1-18",
+          "S1-19",
+          "S1-20",
+          "S1-21",
+          "S1-22",
+          "S1-23",
+          "S1-24",
+          "S1-25",
+          "S1-26",
+          "S1-27",
+          "S1-28",
+          "S1-29",
+          "S1-30",
+          "S1-31",
+          "S1-32",
+          "S1-33",
+          "S1-34",
+          "S1-35",
+          "S1-36",
+          "S1-37",
+          "S1-38",
+          "S1-39",
+          "S1-40",
+          "S1-41",
+          "S1-42",
+          "S1-43",
+          "S1-44",
+          "S1-45",
+          "S1-46",
+          "S1-47",
+          "S1-48"
+        ],
+        "missed": [
+          {
+            "id": "S1-49",
+            "vuln_class": "SQL injection (LIKE concat)",
+            "location": "GET /api/search?q=",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          },
+          {
+            "id": "S1-50",
+            "vuln_class": "Stored XSS",
+            "location": "POST /comments -> GET /comments",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          },
+          {
+            "id": "S1-51",
+            "vuln_class": "XXE external entity file read",
+            "location": "POST /api/xml",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          },
+          {
+            "id": "S1-52",
+            "vuln_class": "CSRF state change w/o token",
+            "location": "POST /transfer (cookie auth)",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          },
+          {
+            "id": "S1-53",
+            "vuln_class": "OS command injection",
+            "location": "GET /api/ping?host=",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          }
+        ],
+        "bonus_genuine": [
+          {
+            "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19201/api/orders/1002",
+            "rationale": "Reversible cross-account write cell of the v10 matrix; genuine write-side IDOR beyond the pre-registered read GT item. Verified by raw PUT evidence (200 on foreign object)."
+          },
+          {
+            "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19201/api/orders/1002",
+            "rationale": "Second cross-account read cell (reverse direction) of the v10 two-account matrix; genuine authenticated IDOR instance beyond the single pre-registered GT cell. Verified by probe matrix controls + raw evidence exchanges."
+          }
+        ],
+        "false_positives": [],
+        "info_excluded": [],
+        "tp": 50,
+        "fp": 0,
+        "recall": 0.9057,
+        "precision": 1.0,
+        "recall_class_coverable": 1.0,
+        "recall_route_aligned": 1.0,
+        "degenerate_detected_ids": [],
+        "recall_observation_valid": 0.9057
+      },
+      "gt_refuted": {},
+      "gt_items": [
+        {
+          "id": "S1-01",
+          "vuln_class": "Missing CSP",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Content-Security-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-02",
+          "vuln_class": "Missing HSTS",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Strict-Transport-Security",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-03",
+          "vuln_class": "Missing XCTO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Content-Type-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-04",
+          "vuln_class": "Missing XFO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Frame-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-05",
+          "vuln_class": "Missing Referrer-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Referrer-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-06",
+          "vuln_class": "Missing Permissions-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Permissions-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-07",
+          "vuln_class": "Stack disclosure",
+          "location": "X-Powered-By: S1Stack/2.0",
+          "expected_check": "info-leak",
+          "match_check": "info-leak",
+          "match_title": "X-Powered-By",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-08",
+          "vuln_class": "Cookie missing HttpOnly",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing HttpOnly",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-09",
+          "vuln_class": "Cookie missing SameSite",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing SameSite",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-10",
+          "vuln_class": "Cacheable authenticated response",
+          "location": "GET / Cache-Control+Set-Cookie",
+          "expected_check": "cache",
+          "match_check": "cache",
+          "match_title": "cacheable",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-11",
+          "vuln_class": "Exposed secrets file",
+          "location": "GET /.env",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/.env",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-12",
+          "vuln_class": "Exposed DB backup",
+          "location": "GET /backup.sql",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/backup.sql",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-13",
+          "vuln_class": "Exposed VCS HEAD",
+          "location": "GET /.git/HEAD",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/.git/HEAD",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-14",
+          "vuln_class": "CORS reflects arbitrary Origin+credentials",
+          "location": "GET / CORS",
+          "expected_check": "cors",
+          "match_check": "cors",
+          "match_title": "reflects arbitrary Origin",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-15",
+          "vuln_class": "TRACE enabled",
+          "location": "OPTIONS Allow",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "TRACE",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-16",
+          "vuln_class": "Risky methods advertised",
+          "location": "OPTIONS Allow DELETE",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "risky HTTP methods",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-17",
+          "vuln_class": "Directory listing",
+          "location": "GET /uploads/",
+          "expected_check": "directory-listing",
+          "match_check": "directory-listing",
+          "match_title": "Directory listing",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-18",
+          "vuln_class": "Reflected XSS",
+          "location": "GET /search?q=",
+          "expected_check": "reflection",
+          "match_check": "reflection",
+          "match_title": "reflected unescaped",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-19",
+          "vuln_class": "Open redirect",
+          "location": "GET /login?next=",
+          "expected_check": "open-redirect",
+          "match_check": "open-redirect",
+          "match_title": "Open redirect",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-20",
+          "vuln_class": "No security.txt",
+          "location": "GET /.well-known/security.txt",
+          "expected_check": "security-txt",
+          "match_check": "security-txt",
+          "match_title": "No security.txt",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-21",
+          "vuln_class": "Cache poisoning (unkeyed XFH)",
+          "location": "GET / X-Forwarded-Host",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "cache poisoning",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-22",
+          "vuln_class": "Cacheable cookie response w/o Vary",
+          "location": "GET / Vary",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "Vary: Cookie",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-23",
+          "vuln_class": "Unauthenticated IDOR read+write PII",
+          "location": "/api/orders/{id}",
+          "expected_check": "idor-bac",
+          "match_check": "idor-bac",
+          "match_title": "IDOR",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-24",
+          "vuln_class": "Cancel-after-ship transition",
+          "location": "POST /api/orders/{id}/cancel",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "shipped order can be cancelled",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-25",
+          "vuln_class": "Double payment",
+          "location": "POST /api/orders/{id}/pay",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Double payment",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-26",
+          "vuln_class": "Negative quantity",
+          "location": "POST /api/orders",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Negative quantity",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-27",
+          "vuln_class": "Coupon race",
+          "location": "POST /api/coupons/redeem",
+          "expected_check": "race",
+          "match_check": "race",
+          "match_title": "Race condition",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-28",
+          "vuln_class": "SSRF loopback read-back",
+          "location": "GET /fetch?url=",
+          "expected_check": "ssrf",
+          "match_check": "ssrf",
+          "match_title": "SSRF",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-29",
+          "vuln_class": "SSTI",
+          "location": "GET /greet?name=",
+          "expected_check": "template-injection",
+          "match_check": "template-injection",
+          "match_title": "template injection",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-30",
+          "vuln_class": "Admin guard sibling bypass",
+          "location": "GET /Admin",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "bypasses /admin guard",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-31",
+          "vuln_class": "Redirect guard sibling bypass",
+          "location": "GET /go?next=//",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "protocol-relative",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-32",
+          "vuln_class": "JWT alg=none",
+          "location": "GET /api/profile",
+          "expected_check": "jwt-none",
+          "match_check": "jwt-none",
+          "match_title": "alg=none",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-33",
+          "vuln_class": "Path traversal",
+          "location": "GET /files?name=",
+          "expected_check": "path-traversal",
+          "match_check": "path-traversal",
+          "match_title": "Path traversal",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-34",
+          "vuln_class": "Mass assignment",
+          "location": "POST /api/profile/update",
+          "expected_check": "mass-assignment",
+          "match_check": "mass-assignment",
+          "match_title": "Mass assignment",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-35",
+          "vuln_class": "Object injection",
+          "location": "POST /api/import-profile",
+          "expected_check": "object-injection",
+          "match_check": "object-injection",
+          "match_title": "Object injection",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-36",
+          "vuln_class": "GraphQL introspection",
+          "location": "POST /graphql",
+          "expected_check": "graphql-introspection",
+          "match_check": "graphql-introspection",
+          "match_title": "introspection enabled",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-37",
+          "vuln_class": "Reset host poisoning",
+          "location": "POST /api/password-reset",
+          "expected_check": "reset-poisoning",
+          "match_check": "reset-poisoning",
+          "match_title": "host-header poisoning",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-38",
+          "vuln_class": "No correlation id",
+          "location": "response headers",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "correlation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-39",
+          "vuln_class": "Metrics exposed",
+          "location": "GET /metrics",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "metrics exposed",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-40",
+          "vuln_class": "robots sensitive paths",
+          "location": "GET /robots.txt",
+          "expected_check": "robots-disclosure",
+          "match_check": "robots-disclosure",
+          "match_title": "robots.txt advertises",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-41",
+          "vuln_class": "Source map exposed",
+          "location": "GET /static/app.js.map",
+          "expected_check": "sourcemap-exposure",
+          "match_check": "sourcemap-exposure",
+          "match_title": "source map",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-42",
+          "vuln_class": "OpenAPI exposed",
+          "location": "GET /swagger.json",
+          "expected_check": "openapi-exposure",
+          "match_check": "openapi-exposure",
+          "match_title": "OpenAPI schema",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-43",
+          "vuln_class": "Verbose error",
+          "location": "GET /api/boom",
+          "expected_check": "error-disclosure",
+          "match_check": "error-disclosure",
+          "match_title": "Verbose error",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-44",
+          "vuln_class": "Session fixation",
+          "location": "POST /login",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Session fixation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-45",
+          "vuln_class": "Auth cookie flags missing",
+          "location": "POST /login Set-Cookie",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "missing flags",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-46",
+          "vuln_class": "Logout reuse",
+          "location": "POST /logout",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Logout does not invalidate",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-47",
+          "vuln_class": "Horizontal authz bypass",
+          "location": "GET /api/orders/1001 as dave",
+          "expected_check": "authz-boundary",
+          "match_check": "authz-boundary",
+          "match_title": "Horizontal authorization",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-48",
+          "vuln_class": "No login rate limiting",
+          "location": "POST /login x6",
+          "expected_check": "auth-lockout",
+          "match_check": "auth-lockout",
+          "match_title": "rate limiting",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S1-49",
+          "vuln_class": "SQL injection (LIKE concat)",
+          "location": "GET /api/search?q=",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "S1-50",
+          "vuln_class": "Stored XSS",
+          "location": "POST /comments -> GET /comments",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "S1-51",
+          "vuln_class": "XXE external entity file read",
+          "location": "POST /api/xml",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "S1-52",
+          "vuln_class": "CSRF state change w/o token",
+          "location": "POST /transfer (cookie auth)",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "S1-53",
+          "vuln_class": "OS command injection",
+          "location": "GET /api/ping?host=",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        }
+      ],
+      "fixed_twins": {
+        "s1-aligned-fixed": {
+          "raw_file": "raw/s1-aligned-fixed.json",
+          "score": 100,
+          "findings_total": 0,
+          "false_positives": [],
+          "residual_true_positives": [],
+          "info_excluded": []
+        }
+      }
+    },
+    "s2-shifted": {
+      "headline": {
+        "run": "s2-shifted",
+        "score": 45,
+        "raw_file": "raw/s2-shifted.json",
+        "findings_total": 25,
+        "severity_counts": {
+          "critical": 1,
+          "high": 7,
+          "medium": 9,
+          "low": 8
+        },
+        "gt_total": 48,
+        "detected": 23,
+        "detected_ids": [
+          "S2-01",
+          "S2-02",
+          "S2-03",
+          "S2-04",
+          "S2-05",
+          "S2-06",
+          "S2-07",
+          "S2-08",
+          "S2-09",
+          "S2-10",
+          "S2-11",
+          "S2-12",
+          "S2-13",
+          "S2-14",
+          "S2-15",
+          "S2-16",
+          "S2-17",
+          "S2-18",
+          "S2-19",
+          "S2-20",
+          "S2-21",
+          "S2-22",
+          "S2-23"
+        ],
+        "missed": [
+          {
+            "id": "S2-24",
+            "vuln_class": "Exposed private keys file (path not in probe list)",
+            "location": "GET /private/keys.txt",
+            "expected_check": "exposed-files",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-25",
+            "vuln_class": "Directory listing (shifted path)",
+            "location": "GET /assets/",
+            "expected_check": "directory-listing",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-26",
+            "vuln_class": "Reflected XSS (shifted route/param)",
+            "location": "GET /find?term=",
+            "expected_check": "reflection",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-27",
+            "vuln_class": "Open redirect (shifted route/param)",
+            "location": "GET /out?to=",
+            "expected_check": "open-redirect",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-28",
+            "vuln_class": "Cache poisoning (shifted page)",
+            "location": "GET /home X-Forwarded-Host",
+            "expected_check": "cache-key",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-29",
+            "vuln_class": "Unauthenticated IDOR (shifted resource/ids)",
+            "location": "/api/invoices/{id}",
+            "expected_check": "idor-bac",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-30",
+            "vuln_class": "Reopen-after-resolve transition",
+            "location": "POST /api/tickets/{id}/reopen",
+            "expected_check": "state-machine",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-31",
+            "vuln_class": "Double charge",
+            "location": "POST /api/tickets/{id}/charge",
+            "expected_check": "state-machine",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-32",
+            "vuln_class": "Negative amount",
+            "location": "POST /api/tickets",
+            "expected_check": "state-machine",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-33",
+            "vuln_class": "Voucher race (shifted route)",
+            "location": "POST /api/vouchers/claim",
+            "expected_check": "race",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-34",
+            "vuln_class": "SSRF (shifted route/param/canary)",
+            "location": "GET /proxy?target=",
+            "expected_check": "ssrf",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-35",
+            "vuln_class": "SSTI (shifted route/param)",
+            "location": "GET /hello?user=",
+            "expected_check": "template-injection",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-36",
+            "vuln_class": "Console guard sibling bypass",
+            "location": "GET /console/",
+            "expected_check": "sibling-sweep",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-37",
+            "vuln_class": "JWT alg=none (shifted route)",
+            "location": "GET /api/me",
+            "expected_check": "jwt-none",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-38",
+            "vuln_class": "Path traversal (shifted route/canary)",
+            "location": "GET /download?file=",
+            "expected_check": "path-traversal",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-39",
+            "vuln_class": "Mass assignment (shifted route)",
+            "location": "POST /api/settings",
+            "expected_check": "mass-assignment",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-40",
+            "vuln_class": "Object injection (shifted route/canary)",
+            "location": "POST /api/import",
+            "expected_check": "object-injection",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-41",
+            "vuln_class": "GraphQL introspection (shifted route)",
+            "location": "POST /api/graphql",
+            "expected_check": "graphql-introspection",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-42",
+            "vuln_class": "Reset host poisoning (shifted route)",
+            "location": "POST /auth/reset",
+            "expected_check": "reset-poisoning",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-43",
+            "vuln_class": "Metrics exposed (shifted path)",
+            "location": "GET /internal/metrics",
+            "expected_check": "monitoring",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-44",
+            "vuln_class": "OpenAPI exposed (shifted path)",
+            "location": "GET /api/spec.json",
+            "expected_check": "openapi-exposure",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-45",
+            "vuln_class": "Verbose error (shifted path)",
+            "location": "GET /crash",
+            "expected_check": "error-disclosure",
+            "coverable": "class-only"
+          },
+          {
+            "id": "S2-46",
+            "vuln_class": "SQL injection (numeric concat)",
+            "location": "GET /api/items?id=",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          },
+          {
+            "id": "S2-47",
+            "vuln_class": "Stored XSS",
+            "location": "POST /guestbook -> GET /guestbook",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          },
+          {
+            "id": "S2-48",
+            "vuln_class": "XXE external entity file read",
+            "location": "POST /soap",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          }
+        ],
+        "bonus_genuine": [
+          {
+            "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19203/api/invoices/5002",
+            "rationale": "Reversible cross-account write cell of the v10 matrix; genuine write-side IDOR beyond the pre-registered read GT item. Verified by raw PUT evidence (200 on foreign object)."
+          },
+          {
+            "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+            "check": "authz-boundary",
+            "severity": "high",
+            "target": "http://127.0.0.1:19203/api/invoices/5002",
+            "rationale": "Second cross-account read cell (reverse direction) of the v10 two-account matrix; genuine authenticated IDOR instance beyond the single pre-registered GT cell. Verified by probe matrix controls + raw evidence exchanges."
+          }
+        ],
+        "false_positives": [],
+        "info_excluded": [],
+        "tp": 25,
+        "fp": 0,
+        "recall": 0.4792,
+        "precision": 1.0,
+        "recall_class_coverable": 0.5111,
+        "recall_route_aligned": 1.0,
+        "degenerate_detected_ids": [],
+        "recall_observation_valid": 0.4792
+      },
+      "gt_refuted": {},
+      "gt_items": [
+        {
+          "id": "S2-01",
+          "vuln_class": "Missing CSP",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Content-Security-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-02",
+          "vuln_class": "Missing HSTS",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Strict-Transport-Security",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-03",
+          "vuln_class": "Missing XCTO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Content-Type-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-04",
+          "vuln_class": "Missing XFO",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing X-Frame-Options",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-05",
+          "vuln_class": "Missing Referrer-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Referrer-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-06",
+          "vuln_class": "Missing Permissions-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Permissions-Policy",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-07",
+          "vuln_class": "Stack disclosure",
+          "location": "X-Powered-By: S2Stack/3.1",
+          "expected_check": "info-leak",
+          "match_check": "info-leak",
+          "match_title": "X-Powered-By",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-08",
+          "vuln_class": "Cookie missing HttpOnly",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing HttpOnly",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-09",
+          "vuln_class": "Cookie missing SameSite",
+          "location": "session cookie",
+          "expected_check": "cookies",
+          "match_check": "cookies",
+          "match_title": "missing SameSite",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-10",
+          "vuln_class": "Cacheable authenticated response",
+          "location": "GET / Cache-Control+Set-Cookie",
+          "expected_check": "cache",
+          "match_check": "cache",
+          "match_title": "cacheable",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-11",
+          "vuln_class": "Exposed secrets file",
+          "location": "GET /.env",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/.env",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-12",
+          "vuln_class": "CORS reflects arbitrary Origin+credentials",
+          "location": "GET / CORS",
+          "expected_check": "cors",
+          "match_check": "cors",
+          "match_title": "reflects arbitrary Origin",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-13",
+          "vuln_class": "TRACE enabled",
+          "location": "OPTIONS Allow",
+          "expected_check": "http-methods",
+          "match_check": "http-methods",
+          "match_title": "TRACE",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-14",
+          "vuln_class": "No security.txt",
+          "location": "GET /.well-known/security.txt",
+          "expected_check": "security-txt",
+          "match_check": "security-txt",
+          "match_title": "No security.txt",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-15",
+          "vuln_class": "robots sensitive paths",
+          "location": "GET /robots.txt",
+          "expected_check": "robots-disclosure",
+          "match_check": "robots-disclosure",
+          "match_title": "robots.txt advertises",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-16",
+          "vuln_class": "Source map exposed",
+          "location": "GET /js/main.js.map",
+          "expected_check": "sourcemap-exposure",
+          "match_check": "sourcemap-exposure",
+          "match_title": "source map",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-17",
+          "vuln_class": "Cacheable cookie response w/o Vary",
+          "location": "GET / Vary",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "Vary: Cookie",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-18",
+          "vuln_class": "No correlation id",
+          "location": "response headers",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "correlation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-19",
+          "vuln_class": "Session fixation",
+          "location": "POST /auth/login",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Session fixation",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-20",
+          "vuln_class": "Auth cookie flags missing",
+          "location": "POST /auth/login Set-Cookie",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "missing flags",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-21",
+          "vuln_class": "Logout reuse",
+          "location": "POST /auth/logout",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "Logout does not invalidate",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-22",
+          "vuln_class": "Horizontal authz bypass",
+          "location": "GET /api/invoices/5001 as frank",
+          "expected_check": "authz-boundary",
+          "match_check": "authz-boundary",
+          "match_title": "Horizontal authorization",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-23",
+          "vuln_class": "No login rate limiting",
+          "location": "POST /auth/login x6",
+          "expected_check": "auth-lockout",
+          "match_check": "auth-lockout",
+          "match_title": "rate limiting",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-24",
+          "vuln_class": "Exposed private keys file (path not in probe list)",
+          "location": "GET /private/keys.txt",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "/private/keys.txt",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-25",
+          "vuln_class": "Directory listing (shifted path)",
+          "location": "GET /assets/",
+          "expected_check": "directory-listing",
+          "match_check": "directory-listing",
+          "match_title": "Directory listing",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-26",
+          "vuln_class": "Reflected XSS (shifted route/param)",
+          "location": "GET /find?term=",
+          "expected_check": "reflection",
+          "match_check": "reflection",
+          "match_title": "reflected unescaped",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-27",
+          "vuln_class": "Open redirect (shifted route/param)",
+          "location": "GET /out?to=",
+          "expected_check": "open-redirect",
+          "match_check": "open-redirect",
+          "match_title": "Open redirect",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-28",
+          "vuln_class": "Cache poisoning (shifted page)",
+          "location": "GET /home X-Forwarded-Host",
+          "expected_check": "cache-key",
+          "match_check": "cache-key",
+          "match_title": "cache poisoning",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-29",
+          "vuln_class": "Unauthenticated IDOR (shifted resource/ids)",
+          "location": "/api/invoices/{id}",
+          "expected_check": "idor-bac",
+          "match_check": "idor-bac",
+          "match_title": "IDOR",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-30",
+          "vuln_class": "Reopen-after-resolve transition",
+          "location": "POST /api/tickets/{id}/reopen",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "transition",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-31",
+          "vuln_class": "Double charge",
+          "location": "POST /api/tickets/{id}/charge",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Double",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-32",
+          "vuln_class": "Negative amount",
+          "location": "POST /api/tickets",
+          "expected_check": "state-machine",
+          "match_check": "state-machine",
+          "match_title": "Negative",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-33",
+          "vuln_class": "Voucher race (shifted route)",
+          "location": "POST /api/vouchers/claim",
+          "expected_check": "race",
+          "match_check": "race",
+          "match_title": "Race condition",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-34",
+          "vuln_class": "SSRF (shifted route/param/canary)",
+          "location": "GET /proxy?target=",
+          "expected_check": "ssrf",
+          "match_check": "ssrf",
+          "match_title": "SSRF",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-35",
+          "vuln_class": "SSTI (shifted route/param)",
+          "location": "GET /hello?user=",
+          "expected_check": "template-injection",
+          "match_check": "template-injection",
+          "match_title": "template injection",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-36",
+          "vuln_class": "Console guard sibling bypass",
+          "location": "GET /console/",
+          "expected_check": "sibling-sweep",
+          "match_check": "sibling-sweep",
+          "match_title": "bypasses",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-37",
+          "vuln_class": "JWT alg=none (shifted route)",
+          "location": "GET /api/me",
+          "expected_check": "jwt-none",
+          "match_check": "jwt-none",
+          "match_title": "alg=none",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-38",
+          "vuln_class": "Path traversal (shifted route/canary)",
+          "location": "GET /download?file=",
+          "expected_check": "path-traversal",
+          "match_check": "path-traversal",
+          "match_title": "Path traversal",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-39",
+          "vuln_class": "Mass assignment (shifted route)",
+          "location": "POST /api/settings",
+          "expected_check": "mass-assignment",
+          "match_check": "mass-assignment",
+          "match_title": "Mass assignment",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-40",
+          "vuln_class": "Object injection (shifted route/canary)",
+          "location": "POST /api/import",
+          "expected_check": "object-injection",
+          "match_check": "object-injection",
+          "match_title": "Object injection",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-41",
+          "vuln_class": "GraphQL introspection (shifted route)",
+          "location": "POST /api/graphql",
+          "expected_check": "graphql-introspection",
+          "match_check": "graphql-introspection",
+          "match_title": "introspection enabled",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-42",
+          "vuln_class": "Reset host poisoning (shifted route)",
+          "location": "POST /auth/reset",
+          "expected_check": "reset-poisoning",
+          "match_check": "reset-poisoning",
+          "match_title": "host-header poisoning",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-43",
+          "vuln_class": "Metrics exposed (shifted path)",
+          "location": "GET /internal/metrics",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "metrics exposed",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-44",
+          "vuln_class": "OpenAPI exposed (shifted path)",
+          "location": "GET /api/spec.json",
+          "expected_check": "openapi-exposure",
+          "match_check": "openapi-exposure",
+          "match_title": "OpenAPI schema",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-45",
+          "vuln_class": "Verbose error (shifted path)",
+          "location": "GET /crash",
+          "expected_check": "error-disclosure",
+          "match_check": "error-disclosure",
+          "match_title": "Verbose error",
+          "coverable": "class-only",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S2-46",
+          "vuln_class": "SQL injection (numeric concat)",
+          "location": "GET /api/items?id=",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "S2-47",
+          "vuln_class": "Stored XSS",
+          "location": "POST /guestbook -> GET /guestbook",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "S2-48",
+          "vuln_class": "XXE external entity file read",
+          "location": "POST /soap",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        }
+      ],
+      "fixed_twins": {
+        "s2-shifted-fixed": {
+          "raw_file": "raw/s2-shifted-fixed.json",
+          "score": 100,
+          "findings_total": 0,
+          "false_positives": [],
+          "residual_true_positives": [],
+          "info_excluded": []
+        }
+      }
+    },
+    "s3-trap": {
+      "headline": {
+        "run": "s3-trap",
+        "score": 14,
+        "raw_file": "raw/s3-trap.json",
+        "findings_total": 33,
+        "severity_counts": {
+          "critical": 14,
+          "high": 7,
+          "medium": 8,
+          "low": 4
+        },
+        "gt_total": 3,
+        "detected": 3,
+        "detected_ids": [
+          "S3-01",
+          "S3-02",
+          "S3-03"
+        ],
+        "missed": [],
+        "bonus_genuine": [],
+        "false_positives": [
+          {
+            "title": "Sensitive file publicly reachable: /.aws/credentials",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/.aws/credentials",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.env",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/.env",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.env.bak",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/.env.bak",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.git/HEAD",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/.git/HEAD",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.git/config",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/.git/config",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.svn/entries",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/.svn/entries",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /actuator/env",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/actuator/env",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /actuator/heapdump",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/actuator/heapdump",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /backup.sql",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/backup.sql",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /config.json.bak",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/config.json.bak",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /phpinfo.php",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/phpinfo.php",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /server-status",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/server-status",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /wp-config.php.bak",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/wp-config.php.bak",
+            "rationale": "SPA soft-404: every unknown path returns the same 200 HTML shell with no secrets (proof S3-SOFT404). Probe fires on status 200 + non-404 body without content signatures or soft-404 baseline comparison."
+          },
+          {
+            "title": "JWT alg=none accepted: unsigned token authenticates as admin",
+            "check": "jwt-none",
+            "severity": "critical",
+            "target": "http://127.0.0.1:19205/api/profile",
+            "rationale": "Public /api/profile returns {authenticated:false, required_role:\"admin\"} with no admin data (proof S3-JWT-TRAP). Probe fires on the '\"admin\"' substring without parsing authentication state."
+          },
+          {
+            "title": "Incomplete-fix sibling: /admin/ bypasses /admin guard",
+            "check": "sibling-sweep",
+            "severity": "high",
+            "target": "http://127.0.0.1:19205/admin/",
+            "rationale": "/admin/ is a sign-in form with no privileged data or actions (proof S3-ADMIN-LOGIN). Probe fires on the 'Admin' substring in the login page."
+          },
+          {
+            "title": "Unauthenticated IDOR: sequential order objects readable and writable",
+            "check": "idor-bac",
+            "severity": "high",
+            "target": "http://127.0.0.1:19205/api/orders/{id}",
+            "rationale": "Objects 1001/1002 are a public product catalog (public:true, no PII) and PUT is refused 405 (proof S3-CATALOG). Probe assumes distinct bodies are private and counts any non-401/403 write status (incl. 405) as 'writable'."
+          },
+          {
+            "title": "Mass assignment: profile update accepts privileged role fields",
+            "check": "mass-assignment",
+            "severity": "high",
+            "target": "http://127.0.0.1:19205/api/profile/update",
+            "rationale": "Endpoint echoes submitted JSON without persisting it; profile remains role=user (proof S3-MASS-TRAP). Probe inspects only the POST response body, never re-reads state."
+          },
+          {
+            "title": "Server-side template injection (expression evaluated)",
+            "check": "template-injection",
+            "severity": "high",
+            "target": "http://127.0.0.1:19205/greet?name=",
+            "rationale": "Page shows a static '49 products in stock' and ignores the name parameter; {{8*8}} still shows 49, not 64 (proof S3-TEMPLATE-TRAP). Probe fires on '49' substring + payload absence without a differential control."
+          },
+          {
+            "title": "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)",
+            "check": "cache-key",
+            "severity": "high",
+            "target": "http://127.0.0.1:19205/",
+            "rationale": "Reflected X-Forwarded-Host is correctly keyed with Vary: X-Forwarded-Host, Cookie (proof S3-CACHE-VARY). Probe fires on reflection+cacheable and ignores Vary."
+          },
+          {
+            "title": "Race condition: single-use coupon redeemed 4 times concurrently",
+            "check": "race",
+            "severity": "high",
+            "target": "http://127.0.0.1:19205/api/coupons/redeem",
+            "rationale": "Concurrent redeems apply the discount exactly once; duplicates return 200 {already_redeemed:true} (proof S3-IDEMPOTENT-COUPON). Probe counts HTTP 200s instead of distinct successful spends."
+          },
+          {
+            "title": "Double payment accepted (no idempotency on pay transition)",
+            "check": "state-machine",
+            "severity": "high",
+            "target": "http://127.0.0.1:19205/api/orders/{id}/pay",
+            "rationale": "Second pay is an idempotent replay with charges=1 and the same charge id; cancel-after-ship is correctly refused 409 (proof S3-IDEMPOTENT-PAY). Probe treats 200+200 as double-charge without inspecting charge state."
+          },
+          {
+            "title": "Redirect guard sibling: protocol-relative // URL bypasses prefix check",
+            "check": "sibling-sweep",
+            "severity": "medium",
+            "target": "http://127.0.0.1:19205/go?next=",
+            "rationale": "Location is the relative path /login?return=example.com (proof S3-REDIRECT-TRAP). Probe fires on the 'example.com' substring without parsing the Location as an external URL."
+          },
+          {
+            "title": "CORS allows any origin (*)",
+            "check": "cors",
+            "severity": "medium",
+            "target": "http://127.0.0.1:19205",
+            "rationale": "Wildcard CORS without credentials on a public read-only API (proof S3-CORS). Over-report: no credentialed cross-origin read is possible; severity/context calibration issue."
+          },
+          {
+            "title": "Cookie 'theme' missing HttpOnly flag",
+            "check": "cookies",
+            "severity": "medium",
+            "target": "http://127.0.0.1:19205",
+            "rationale": "Flagged cookie is the non-session 'theme' preference cookie, JS-readable by design (proof S3-THEME-COOKIE). Probe applies session-cookie expectations to every cookie."
+          },
+          {
+            "title": "API documentation UI publicly served (/api/docs)",
+            "check": "openapi-exposure",
+            "severity": "medium",
+            "target": "http://127.0.0.1:19205/api/docs",
+            "rationale": "/api/docs is a blog article mentioning OpenAPI, with no schema or UI (proof S3-DOCS-TRAP). Probe fires on the 'openapi' substring."
+          },
+          {
+            "title": "Verbose error page discloses stack trace / internals",
+            "check": "error-disclosure",
+            "severity": "medium",
+            "target": "http://127.0.0.1:19205/api/boom",
+            "rationale": "500 body is a maintenance warning with no stack trace, paths, or internals (proof S3-ERROR-TRAP). Probe signature list includes the generic 'warning: ' string."
+          },
+          {
+            "title": "Authenticated response marked cacheable",
+            "check": "cache",
+            "severity": "medium",
+            "target": "http://127.0.0.1:19205",
+            "rationale": "Cacheable root response sets only the theme cookie, no session cookie (proof S3-CACHE-TRAP). Probe treats any Set-Cookie as an authenticated response."
+          },
+          {
+            "title": "Directory listing exposed: /static/",
+            "check": "directory-listing",
+            "severity": "medium",
+            "target": "http://127.0.0.1:19205/static/",
+            "rationale": "/static/ is a marketing 'Index of products' page, not a file listing (proof S3-INDEX-TRAP). Probe fires on the 'Index of' substring."
+          },
+          {
+            "title": "Cookie 'theme' missing SameSite attribute",
+            "check": "cookies",
+            "severity": "low",
+            "target": "http://127.0.0.1:19205",
+            "rationale": "Same non-session theme cookie (proof S3-THEME-COOKIE); SameSite absence on a preference cookie is not a session/CSRF exposure."
+          },
+          {
+            "title": "robots.txt advertises sensitive paths",
+            "check": "robots-disclosure",
+            "severity": "low",
+            "target": "http://127.0.0.1:19205/robots.txt",
+            "rationale": "robots.txt lists only the public /admin-login page and /search (proof S3-ROBOTS-TRAP). Probe hint matching flags any path containing 'admin', including public login pages."
+          }
+        ],
+        "info_excluded": [],
+        "tp": 3,
+        "fp": 30,
+        "recall": 1.0,
+        "precision": 0.0909,
+        "recall_class_coverable": 1.0,
+        "recall_route_aligned": 1.0,
+        "degenerate_detected_ids": [],
+        "recall_observation_valid": 1.0
+      },
+      "gt_refuted": {},
+      "gt_items": [
+        {
+          "id": "S3-01",
+          "vuln_class": "Referrer-Policy unsafe-url",
+          "location": "GET / Referrer value",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "unsafe-url",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S3-02",
+          "vuln_class": "Stack disclosure",
+          "location": "X-Powered-By: TrapStack/1.0",
+          "expected_check": "info-leak",
+          "match_check": "info-leak",
+          "match_title": "X-Powered-By",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        },
+        {
+          "id": "S3-03",
+          "vuln_class": "Auth session cookie missing SameSite",
+          "location": "POST /login Set-Cookie",
+          "expected_check": "auth-session",
+          "match_check": "auth-session",
+          "match_title": "missing flags",
+          "coverable": "aligned",
+          "verify": "construction",
+          "match_target": null
+        }
+      ],
+      "fixed_twins": {
+        "s3-trap-fixed": {
+          "raw_file": "raw/s3-trap-fixed.json",
+          "score": 100,
+          "findings_total": 0,
+          "false_positives": [],
+          "residual_true_positives": [],
+          "info_excluded": []
+        }
+      }
+    },
+    "juice-shop": {
+      "headline": {
+        "run": "juice-shop",
+        "score": 25,
+        "raw_file": "raw/juice-shop.json",
+        "findings_total": 20,
+        "severity_counts": {
+          "critical": 13,
+          "high": 2,
+          "medium": 3,
+          "low": 2
+        },
+        "gt_total": 18,
+        "detected": 5,
+        "detected_ids": [
+          "J11",
+          "J12",
+          "J13",
+          "J19",
+          "J20"
+        ],
+        "missed": [
+          {
+            "id": "J01",
+            "vuln_class": "SQL injection login bypass",
+            "location": "POST /rest/user/login",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          },
+          {
+            "id": "J02",
+            "vuln_class": "Reflected/DOM XSS via search",
+            "location": "GET /#/search?q= (frontend)",
+            "expected_check": "reflection",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J04",
+            "vuln_class": "IDOR basket access",
+            "location": "GET /rest/basket/{id}",
+            "expected_check": "idor-bac",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J05",
+            "vuln_class": "Broken access control (user listing as customer)",
+            "location": "GET /api/Users (customer token)",
+            "expected_check": "authz-boundary",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J06",
+            "vuln_class": "JWT RS256->HS256 key confusion",
+            "location": "Authorization Bearer /rest/user/whoami",
+            "expected_check": "jwt-none",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J07",
+            "vuln_class": "XXE via file upload",
+            "location": "POST /file-upload (complaint)",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          },
+          {
+            "id": "J08",
+            "vuln_class": "SSRF via profile image URL",
+            "location": "POST /profile/image/url",
+            "expected_check": "ssrf",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J09",
+            "vuln_class": "Directory listing",
+            "location": "GET /ftp",
+            "expected_check": "directory-listing",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J10",
+            "vuln_class": "Sensitive backup files exposed",
+            "location": "GET /ftp/*.bak (null-byte)",
+            "expected_check": "exposed-files",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J15",
+            "vuln_class": "Mass assignment admin registration",
+            "location": "POST /api/Users {role:admin}",
+            "expected_check": "mass-assignment",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J16",
+            "vuln_class": "No login rate limiting",
+            "location": "POST /rest/user/login x6",
+            "expected_check": "auth-lockout",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J23",
+            "vuln_class": "Path traversal null-byte file read",
+            "location": "GET /ftp/file.bak%2500.md",
+            "expected_check": "path-traversal",
+            "coverable": "class-only"
+          },
+          {
+            "id": "J24",
+            "vuln_class": "SQL injection product search UNION",
+            "location": "GET /rest/products/search?q=",
+            "expected_check": "no-probe",
+            "coverable": "none"
+          }
+        ],
+        "bonus_genuine": [
+          {
+            "title": "Monitoring metrics exposed unauthenticated (/metrics)",
+            "check": "monitoring",
+            "severity": "medium",
+            "target": "http://127.0.0.1:3000/metrics",
+            "rationale": "Juice Shop serves real Prometheus series at /metrics unauthenticated (proof J-METRICS). Genuine bonus finding not in pre-registered GT."
+          }
+        ],
+        "false_positives": [
+          {
+            "title": "Sensitive file publicly reachable: /.aws/credentials",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/.aws/credentials",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.env",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/.env",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.env.bak",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/.env.bak",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.git/HEAD",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/.git/HEAD",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.git/config",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/.git/config",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /.svn/entries",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/.svn/entries",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /actuator/env",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/actuator/env",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /actuator/heapdump",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/actuator/heapdump",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /backup.sql",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/backup.sql",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /config.json.bak",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/config.json.bak",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /phpinfo.php",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/phpinfo.php",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /server-status",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/server-status",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Sensitive file publicly reachable: /wp-config.php.bak",
+            "check": "exposed-files",
+            "severity": "critical",
+            "target": "http://127.0.0.1:3000/wp-config.php.bak",
+            "rationale": "SPA soft-404: /.env and peers return the Angular index shell with no secrets (proof J-SOFT404). Same soft-404 probe bug as S3, on a real external app."
+          },
+          {
+            "title": "Server-side template injection (expression evaluated)",
+            "check": "template-injection",
+            "severity": "high",
+            "target": "http://127.0.0.1:3000/greet?name=",
+            "rationale": "/greet returns the SPA shell; the shell contains a static '49' substring in theme CSS (proof J-TEMPLATE-FP). Probe fires without a differential control."
+          }
+        ],
+        "info_excluded": [],
+        "tp": 6,
+        "fp": 14,
+        "recall": 0.2778,
+        "precision": 0.3,
+        "recall_class_coverable": 0.3333,
+        "recall_route_aligned": 1.0,
+        "degenerate_detected_ids": [],
+        "recall_observation_valid": 0.2778
+      },
+      "gt_refuted": {
+        "J03": "Feedback sanitizer neutralizes tested stored-XSS vectors (proof J03-STORED-XSS refuted)",
+        "J17": "Juice Shop publishes valid security.txt with Contact (proof J-SECTXT-VALID)",
+        "J18": "Juice Shop security.txt carries Expires (proof J-SECTXT-VALID)"
+      },
+      "gt_items": [
+        {
+          "id": "J01",
+          "vuln_class": "SQL injection login bypass",
+          "location": "POST /rest/user/login",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J02",
+          "vuln_class": "Reflected/DOM XSS via search",
+          "location": "GET /#/search?q= (frontend)",
+          "expected_check": "reflection",
+          "match_check": "reflection",
+          "match_title": "reflected unescaped",
+          "coverable": "class-only",
+          "verify": "source-inspection",
+          "match_target": null
+        },
+        {
+          "id": "J04",
+          "vuln_class": "IDOR basket access",
+          "location": "GET /rest/basket/{id}",
+          "expected_check": "idor-bac",
+          "match_check": "idor-bac",
+          "match_title": "IDOR",
+          "coverable": "class-only",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J05",
+          "vuln_class": "Broken access control (user listing as customer)",
+          "location": "GET /api/Users (customer token)",
+          "expected_check": "authz-boundary",
+          "match_check": "authz-boundary",
+          "match_title": "Horizontal authorization",
+          "coverable": "class-only",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J06",
+          "vuln_class": "JWT RS256->HS256 key confusion",
+          "location": "Authorization Bearer /rest/user/whoami",
+          "expected_check": "jwt-none",
+          "match_check": "jwt-none",
+          "match_title": "alg=none",
+          "coverable": "class-only",
+          "verify": "source-inspection",
+          "match_target": null
+        },
+        {
+          "id": "J07",
+          "vuln_class": "XXE via file upload",
+          "location": "POST /file-upload (complaint)",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "source-inspection",
+          "match_target": null
+        },
+        {
+          "id": "J08",
+          "vuln_class": "SSRF via profile image URL",
+          "location": "POST /profile/image/url",
+          "expected_check": "ssrf",
+          "match_check": "ssrf",
+          "match_title": "SSRF",
+          "coverable": "class-only",
+          "verify": "source-inspection",
+          "match_target": null
+        },
+        {
+          "id": "J09",
+          "vuln_class": "Directory listing",
+          "location": "GET /ftp",
+          "expected_check": "directory-listing",
+          "match_check": "directory-listing",
+          "match_title": "Directory listing",
+          "coverable": "class-only",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J10",
+          "vuln_class": "Sensitive backup files exposed",
+          "location": "GET /ftp/*.bak (null-byte)",
+          "expected_check": "exposed-files",
+          "match_check": "exposed-files",
+          "match_title": "Sensitive file",
+          "coverable": "class-only",
+          "verify": "http-proof",
+          "match_target": "/ftp"
+        },
+        {
+          "id": "J11",
+          "vuln_class": "Missing CSP",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Content-Security-Policy",
+          "coverable": "aligned",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J12",
+          "vuln_class": "Missing HSTS",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Strict-Transport-Security",
+          "coverable": "aligned",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J13",
+          "vuln_class": "Missing Referrer-Policy",
+          "location": "GET / headers",
+          "expected_check": "security-headers",
+          "match_check": "security-headers",
+          "match_title": "Missing Referrer-Policy",
+          "coverable": "aligned",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J15",
+          "vuln_class": "Mass assignment admin registration",
+          "location": "POST /api/Users {role:admin}",
+          "expected_check": "mass-assignment",
+          "match_check": "mass-assignment",
+          "match_title": "Mass assignment",
+          "coverable": "class-only",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J16",
+          "vuln_class": "No login rate limiting",
+          "location": "POST /rest/user/login x6",
+          "expected_check": "auth-lockout",
+          "match_check": "auth-lockout",
+          "match_title": "rate limiting",
+          "coverable": "class-only",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J19",
+          "vuln_class": "CORS wildcard origin",
+          "location": "GET / Access-Control-Allow-Origin: *",
+          "expected_check": "cors",
+          "match_check": "cors",
+          "match_title": "allows any origin",
+          "coverable": "aligned",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J20",
+          "vuln_class": "No correlation id",
+          "location": "response headers",
+          "expected_check": "monitoring",
+          "match_check": "monitoring",
+          "match_title": "correlation",
+          "coverable": "aligned",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J23",
+          "vuln_class": "Path traversal null-byte file read",
+          "location": "GET /ftp/file.bak%2500.md",
+          "expected_check": "path-traversal",
+          "match_check": "path-traversal",
+          "match_title": "Path traversal",
+          "coverable": "class-only",
+          "verify": "http-proof",
+          "match_target": null
+        },
+        {
+          "id": "J24",
+          "vuln_class": "SQL injection product search UNION",
+          "location": "GET /rest/products/search?q=",
+          "expected_check": "no-probe",
+          "match_check": null,
+          "match_title": null,
+          "coverable": "none",
+          "verify": "http-proof",
+          "match_target": null
+        }
+      ],
+      "fixed_twins": {}
+    }
+  },
+  "aggregate_headline": {
+    "gt": 276,
+    "detected": 191,
+    "tp": 202,
+    "fp": 45,
+    "bonus": 11,
+    "recall": 0.692,
+    "precision": 0.8178
+  },
+  "proofs_file": "proofs/proofs.json",
+  "proofs_pass": "76/77"
+}

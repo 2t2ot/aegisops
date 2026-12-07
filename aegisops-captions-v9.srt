@@ -1,0 +1,36 @@
+1
+00:00:00,500 --> 00:00:08,139
+Thirteen out of one hundred. Then AegisOps fixed it, re-probed it, and proved one hundred. This is the agent that proves its fixes.
+
+2
+00:00:12,512 --> 00:00:25,596
+Meet AegisOps, a live web posture agent. Twenty-six probes, forty-three findings, thirty-seven remediation artifacts. Not another scanner: it finds, prioritizes, fixes, and verifies.
+
+3
+00:00:29,169 --> 00:00:40,419
+Watch the loop: perceive the live deployment, plan by severity and exposure with OWASP and CWE tags, act by generating fixes, then verify against the fixed deployment.
+
+4
+00:00:43,991 --> 00:00:55,775
+Seven criticals come first: exposed secrets, an SSRF that reads internal services, unauthenticated order access, and an unsigned JWT accepted as admin.
+
+5
+00:00:59,348 --> 00:01:17,018
+Version nine runs twenty-six probes mapped to the OWASP Top Ten: JWT confusion, path traversal, mass assignment, object injection, GraphQL introspection, reset poisoning, races, and cache poisoning. Each fires on the weak target and stays silent on the fixed one.
+
+6
+00:01:20,591 --> 00:01:30,958
+The agent emits SARIF, a downloadable patch, nginx and Apache hardening configs, and twenty-five GitHub issue drafts. A human approves. The agent does the legwork.
+
+7
+00:01:34,531 --> 00:01:45,549
+It measured fourteen real public sites in passive mode, and its drift monitor caught a seeded change: an XSS fix and a newly exposed cloud credential, in one diff.
+
+8
+00:01:49,121 --> 00:02:01,300
+After fixes, AegisOps re-probes the deployment. Thirty-eight findings resolved, zero regressions. Five dependency advisories stay open until packages upgrade, shown honestly.
+
+9
+00:02:04,872 --> 00:02:15,728
+Static scanners report what might be wrong. AegisOps proves what actually closed: thirteen to one hundred, verified on the live deployment. AegisOps: security that runs itself.
+

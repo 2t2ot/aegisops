@@ -1,0 +1,27 @@
+# AegisOps evidence bundle
+# Finding: Monitoring metrics exposed unauthenticated (/metrics)
+# Severity: medium · Check: monitoring
+# Bundle sha256: ee3c1f9b5b0fd68560bb683467ab3c4230e58ad6cdf1e1939502e5f79bf15828
+
+GET http://127.0.0.1:8765/metrics HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 12:00:40 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+# HELP http_requests_total Total HTTP requests
+http_requests_total 4213
+process_resident_memory_bytes 73400320
+db_pool_active 7
+
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/metrics
+

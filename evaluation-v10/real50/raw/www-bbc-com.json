@@ -1,0 +1,243 @@
+{
+  "site": "BBC",
+  "category": "news",
+  "url": "https://www.bbc.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 90,
+  "runtime_s": 2.65,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 13.62
+    },
+    {
+      "attempt": 2,
+      "main_status": 200,
+      "runtime_s": 2.65
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Connection": "close",
+    "Content-Length": "705127",
+    "Content-Type": "text/html; charset=utf-8",
+    "belfrage-cache-status": "HIT",
+    "bid": "sally",
+    "brequestid": "39f457ec2b534163af8df35ad28f1e5d",
+    "bsig": "dd6c607f7f127572020f1095728d0b29",
+    "etag": "\"w6u6s7kbdhf3nz\"",
+    "referrer-policy": "no-referrer-when-downgrade",
+    "req-svc-chain": "FASTLY,GTM,BELFRAGE,BBCX",
+    "via": "1.1 BBC-GTM, 1.1 Belfrage, 1.1 varnish",
+    "x-content-type-options": "nosniff",
+    "x-correlation-id": "6a154adc-d321-465f-ab6f-3d312d63d217",
+    "x-frame-options": "SAMEORIGIN",
+    "Origin-Agent-Cluster": "?0",
+    "nel": "{\"report_to\":\"default\",\"max_age\":2592000,\"include_subdomains\":true,\"failure_fraction\":0.25}",
+    "X-BBC-Edge-Cache-Status": "STALE",
+    "report-to": "{\"group\":\"default\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://default.bbc-reporting-api.app/report-endpoint\",\"priority\":1}],\"include_subdomains\":true}",
+    "Server": "BBC-GTM",
+    "Strict-Transport-Security": "max-age=31536000; preload",
+    "X-Robots-Tag": "bingbot: noarchive",
+    "Fastly-Restarts": "1",
+    "Accept-Ranges": "bytes",
+    "Date": "Mon, 07 Dec 2026 11:29:11 GMT",
+    "X-Fastly-Cache-Status": "HIT-STALE-CLUSTER",
+    "X-Served-By": "cache-bfi-krnt7300090-BFI",
+    "X-Cache": "HIT",
+    "X-Cache-Hits": "1",
+    "X-Timer": "S1796642952.850678,VS0,VE3",
+    "X-Fastly-Pre-Flight-Cache": "MISS, HIT",
+    "X-Fastly-Pre-Flight-Cache-Status": "HIT-CLUSTER",
+    "X-cache-age": "34",
+    "X-LB-NoCache": "true",
+    "Cache-Control": "private, stale-if-error=90, stale-while-revalidate=30, max-age=0, must-revalidate",
+    "Vary": "X-BBC-Edge-Scheme,bbc-mvt-1,bbc-mvt-2,bbc-mvt-3,bbc-mvt-4,bbc-mvt-5,bbc-mvt-6,bbc-mvt-7,bbc-mvt-8,bbc-mvt-9,bbc-mvt-10,Accept-Encoding",
+    "alt-svc": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.bbc.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.bbc.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.bbc.com",
+      "seconds": 0.0001,
+      "findings": 3
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.bbc.com",
+      "seconds": 1.1948,
+      "findings": 0
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.bbc.com",
+      "seconds": 0.1478,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://www.bbc.com",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 70,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "HSTS missing includeSubDomains",
+      "target": "https://www.bbc.com",
+      "evidence": "Strict-Transport-Security: max-age=31536000; preload",
+      "why": "Subdomains remain downgradeable without includeSubDomains.",
+      "fix": "Add includeSubDomains (after verifying every subdomain supports HTTPS).",
+      "priority": 20,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.bbc.com",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 20,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.bbc.com",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.bbc.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Connection": "close",
+        "Content-Length": "705127",
+        "Content-Type": "text/html; charset=utf-8",
+        "belfrage-cache-status": "HIT",
+        "bid": "sally",
+        "brequestid": "39f457ec2b534163af8df35ad28f1e5d",
+        "bsig": "dd6c607f7f127572020f1095728d0b29",
+        "etag": "\"w6u6s7kbdhf3nz\"",
+        "referrer-policy": "no-referrer-when-downgrade",
+        "req-svc-chain": "FASTLY,GTM,BELFRAGE,BBCX",
+        "via": "1.1 BBC-GTM, 1.1 Belfrage, 1.1 varnish",
+        "x-content-type-options": "nosniff",
+        "x-correlation-id": "6a154adc-d321-465f-ab6f-3d312d63d217",
+        "x-frame-options": "SAMEORIGIN",
+        "Origin-Agent-Cluster": "?0",
+        "nel": "{\"report_to\":\"default\",\"max_age\":2592000,\"include_subdomains\":true,\"failure_fraction\":0.25}",
+        "X-BBC-Edge-Cache-Status": "STALE",
+        "report-to": "{\"group\":\"default\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://default.bbc-reporting-api.app/report-endpoint\",\"priority\":1}],\"include_subdomains\":true}",
+        "Server": "BBC-GTM",
+        "Strict-Transport-Security": "max-age=31536000; preload",
+        "X-Robots-Tag": "bingbot: noarchive",
+        "Fastly-Restarts": "1",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 11:29:11 GMT",
+        "X-Fastly-Cache-Status": "HIT-STALE-CLUSTER",
+        "X-Served-By": "cache-bfi-krnt7300090-BFI",
+        "X-Cache": "HIT",
+        "X-Cache-Hits": "1",
+        "X-Timer": "S1796642952.850678,VS0,VE3",
+        "X-Fastly-Pre-Flight-Cache": "MISS, HIT",
+        "X-Fastly-Pre-Flight-Cache-Status": "HIT-CLUSTER",
+        "X-cache-age": "34",
+        "X-LB-NoCache": "true",
+        "Cache-Control": "private, stale-if-error=90, stale-while-revalidate=30, max-age=0, must-revalidate",
+        "Vary": "X-BBC-Edge-Scheme,bbc-mvt-1,bbc-mvt-2,bbc-mvt-3,bbc-mvt-4,bbc-mvt-5,bbc-mvt-6,bbc-mvt-7,bbc-mvt-8,bbc-mvt-9,bbc-mvt-10,Accept-Encoding",
+        "alt-svc": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+      },
+      "response_body": "<!DOCTYPE html><html lang=\"en-GB\"><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" data-next-head=\"\"/><title data-next-head=\"\">BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video &amp; Audio</title><meta name=\"description\" content=\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\" data-next-head=\"\"/><link rel=\"canonical\" href=\"https://www.bbc.com\" data-next-head=\"\"/><meta name=\"pagetype\" content=\"Home\" data-next-head=\"\"/><meta name=\"page.section\" content=\"Home\" data-next-head=\"\"/><meta property=\"og:title\" content=\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video &amp; Audio\" data-next-head=\"\"/><meta property=\"og:type\" content=\"website\" data-next-head=\"\"/><meta property=\"og:url\" content=\"https://www.bbc.com\" data-next-head=\"\"/><meta name=\"twitter:title\" content=\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video &amp; Audio\" data-next-head=\"\"/><meta property=\"og:description\" content=\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\" data-next-head=\"\"/><meta name=\"twitter:description\" content=\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\" data-next-head=\"\"/><meta property=\"og:image\" content=\"https://ichef.bbci.co.uk/images/ic/raw/p0pk35zn.jpg\" data-next-head=\"\"/><meta property=\"og:image:width\" content=\"1024\" data-next-head=\"\"/><meta property=\"og:image:height\" content=\"576\" data-next-head=\"\"/><meta name=\"twitter:image:src\" content=\"https://ichef.bbci.co.uk/images/ic/raw/p0pk35zn.jpg\" data-next-head=\"\"/><meta name=\"twitter:card\" content=\"summary_large_image\" data-next-head=\"\"/><meta name=\"msapplication-TileColor\" content=\"#da532c\" data-next-head=\"\"/><meta name=\"theme-color\" content=\"#ffffff\" data-next-head=\"\"/><meta name=\"robots\" content=\"NOODP, NOYDIR\" data-next-head=\"\"/><meta name=\"apple-itunes-app\" content=\"app-id=364147881, app-argument=https://www.bbc.com\" data-next-head=\"\"/><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/apple-touch-icon.png\" data-next-head=\"\"/><link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/favicon-32x32.png\" data-next-head=\"\"/><link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/favicon-16x16.png\" data-next-head=\"\"/><link rel=\"alternate icon\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/favicon.ico\" data-next-head=\"\"/><link rel=\"manifest\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/site.webmanifest\" data-next-head=\"\"/><link rel=\"mask-icon\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/safari-pinned-tab.svg\" color=\"#000000\" data-next-head=\"\"/><link rel=\"canonical\" href=\"https://www.bbc.com\" data-next-head=\"\"/><link data-testid=\"en-hreflang-tag\" rel=\"alternate\" hrefLang=\"en\" href=\"https://www.bbc.com\" data-next-head=\"\"/><link data-testid=\"en-gb-hreflang-tag\" rel=\"alternate\" hrefLang=\"en-gb\" href=\"https://www.bbc.co.uk\" data-next-head=\"\"/><meta name=\"version\" content=\"web-3.31.1-1\" data-next-head=\"\"/><script type=\"application/ld+json\" data-next-head=\"\">{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"description\":\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\",\"url\":\"https://www.bbc.com\",\"mainEntityOfPage\":\"https://www.bbc.com\",\"publisher\":{\"@type\":\"NewsMediaOrganization\",\"name\":\"BBC News\",\"logo\":\"https://m.files.bbci.co.uk/modules/bbc-morph-news-waf-page-meta/5.3.0/bbc_news_logo.png\",\"publishingPrinciples\":\"https://www.bbc.co.uk/news/help-41670342\",\"sameAs\":[\"https://www.facebook.com/BBCGlobalFB/\",\"https://twitter.com/bbc\",\"https://www.instagram.com/bbcglobal/\",\"https://www.youtube.com/@BBC_Global\"]},\"name\":\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio\"}</script><meta property=\"al:ios:url\" content=\"bbcx://home\" data-next-head=\"\"/><meta property=\"al:ios:app_store_id\" content=\"364147881\" data-next-head=\"\"/><meta property=\"al:ios:app_name\" content=\"BBC: World News &amp; Stories\" data-next-head=\"\"/><meta property=\"al:android:url\" content=\"bbcx://home\" data-next-head=\"\"/><meta property=\"al:android:app_name\" content=\"BBC: World News &amp; Stories\" data-next-head=\"\"/><meta property=\"al:android:package\" content=\"bbc.mobile.news.ww\" data-next-head=\"\"/><meta property=\"al:web:url\" content=\"https://bbc.com/\" data-next-head=\"\"/><meta name=\"cXenseParse:pageclass\" content=\"frontpage\" data-next-head=\"\"/><link data-next-font=\"\" rel=\"preconnect\" href=\"/\" crossorigin=\"anonymous\"/><script async=\"\" data-nscript=\"beforeInteractive\">window.serverEnv = \"live\";</script><script id=\"inline-dotcom\" async=\"\" data-nscript=\"beforeInteractive\">window.dotcom = window.dotcom || { cmd: [], consent: {} };\n  window.dotcom.ads = window.dotcom.ads || {\n   resolves: {enabled: [], getAdTag: [], getAudioAdTag:[]},\n   enabled: () => new Promise(r => window.dotcom.ads.resolves.enabled.push(r)),\n   getAdTag: () => new Promise(r => window.dotcom.ads.resolves.getAdTag.push(r)),\n   getAudioAdTag: (stationId) => new Promise(r => window.dotcom.ads.resolves.getAudioAdTag.push({promiseResolve:r, stationId}))\n  };\n  setTimeout(() => {\n    if(window.dotcom.ads.resolves){\n      window.dotcom.ads.resolves.enabled.forEach(r => r(false));\n      window.dotcom.ads.resolves.getAdTag.forEach(r => r(\"\"));\n      window.dotcom.ads.resolves.getAudioAdTag.forEach(adObj => adObj.promiseResolve(\"\"));\n      window.dotcom.ads.enabled = () => new Promise(r => r(false));\n      window.dotcom.ads.getAdTag = () => new Promise(r => r(\"\"));\n      window.dotcom.ads.getAudioAdTag = () => new Promise(r => r(\"\"));\n      console.error(\"NGAS load timeout\");\n    }\n  }, 5000)</script><script id=\"inline-dotcom-config\" async=\"\" data-nscript=\"beforeInteractive\">window.dotcom = window.dotcom || { cmd: [] }; window.dotcomConfig = {\"gptRequested\":true,\"pageAds\":true,\"playerAds\":true,\"xPlatform\":true,\"allowAdvertising\":true,\"opsFlags\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"31 Jul 24 08:19 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/gnlops\",\"FlagpoleIdentity\":\"gnlops\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"8dfe60a2-4322-411c-8a71-04dc7084fec4\",\"urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\"},\"Urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\",\"adverts\":\"true\",\"analytics\":\"true\",\"wwhp_feeds\":\"true\",\"wwhp_obituary\":\"false\",\"xproxy\":\"false\",\"zephr\":\"false\",\"zephrx\":\"true\"},\"ngasFlags\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"13 Oct 26 13:59 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/ngas\",\"FlagpoleIdentity\":\"ngas\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"e229d810-0dcd-45f0-a61b-ff6a4178aff7\",\"urn\":\"urn:pubpipe:gnflagpoles:ngas:gn-flagpoles/ngas\"},\"Urn\":\"urn:pubpipe:gnflagpoles:ngas:gn-flagpoles/ngas\",\"admiral\":\"true\",\"aps\":\"true\",\"banner\":\"true\",\"beta\":\"true\",\"brandmetrics\":\"false\",\"cmp\":\"true\",\"comscoremmx\":\"true\",\"comscoremmxeea\":\"true\",\"content_rec\":\"true\",\"covatic\":\"false\",\"covatic_admeta\":\"false\",\"doubleverify\":\"true\",\"fedid\":\"true\",\"fedid_all\":\"true\",\"fedid_google\":\"true\",\"fedid_permutive\":\"true\",\"fedid_piano\":\"true\",\"fedid_sdk\":\"true\",\"fedid_signed\":\"true\",\"fluid_mid_slots\":\"true\",\"fpd\":\"true\",\"gpp\":\"true\",\"grapeshot\":\"false\",\"ias_publisher\":\"false\",\"load_gpt\":\"true\",\"name\":\"ngas\",\"native_size\":\"true\",\"newadunit\":\"true\",\"newkeys\":\"true\",\"nielsen\":\"true\",\"ozone\":\"true\",\"ozone_arabic\":\"true\",\"ozone_mundo\":\"true\",\"ozone_ws\":\"true\",\"permutive\":\"true\",\"permutive_cohort\":\"true\",\"piano\":\"true\",\"piano_ari\":\"true\",\"refresh_article_mid_slots\":\"true\",\"speedcurve\":\"true\",\"spo\":\"true\",\"survey\":\"true\",\"surveyx\":\"true\",\"tmt_media_filter\":\"true\",\"version\":\"1.28\"},\"pageData\":{\"pageProps\":{\"ad_enabled\":true,\"content_pillar\":\"Home\",\"content_type\":\"indexPage\",\"page\":\"home\",\"page_chapter1\":\"home\",\"content_id\":\"urn:bbc:xpress:page:8\",\"page_title\":\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio\",\"reader_mode_enabled\":false,\"referrer_url\":\"\"},\"urn\":\"urn:bbc:xpress:page:8\",\"type\":\"indexPage\"}};</script><script id=\"inline-piano\" async=\"\" data-nscript=\"beforeInteractive\">window.tp = window.tp || []; window.pdl = window.pdl || {}; window.pdl.requireConsent = 'v2';</script><script id=\"inline-googletag\" async=\"\" data-nscript=\"beforeInteractive\">window.googletag = window.googletag || { cmd: [] };</script><script id=\"inline-analytics\" async=\"\" data-nscript=\"beforeInteractive\">window.analytics = window.analytics || { echoClient: null, buffer:[], checkForAdBlocker:true, data: null };</script><noscript data-n-css=\"\"></noscript><script defer=\"\" nomodule=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/03~yq9q893hmn.js\"></script><script id=\"requirejs-script\" src=\"https://static.bbci.co.uk/frameworks/requirejs/0.13.0/sharedmodules/require.js\" async=\"\" type=\"text/javascript\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script id=\"piano-script\" src=\"https://cdn.tinypass.com/api/tinypass.min.js\" async=\"\" type=\"text/javascript\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script id=\"ads-service-script\" src=\"https://gn-web-assets.api.bbc.com/ngas/latest/dotcom-bootstrap.js\" async=\"\" type=\"module\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script id=\"bump-script\" src=\"https://emp.bbci.co.uk/emp/bump-4/bump-4.js\" async=\"\" type=\"text/javascript\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0b-tgv1_m1uo9.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0d9awe5d081.2.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0s_kjwmep8yf2.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0-a6nanpwqpag.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/178~uy1pz6ka4.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/02w2j6a0szhem.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/01ahds4cdfgmx.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/004vauwu48azs.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0zygucva0u8hj.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0k530rgixl5kt.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0zpz-874su9ks.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/03ck.u7u51td4.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0jcf7ay9pl-s0.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0fi49hn5~2abh.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0gmos.wajd.qx.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0na6onp8uomzi.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0pr885e78gdj8.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0u17oyz1d609w.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0ogvtm3jmac~r.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0~~24znpk8vc1.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0wwzumtbptmor.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/036pg~pcbcuva.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/05el2iwpn3pyx.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0ycfzl0mlx5wh.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0ram5fz-_fo9..js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0wzhbxx_jget..js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0jd_agvnvwl24.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/085kcdzz77wct.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/13ad5orspgznk.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0a0~ky5ls.i8q.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0a--~b-snp6to.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0y-nyl-getpga.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/12w5u9fluro3i.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0728xwr2vv4m0.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0mc4fdjczwb4i.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0n-kjrsnwe2tb.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0.ws-k_jzc8i2.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0sm_sfi0c1mq-.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/0svg8z0p~hu8h.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_next/static/chunks/04x5sp.r4nv-6.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261203-114827-c15061d47f-web-3.31.1-1/_nex",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.bbc.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Connection": "close",
+        "Content-Length": "1136",
+        "Content-Type": "text/plain",
+        "x-amzn-RequestId": "5c245903-0bd8-4227-ad74-03e39a5e6d9a",
+        "x-amz-apigw-id": "IAzFfEwgDoEFliw=",
+        "cache-control": "max-age=3600, public, stale-if-error=86400, stale-while-revalidate=600",
+        "X-Amzn-Trace-Id": "Root=1-6b169889-d843442bce3a363fd6d4f654",
+        "Origin-Agent-Cluster": "?0",
+        "nel": "{\"report_to\":\"default\",\"max_age\":2592000,\"include_subdomains\":true,\"failure_fraction\":0.25}",
+        "req-svc-chain": "FASTLY,GTM",
+        "via": "1.1 BBC-GTM, 1.1 varnish",
+        "X-BBC-Edge-Cache-Status": "MISS",
+        "X-BBC-Origin-Response-Status": "200",
+        "report-to": "{\"group\":\"default\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://default.bbc-reporting-api.app/report-endpoint\",\"priority\":1}],\"include_subdomains\":true}",
+        "Server": "BBC-GTM",
+        "Strict-Transport-Security": "max-age=31536000; preload",
+        "X-Robots-Tag": "bingbot: noarchive",
+        "Fastly-Restarts": "1",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 11:29:13 GMT",
+        "X-Fastly-Cache-Status": "MISS-CLUSTER",
+        "X-Served-By": "cache-pdk-kfty8610029-PDK",
+        "X-Cache": "MISS",
+        "X-Cache-Hits": "0",
+        "X-Timer": "S1796642953.953094,VS0,VE187",
+        "X-Fastly-Pre-Flight-Cache": "MISS, MISS",
+        "X-Fastly-Pre-Flight-Cache-Status": "MISS-CLUSTER",
+        "X-cache-age": "0",
+        "Vary": "Accept-Encoding",
+        "alt-svc": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+      },
+      "response_body": "\n# version: 2323e66fcb22a9568be0b7ab535fafcd2bf666ad\n# British Broadcasting Corporation - reporting security vulnerabilities to the BBC\n  \n# Please report any security vulnerabilities to us via the contact method(s) below, only after reading our disclosure policy.\n# Please do not include any sensitive information in your initial message, we'll provide a secure communication method in our reply to you.\nContact: mailto:security@bbc.co.uk\n \n# Our disclosure policy. By submitting a potential security incident to us, you are implicitly accepting these terms - please read this before submitting:\nPolicy: https://www.bbc.com/backstage/security-disclosure-policy/\n\n# We're continually recruiting, please visit the link below and search for \"information security\" if you're interested in a career with the BBC in infosec\nhttps://careers.bbc.co.uk/search/\n\nExpires: 2038-01-19T03:14:07Z\n\n# The BBC SOC does have some folks who speak languages other than English, however coverage isn't guaranteed for anything other than English\nPreferred-Languages: en\n  \n# Please see https://securitytxt.org/ for details of the specification of this file",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

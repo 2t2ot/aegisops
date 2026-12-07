@@ -1,0 +1,196 @@
+{
+  "site": "National University of Singapore",
+  "category": "edu",
+  "url": "https://www.nus.edu.sg",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 88,
+  "runtime_s": 28.72,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 26.1
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 28.72
+    }
+  ],
+  "http_status": 0,
+  "headers_snapshot": {},
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.nus.edu.sg",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.nus.edu.sg",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.nus.edu.sg",
+      "seconds": 1.1628,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.nus.edu.sg",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.nus.edu.sg",
+      "seconds": 2.2837,
+      "findings": 2
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.nus.edu.sg",
+      "seconds": 23.0677,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "tls",
+      "severity": "high",
+      "title": "TLS certificate expires in 19 days",
+      "target": "www.nus.edu.sg",
+      "evidence": "Dec 27 02:42:49 2026 GMT",
+      "why": "Expired certificates break trust and availability.",
+      "fix": "Renew now and automate renewal (ACME).",
+      "priority": 60,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "check": "security-txt",
+      "severity": "medium",
+      "title": "security.txt present but has no Contact field",
+      "target": "https://www.nus.edu.sg/.well-known/security.txt",
+      "evidence": "fields present: none",
+      "why": "RFC 9116 requires Contact; without it the file gives researchers no route to report.",
+      "fix": "Add a monitored Contact: mailto: (or https:) line.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "security.txt missing Expires field",
+      "target": "https://www.nus.edu.sg/.well-known/security.txt",
+      "evidence": "no Expires line (RFC 9116 requires it)",
+      "why": "Without Expires, researchers cannot tell whether the contact is still maintained.",
+      "fix": "Add Expires with a date < 1 year out; calendar the refresh.",
+      "priority": 15,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "cookies",
+      "severity": "info",
+      "title": "cookies posture inconclusive",
+      "target": "https://www.nus.edu.sg",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 6,
+      "source": "runtime",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+    },
+    {
+      "check": "cache",
+      "severity": "info",
+      "title": "cache posture inconclusive",
+      "target": "https://www.nus.edu.sg",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "info",
+      "title": "security-headers posture inconclusive",
+      "target": "https://www.nus.edu.sg",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.nus.edu.sg",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: Remote end closed connection without response",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.nus.edu.sg/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "Location": "https://www.nus.edu.sg/",
+        "Connection": "close",
+        "Content-Length": "0",
+        "date": "Mon, 07 Dec 2026 14:09:10 GMT"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.nus.edu.sg/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "text/html",
+        "Cache-Control": "no-cache, no-store",
+        "Connection": "close",
+        "Content-Length": "212",
+        "X-Iinfo": "46-94082060-0 0NNN RT(1796652527108 335) q(0 -1 -1 0) r(0 -1) B10(4,289,0) U18",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+        "Set-Cookie": "visid_incap_1988262=gr+hHjxqTqOCd3v4jY9rfdG9FmsAAAAAQUIPAAAAAABwDzD0ykTzxvGt8jUbnNhq; expires=Tue, 07 Dec 2027 07:12:32 GMT; HttpOnly; path=/; Domain=.nus.edu.sg; Secure; SameSite=None, incap_ses_1021_1988262=giW/Y/KGKQHLbxLwN1IrDu69FmsAAAAA51sJI5oe3L5ZN33y+xTrrg==; path=/; Domain=.nus.edu.sg; Secure; SameSite=None"
+      },
+      "response_body": "<html>\r\n<head>\r\n<META NAME=\"robots\" CONTENT=\"noindex,nofollow\">\r\n<script src=\"/_Incapsula_Resource?SWJIYLWA=5074a744e2e3d891814e9a2dace20bd4,719d34d31c8e3a6e6fffd425f7e032f3\">\r\n</script>\r\n<body>\r\n</body></html>\r\n",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "unreachable"
+}

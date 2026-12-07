@@ -1,0 +1,874 @@
+{
+  "estate_score": 29,
+  "formula": "round(0.5 * worst-target score + 0.5 * mean target score)",
+  "per_target": [
+    {
+      "target": "http://127.0.0.1:8771",
+      "score": 13,
+      "findings": 55,
+      "counts": {
+        "high": 20,
+        "critical": 8,
+        "medium": 18,
+        "low": 9
+      },
+      "name": "weak shop"
+    },
+    {
+      "target": "http://127.0.0.1:8772",
+      "score": 100,
+      "findings": 0,
+      "counts": {},
+      "name": "fixed shop"
+    },
+    {
+      "target": "http://127.0.0.1:8773",
+      "score": 54,
+      "findings": 9,
+      "counts": {
+        "high": 4,
+        "critical": 1,
+        "medium": 1,
+        "low": 3
+      },
+      "name": "partially-fixed shop"
+    },
+    {
+      "target": "http://127.0.0.1:8774",
+      "score": 13,
+      "findings": 51,
+      "counts": {
+        "high": 20,
+        "critical": 4,
+        "medium": 18,
+        "low": 9
+      },
+      "name": "legacy shop"
+    }
+  ],
+  "total_findings": 115,
+  "timing": {
+    "sequential_seconds_median": 7.99,
+    "parallel6_seconds_median": 7.15,
+    "speedup_x": 1.12,
+    "runs_each": 3
+  },
+  "probe_timings": [
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0767,
+      "findings": 1
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.216,
+      "findings": 3
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.3507,
+      "findings": 3
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.1537,
+      "findings": 2
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0002,
+      "findings": 3
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.1941,
+      "findings": 2
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0347,
+      "findings": 1
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0046,
+      "findings": 1
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.1033,
+      "findings": 4
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0048,
+      "findings": 1
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.1617,
+      "findings": 2
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0345,
+      "findings": 1
+    },
+    {
+      "probe": "jwt-kid",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.2714,
+      "findings": 1
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.3027,
+      "findings": 1
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0085,
+      "findings": 1
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.005,
+      "findings": 2
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0555,
+      "findings": 1
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.1574,
+      "findings": 1
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0039,
+      "findings": 1
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0638,
+      "findings": 1
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 1.1182,
+      "findings": 1
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0093,
+      "findings": 1
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0047,
+      "findings": 1
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0026,
+      "findings": 1
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0,
+      "findings": 7
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0308,
+      "findings": 1
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.1166,
+      "findings": 2
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0063,
+      "findings": 1
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0847,
+      "findings": 1
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0198,
+      "findings": 3
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0298,
+      "findings": 1
+    },
+    {
+      "probe": "user-enumeration",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0045,
+      "findings": 1
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:8771",
+      "seconds": 0.0073,
+      "findings": 0
+    },
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0186,
+      "findings": 0
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.2163,
+      "findings": 0
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.3651,
+      "findings": 0
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.2114,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.2553,
+      "findings": 0
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0235,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0141,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0708,
+      "findings": 0
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0015,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0974,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0116,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-kid",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.3047,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.1139,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0487,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0014,
+      "findings": 0
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0099,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.2756,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0213,
+      "findings": 0
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0539,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 3.1421,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0193,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0011,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0024,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0002,
+      "findings": 0
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.008,
+      "findings": 0
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.1454,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.005,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 1.0297,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0258,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0357,
+      "findings": 0
+    },
+    {
+      "probe": "user-enumeration",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0041,
+      "findings": 0
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:8772",
+      "seconds": 0.0093,
+      "findings": 0
+    },
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0667,
+      "findings": 0
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.1925,
+      "findings": 0
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.2779,
+      "findings": 3
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.1146,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.2357,
+      "findings": 0
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0375,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0436,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.1515,
+      "findings": 0
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0215,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.152,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0712,
+      "findings": 1
+    },
+    {
+      "probe": "jwt-kid",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.4191,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.2146,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0061,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0095,
+      "findings": 0
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0192,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.3421,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0805,
+      "findings": 0
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.084,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 2.1547,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0428,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0097,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0045,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0001,
+      "findings": 5
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0086,
+      "findings": 0
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0973,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0191,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 1.0789,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0356,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 1.081,
+      "findings": 0
+    },
+    {
+      "probe": "user-enumeration",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0121,
+      "findings": 0
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:8773",
+      "seconds": 0.0137,
+      "findings": 0
+    },
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0672,
+      "findings": 1
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.2015,
+      "findings": 3
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.2936,
+      "findings": 3
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.1474,
+      "findings": 2
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0,
+      "findings": 3
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.2419,
+      "findings": 2
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0228,
+      "findings": 1
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.004,
+      "findings": 1
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.1099,
+      "findings": 0
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0376,
+      "findings": 1
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.1156,
+      "findings": 2
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0143,
+      "findings": 1
+    },
+    {
+      "probe": "jwt-kid",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.262,
+      "findings": 1
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.2531,
+      "findings": 1
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0224,
+      "findings": 1
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0033,
+      "findings": 2
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0573,
+      "findings": 1
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.2001,
+      "findings": 1
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0055,
+      "findings": 1
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.033,
+      "findings": 1
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 1.0887,
+      "findings": 1
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0093,
+      "findings": 1
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0038,
+      "findings": 1
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0178,
+      "findings": 1
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0,
+      "findings": 7
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0132,
+      "findings": 1
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.1914,
+      "findings": 2
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0287,
+      "findings": 1
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0328,
+      "findings": 1
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0803,
+      "findings": 3
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0299,
+      "findings": 1
+    },
+    {
+      "probe": "user-enumeration",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0295,
+      "findings": 1
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:8774",
+      "seconds": 0.0083,
+      "findings": 0
+    }
+  ]
+}

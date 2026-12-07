@@ -1,0 +1,24 @@
+name: AegisOps posture scan
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"  # weekly drift scan
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write  # required for SARIF upload
+
+jobs:
+  aegisops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/aegisops
+        with:
+          target: https://staging.example.com  # a target you own
+          mode: deep
+          ownership-token: ${{ secrets.AEGISOPS_OWNERSHIP_TOKEN }}
+          fail-on: high
+          packages: package.json

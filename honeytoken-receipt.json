@@ -1,0 +1,13 @@
+{
+  "canary_planted_in_env": true,
+  "probe_silent_before_use": true,
+  "hits": 1,
+  "alert_findings": [
+    {
+      "severity": "critical",
+      "title": "Honeytoken canary TRIGGERED (planted credential was used)",
+      "evidence": "1 canary hit(s); first from simulated-attacker at 1796640591.6583152 presenting key AKIA-AEGISOPS-CANARY-7f3\u2026"
+    }
+  ],
+  "score": 13
+}

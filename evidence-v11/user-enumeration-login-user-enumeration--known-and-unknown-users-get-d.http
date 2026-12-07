@@ -1,0 +1,47 @@
+# AegisOps evidence bundle
+# Finding: Login user enumeration: known and unknown users get different errors
+# Severity: medium · Check: user-enumeration
+# Bundle sha256: 6bcc452568a58b51b6faae2330b2e36920885f57d67f95886f4229d74eb22f78
+
+POST http://127.0.0.1:8765/login HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+Content-Type: application/json
+
+{"username": "aegisops-nonexistent-user", "password": "aegisops-wrong-password-probe"}
+
+HTTP/1.1 401
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 20:52:04 GMT
+Content-Type: application/json
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+{"error": "user not found"}
+
+--- reproducible curl ---
+curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{"username": "aegisops-nonexistent-user", "password": "aegisops-wrong-password-probe"}'
+
+POST http://127.0.0.1:8765/login HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+Content-Type: application/json
+
+{"username": "alice", "password": "aegisops-wrong-password-probe"}
+
+HTTP/1.1 401
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 07 Dec 2026 20:52:04 GMT
+Content-Type: application/json
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+{"error": "wrong password"}
+
+--- reproducible curl ---
+curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{"username": "alice", "password": "aegisops-wrong-password-probe"}'
+

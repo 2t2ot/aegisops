@@ -1,0 +1,256 @@
+{
+  "site": "Unicode",
+  "category": "standards",
+  "url": "https://www.unicode.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 86,
+  "runtime_s": 94.35,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 94.35
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Date": "Mon, 07 Dec 2026 12:51:42 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "CF-RAY": "a663a9cf1fbf5655-SJC",
+    "cf-cache-status": "DYNAMIC",
+    "Server": "cloudflare",
+    "Content-Security-Policy": "upgrade-insecure-requests;",
+    "Last-Modified": "Thu, 02 Mar 2023 00:38:51 GMT",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Ek5O6wurcuxoLQzSymgaRRHJDxsjeAwt2X2C2vnwHMadwLRAbghqWBWNMslcVUoaaFbNiTcyTB5KVRhYA%2Bl%2Fjditt5dD3OYZIMMKKXhKXc63h4LhLufiIwVeA5DB5GBDw6YDgRHAqaD0JGumAw%3D%3D\"}]}",
+    "Vary": "Accept-Encoding",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.unicode.org",
+      "seconds": 0.0156,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.unicode.org",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.unicode.org",
+      "seconds": 3.1909,
+      "findings": 1
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.unicode.org",
+      "seconds": 0.0,
+      "findings": 6
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.unicode.org",
+      "seconds": 10.1037,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.unicode.org",
+      "seconds": 61.6762,
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "https://www.unicode.org",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://www.unicode.org",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "https-redirect",
+      "severity": "medium",
+      "title": "Site serves content over HTTP without redirecting to HTTPS",
+      "target": "https://www.unicode.org",
+      "evidence": "HTTP GET -> 200 (content served over cleartext)",
+      "why": "Serving the app over HTTP exposes sessions and data to network attackers and defeats TLS on the HTTPS origin.",
+      "fix": "Redirect all HTTP requests to the HTTPS origin (301) and add HSTS with includeSubDomains.",
+      "priority": 36,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information (No HTTPS Redirect)"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "CSP sets neither default-src nor script-src",
+      "target": "https://www.unicode.org",
+      "evidence": "Content-Security-Policy: upgrade-insecure-requests;",
+      "why": "Without a script source restriction, script loading is unrestricted by default.",
+      "fix": "Add default-src 'self' (or an explicit script-src) to the policy.",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.unicode.org",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.unicode.org",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "https://www.unicode.org",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.unicode.org",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.unicode.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:51:42 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "CF-RAY": "a663a9cf1fbf5655-SJC",
+        "cf-cache-status": "DYNAMIC",
+        "Server": "cloudflare",
+        "Content-Security-Policy": "upgrade-insecure-requests;",
+        "Last-Modified": "Thu, 02 Mar 2023 00:38:51 GMT",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Ek5O6wurcuxoLQzSymgaRRHJDxsjeAwt2X2C2vnwHMadwLRAbghqWBWNMslcVUoaaFbNiTcyTB5KVRhYA%2Bl%2Fjditt5dD3OYZIMMKKXhKXc63h4LhLufiIwVeA5DB5GBDw6YDgRHAqaD0JGumAw%3D%3D\"}]}",
+        "Vary": "Accept-Encoding",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "<html><head>\n<meta http-equiv=\"refresh\" content=\"0; url=http://home.unicode.org/\">\n<title>Index</title>\n</head>\n<body>\nAutomatic redirect: <a href=\"http://home.unicode.org/\">http://home.unicode.org/</a>\n</body></html>\n\n",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.unicode.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:52:57 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "CF-RAY": "a663aba35bd2192c-LAX",
+        "cf-cache-status": "DYNAMIC",
+        "Server": "cloudflare",
+        "Content-Security-Policy": "upgrade-insecure-requests;",
+        "Last-Modified": "Thu, 02 Mar 2023 00:38:51 GMT",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rF9ozbnSAUpRojqVrb626vUkBjGFYYZ0cLVHWcljXFF9Kj8mUBKYchEJ6usDfBHBcykUTh%2BwrwY233I2GXgNI52D3MQhim1BcJJAh2gz7Dnj0w%2Bv9p3TEAJplwIJJNsQAJpoqaTWUVfQvzPjyA%3D%3D\"}]}",
+        "Vary": "Accept-Encoding",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "<html><head>\n<meta http-equiv=\"refresh\" content=\"0; url=http://home.unicode.org/\">\n<title>Index</title>\n</head>\n<body>\nAutomatic redirect: <a href=\"http://home.unicode.org/\">http://home.unicode.org/</a>\n</body></html>\n\n",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.unicode.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.unicode.org/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

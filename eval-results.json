@@ -1,0 +1,421 @@
+{
+  "generated": "2026-12-07",
+  "rows": [
+    {
+      "target": "Bundled weak shop (loopback, ours)",
+      "url": "http://127.0.0.1:18785",
+      "mode": "full",
+      "score": 13,
+      "findings": {
+        "critical": 7,
+        "high": 13,
+        "medium": 11,
+        "low": 7,
+        "info": 0
+      },
+      "total": 38,
+      "runtime_s": 0.63,
+      "verify": {
+        "resolved": 38,
+        "still_open": 0,
+        "new": 0
+      },
+      "note": "Verify = re-probe of the remediated twin (same run).",
+      "finding_titles": [
+        "Sensitive file publicly reachable: /.env",
+        "Sensitive file publicly reachable: /.git/config",
+        "Sensitive file publicly reachable: /server-status",
+        "Sensitive file publicly reachable: /actuator/env",
+        "SSRF: URL-fetch endpoint reads internal service (guard fail-open)",
+        "JWT alg=none accepted: unsigned token authenticates as admin",
+        "Unauthenticated IDOR: sequential order objects readable and writable",
+        "Missing Content-Security-Policy header",
+        "Spurious state transition: shipped order can be cancelled",
+        "Double payment accepted (no idempotency on pay transition)",
+        "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)",
+        "Incomplete-fix sibling: /admin/ bypasses /admin guard",
+        "Mass assignment: profile update accepts privileged role fields",
+        "CORS allows any origin with credentials",
+        "Server-side template injection (expression evaluated)",
+        "Path traversal: file endpoint escapes public root (secret read)",
+        "Object injection: serialized gadget object reaches wakeup hook",
+        "Password-reset host-header poisoning (reset link uses attacker host)",
+        "Race condition: single-use coupon redeemed 4 times concurrently",
+        "GraphQL introspection enabled (full schema disclosed)",
+        "Missing Strict-Transport-Security header",
+        "Missing X-Frame-Options header",
+        "Negative quantity accepted on order creation",
+        "Cacheable response sets cookies without Vary: Cookie",
+        "Redirect guard sibling: protocol-relative // URL bypasses prefix check",
+        "Cookie 'session' missing HttpOnly flag",
+        "User input reflected unescaped (XSS candidate)",
+        "Open redirect to arbitrary external URL",
+        "Missing X-Content-Type-Options header",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "HTTP TRACE method enabled",
+        "Authenticated response marked cacheable",
+        "Directory listing exposed: /files/",
+        "Cookie 'session' missing SameSite attribute",
+        "Potentially risky HTTP methods advertised: PUT, DELETE",
+        "X-Powered-By header discloses stack",
+        "No security.txt disclosure contact"
+      ]
+    },
+    {
+      "target": "Bundled fixed twin (loopback, ours)",
+      "url": "http://127.0.0.1:18786",
+      "mode": "full",
+      "score": 100,
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "total": 0,
+      "runtime_s": 0.32,
+      "verify": null,
+      "note": "Post-remediation deployment.",
+      "finding_titles": []
+    },
+    {
+      "target": "example.com",
+      "url": "https://example.com",
+      "mode": "passive",
+      "score": 82,
+      "findings": {
+        "critical": 0,
+        "high": 1,
+        "medium": 2,
+        "low": 4,
+        "info": 1
+      },
+      "total": 8,
+      "runtime_s": 4.54,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Content-Security-Policy header",
+        "Missing Strict-Transport-Security header",
+        "Missing X-Frame-Options header",
+        "Missing X-Content-Type-Options header",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "No security.txt disclosure contact",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "mode": "passive",
+      "score": 82,
+      "findings": {
+        "critical": 0,
+        "high": 1,
+        "medium": 2,
+        "low": 4,
+        "info": 1
+      },
+      "total": 8,
+      "runtime_s": 8.62,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Content-Security-Policy header",
+        "Missing X-Frame-Options header",
+        "Missing X-Content-Type-Options header",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "Authenticated response marked cacheable",
+        "Cookie 'WMF-Last-Access' missing SameSite attribute",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "Python.org",
+      "url": "https://www.python.org",
+      "mode": "passive",
+      "score": 89,
+      "findings": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 3,
+        "info": 1
+      },
+      "total": 5,
+      "runtime_s": 8.59,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Content-Security-Policy header",
+        "Missing X-Content-Type-Options header",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "MDN Web Docs",
+      "url": "https://developer.mozilla.org",
+      "mode": "passive",
+      "score": 98,
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 2,
+        "info": 1
+      },
+      "total": 3,
+      "runtime_s": 9.95,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Permissions-Policy header",
+        "No security.txt disclosure contact",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "AegisOps demo site (ours)",
+      "url": "https://2t2ot.github.io/aegisops/",
+      "mode": "passive",
+      "score": 85,
+      "findings": {
+        "critical": 0,
+        "high": 1,
+        "medium": 1,
+        "low": 4,
+        "info": 1
+      },
+      "total": 7,
+      "runtime_s": 5.67,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Content-Security-Policy header",
+        "Missing X-Frame-Options header",
+        "Missing X-Content-Type-Options header",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "No security.txt disclosure contact",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "GitHub",
+      "url": "https://github.com",
+      "mode": "passive",
+      "score": 96,
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 1,
+        "info": 1
+      },
+      "total": 3,
+      "runtime_s": 9.25,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Authenticated response marked cacheable",
+        "Missing Permissions-Policy header",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "Cloudflare",
+      "url": "https://www.cloudflare.com",
+      "mode": "passive",
+      "score": 90,
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 3,
+        "low": 1,
+        "info": 1
+      },
+      "total": 5,
+      "runtime_s": 4.62,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Cookie '_ga' missing Secure flag",
+        "Cookie '_ga' missing HttpOnly flag",
+        "Authenticated response marked cacheable",
+        "Cookie '_ga' missing SameSite attribute",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "Mozilla",
+      "url": "https://www.mozilla.org",
+      "mode": "passive",
+      "score": 99,
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "info": 1
+      },
+      "total": 2,
+      "runtime_s": 7.12,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Permissions-Policy header",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "Apache Software Foundation",
+      "url": "https://www.apache.org",
+      "mode": "passive",
+      "score": 94,
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 3,
+        "info": 1
+      },
+      "total": 5,
+      "runtime_s": 7.78,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing X-Frame-Options header",
+        "Missing X-Content-Type-Options header",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "Node.js",
+      "url": "https://nodejs.org",
+      "mode": "passive",
+      "score": 86,
+      "findings": {
+        "critical": 0,
+        "high": 1,
+        "medium": 1,
+        "low": 3,
+        "info": 1
+      },
+      "total": 6,
+      "runtime_s": 10.8,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Content-Security-Policy header",
+        "Missing X-Frame-Options header",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "X-Powered-By header discloses stack",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "W3C",
+      "url": "https://www.w3.org",
+      "mode": "passive",
+      "score": 91,
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 2,
+        "low": 3,
+        "info": 1
+      },
+      "total": 6,
+      "runtime_s": 5.92,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing X-Frame-Options header",
+        "Authenticated response marked cacheable",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "No security.txt disclosure contact",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "GNU",
+      "url": "https://www.gnu.org",
+      "mode": "passive",
+      "score": 89,
+      "findings": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 3,
+        "info": 1
+      },
+      "total": 5,
+      "runtime_s": 7.98,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Content-Security-Policy header",
+        "Missing Referrer-Policy header",
+        "Missing Permissions-Policy header",
+        "No security.txt disclosure contact",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "ICANN",
+      "url": "https://www.icann.org",
+      "mode": "passive",
+      "score": 97,
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 3,
+        "info": 1
+      },
+      "total": 4,
+      "runtime_s": 7.18,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing X-Content-Type-Options header",
+        "Missing Permissions-Policy header",
+        "No security.txt disclosure contact",
+        "TLS check inconclusive"
+      ]
+    },
+    {
+      "target": "PHP.net",
+      "url": "https://www.php.net",
+      "mode": "passive",
+      "score": 90,
+      "findings": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 2,
+        "info": 1
+      },
+      "total": 4,
+      "runtime_s": 5.86,
+      "verify": null,
+      "note": "Posture snapshot; no remediation applied, so no verify rate.",
+      "finding_titles": [
+        "Missing Content-Security-Policy header",
+        "Missing X-Content-Type-Options header",
+        "Missing Referrer-Policy header",
+        "TLS check inconclusive"
+      ]
+    }
+  ]
+}

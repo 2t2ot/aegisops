@@ -1,0 +1,180 @@
+{
+  "site": "GOV.UK",
+  "category": "gov",
+  "url": "https://www.gov.uk",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 98,
+  "runtime_s": 20.18,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 20.18
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "alt-svc": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400",
+    "Vary": "X-Requested-With, Accept-Encoding",
+    "Content-Type": "text/html; charset=utf-8",
+    "Server": "nginx",
+    "Cache-Control": "max-age=300, public",
+    "Content-Security-Policy": "default-src 'self'; base-uri 'none'; script-src 'self' www.google-analytics.com ssl.google-analytics.com stats.g.doubleclick.net www.googletagmanager.com www.region1.google-analytics.com region1.google-analytics.com www.google.co.uk analytics.google.com *.analytics.google.com www.google.com www.gstatic.com *.ytimg.com www.youtube.com www.youtube-nocookie.com 'nonce-CfU0mLfkpt42Aps89wBZnQ=='; style-src 'self' www.gstatic.com; font-src 'self'; object-src 'none'; frame-src 'self' *.publishing.service.gov.uk www.gov.uk *.dev.gov.uk www.youtube.com www.youtube-nocookie.com; frame-ancestors 'self' *.publishing.service.gov.uk www.gov.uk *.dev.gov.uk; report-uri https://csp-reporter.publishing.service.gov.uk/report; img-src 'self' *.publishing.service.gov.uk www.gov.uk *.dev.gov.uk www.google-analytics.com ssl.google-analytics.com stats.g.doubleclick.net www.googletagmanager.com www.region1.google-analytics.com region1.google-analytics.com www.google.co.uk analytics.google.com *.analytics.google.com www.google.com lux.speedcurve.com assets.digital.cabinet-office.gov.uk https://img.youtube.com https://i.ytimg.com https://tiles.openfreemap.org data:; connect-src 'self' *.publishing.service.gov.uk www.gov.uk *.dev.gov.uk www.google-analytics.com ssl.google-analytics.com stats.g.doubleclick.net www.googletagmanager.com www.region1.google-analytics.com region1.google-analytics.com www.google.co.uk analytics.google.com *.analytics.google.com www.google.com lux.speedcurve.com beacon.speedcurve.com https://tiles.openfreemap.org data:",
+    "Etag": "W/\"cb49ad79c6d22e6bb6c2965ad615a269\"",
+    "Link": "</assets/frontend/views/_homepage-fb5a9ea1f5f85a43a13979eb3e7b280f5458c2d290a3455a98823d3b5fe11c83.css>; rel=preload; as=style; nopush,</assets/frontend/govuk_publishing_components/vendor/lux/lux-measurer-d66192b1b665d415e1874e49a48138b7ae339548aa6cdb8687c7f9933e72b969.js>; rel=preload; as=script; nopush,</assets/frontend/govuk_publishing_components/rum-custom-data-b9e1806d1da2fa8ef1855d01aa71ba5eb0afc010dd2c4de3672cc7c7a39b0c8c.js>; rel=modulepreload; as=script; nopush,</assets/frontend/govuk_publishing_components/rum-loader-a65b10e18ceeba3bd8a2eac507c7f2c513cdc82f35097df903fdea87f1dc2e33.js>; rel=preload; as=script; nopush,</assets/frontend/govuk_publishing_components/load-analytics-d5c92d4ce9f98141170a466427da86ca1ff62f234637bf0776121e6df57b3b67.js>; rel=modulepreload; as=script; nopush,</assets/frontend/application-ad55f533090cfd6b0febe2ee40e92e4de4a9efb50d007174cf763239a116750f.css>; rel=preload; as=style; nopush",
+    "Permissions-Policy": "interest-cohort=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Via": "1.1 router, 1.1 varnish",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Permitted-Cross-Domain-Policies": "none",
+    "X-Request-Id": "c33d119f-ada5-4a28-90c2-bf0c1a3057c6",
+    "X-Runtime": "0.025545",
+    "X-Xss-Protection": "0",
+    "Fastly-Backend-Name": "origin",
+    "Accept-Ranges": "bytes",
+    "Date": "Mon, 07 Dec 2026 10:53:37 GMT",
+    "Age": "99",
+    "Strict-Transport-Security": "max-age=31536000; preload",
+    "Server-Timing": "cacheHit",
+    "X-Served-By": "cache-bfi-krnt7300069-BFI",
+    "X-Cache": "HIT",
+    "X-Cache-Hits": "1",
+    "X-Timer": "S1796640817.211820,VS0,VE1",
+    "Connection": "close",
+    "Content-Length": "85520"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.gov.uk",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.gov.uk",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.gov.uk",
+      "seconds": 0.0004,
+      "findings": 1
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.gov.uk",
+      "seconds": 5.0068,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.gov.uk",
+      "seconds": 0.9033,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "HSTS missing includeSubDomains",
+      "target": "https://www.gov.uk",
+      "evidence": "Strict-Transport-Security: max-age=31536000; preload",
+      "why": "Subdomains remain downgradeable without includeSubDomains.",
+      "fix": "Add includeSubDomains (after verifying every subdomain supports HTTPS).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.gov.uk",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.gov.uk",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.gov.uk",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "alt-svc": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400",
+        "Vary": "X-Requested-With, Accept-Encoding",
+        "Content-Type": "text/html; charset=utf-8",
+        "Server": "nginx",
+        "Cache-Control": "max-age=300, public",
+        "Content-Security-Policy": "default-src 'self'; base-uri 'none'; script-src 'self' www.google-analytics.com ssl.google-analytics.com stats.g.doubleclick.net www.googletagmanager.com www.region1.google-analytics.com region1.google-analytics.com www.google.co.uk analytics.google.com *.analytics.google.com www.google.com www.gstatic.com *.ytimg.com www.youtube.com www.youtube-nocookie.com 'nonce-CfU0mLfkpt42Aps89wBZnQ=='; style-src 'self' www.gstatic.com; font-src 'self'; object-src 'none'; frame-src 'self' *.publishing.service.gov.uk www.gov.uk *.dev.gov.uk www.youtube.com www.youtube-nocookie.com; frame-ancestors 'self' *.publishing.service.gov.uk www.gov.uk *.dev.gov.uk; report-uri https://csp-reporter.publishing.service.gov.uk/report; img-src 'self' *.publishing.service.gov.uk www.gov.uk *.dev.gov.uk www.google-analytics.com ssl.google-analytics.com stats.g.doubleclick.net www.googletagmanager.com www.region1.google-analytics.com region1.google-analytics.com www.google.co.uk analytics.google.com *.analytics.google.com www.google.com lux.speedcurve.com assets.digital.cabinet-office.gov.uk https://img.youtube.com https://i.ytimg.com https://tiles.openfreemap.org data:; connect-src 'self' *.publishing.service.gov.uk www.gov.uk *.dev.gov.uk www.google-analytics.com ssl.google-analytics.com stats.g.doubleclick.net www.googletagmanager.com www.region1.google-analytics.com region1.google-analytics.com www.google.co.uk analytics.google.com *.analytics.google.com www.google.com lux.speedcurve.com beacon.speedcurve.com https://tiles.openfreemap.org data:",
+        "Etag": "W/\"cb49ad79c6d22e6bb6c2965ad615a269\"",
+        "Link": "</assets/frontend/views/_homepage-fb5a9ea1f5f85a43a13979eb3e7b280f5458c2d290a3455a98823d3b5fe11c83.css>; rel=preload; as=style; nopush,</assets/frontend/govuk_publishing_components/vendor/lux/lux-measurer-d66192b1b665d415e1874e49a48138b7ae339548aa6cdb8687c7f9933e72b969.js>; rel=preload; as=script; nopush,</assets/frontend/govuk_publishing_components/rum-custom-data-b9e1806d1da2fa8ef1855d01aa71ba5eb0afc010dd2c4de3672cc7c7a39b0c8c.js>; rel=modulepreload; as=script; nopush,</assets/frontend/govuk_publishing_components/rum-loader-a65b10e18ceeba3bd8a2eac507c7f2c513cdc82f35097df903fdea87f1dc2e33.js>; rel=preload; as=script; nopush,</assets/frontend/govuk_publishing_components/load-analytics-d5c92d4ce9f98141170a466427da86ca1ff62f234637bf0776121e6df57b3b67.js>; rel=modulepreload; as=script; nopush,</assets/frontend/application-ad55f533090cfd6b0febe2ee40e92e4de4a9efb50d007174cf763239a116750f.css>; rel=preload; as=style; nopush",
+        "Permissions-Policy": "interest-cohort=()",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Via": "1.1 router, 1.1 varnish",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Permitted-Cross-Domain-Policies": "none",
+        "X-Request-Id": "c33d119f-ada5-4a28-90c2-bf0c1a3057c6",
+        "X-Runtime": "0.025545",
+        "X-Xss-Protection": "0",
+        "Fastly-Backend-Name": "origin",
+        "Accept-Ranges": "bytes",
+        "Date": "Mon, 07 Dec 2026 10:53:37 GMT",
+        "Age": "99",
+        "Strict-Transport-Security": "max-age=31536000; preload",
+        "Server-Timing": "cacheHit",
+        "X-Served-By": "cache-bfi-krnt7300069-BFI",
+        "X-Cache": "HIT",
+        "X-Cache-Hits": "1",
+        "X-Timer": "S1796640817.211820,VS0,VE1",
+        "Connection": "close",
+        "Content-Length": "85520"
+      },
+      "response_body": "\n\n<!DOCTYPE html>\n<html class=\"govuk-template\" lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title lang=\"en\">Welcome to GOV.UK</title>\n\n    <script src=\"/assets/frontend/govuk_publishing_components/vendor/lux/lux-measurer-d66192b1b665d415e1874e49a48138b7ae339548aa6cdb8687c7f9933e72b969.js\" async=\"async\"></script>\n    <script src=\"/assets/frontend/govuk_publishing_components/rum-custom-data-b9e1806d1da2fa8ef1855d01aa71ba5eb0afc010dd2c4de3672cc7c7a39b0c8c.js\" type=\"module\"></script>\n    <script src=\"/assets/frontend/govuk_publishing_components/rum-loader-a65b10e18ceeba3bd8a2eac507c7f2c513cdc82f35097df903fdea87f1dc2e33.js\" async=\"async\" data-lux-reporter-script=\"/assets/frontend/govuk_publishing_components/vendor/lux/lux-reporter-8a58c323b36d73e12262d8c5e96fc3d791430130a1867da29d56ffacca960a0e.js\"></script>\n\n    <meta name=\"govuk:components_gem_version\" content=\"72.0.0\">\n    <script src=\"/assets/frontend/govuk_publishing_components/load-analytics-d5c92d4ce9f98141170a466427da86ca1ff62f234637bf0776121e6df57b3b67.js\" type=\"module\"></script>\n\n    <meta name=\"csrf-param\" content=\"authenticity_token\" />\n<meta name=\"csrf-token\" content=\"-vhavpt3WKzrEojumI6faCAKgmwvaqOhxxu4cwPunVnMphpZGAOsOep1hWzeqaqcFiMlbAR608L2g6O4PuLACg\" />\n\n    <link rel=\"stylesheet\" href=\"/assets/frontend/application-ad55f533090cfd6b0febe2ee40e92e4de4a9efb50d007174cf763239a116750f.css\" media=\"all\" />\n    <link rel=\"icon\" sizes=\"48x48\" href=\"/assets/frontend/favicon-24f9fbe064118d58937932e73edafd1d50cb60f7bd84f52308382a309bc2d655.ico\">\n    <link rel=\"icon\" sizes=\"any\" href=\"/assets/frontend/favicon-d962d21b5bb443f546c097ea21b567cde639adef7370da45be5e349ba8d62d33.svg\" type=\"image/svg+xml\">\n    <link rel=\"mask-icon\" href=\"/assets/frontend/govuk-icon-mask-cdf4265165f8d7f9eec54aa2c1dfbb3d8b6d297c5d7919f0313e0836a5804bb6.svg\" color=\"#1d70b8\">\n    <link rel=\"apple-touch-icon\" href=\"/assets/frontend/govuk-icon-180-be61c7a71ccf37f253ddaf9fc1d6853246b36cd8a1307c9261f0c7229bb6d145.png\">\n\n    <meta name=\"theme-color\" content=\"#1d70b8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <meta property=\"og:image\" content=\"https://www.gov.uk/assets/frontend/govuk-opengraph-image-4196a4d6333cf92aaf720047f56cfd91b3532d7635fc21ebcf0d5897df6b5f77.png\">\n\n      <link rel=\"canonical\" href=\"https://www.gov.uk/\">\n  <meta name=\"title\" property=\"og:title\" content=\"Welcome to GOV.UK\">\n  <meta name=\"description\" property=\"og:description\" content=\"GOV.UK - The best place to find government services and information.\">\n  <link rel=\"stylesheet\" href=\"/assets/frontend/views/_homepage-fb5a9ea1f5f85a43a13979eb3e7b280f5458c2d290a3455a98823d3b5fe11c83.css\" media=\"all\" />\n\n  <meta name=\"csp-nonce\" content=\"CfU0mLfkpt42Aps89wBZnQ==\" />\n\n<link title=\"Search\" rel=\"search\" type=\"application/opensearchdescription+xml\" href=\"/search/opensearch.xml\">\n\n  \n  <meta name=\"govuk:format\" content=\"homepage\">\n  <meta name=\"govuk:publishing-app\" content=\"publishing-api\">\n  <meta name=\"govuk:rendering-app\" content=\"frontend\">\n  <meta name=\"govuk:schema-name\" content=\"homepage\">\n  <meta name=\"govuk:content-id\" content=\"f3bbdec2-0e62-4520-a7fd-6ffd5d36e03a\">\n  <meta name=\"govuk:ga4-base-path\" content=\"/\">\n  <meta name=\"govuk:first-published-at\" content=\"2016-02-26T11:53:52+00:00\">\n  <meta name=\"govuk:updated-at\" content=\"2026-09-09T15:01:04+01:00\">\n  <meta name=\"govuk:public-updated-at\" content=\"2026-02-18T13:00:23+00:00\">\n  <meta name=\"govuk:primary-publishing-organisation\" content=\"Government Digital Service\">\n  <meta name=\"govuk:organisations\" content=\"&lt;OT1056&gt;\">\n\n\n\n\n\n\n\n\n  </head>\n  <body class=\"gem-c-layout-for-public govuk-template__body\">\n    <script nonce=\"CfU0mLfkpt42Aps89wBZnQ==\">\n//<![CDATA[\n      document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');\n\n//]]>\n</script>      \n<div id=\"global-cookie-message\" data-module=\"cookie-banner\" data-nosnippet=\"\" aria-label=\"Cookies on GOV.UK\" class=\"gem-c-cookie-banner govuk-clearfix govuk-cookie-banner js-banner-wrapper\" role=\"region\" hidden=\"hidden\">\n  <div class=\"govuk-cookie-banner__message govuk-width-container\">\n    <div class=\"govuk-grid-row\">\n      <div class=\"govuk-grid-column-two-thirds\">\n        <h2 class=\"govuk-cookie-banner__heading govuk-heading-m\">Cookies on GOV.UK</h2>\n        <div tabindex=\"-1\" class=\"govuk-cookie-banner__content gem-c-cookie-banner__confirmation\">\n          <div class=\"gem-c-cookie-banner__content\"><p class='govuk-body'>We use some essential cookies to make this website work.</p><p class='govuk-body'>We\u2019d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.</p><p class='govuk-body'>We also use cookies set by other sites to help us deliver content from their services.</p></div>\n          <p class=\"gem-c-cookie-banner__confirmation-message--accepted govuk-body\" hidden\n            data-ga4-cookie-banner \n            data-module=\"ga4-link-tracker\"\n            data-ga4-set-indexes\n            data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"cookie banner\",\"section\":\"You have accepted additional cookies\"}'\n          >You have accepted additional cookies. <span class=\"gem-c-cookie-banner__confirmation-message\">You can <a class=\"govuk-link\" href=\"/help/cookies\">change your cookie settings</a> at any time.</span></p>\n          <p class=\"gem-c-cookie-banner__confirmation-message--rejected govuk-body\" hidden>You have rejected additional cookies. <span class=\"gem-c-cookie-banner__confirmation-message\">You can <a class=\"govuk-link\" href=\"/help/cookies\">change your cookie settings</a> at any time.</span></p>\n        </div>\n      </div>\n    </div>\n    <div class=\"js-confirmation-buttons govuk-button-group\">\n      \n\n  <button class=\"gem-c-button govuk-button\" type=\"submit\" data-accept-cookies=\"true\" data-cookie-types=\"all\">Accept additional cookies</button>\n\n\n      \n\n  <button class=\"gem-c-button govuk-button\" type=\"submit\" data-reject-cookies=\"true\">Reject additional cookies</button>\n\n\n      <a class=\"govuk-link\" href=\"/help/cookies\">View cookies</a>\n    </div>\n    <div hidden class=\"js-hide-button govuk-button-group\">\n      <button\n        class=\"gem-c-cookie-banner__hide-button govuk-button\"\n        data-hide-cookie-banner=\"true\"\n        data-module=\"ga4-event-tracker\"\n         data-ga4-event='{\"event_name\":\"select_content\",\"type\":\"cookie banner\",\"action\":\"closed\",\"section\":\"You have accepted additional cookies\"}' >\n          Hide cookie message\n        </button>\n    </div>\n  </div>\n</div>\n      <a data-module=\"govuk-skip-link\" class=\"gem-c-skip-link govuk-skip-link govuk-!-display-none-print\" href=\"#content\">Skip to main content</a>\n\n      <header>\n            <div data-module=\"ga4-event-tracker ga4-link-tracker\" data-ga4-expandable=\"\" class=\"gem-c-layout-super-navigation-header\">\n<div class=\"gem-c-layout-super-navigation-header__nav-wrapper\">\n  <div class=\"gem-c-layout-super-navigation-header__container govuk-width-container\">\n    <nav\n      aria-labelledby=\"super-navigation-menu-heading\"\n      class=\"gem-c-layout-super-navigation-header__content\"\n      data-module=\"super-navigation-mega-menu\">\n      <div class=\"gem-c-layout-super-navigation-header__header-logo gem-c-layout-super-navigation-header__header-logo--homepage\">\n        <a class=\"govuk-header__homepage-link\" data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"header menu bar\",\"external\":\"false\",\"text\":\"GOV.UK\",\"section\":\"Logo\",\"index_link\":1,\"index_section\":0,\"index_section_count\":2,\"index_total\":1}' id=\"logo\" aria-label=\"Go to the GOV.UK homepage\" href=\"/\">\n          <svg\n  xmlns=\"http://www.w3.org/2000/svg\"\n  focusable=\"false\"\n  role=\"img\"\n  viewBox=\"0 0 324 60\"\n  height=\"30\"\n  width=\"162\"\n  fill=\"currentcolor\"\n  class=\"govuk-header__logotype\"\n  aria-label=\"GOV.UK\">\n  <title>GOV.UK</title>\n  <g>\n    <circle cx=\"20\" cy=\"17.6\" r=\"3.7\"></circle>\n    <circle cx=\"10.2\" cy=\"23.5\" r=\"3.7\"></circle>\n    <circle cx=\"3.7\" cy=\"33.2\" r=\"3.7\"></circle>\n    <circle cx=\"31.7\" cy=\"30.6\" r=\"3.7\"></circle>\n    <circle cx=\"43.3\" cy=\"17.6\" r=\"3.7\"></circle>\n    <circle cx=\"53.2\" cy=\"23.5\" r=\"3.7\"></circle>\n    <circle cx=\"59.7\" cy=\"33.2\" r=\"3.7\"></circle>\n    <circle cx=\"31.7\" cy=\"30.6\" r=\"3.7\"></circle>\n    <path d=\"M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z\"></path>\n  </g>\n  <circle class=\"govuk-logo-dot\" cx=\"226\" cy=\"36\" r=\"7.3\"></circle>\n  <path d=\"M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9\"></path>\n</svg>\n\n</a></div>      <h2 id=\"super-navigation-menu-heading\" class=\"govuk-visually-hidden\">\n        Navigation menu\n      </h2>\n\n\n      <div class=\"gem-c-layout-super-navigation-header__navigation-item\">\n        <a class=\"gem-c-layout-super-navigation-header__navigation-item-link\" href=\"/browse\"><span class=\"gem-c-layout-super-navigation-header__navigation-item-link-inner\">            Menu\n</span></a>\n        <button aria-controls=\"super-navigation-menu\" aria-expanded=\"false\" aria-label=\"Show navigation menu\" class=\"gem-c-layout-super-navigation-header__navigation-top-toggle-button\" data-text-for-hide=\"Hide navigation menu\" data-text-for-show=\"Show navigation menu\" data-toggle-desktop-group=\"top\" data-toggle-mobile-group=\"top\" data-ga4-event='{\"event_name\":\"select_content\",\"type\":\"header menu bar\",\"text\":\"Menu\",\"index_section\":1,\"index_section_count\":2,\"section\":\"Menu\"}' hidden=\"hidden\" id=\"super-navigation-menu-toggle\" type=\"button\">\n          <span class=\"gem-c-layout-super-navigation-header__navigation-top-toggle-button-inner\">Menu</span>\n</button>      </div>\n      <div id=\"super-navigation-menu\" hidden=\"hidden\" class=\"gem-c-layout-super-navigation-header__navigation-dropdown-menu\">\n        <div class=\"govuk-grid-row gem-c-layout-super-navigation-header__navigation-items\">\n\n\n            <div class=\"govuk-grid-column-two-thirds-from-desktop gem-c-layout-super-navigation-header__column--services-and-information\">\n              <h3 class=\"govuk-heading-m gem-c-layout-super-navigation-header__column-header\">\n                Services and information\n              </h3>\n              <ul class=\"gem-c-layout-super-navigation-header__navigation-second-items gem-c-layout-super-navigation-header__navigation-second-items--services-and-information\">\n                    <li class=\"gem-c-layout-super-navigation-header__dropdown-list-item\">\n                      <a class=\"govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link\" data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"header menu bar\",\"index_section\":1,\"index_link\":1,\"index_section_count\":3,\"index_total\":16,\"section\":\"Services and information\"}' href=\"/browse/benefits\">Benefits</a>\n                      \n                    </li>\n                    <li class=\"gem-c-layout-super-navigation-header__dropdown-list-item\">\n                      <a class=\"govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link\" data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"header menu bar\",\"index_section\":1,\"index_link\":2,\"index_section_count\":3,\"index_total\":16,\"section\":\"Services and information\"}' href=\"/browse/births-deaths-marriages\">Births, death, marriages and care</a>\n                      \n                    </li>\n                    <li class=\"gem-c-layout-super-navigation-header__dropdown-list-item\">\n                      <a class=\"govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link\" data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"header menu bar\",\"index_section\":1,\"index_link\":3,\"index_section_count\":3,\"index_total\":16,\"section\":\"Services and information\"}' href=\"/browse/business\">Business and self-employed</a>\n                      \n                    </li>\n                    <li class=\"gem-c-layout-super-navigation-header__dropdown-list-item\">\n                      <a class=\"govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link\" data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"header menu bar\",\"index_section\":1,\"index_link\":4,\"index_section_count\":3,\"index_total\":16,\"section\":\"Services and information\"}' href=\"/browse/childcare-parenting\">Childcare and parenting</a>\n                      \n                    </li>\n                    <li class=\"gem-c-layout-super-navigation-header__dropdown-list-item\">\n                      <a class=\"govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link\" data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"header menu bar\",\"index_section\":1,\"index_link\":5,\"index_section_count\":3,\"index_total\":16,\"section\":\"Services and information\"}' href=\"/browse/citizenship\">Citizenship and living in the UK</a>\n                      \n                    </li>\n                    <li class=\"gem-c-layout-super-navigation-header__dropdown-list-item\">\n                      <a class=\"govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link\" data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"header menu bar\",\"index_section\":1,\"index_link\":6,\"index_section_count\":3,\"index_total\":16,\"section\":\"Services and information\"}' href=\"/browse/justice\">Crime, justice and the law</a>\n                      \n                    </li>\n                    <li class=\"gem-c-layout-super-navigation-header__dropdown-list-item\">\n                      <a class=\"govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link\" data-ga4-link='{\"event_name\":\"navigation\",\"type\":\"header menu bar\",\"index_section\":1,\"index_li",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.gov.uk/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

@@ -1,0 +1,40 @@
+1
+00:00:00,500 --> 00:00:11,239
+Thirteen out of one hundred. Then AegisOps fixed it, re-probed it, and proved one hundred, with seventy-four mutation tests the fixes survived. This is the agent that proves its fixes.
+
+2
+00:00:13,839 --> 00:00:26,355
+Meet AegisOps, a live web posture agent. Forty-two probes, sixty-seven findings, fifty remediation artifacts. Not another scanner: it finds, prioritizes, fixes, and verifies.
+
+3
+00:00:28,155 --> 00:00:41,646
+Watch the loop: perceive the live deployment in parallel, plan by severity and exposure with OWASP, CIS, SOC 2 and ISO mappings, act by generating fixes, then verify against the fixed deployment.
+
+4
+00:00:43,446 --> 00:01:00,420
+Nine criticals come first: exposed secret files, an SSRF that reads internal services, unauthenticated order access, and unsigned or kid-forged JWTs accepted as admin. Every finding ships a reproducing curl command and hash-chained raw evidence.
+
+5
+00:01:02,220 --> 00:01:16,570
+Competitors list findings. AegisOps chains them into twenty-four causal attack paths: an exposed env file plus cross-account IDOR becomes customer-data theft, scored by blast radius and priced as a labeled risk range.
+
+6
+00:01:18,370 --> 00:01:32,487
+The agent emits SARIF, patches, hardened server configs, and a full pull-request loop: fix branch, merge, automatic retest, verification comment. Code fixers leave live findings manual. This loop closes that gap.
+
+7
+00:01:34,287 --> 00:01:47,453
+Estate mode rolls four storefronts into one posture score. The SaaS core is tenant-scoped with hashed API keys, scheduled regression alerts, auto-retest on deploy, and an agency rollup across clients.
+
+8
+00:01:49,253 --> 00:02:17,187
+And the numbers are published, not promised. On a published ground-truth benchmark it detects 62 of 63 seeded weaknesses, with zero findings on the fixed twin. Across 50 real sites in passive mode, precision is 49.55 percent, every finding adjudicated with a written reason. Against 8 deliberately vulnerable apps, recall is 69.2 percent, and precision after false-positive fixes is 99 percent.
+
+9
+00:02:18,987 --> 00:02:33,848
+After fixes, AegisOps re-probes the deployment. Sixty findings resolved, zero regressions, and every fix survived seventy-four sibling mutations. Five dependency advisories stay open until packages upgrade, shown honestly.
+
+10
+00:02:35,648 --> 00:02:50,683
+Safe by default, deep only behind ownership verification, replayable offline, and backed by 1048 automated tests. Static scanners report what might be wrong. AegisOps proves what actually closed. AegisOps: security that runs itself.
+

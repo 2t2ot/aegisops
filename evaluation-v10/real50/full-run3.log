@@ -1,0 +1,5 @@
+[reuse-raw] USA.gov https://www.usa.gov
+[unreachable] USA.gov score=82 findings=8 TP=0 FP=8 runtime=13.79s
+[reuse-raw] GOV.UK https://www.gov.uk
+[unreachable] GOV.UK score=98 findings=3 TP=0 FP=3 runtime=20.18s
+[reuse-raw] Canada.ca https://www.canada.ca

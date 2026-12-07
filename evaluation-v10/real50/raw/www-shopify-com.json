@@ -1,0 +1,205 @@
+{
+  "site": "Shopify",
+  "category": "commerce",
+  "url": "https://www.shopify.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 96,
+  "runtime_s": 7.26,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 7.26
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Date": "Mon, 07 Dec 2026 11:24:39 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": "707793",
+    "Connection": "close",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=B7l%2Bg%2Bpkj5pMtzylzWo%2Fz2nIUyGi%2BXVBc1UnWp7OpLvj8ktZzUbwfDexBvvLhni7imjIAfwKJojthCMB54awuKgTSV7%2BMSjNratfmJpTWM4kGUyinpQh7owFqFF869GspQ%3D%3D\"}]}",
+    "x-dc": "gcp-us-west1,gcp-us-west1",
+    "x-frame-options": "SAMEORIGIN",
+    "cf-cache-status": "DYNAMIC",
+    "Accept-Ranges": "bytes",
+    "Age": "4870",
+    "Cache-Control": "max-age=900, stale-while-revalidate=86400",
+    "Last-Modified": "Mon, 07 Dec 2026 10:03:28 GMT",
+    "Server": "cloudflare",
+    "Strict-Transport-Security": "max-age=15552000; includeSubDomains; preload",
+    "x-request-id": "20188246-4997-445b-8a6b-5d65fa2de674-1796637808",
+    "X-Content-Type-Options": "nosniff",
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "content-security-policy": "frame-ancestors 'self'",
+    "content-security-policy-report-only": "default-src 'self'; script-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com 'unsafe-inline' 'unsafe-eval' https://gtm.shopify.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://snap.licdn.com https://analytics.tiktok.com https://www.youtube.com https://maps.googleapis.com https://fast.wistia.com https://fast.wistia.net https://play.vidyard.com https://gist.github.com https://platform.instagram.com https://platform.twitter.com https://www.instagram.com https://www.riddle.com; style-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com data: https://fonts.gstatic.com; connect-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com https://gtm.shopify.com https://www.google.com https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://px.ads.linkedin.com https://analytics.tiktok.com https://analytics-ipv6.tiktokw.us https://atlas.shopifysvc.com https://maps.googleapis.com https://fast.wistia.com https://distillery.wistia.com https://embed-cloudfront.wistia.com https://play.vidyard.com; media-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com blob: data:; frame-src 'self' https://www.facebook.com https://www.youtube.com https://www.youtube-nocookie.com https://accounts.shopify.com https://fast.wistia.net https://play.vidyard.com https://player.vimeo.com https://assets.pinterest.com https://bfcm.shopify.com https://cdn.iframe.ly https://cdn.shopify.com https://codepen.io https://datastories.shopify.com https://embed-ssl.ted.com https://embed.simplecast.com https://embed.ted.com https://giphy.com https://instagram.com https://open.spotify.com https://platform.twitter.com https://player.simplecast.com https://shopify-2.wistia.com https://simplecast.com https://w.soundcloud.com https://www.google.com https://www.instagram.com https://www.kickstarter.com https://www.riddle.com https://www.slideshare.net https://youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; report-uri https://security-reports.shopifysvc.com/csp-report?source%5Bapp%5D=brochure&policy_id=shopify-main-v1&environment=production; report-to shopify-csp",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+    "reporting-endpoints": "shopify-csp=\"https://security-reports.shopifysvc.com/reporting-api?source_app=brochure&policy_id=shopify-main-v1&environment=production\"",
+    "CF-RAY": "a6632a4b2b28274e-SEA"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.shopify.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.shopify.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.shopify.com",
+      "seconds": 0.0001,
+      "findings": 3
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.shopify.com",
+      "seconds": 2.7764,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.shopify.com",
+      "seconds": 0.0327,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "CSP sets neither default-src nor script-src",
+      "target": "https://www.shopify.com",
+      "evidence": "Content-Security-Policy: frame-ancestors 'self'",
+      "why": "Without a script source restriction, script loading is unrestricted by default.",
+      "fix": "Add default-src 'self' (or an explicit script-src) to the policy.",
+      "priority": 20,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.shopify.com",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 20,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.shopify.com",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 20,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "security.txt missing Expires field",
+      "target": "https://www.shopify.com/.well-known/security.txt",
+      "evidence": "no Expires line (RFC 9116 requires it)",
+      "why": "Without Expires, researchers cannot tell whether the contact is still maintained.",
+      "fix": "Add Expires with a date < 1 year out; calendar the refresh.",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.shopify.com",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.shopify.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 11:24:39 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "707793",
+        "Connection": "close",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=B7l%2Bg%2Bpkj5pMtzylzWo%2Fz2nIUyGi%2BXVBc1UnWp7OpLvj8ktZzUbwfDexBvvLhni7imjIAfwKJojthCMB54awuKgTSV7%2BMSjNratfmJpTWM4kGUyinpQh7owFqFF869GspQ%3D%3D\"}]}",
+        "x-dc": "gcp-us-west1,gcp-us-west1",
+        "x-frame-options": "SAMEORIGIN",
+        "cf-cache-status": "DYNAMIC",
+        "Accept-Ranges": "bytes",
+        "Age": "4870",
+        "Cache-Control": "max-age=900, stale-while-revalidate=86400",
+        "Last-Modified": "Mon, 07 Dec 2026 10:03:28 GMT",
+        "Server": "cloudflare",
+        "Strict-Transport-Security": "max-age=15552000; includeSubDomains; preload",
+        "x-request-id": "20188246-4997-445b-8a6b-5d65fa2de674-1796637808",
+        "X-Content-Type-Options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-security-policy": "frame-ancestors 'self'",
+        "content-security-policy-report-only": "default-src 'self'; script-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com 'unsafe-inline' 'unsafe-eval' https://gtm.shopify.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://snap.licdn.com https://analytics.tiktok.com https://www.youtube.com https://maps.googleapis.com https://fast.wistia.com https://fast.wistia.net https://play.vidyard.com https://gist.github.com https://platform.instagram.com https://platform.twitter.com https://www.instagram.com https://www.riddle.com; style-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com data: https://fonts.gstatic.com; connect-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com https://gtm.shopify.com https://www.google.com https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://px.ads.linkedin.com https://analytics.tiktok.com https://analytics-ipv6.tiktokw.us https://atlas.shopifysvc.com https://maps.googleapis.com https://fast.wistia.com https://distillery.wistia.com https://embed-cloudfront.wistia.com https://play.vidyard.com; media-src 'self' https://shopify-assets.shopifycdn.com https://cdn.shopify.com blob: data:; frame-src 'self' https://www.facebook.com https://www.youtube.com https://www.youtube-nocookie.com https://accounts.shopify.com https://fast.wistia.net https://play.vidyard.com https://player.vimeo.com https://assets.pinterest.com https://bfcm.shopify.com https://cdn.iframe.ly https://cdn.shopify.com https://codepen.io https://datastories.shopify.com https://embed-ssl.ted.com https://embed.simplecast.com https://embed.ted.com https://giphy.com https://instagram.com https://open.spotify.com https://platform.twitter.com https://player.simplecast.com https://shopify-2.wistia.com https://simplecast.com https://w.soundcloud.com https://www.google.com https://www.instagram.com https://www.kickstarter.com https://www.riddle.com https://www.slideshare.net https://youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; report-uri https://security-reports.shopifysvc.com/csp-report?source%5Bapp%5D=brochure&policy_id=shopify-main-v1&environment=production; report-to shopify-csp",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+        "reporting-endpoints": "shopify-csp=\"https://security-reports.shopifysvc.com/reporting-api?source_app=brochure&policy_id=shopify-main-v1&environment=production\"",
+        "CF-RAY": "a6632a4b2b28274e-SEA"
+      },
+      "response_body": "<!DOCTYPE html><html lang=\"en\" dir=\"ltr\"><head><meta charset=\"utf-8\" /><script data-brochure-error-reporter=\"true\">(()=>{if(window.__brochureReportError)return;const g=\"/__pb/ce\",S=[\"https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/\",\"https://shopify-assets.shopifycdn.com/shopifycloud/unmerged/world/brochure/\"],r=4096,w=\"\\u2026[truncated]\",u=new Set;let m=5;const i=(t,e=r)=>t.length>e?`${t.slice(0,e-w.length)}${w}`:t,b=(t,e)=>{if(t.length<=r)return t;let o=i(e,r/4);return t.split(`\n`).forEach(s=>{const n=s.length>r/4?`${s.slice(0,500)}\\u2026${s.slice(-500)}`:s;/^\\s*at .*\\S:\\d+\\)?$|@\\S*:\\d+$/.test(n)&&o.length+n.length<r&&(o+=`\n${n}`)}),o},c=(t,e)=>t&&typeof t[e]==\"string\"?t[e]:\"\",y=t=>typeof t==\"string\"&&(t.startsWith(`${window.location.origin}/`)||S.some(e=>t.startsWith(e))),_=t=>{const e=c(t,\"stack\"),o=`${c(t,\"name\")}: ${c(t,\"message\")}`,s=e.startsWith(o)?e.slice(o.length):e,n=/https?:\\/\\/[^\\s)]+/.exec(s);return n?n[0]:\"\"},E=t=>{const{navigator:e}=window;e.sendBeacon&&e.sendBeacon(g,t)||window.fetch(g,{method:\"POST\",body:t,keepalive:!0,headers:{\"Content-Type\":\"application/json\"}}).catch(()=>{})},d=(t,e)=>{try{const o=t!=null&&typeof t!=\"object\",s=c(t,\"message\")||(o?String(t):\"\")||\"Unknown error\",n=c(t,\"name\")||\"Error\",h=`${n}: ${s}`;if(m<=0||u.has(h))return;m-=1,u.add(h);const f=i(window.location.href),a={source:\"report\"},$=e&&typeof e==\"object\"?e:{};Object.keys($).forEach(k=>{a[k]=i(String($[k]))}),a.url=f,a.engine=\"remix3\";const l={url:f,pageViewToken:String(window.__brochurePageViewToken||\"\"),message:i(s),stack:b(c(t,\"stack\")||\"Unknown stack\",h),errorClass:i(n),extraMetadata:a};let p=JSON.stringify(l);p.length>2e4&&(l.extraMetadata={source:a.source,url:f,engine:\"remix3\",payloadTruncated:\"true\"},p=JSON.stringify(l)),E(p)}catch{}};window.addEventListener(\"error\",t=>{y(t.filename)&&d(t.error??t.message,{source:\"window\"})}),window.addEventListener(\"unhandledrejection\",t=>{y(_(t.reason))&&d(t.reason,{source:\"promise\"})}),window.__brochureReportError=d})();\n</script><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /><title>Shopify: The All-in-One Commerce Platform for Businesses - Shopify</title><meta name=\"description\" content=\"Try Shopify free. Build or grow your business fast with AI. Get more than ecommerce software with tools to manage every part of your business.\" /><meta property=\"fb:pages\" content=\"20409006880\" /><meta property=\"fb:app_id\" content=\"847460188612391\" /><meta property=\"og:type\" content=\"website\" /><meta property=\"og:site_name\" content=\"Shopify\" /><meta property=\"og:title\" content=\"Shopify: The All-in-One Commerce Platform for Businesses - Shopify\" /><meta property=\"og:description\" content=\"Try Shopify free. Build or grow your business fast with AI. Get more than ecommerce software with tools to manage every part of your business.\" /><meta property=\"og:image\" content=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/d617483c5e5cdd01ae8b4f2571c76f34.png?originalWidth=2400&amp;originalHeight=1260\" /><meta name=\"twitter:image\" content=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/d617483c5e5cdd01ae8b4f2571c76f34.png?originalWidth=2400&amp;originalHeight=1260\" /><meta property=\"og:url\" content=\"https://www.shopify.com/\" /><meta name=\"twitter:card\" content=\"summary_large_image\" /><meta name=\"twitter:site\" content=\"Shopify\" /><meta name=\"twitter:account_id\" content=\"17136315\" /><meta name=\"twitter:title\" content=\"Shopify: The All-in-One Commerce Platform for Businesses - Shopify\" /><meta name=\"twitter:description\" content=\"Try Shopify free. Build or grow your business fast with AI. Get more than ecommerce software with tools to manage every part of your business.\" /><link href=\"https://shopify-assets.shopifycdn.com\" rel=\"preconnect\" /><link href=\"https://shopify-assets.shopifycdn.com\" rel=\"preconnect\" crossorigin=\"anonymous\" /><link href=\"https://gtm.shopify.com\" rel=\"preconnect\" /><link href=\"https://www.googletagmanager.com\" rel=\"preconnect\" /><link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/b2ba26f35a9189c443bbbd74242e6b0e.woff2\" /><link rel=\"icon\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/61cc781fe73f11e9d4bd160d27cc627b.png\" type=\"image/png\" /><link rel=\"apple-touch-icon\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/c97c60ca19c64a8b5378d9f9e971f7bd.png\" /><link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/c97c60ca19c64a8b5378d9f9e971f7bd.png\" /><link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/b13486e5693b246af63c66ab047a6b6b.png\" /><link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/8734d76c98437c8ae8a628bbeed3750a.png\" /><link rel=\"apple-touch-icon\" sizes=\"57x57\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/193f18e4855704ef1716dc0cd750c1ee.png\" /><link rel=\"canonical\" href=\"https://www.shopify.com/\" /><link href=\"https://www.shopify.com\" hreflang=\"x-default\" rel=\"alternate\" /><link href=\"https://www.shopify.com\" hreflang=\"en-US\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ar\" hreflang=\"es-AR\" rel=\"alternate\" /><link href=\"https://www.shopify.com/au\" hreflang=\"en-AU\" rel=\"alternate\" /><link href=\"https://www.shopify.com/at\" hreflang=\"de-AT\" rel=\"alternate\" /><link href=\"https://www.shopify.com/bd\" hreflang=\"bn-BD\" rel=\"alternate\" /><link href=\"https://www.shopify.com/by\" hreflang=\"ru\" rel=\"alternate\" /><link href=\"https://www.shopify.com/be\" hreflang=\"nl-BE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/be-de\" hreflang=\"de-BE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/be-fr\" hreflang=\"fr-BE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/br\" hreflang=\"pt-BR\" rel=\"alternate\" /><link href=\"https://www.shopify.com/bg\" hreflang=\"bg\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ca\" hreflang=\"en-CA\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ca-fr\" hreflang=\"fr-CA\" rel=\"alternate\" /><link href=\"https://www.shopify.com/cl\" hreflang=\"es-CL\" rel=\"alternate\" /><link href=\"https://www.shopify.com/co\" hreflang=\"es-CO\" rel=\"alternate\" /><link href=\"https://www.shopify.com/hr\" hreflang=\"hr\" rel=\"alternate\" /><link href=\"https://www.shopify.com/cz\" hreflang=\"cs\" rel=\"alternate\" /><link href=\"https://www.shopify.com/dk\" hreflang=\"da\" rel=\"alternate\" /><link href=\"https://www.shopify.com/eg\" hreflang=\"ar-EG\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ee\" hreflang=\"et-EE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/fi\" hreflang=\"fi\" rel=\"alternate\" /><link href=\"https://www.shopify.com/fr\" hreflang=\"fr\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ge\" hreflang=\"ka-GE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/de\" hreflang=\"de\" rel=\"alternate\" /><link href=\"https://www.shopify.com/gr\" hreflang=\"el\" rel=\"alternate\" /><link href=\"https://www.shopify.com/hk\" hreflang=\"zh-HK\" rel=\"alternate\" /><link href=\"https://www.shopify.com/hk-en\" hreflang=\"en-HK\" rel=\"alternate\" /><link href=\"https://www.shopify.com/hu\" hreflang=\"hu\" rel=\"alternate\" /><link href=\"https://www.shopify.com/in-hi\" hreflang=\"hi\" rel=\"alternate\" /><link href=\"https://www.shopify.com/in\" hreflang=\"en-IN\" rel=\"alternate\" /><link href=\"https://www.shopify.com/in-bn\" hreflang=\"bn-IN\" rel=\"alternate\" /><link href=\"https://www.shopify.com/in-gu\" hreflang=\"gu-IN\" rel=\"alternate\" /><link href=\"https://www.shopify.com/in-mr\" hreflang=\"mr-IN\" rel=\"alternate\" /><link href=\"https://www.shopify.com/in-ta\" hreflang=\"ta-IN\" rel=\"alternate\" /><link href=\"https://www.shopify.com/in-te\" hreflang=\"te-IN\" rel=\"alternate\" /><link href=\"https://www.shopify.com/id-id\" hreflang=\"id\" rel=\"alternate\" /><link href=\"https://www.shopify.com/id\" hreflang=\"en-ID\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ie\" hreflang=\"en-IE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/il\" hreflang=\"en-IL\" rel=\"alternate\" /><link href=\"https://www.shopify.com/il-he\" hreflang=\"he\" rel=\"alternate\" /><link href=\"https://www.shopify.com/it\" hreflang=\"it\" rel=\"alternate\" /><link href=\"https://www.shopify.com/jp\" hreflang=\"ja-JP\" rel=\"alternate\" /><link href=\"https://www.shopify.com/kr\" hreflang=\"ko\" rel=\"alternate\" /><link href=\"https://www.shopify.com/lv\" hreflang=\"lv-LV\" rel=\"alternate\" /><link href=\"https://www.shopify.com/lt\" hreflang=\"lt\" rel=\"alternate\" /><link href=\"https://www.shopify.com/my\" hreflang=\"en-MY\" rel=\"alternate\" /><link href=\"https://www.shopify.com/my-ms\" hreflang=\"ms\" rel=\"alternate\" /><link href=\"https://www.shopify.com/mx\" hreflang=\"es-MX\" rel=\"alternate\" /><link href=\"https://www.shopify.com/nl\" hreflang=\"nl\" rel=\"alternate\" /><link href=\"https://www.shopify.com/nz\" hreflang=\"en-NZ\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ng\" hreflang=\"en-NG\" rel=\"alternate\" /><link href=\"https://www.shopify.com/no\" hreflang=\"nb\" rel=\"alternate\" /><link href=\"https://www.shopify.com/no-en\" hreflang=\"en-NO\" rel=\"alternate\" /><link href=\"https://www.shopify.com/pk\" hreflang=\"en-PK\" rel=\"alternate\" /><link href=\"https://www.shopify.com/pk-ur\" hreflang=\"ur\" rel=\"alternate\" /><link href=\"https://www.shopify.com/pe\" hreflang=\"es-PE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ph\" hreflang=\"en-PH\" rel=\"alternate\" /><link href=\"https://www.shopify.com/pl\" hreflang=\"pl\" rel=\"alternate\" /><link href=\"https://www.shopify.com/pt\" hreflang=\"pt-PT\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ro\" hreflang=\"ro\" rel=\"alternate\" /><link href=\"https://www.shopify.com/sa\" hreflang=\"ar-SA\" rel=\"alternate\" /><link href=\"https://www.shopify.com/rs\" hreflang=\"sr-Latn-RS\" rel=\"alternate\" /><link href=\"https://www.shopify.com/sg\" hreflang=\"en-SG\" rel=\"alternate\" /><link href=\"https://www.shopify.com/sk\" hreflang=\"sk\" rel=\"alternate\" /><link href=\"https://www.shopify.com/si\" hreflang=\"sl\" rel=\"alternate\" /><link href=\"https://www.shopify.com/za\" hreflang=\"en-ZA\" rel=\"alternate\" /><link href=\"https://www.shopify.com/es-es\" hreflang=\"es-ES\" rel=\"alternate\" /><link href=\"https://www.shopify.com/es-eu\" hreflang=\"eu-ES\" rel=\"alternate\" /><link href=\"https://www.shopify.com/es-ca\" hreflang=\"ca-ES\" rel=\"alternate\" /><link href=\"https://www.shopify.com/es-gl\" hreflang=\"gl-ES\" rel=\"alternate\" /><link href=\"https://www.shopify.com/se\" hreflang=\"sv\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ch\" hreflang=\"de-CH\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ch-fr\" hreflang=\"fr-CH\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ch-it\" hreflang=\"it-CH\" rel=\"alternate\" /><link href=\"https://www.shopify.com/tw\" hreflang=\"zh-Hant-TW\" rel=\"alternate\" /><link href=\"https://www.shopify.com/th\" hreflang=\"th\" rel=\"alternate\" /><link href=\"https://www.shopify.com/tr\" hreflang=\"tr\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ae\" hreflang=\"en-AE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ae-ar\" hreflang=\"ar-AE\" rel=\"alternate\" /><link href=\"https://www.shopify.com/uk\" hreflang=\"en-GB\" rel=\"alternate\" /><link href=\"https://www.shopify.com/ua\" hreflang=\"uk-UA\" rel=\"alternate\" /><link href=\"https://www.shopify.com/es\" hreflang=\"es\" rel=\"alternate\" /><link href=\"https://www.shopify.com/zh\" hreflang=\"zh-Hans\" rel=\"alternate\" /><link href=\"https://www.shopify.com/vn\" hreflang=\"vi\" rel=\"alternate\" /><link rel=\"preload\" as=\"image\" fetchpriority=\"high\" media=\"(width &lt; 480px)\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;crop=region&amp;crop_left=579&amp;crop_top=0&amp;crop_width=864&amp;crop_height=1080&amp;width=864\" imagesrcset=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;crop=region&amp;crop_left=579&amp;crop_top=0&amp;crop_width=864&amp;crop_height=1080&amp;width=432 432w, https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;crop=region&amp;crop_left=579&amp;crop_top=0&amp;crop_width=864&amp;crop_height=1080&amp;width=648 648w, https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;crop=region&amp;crop_left=579&amp;crop_top=0&amp;crop_width=864&amp;crop_height=1080&amp;width=864 864w\" imagesizes=\"100vw\" /><link rel=\"preload\" as=\"image\" fetchpriority=\"high\" media=\"(480px &lt;= width &lt; 768px)\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;crop=region&amp;crop_left=240&amp;crop_top=0&amp;crop_width=1440&amp;crop_height=1080&amp;width=1440\" imagesrcset=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;crop=region&amp;crop_left=240&amp;crop_top=0&amp;crop_width=1440&amp;crop_height=1080&amp;width=720 720w, https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;crop=region&amp;crop_left=240&amp;crop_top=0&amp;crop_width=1440&amp;crop_height=1080&amp;width=1080 1080w, https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;crop=region&amp;crop_left=240&amp;crop_top=0&amp;crop_width=1440&amp;crop_height=1080&amp;width=1440 1440w\" imagesizes=\"100vw\" /><link rel=\"preload\" as=\"image\" fetchpriority=\"high\" media=\"(width &gt;= 768px)\" href=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;width=828\" imagesrcset=\"https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;width=480 480w, https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;width=828 828w, https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/7ecd57f2fa3d7b997d29181a62c954ee.png?originalWidth=1920&amp;originalHeight=1080&amp;width=1440 1440w\" imagesizes=\"100vw\" /><script>(()=>{const o=new Map,c=t=>{const[s,e]=o.get(t);o.delete(t),s!==null&&t.setAttribute(\"srcset\",s),e!==null&&t.setAttribute(\"src\",e)},r=new IntersectionObserver(t=>{for(const{isIntersecting:s,target:e}of t)s&&o.has(e)&&(r.unobserve(e),c(e))},\"scrollMargin\"in IntersectionObserver.prototype?{scrollMargin:\"600px\"}:{rootMargin:\"600px\"}),A=t=>{const s=t.getAttribute(\"width\"),e=t.getAttribute(\"height\"),i=s&&e?`data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='${s}'%20height='${e}'/%3E`:\"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==\",l=t.getAttribute(\"srcset\");o.set(t,[l,t.getAttribute(\"src\")]),l!==null&&t.setAttribute(\"srcset\",`${i} ${s?`${s}w`:\"1x\"}`),t.setAttribute(\"src\",i),r.observe(t)},n=new MutationObserver(t=>{for(const s of t)for(const e of s.addedNodes)e.nodeName===\"IMG\"&&e.closest(\"[data-hold-until-load]\")&&A(e)});n.observe(document.documentElement,{childList:!0,subtree:!0}),addEventListener(\"DOMContentLoaded\",()=>n.disconnect());const d=()=>{n.disconnect(),r.disconnect();for(const t of o.keys())c(t)};addEventListener(\"load\",()=>{window.requestIdleCallback?requestIdleCallback(d,{timeout:250}):setTimeout(d,50)})})();\n</script><style data-inline-stylesheet=\"true\">/*! tailwindcss v4.1.18 | MIT License | https://tailwindcss.com */\n@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){:root,:host{--cc-spin:0deg;--uc-orbit-x:0px}*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-scroll-snap-strictness:proximity;--tw-space-y-reverse:0;--tw-space-x-re",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.shopify.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 11:24:42 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "277",
+        "Connection": "close",
+        "X-Content-Type-Options": "nosniff",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7%2B0zbf%2F7ndOrfB5jq4hQ2k8sRz1GRbSQj3Dd4p3ot4C27X%2FuXjWBOh2fmJzKLIzSayGfhmTWagpPqnU5%2FHTOi968JxUWqpBrpfmNKk7OCCplkdww1%2BVpkEURZt%2Bq1J8hdw%3D%3D\"}]}",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}",
+        "Strict-Transport-Security": "max-age=15552000; includeSubDomains; preload",
+        "Server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "CF-RAY": "a6632a608af2f022-IAD",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "response_body": "Contact: https://www.shopify.com/security-response\nContact: mailto:security@shopify.com\nEncryption: https://www.shopify.com/shopify-security.pub\nPolicy: https://hackerone.com/shopify\nAcknowledgments: https://hackerone.com/shopify/thanks\nHiring: https://www.shopify.com/careers\n",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

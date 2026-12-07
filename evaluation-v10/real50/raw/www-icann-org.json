@@ -1,0 +1,181 @@
+{
+  "site": "ICANN",
+  "category": "standards",
+  "url": "https://www.icann.org",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 99,
+  "runtime_s": 96.65,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 0,
+      "runtime_s": 94.09
+    },
+    {
+      "attempt": 2,
+      "main_status": 0,
+      "runtime_s": 96.65
+    }
+  ],
+  "http_status": 0,
+  "headers_snapshot": {},
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.icann.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.icann.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.icann.org",
+      "seconds": 2.3101,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.icann.org",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.icann.org",
+      "seconds": 10.0215,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.icann.org",
+      "seconds": 78.259,
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.icann.org",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "cookies",
+      "severity": "info",
+      "title": "cookies posture inconclusive",
+      "target": "https://www.icann.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 6,
+      "source": "runtime",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+    },
+    {
+      "check": "cache",
+      "severity": "info",
+      "title": "cache posture inconclusive",
+      "target": "https://www.icann.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information"
+    },
+    {
+      "check": "security-headers",
+      "severity": "info",
+      "title": "security-headers posture inconclusive",
+      "target": "https://www.icann.org",
+      "evidence": "initial GET: target unreachable (connection failed); header posture not measured",
+      "why": "Claims drawn from a failed or blocked response would describe the block page, not the site.",
+      "fix": "Re-run from a network position the site serves normally.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.icann.org",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: IncompleteRead(0 bytes read)",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://www.icann.org/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 12:46:31 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a663a2369ea7b4aa-MIA",
+        "Server-Timing": "cfEdge;dur=2,cfOrigin;dur=0",
+        "Location": "https://www.icann.org/",
+        "Set-Cookie": "__cf_bm=l1AsAnaS1xWtYHA55SStPguc0YpEC7V8by35_teC30Q-1796647591.4544845-1.0.1.1-P6Zh26Q6uMiS6JPrGxAbWhlCNlxtwZLNi3erbLZIsDt.Wxjv3ldA.4DLvnl4q7Jud1pXkrvV15CUVwUqw.eqjHRFqZYkAFy4ICt4lfBunB4E6pERNYpbDNPwwZ3PnpDr; HttpOnly; Path=/; Domain=icann.org; Expires=Mon, 07 Dec 2026 13:16:31 GMT",
+        "Server": "cloudflare",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.icann.org/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.icann.org/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "unreachable"
+}

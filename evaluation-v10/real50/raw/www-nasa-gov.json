@@ -1,0 +1,191 @@
+{
+  "site": "NASA",
+  "category": "gov",
+  "url": "https://www.nasa.gov",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 88,
+  "runtime_s": 16.01,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 16.01
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Server": "nginx",
+    "Date": "Mon, 07 Dec 2026 10:58:00 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Strict-Transport-Security": "max-age=31536000;includeSubdomains;preload",
+    "x-cache": "STALE",
+    "Vary": "Accept-Encoding",
+    "Host-Header": "a9130478a60e5f9135f765b23f26593b",
+    "X-launch-status": "Go Flight!",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Link": "<https://www.nasa.gov/>; rel=shortlink",
+    "x-rq": "sea5 0 40 9980",
+    "accept-ranges": "bytes",
+    "cache-control": "max-age=300, must-revalidate",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.nasa.gov",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.nasa.gov",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.nasa.gov",
+      "seconds": 0.0001,
+      "findings": 4
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.nasa.gov",
+      "seconds": 5.0072,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.nasa.gov",
+      "seconds": 0.2351,
+      "findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://www.nasa.gov",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 75,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.nasa.gov",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://www.nasa.gov",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "https://www.nasa.gov",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "priority": 25,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.nasa.gov",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    },
+    {
+      "check": "tls",
+      "severity": "info",
+      "title": "TLS check inconclusive",
+      "target": "www.nasa.gov",
+      "evidence": "handshake failed (verified and unverified)",
+      "why": "Could not complete handshake.",
+      "fix": "Verify manually.",
+      "priority": 1,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.nasa.gov",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 10:58:00 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Strict-Transport-Security": "max-age=31536000;includeSubdomains;preload",
+        "x-cache": "STALE",
+        "Vary": "Accept-Encoding",
+        "Host-Header": "a9130478a60e5f9135f765b23f26593b",
+        "X-launch-status": "Go Flight!",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Link": "<https://www.nasa.gov/>; rel=shortlink",
+        "x-rq": "sea5 0 40 9980",
+        "accept-ranges": "bytes",
+        "cache-control": "max-age=300, must-revalidate",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "<!doctype html>\n<html lang=\"en-US\" prefix=\"og: https://ogp.me/ns#\">\n<head>\n\t<meta charset=\"UTF-8\">\n<script>\nvar gform;gform||(document.addEventListener(\"gform_main_scripts_loaded\",function(){gform.scriptsLoaded=!0}),document.addEventListener(\"gform/theme/scripts_loaded\",function(){gform.themeScriptsLoaded=!0}),window.addEventListener(\"DOMContentLoaded\",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>\"function\"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn(\"The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1.\"),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener(\"gform_main_scripts_loaded\",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener(\"gform/theme/scripts_loaded\",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener(\"DOMContentLoaded\",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook(\"action\",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook(\"filter\",o,r,e,t)},doAction:function(o){gform.doHook(\"action\",o,arguments)},applyFilters:function(o){return gform.doHook(\"filter\",o,arguments)},removeAction:function(o,r){gform.removeHook(\"action\",o,r)},removeFilter:function(o,r,e){gform.removeHook(\"filter\",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+\"_\"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){\"function\"!=typeof(t=o.callable)&&(t=window[t]),\"action\"==r?t.apply(null,e):e[0]=t.apply(null,e)})),\"filter\"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});\n</script>\n\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\t<link rel=\"profile\" href=\"https://gmpg.org/xfn/11\">\n\n\t\n<!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ -->\n<title>NASA</title>\n<meta name=\"description\" content=\"NASA.gov brings you the latest news, images and videos from America&#039;s space agency, pioneering the future in space exploration, scientific discovery and aeronautics research.\"/>\n<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>\n<link rel=\"canonical\" href=\"https://www.nasa.gov/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"website\" />\n<meta property=\"og:title\" content=\"NASA\" />\n<meta property=\"og:description\" content=\"NASA.gov brings you the latest news, images and videos from America&#039;s space agency, pioneering the future in space exploration, scientific discovery and aeronautics research.\" />\n<meta property=\"og:url\" content=\"https://www.nasa.gov/\" />\n<meta property=\"og:site_name\" content=\"NASA\" />\n<meta property=\"og:updated_time\" content=\"2026-12-04T16:28:19-05:00\" />\n<meta property=\"og:image\" content=\"https://www.nasa.gov/wp-content/uploads/2018/07/174116main_2006_01777_highres.jpg\" />\n<meta property=\"og:image:secure_url\" content=\"https://www.nasa.gov/wp-content/uploads/2018/07/174116main_2006_01777_highres.jpg\" />\n<meta property=\"og:image:width\" content=\"1024\" />\n<meta property=\"og:image:height\" content=\"819\" />\n<meta property=\"og:image:alt\" content=\"NASA Meatball paint refresh\" />\n<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta property=\"article:published_time\" content=\"2022-12-07T13:25:23-05:00\" />\n<meta property=\"article:modified_time\" content=\"2026-12-04T16:28:19-05:00\" />\n<meta property=\"og:video\" content=\"https://www.nasa.gov/wp-content/uploads/2026/12/space-beauty-shot-2-16-9-4k.mp4\" />\n<meta property=\"og:video\" content=\"https://www.nasa.gov/wp-content/uploads/2026/12/dragonfly-landscape.mp4\" />\n<meta property=\"ya:ovs:upload_date\" content=\"2022-12-07EST13:25:23-05:00\" />\n<meta property=\"ya:ovs:allow_embed\" content=\"false\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"NASA\" />\n<meta name=\"twitter:description\" content=\"NASA.gov brings you the latest news, images and videos from America&#039;s space agency, pioneering the future in space exploration, scientific discovery and aeronautics research.\" />\n<meta name=\"twitter:image\" content=\"https://www.nasa.gov/wp-content/uploads/2018/07/174116main_2006_01777_highres.jpg\" />\n<script type=\"application/ld+json\" class=\"rank-math-schema-pro\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.nasa.gov/#organization\",\"name\":\"NASA\"},{\"@type\":\"WebSite\",\"@id\":\"https://www.nasa.gov/#website\",\"url\":\"https://www.nasa.gov\",\"name\":\"NASA\",\"publisher\":{\"@id\":\"https://www.nasa.gov/#organization\"},\"inLanguage\":\"en-US\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":\"https://www.nasa.gov/?s={search_term_string}\",\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"ImageObject\",\"@id\":\"https://www.nasa.gov/wp-content/uploads/2016/01/meatball_hires.jpg\",\"url\":\"https://www.nasa.gov/wp-content/uploads/2016/01/meatball_hires.jpg\",\"width\":\"946\",\"height\":\"473\",\"caption\":\"NASA Meatball\",\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https://www.nasa.gov/#webpage\",\"url\":\"https://www.nasa.gov/\",\"name\":\"NASA\",\"datePublished\":\"2022-12-07T13:25:23-05:00\",\"dateModified\":\"2026-12-04T16:28:19-05:00\",\"about\":{\"@id\":\"https://www.nasa.gov/#organization\"},\"isPartOf\":{\"@id\":\"https://www.nasa.gov/#website\"},\"primaryImageOfPage\":{\"@id\":\"https://www.nasa.gov/wp-content/uploads/2016/01/meatball_hires.jpg\"},\"inLanguage\":\"en-US\"},{\"@type\":\"Person\",\"@id\":\"https://www.nasa.gov/#author\",\"name\":\"Dacia Massengill\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://www.nasa.gov/wp-content/uploads/2023/12/nasainsigniargb150px-96x96.png\",\"url\":\"https://www.nasa.gov/wp-content/uploads/2023/12/nasainsigniargb150px-96x96.png\",\"caption\":\"Dacia Massengill\",\"inLanguage\":\"en-US\"},\"worksFor\":{\"@id\":\"https://www.nasa.gov/#organization\"}},{\"headline\":\"NASA\",\"description\":\"NASA.gov brings you the latest news, images and videos from America&#039;s space agency, pioneering the future in space exploration, scientific discovery and aeronautics research.\",\"datePublished\":\"2022-12-07T13:25:23-05:00\",\"dateModified\":\"2026-12-04T16:28:19-05:00\",\"image\":{\"@id\":\"https://www.nasa.gov/wp-content/uploads/2016/01/meatball_hires.jpg\"},\"author\":{\"@id\":\"https://www.nasa.gov/#author\",\"name\":\"Dacia Massengill\"},\"@type\":\"Article\",\"name\":\"NASA\",\"@id\":\"https://www.nasa.gov/#schema-4458063\",\"isPartOf\":{\"@id\":\"https://www.nasa.gov/#webpage\"},\"publisher\":{\"@id\":\"https://www.nasa.gov/#organization\"},\"inLanguage\":\"en-US\",\"mainEntityOfPage\":{\"@id\":\"https://www.nasa.gov/#webpage\"}},{\"@type\":\"VideoObject\",\"name\":\"NASA\",\"description\":\"NASA.gov brings you the latest news, images and videos from America&#039;s space agency, pioneering the future in space exploration, scientific discovery and aeronautics research.\",\"uploadDate\":\"2022-12-07T13:25:23-05:00\",\"thumbnailUrl\":\"https://www.nasa.gov/wp-content/uploads/2016/01/meatball_hires.jpg\",\"contentUrl\":\"https://www.nasa.gov/wp-content/uploads/2026/12/space-beauty-shot-2-16-9-4k.mp4\",\"width\":\"3840\",\"height\":\"2160\",\"isFamilyFriendly\":\"True\",\"@id\":\"https://www.nasa.gov/#schema-7883063\",\"isPartOf\":{\"@id\":\"https://www.nasa.gov/#webpage\"},\"publisher\":{\"@id\":\"https://www.nasa.gov/#organization\"},\"inLanguage\":\"en-US\"},{\"@type\":\"VideoObject\",\"name\":\"NASA\",\"description\":\"NASA.gov brings you the latest news, images and videos from America&#039;s space agency, pioneering the future in space exploration, scientific discovery and aeronautics research.\",\"uploadDate\":\"2022-12-07T13:25:23-05:00\",\"thumbnailUrl\":\"https://www.nasa.gov/wp-content/uploads/2016/01/meatball_hires.jpg\",\"contentUrl\":\"https://www.nasa.gov/wp-content/uploads/2026/12/dragonfly-landscape.mp4\",\"width\":\"3840\",\"height\":\"1080\",\"isFamilyFriendly\":\"True\",\"@id\":\"https://www.nasa.gov/#schema-7884345\",\"isPartOf\":{\"@id\":\"https://www.nasa.gov/#webpage\"},\"publisher\":{\"@id\":\"https://www.nasa.gov/#organization\"},\"inLanguage\":\"en-US\"}]}</script>\n<!-- /Rank Math WordPress SEO plugin -->\n\n<link rel='dns-prefetch' href='//cdn.parsely.com' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"NASA &raquo; Feed\" href=\"https://www.nasa.gov/feed/\" />\n<link rel=\"alternate\" title=\"oEmbed (JSON)\" type=\"application/json+oembed\" href=\"https://www.nasa.gov/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.nasa.gov%2F\" />\n<link rel=\"alternate\" title=\"oEmbed (XML)\" type=\"text/xml+oembed\" href=\"https://www.nasa.gov/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.nasa.gov%2F&#038;format=xml\" />\n<link rel=\"apple-touch-icon\" sizes=\"57x57\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-57x57.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"60x60\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-60x60.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-72x72.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"76x76\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-76x76.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-114x114.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-120x120.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"144x144\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-144x144.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-152x152.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-180x180.png\" />\n<link rel=\"icon\" sizes=\"16x16\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-16x16.png\" />\n<link rel=\"icon\" sizes=\"32x32\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-32x32.png\" />\n<link rel=\"icon\" sizes=\"57x57\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-57x57.png\" />\n<link rel=\"icon\" sizes=\"76x76\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-76x76.png\" />\n<link rel=\"icon\" sizes=\"96x96\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-96x96.png\" />\n<link rel=\"icon\" sizes=\"128x128\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-128x128.png\" />\n<link rel=\"icon\" sizes=\"192x192\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-192x192.png\" />\n<link rel=\"icon\" sizes=\"196x196\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-196x196.png\" />\n<link rel=\"icon\" sizes=\"228x228\" type=\"image/png\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/favicon-228x228.png\" />\n<link rel=\"manifest\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/site.webmanifest\" />\n<link rel=\"mask-icon\" color=\"#5bbad5\" href=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/safari-pinned-tab.svg\" />\n<meta name=\"application-name\" content=\"NASA\">\n<meta name=\"msapplication-TileColor\" content=\"#da532c\">\n<meta name=\"theme-color\" content=\"#ffffff\">\n<meta name=\"msapplication-TileImage\" content=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/mstile-144x144.png\" />\n<meta name=\"msapplication-config\" content=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/browserconfig.xml\" />\n<meta name=\"msapplication-square70x70logo\" content=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/mstile-70x70.png\" />\n<meta name=\"msapplication-square150x150logo\" content=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/mstile-150x150.png\" />\n<meta name=\"msapplication-wide310x150logo\" content=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/mstile-310x150.png\" />\n<meta name=\"msapplication-square310x310logo\" content=\"https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/mstile-310x310.png\" />\n<style id=\"wp-img-auto-sizes-contain-inline-css\">\nimg:is([sizes=auto i],[sizes^=\"auto,\" i]){contain-intrinsic-size:3000px 1500px}\n/*# sourceURL=wp-img-auto-sizes-contain-inline-css */\n</style>\n<style id=\"wp-block-library-inline-css\">\n:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=\";border-color\"],[style*=\"; border-color\"]){border-style:solid}html :where([style^=border-top-color],[style*=\";border-top-color\"],[style*=\"; border-top-color\"]){border-top-style:solid}html :where([style^=border-right-color],[style*=\";border-right-color\"],[style*=",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.nasa.gov/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: <urlopen error timed out>",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

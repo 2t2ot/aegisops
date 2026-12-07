@@ -1,0 +1,276 @@
+{
+  "site": "example.com",
+  "category": "reference",
+  "url": "https://example.com",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 79,
+  "runtime_s": 32.61,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 32.61
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Date": "Mon, 07 Dec 2026 14:12:24 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "CF-RAY": "a66420060e490c9f-IAD",
+    "Server": "cloudflare",
+    "last-modified": "Fri, 04 Dec 2026 18:02:55 GMT",
+    "allow": "GET, HEAD",
+    "Accept-Ranges": "bytes",
+    "Age": "3",
+    "cf-cache-status": "HIT",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://example.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://example.com",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://example.com",
+      "seconds": 1.3062,
+      "findings": 1
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://example.com",
+      "seconds": 0.0,
+      "findings": 6
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://example.com",
+      "seconds": 10.9661,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://example.com",
+      "seconds": 16.964,
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "https://example.com",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 85,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "https://example.com",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://example.com",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 55,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "https-redirect",
+      "severity": "medium",
+      "title": "Site serves content over HTTP without redirecting to HTTPS",
+      "target": "https://example.com",
+      "evidence": "HTTP GET -> 200 (content served over cleartext)",
+      "why": "Serving the app over HTTP exposes sessions and data to network attackers and defeats TLS on the HTTPS origin.",
+      "fix": "Redirect all HTTP requests to the HTTPS origin (301) and add HSTS with includeSubDomains.",
+      "priority": 36,
+      "source": "runtime",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information (No HTTPS Redirect)"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://example.com",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "https://example.com",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "https://example.com",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "priority": 35,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://example.com",
+      "evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://example.com",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 14:12:24 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a66420060e490c9f-IAD",
+        "Server": "cloudflare",
+        "last-modified": "Fri, 04 Dec 2026 18:02:55 GMT",
+        "allow": "GET, HEAD",
+        "Accept-Ranges": "bytes",
+        "Age": "3",
+        "cf-cache-status": "HIT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Example Domain</title><style>html{color-scheme:light dark;background:light-dark(#eee,#222)}body{font:16px/1.6 system-ui,sans-serif;max-width:26em;margin:auto;padding:25vh 2em 2em;text-align:center}</style></head><body><p>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p><script src=/s.js></script></body></html>\n",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://example.com/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 14:12:53 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a66420bc9d4c159a-SJC",
+        "Server": "cloudflare",
+        "Last-Modified": "Mon, 07 Dec 2026 02:03:38 GMT",
+        "Allow": "GET, HEAD",
+        "Accept-Ranges": "bytes",
+        "Age": "2601",
+        "cf-cache-status": "HIT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Example Domain</title><style>html{color-scheme:light dark;background:light-dark(#eee,#222)}body{font:16px/1.6 system-ui,sans-serif;max-width:26em;margin:auto;padding:25vh 2em 2em;text-align:center}</style></head><body><p>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p><script src=/s.js></script></body></html>\n",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://example.com/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 404,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 14:12:31 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a6642030d81a51e7-LAX",
+        "Server": "cloudflare",
+        "Age": "0",
+        "cf-cache-status": "HIT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://example.com/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 404,
+      "response_headers": {
+        "Date": "Mon, 07 Dec 2026 14:12:35 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a664204a8c0c600c-DFW",
+        "Server": "cloudflare",
+        "Age": "0",
+        "cf-cache-status": "HIT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}

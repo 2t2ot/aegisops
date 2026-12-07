@@ -1,0 +1,13 @@
+[reuse-raw] USA.gov https://www.usa.gov
+[measured] USA.gov score=82 findings=8 TP=3 FP=5 runtime=13.79s
+[reuse-raw] GOV.UK https://www.gov.uk
+[unreachable] GOV.UK score=98 findings=3 TP=0 FP=3 runtime=20.18s
+[reuse-raw] Canada.ca https://www.canada.ca
+[unreachable] Canada.ca score=82 findings=8 TP=1 FP=7 runtime=14.61s
+[reuse-raw] NASA https://www.nasa.gov
+[measured] NASA score=88 findings=6 TP=5 FP=1 runtime=16.01s
+[reuse-raw] NIST https://www.nist.gov
+[unreachable] NIST score=82 findings=8 TP=0 FP=8 runtime=13.41s
+[reuse-raw] European Union https://european-union.europa.eu
+[measured] European Union score=89 findings=5 TP=4 FP=1 runtime=27.09s
+[reuse-raw] India.gov.in https://www.india.gov.in

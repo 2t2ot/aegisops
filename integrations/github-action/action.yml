@@ -1,0 +1,49 @@
+name: AegisOps Security Posture Scan
+description: Run AegisOps against a target you own and upload SARIF to GitHub code scanning.
+inputs:
+  target:
+    description: Target URL (must be a system you own or are authorized to test)
+    required: true
+  mode:
+    description: safe (passive only) or deep (full probes; ownership verification required for non-loopback)
+    default: safe
+  ownership-token:
+    description: Domain-ownership token for deep mode (DNS TXT or /.well-known/aegisops-verification.txt)
+    default: ""
+  fail-on:
+    description: Fail the job at this severity or above (critical|high|medium|low)
+    default: high
+  packages:
+    description: Optional package.json / requirements.txt path for OSV dependency checks
+    default: ""
+outputs:
+  sarif:
+    description: Path to the SARIF report
+    value: ${{ steps.scan.outputs.sarif }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run AegisOps
+      id: scan
+      shell: bash
+      env:
+        AEGISOPS_OUT: aegisops.sarif.json
+      run: |
+        MODE_FLAG="--safe"
+        if [ "${{ inputs.mode }}" = "deep" ]; then MODE_FLAG="--deep"; fi
+        TOKEN_FLAG=""
+        if [ -n "${{ inputs.ownership-token }}" ]; then TOKEN_FLAG="--ownership-token ${{ inputs.ownership-token }}"; fi
+        python3 -m aegisops.agent "${{ inputs.target }}" ${{ inputs.packages }} \
+          --format sarif --fail-on "${{ inputs.fail-on }}" $MODE_FLAG $TOKEN_FLAG \
+          --artifacts-dir aegisops-artifacts --evidence-dir aegisops-evidence || EXIT=$?
+        echo "sarif=aegisops.sarif.json" >> "$GITHUB_OUTPUT"
+        exit ${EXIT:-0}
+    - name: Upload SARIF to GitHub code scanning
+      if: always()
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: aegisops.sarif.json
+        category: aegisops

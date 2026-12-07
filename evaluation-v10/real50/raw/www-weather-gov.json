@@ -1,0 +1,244 @@
+{
+  "site": "Weather.gov",
+  "category": "gov",
+  "url": "https://www.weather.gov",
+  "mode": "passive",
+  "parallel": 1,
+  "score": 81,
+  "runtime_s": 79.38,
+  "attempts": [
+    {
+      "attempt": 1,
+      "main_status": 200,
+      "runtime_s": 79.38
+    }
+  ],
+  "http_status": 200,
+  "headers_snapshot": {
+    "Server": "Apache",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.gov           *.google-analytics.com           www.googletagmanager.com           *.arcgis.com *.arcgisonline.com            *.google.com           *.youtube.com *.youtube-nocookie.com           *.twitter.com *.x.com           *.facebook.com           data: * mediastream: * blob: * about: * 'unsafe-eval' 'unsafe-inline'",
+    "X-Content-Security-Policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' *",
+    "X-XSS-Protection": "1; mode=block",
+    "Access-Control-Allow-Origin": "*",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Vary": "Accept-Encoding",
+    "Cache-Control": "max-age=70",
+    "Expires": "Mon, 07 Dec 2026 13:08:13 GMT",
+    "Date": "Mon, 07 Dec 2026 13:07:03 GMT",
+    "Strict-Transport-Security": "max-age=31536000 ; includeSubDomains ; preload",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked"
+  },
+  "probe_timings": [
+    {
+      "probe": "cache",
+      "target": "https://www.weather.gov",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://www.weather.gov",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://www.weather.gov",
+      "seconds": 2.3287,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://www.weather.gov",
+      "seconds": 0.0001,
+      "findings": 5
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://www.weather.gov",
+      "seconds": 17.9932,
+      "findings": 1
+    },
+    {
+      "probe": "tls",
+      "target": "https://www.weather.gov",
+      "seconds": 45.9625,
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "CSP script source is wildcard (*)",
+      "target": "https://www.weather.gov",
+      "evidence": "Content-Security-Policy: default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.",
+      "why": "A wildcard script source lets any origin supply executable script \u2014 CSP in name only.",
+      "fix": "Restrict script-src to 'self' plus explicit trusted origins.",
+      "priority": 80,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-eval'",
+      "target": "https://www.weather.gov",
+      "evidence": "Content-Security-Policy: default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.",
+      "why": "'unsafe-eval' permits eval()-style code execution, widening XSS impact.",
+      "fix": "Remove 'unsafe-eval'; refactor dynamic code evaluation out of the client.",
+      "priority": 50,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "target": "https://www.weather.gov",
+      "evidence": "Content-Security-Policy: default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.",
+      "why": "'unsafe-inline' re-enables inline script execution, defeating CSP's XSS mitigation.",
+      "fix": "Remove 'unsafe-inline'; use nonces or hashes for inline scripts.",
+      "priority": 50,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "https://www.weather.gov",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 50,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "https://www.weather.gov",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 30,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "https://www.weather.gov",
+      "evidence": "GET /.well-known/security.txt -> HTTP 0",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "priority": 10,
+      "source": "runtime",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "GET",
+      "url": "https://www.weather.gov",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 200,
+      "response_headers": {
+        "Server": "Apache",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.gov           *.google-analytics.com           www.googletagmanager.com           *.arcgis.com *.arcgisonline.com            *.google.com           *.youtube.com *.youtube-nocookie.com           *.twitter.com *.x.com           *.facebook.com           data: * mediastream: * blob: * about: * 'unsafe-eval' 'unsafe-inline'",
+        "X-Content-Security-Policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' *",
+        "X-XSS-Protection": "1; mode=block",
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Vary": "Accept-Encoding",
+        "Cache-Control": "max-age=70",
+        "Expires": "Mon, 07 Dec 2026 13:08:13 GMT",
+        "Date": "Mon, 07 Dec 2026 13:07:03 GMT",
+        "Strict-Transport-Security": "max-age=31536000 ; includeSubDomains ; preload",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "response_body": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n    <head>\n        <link rel=\"schema.DC\" href=\"http://purl.org/dc/elements/1.1/\" />\n<title>National Weather Service</title>\n<meta name=\"DC.title\" content=\"National Weather Service\" />\n<meta name=\"DC.description\" content=\"NOAA National Weather Service National Weather Service\" />\n<meta name=\"DC.creator\" content=\"US Department of Commerce, NOAA, National Weather Service\" />\n<meta name=\"DC.date.created\" scheme=\"ISO8601\" content=\"\" />\n<meta name=\"DC.language\" scheme=\"DCTERMS.RFC1766\" content=\"EN-US\" />\n<meta name=\"DC.keywords\" content=\"weather, National Weather Service\" />\n<meta name=\"DC.publisher\" content=\"NOAA's National Weather Service\" />\n<meta name=\"DC.contributor\" content=\"National Weather Service\" />\n<meta name=\"DC.rights\" content=\"/disclaimer.php\" />\n<meta name=\"rating\" content=\"General\" />\n<meta name=\"robots\" content=\"index,follow\" />\n\n\n        <link href=\"/css/weatherstyle.css\" rel=\"stylesheet\" type=\"text/css\" />\n        <link href=\"/css/template.css\" rel=\"stylesheet\" type=\"text/css\" />\n        <link href=\"/css/myfcst.css\" rel=\"stylesheet\" type=\"text/css\" />\n        <link href=\"/css/ForecastSearch.css\" rel=\"stylesheet\" type=\"text/css\" />\n        <link href=\"/css/pointforecast.css\" rel=\"stylesheet\" type=\"text/css\" />\n        <link href=\"/css/jqueryui10_3_1custom/jquery-ui-1.10.3.custom.min.css\" rel=\"stylesheet\" type=\"text/css\" />\n\n<script type=\"text/javascript\" src=\"/js/jquery-1.12.4.min.js\"></script>\n        <script type=\"text/javascript\" src=\"/js/jquery-migrate-1.4.1.js\"></script>        <script type=\"text/javascript\" src=\"/js/jquery-ui-1.10.3.custom.min.js\"></script>        <script type=\"text/javascript\" src=\"/js/jquery.hoverIntent.minified.js\"></script>        <script type=\"text/javascript\" src=\"/js/ForecastSearch.js\"></script>        <script type=\"text/javascript\" id=\"_fed_an_ua_tag\" src=\"https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&sub-agency=NOAA&yt=true&pga4=G-736JJ6NL0V\"></script>        <script type=\"text/javascript\" src=\"/js/topNavMenu.js\"></script>        <script type=\"text/javascript\" src=\"/js/NidsESRI.js\"></script>        <script type=\"text/javascript\" src=\"/js/nwsexit.js\"></script>\n\n\n        \n        <script async src=\"https://www.googletagmanager.com/gtag/js?id=G-736JJ6NL0V\"></script>\n<script>\n    window.dataLayer = window.dataLayer || [];\n    function gtag(){dataLayer.push(arguments);}\n    gtag('js', new Date());\n\n            gtag('config', 'G-736JJ6NL0V');\n    </script>\n\n    </head>\n\n    <body> \n        \n\n        <div class=\"header\">\n    <div class=\"header-content\">\n        <a href=\"https://www.weather.gov\" class=\"header-nws\"><img src=\"/bundles/templating/images/header/header.png\" alt=\"National Weather Service\"/></a>\n        <a href=\"http://www.commerce.gov\" class=\"header-doc\"><img src=\"/bundles/templating/images/header/header_doc.png\" alt=\"United States Department of Commerce\"/></a>\n        <a href=\"http://www.noaa.gov\" class=\"header-noaa\" title=\"National Oceanic and Atmospheric Administration\"></a>\n    </div>\n    <div style=\"clear:both\"></div>\n</div>\n<div class=\"header-shadow\">\n    <div class=\"header-shadow-content\"></div>\n</div>\n<script>\n    var domains = {\n        weather: \"https://www.weather.gov\",\n        forecast: \"https://forecast.weather.gov\",\n        airquality: \"https://airquality.weather.gov\",\n        aviation: \"https://aviationweather.gov\",\n        water: \"https://water.weather.gov\",\n        graphical: \"https://graphical.weather.gov\",\n        api: \"https://api.weather.gov\",\n        radar: \"https://radar.weather.gov\",\n        esriGeocode: \"https://geocode.arcgis.com\"\n    }\n</script>\n\n\n        <div class=\"center\">\n\n            <div class=\"content\">\n    <div class=\"topnav\">\n        <ul id=\"topnav\">\n            <li>\n                <script type=\"text/javascript\">\n                    function goBack() {\n                        if (document.referrer.toLowerCase().indexOf(\"weather.gov\") != -1) {\n                            history.back();\n                        } else {\n                            document.location.href = \"https://www.weather.gov\";\n                        }\n                    }\n                </script>\n                <div class=\"topMenuNavList home\">\n                    <a href=\"#\" onclick=\"goBack();\">HOME</a>\n                </div>\n            </li>\n                            <li>\n                    <div class=\"topMenuNavList section-link\">\n                        <a href=\"https://www.weather.gov/forecastmaps/\">FORECAST</a>\n                    </div>\n                                                                        <div style=\"opacity: 0;\" class=\"sub\">\n                                <ul>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov\">Local</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://digital.weather.gov\">Graphical</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://aviationweather.gov\">Aviation</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/marine/\">Marine</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://water.noaa.gov\">Rivers and Lakes</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.nhc.noaa.gov\">Hurricanes</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.spc.noaa.gov\">Severe Weather</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/fire/\">Fire Weather</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://gml.noaa.gov/grad/solcalc/\">Sunrise/Sunset</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.cpc.ncep.noaa.gov\">Long Range Forecasts</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.cpc.ncep.noaa.gov\">Climate Prediction</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.swpc.noaa.gov\">Space Weather</a>\n                                        </li>\n                                                                    </ul>\n                            </div>\n                                                            </li>\n                            <li>\n                    <div class=\"topMenuNavList section-link\">\n                        <a href=\"https://www.weather.gov/wrh/climate\">PAST WEATHER</a>\n                    </div>\n                                                                        <div style=\"opacity: 0;\" class=\"sub\">\n                                <ul>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/wrh/climate\">Past Weather</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://gml.noaa.gov/grad/solcalc/\">Astronomical Data</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.climate.gov/maps-data/dataset/past-weather-zip-code-data-table\">Certified Weather Data</a>\n                                        </li>\n                                                                    </ul>\n                            </div>\n                                                            </li>\n                            <li>\n                    <div class=\"topMenuNavList section-link\">\n                        <a href=\"https://www.weather.gov/safety/\">SAFETY</a>\n                    </div>\n                                                                                </li>\n                            <li>\n                    <div class=\"topMenuNavList section-link\">\n                        <a href=\"https://www.weather.gov/informationcenter\">INFORMATION</a>\n                    </div>\n                                                                        <div style=\"opacity: 0;\" class=\"sub\">\n                                <ul>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/wrn/wea\">Wireless Emergency Alerts</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/wrn/\">Weather-Ready Nation</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/owlie/publication_brochures\">Brochures</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/coop/\">Cooperative Observers</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/briefing/\">Daily Briefing</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/hazstat\">Damage/Fatality/Injury Statistics</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"http://mag.ncep.noaa.gov\">Forecast Models</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/gis/\">GIS Data Portal</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/nwr\">NOAA Weather Radio</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/publications/\">Publications</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/skywarn/\">SKYWARN Storm Spotters</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/stormready\">StormReady</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/tsunamiready/\">TsunamiReady</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/notification/\">Service Change Notices</a>\n                                        </li>\n                                                                    </ul>\n                            </div>\n                                                            </li>\n                            <li>\n                    <div class=\"topMenuNavList section-link\">\n                        <a href=\"https://www.weather.gov/education/\">EDUCATION</a>\n                    </div>\n                                                                                </li>\n                            <li>\n                    <div class=\"topMenuNavList section-link\">\n                        <a href=\"https://www.weather.gov/news\">NEWS</a>\n                    </div>\n                                                                                </li>\n                            <li>\n                    <div class=\"topMenuNavList section-link\">\n                        <a href=\"https://www.weather.gov/search/\">SEARCH</a>\n                    </div>\n                                            <div style=\"opacity: 0;\" class=\"sub\">\n                            <ul class=\"no-links\">\n                            <li><!-- Begin search code -->\n                                <div id=\"site-search\">\n                                    <form method=\"get\" action=\"https://search.usa.gov/search\" style=\"margin-bottom: 0; margin-top: 0;\">\n                                        <input type=\"hidden\" name=\"v:project\" value=\"firstgov\" />\n                                        <label for=\"query\">Search For</label>\n                                        <input type=\"text\" name=\"query\" id=\"query\" size=\"12\" />\n                                        <input type=\"submit\" value=\"Go\" />\n                                        <p>\n                                            <input type=\"radio\" name=\"affiliate\" checked=\"checked\" value=\"nws.noaa.gov\" id=\"nws\" />\n                                            <label for=\"nws\" class=\"search-scope\">NWS</label>\n                                            <input type=\"radio\" name=\"affiliate\" value=\"noaa.gov\" id=\"noaa\" />\n                                            <label for=\"noaa\" class=\"search-scope\">All NOAA</label>\n                                        </p>\n                                    </form>\n                                </div>\n                            </li>\n                            </ul>\n                        </div>\n                                    </li>\n                            <li class=\"last\">\n                    <div class=\"topMenuNavList section-link\">\n                        <a href=\"https://www.weather.gov/about/\">ABOUT</a>\n                    </div>\n                                                                        <div style=\"opacity: 0;\" class=\"sub\">\n                                <ul>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/about/\">About NWS</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://www.weather.gov/organization\">Organization</a>\n                                        </li>\n                                                                            <li>\n                                            <a href=\"https://sites.google.com/a/noaa.go",
+      "response_body_truncated": true
+    },
+    {
+      "method": "GET",
+      "url": "http://www.weather.gov/",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 301,
+      "response_headers": {
+        "Server": "AkamaiGHost",
+        "Date": "Mon, 07 Dec 2026 13:08:09 GMT",
+        "Location": "https://www.weather.gov/",
+        "Connection": "close",
+        "Content-Length": "0"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.weather.gov/.well-known/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 0,
+      "response_headers": {},
+      "response_body": "error: The read operation timed out",
+      "response_body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "https://www.weather.gov/security.txt",
+      "request_headers": {
+        "User-Agent": "AegisOps-Agent/1.0"
+      },
+      "request_body": "",
+      "request_body_truncated": false,
+      "status": 404,
+      "response_headers": {
+        "Server": "Apache",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.gov           *.google-analytics.com           www.googletagmanager.com           *.arcgis.com *.arcgisonline.com            *.google.com           *.youtube.com *.youtube-nocookie.com           *.twitter.com *.x.com           *.facebook.com           data: * mediastream: * blob: * about: * 'unsafe-eval' 'unsafe-inline'",
+        "X-Content-Security-Policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' *",
+        "X-XSS-Protection": "1; mode=block",
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Vary": "Accept-Encoding",
+        "Cache-Control": "private, max-age=600",
+        "Date": "Mon, 07 Dec 2026 13:07:21 GMT",
+        "Strict-Transport-Security": "max-age=31536000 ; includeSubDomains ; preload",
+        "Connection": "close",
+        "Content-Length": "28808"
+      },
+      "response_body": "",
+      "response_body_truncated": false
+    }
+  ],
+  "site_status_agent": "measured"
+}
