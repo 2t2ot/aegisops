@@ -1,0 +1,457 @@
+{
+  "ground_truth_items": 63,
+  "core_detected": 62,
+  "core_recall": 0.984,
+  "with_plugin_detected": 63,
+  "with_plugin_recall": 1.0,
+  "missed": [
+    "Server banner version (MISS: plugin-only)"
+  ],
+  "fixed_twin_findings": 0,
+  "fixed_twin_titles": [],
+  "weak_findings": 67,
+  "unmatched_findings": [],
+  "rows": [
+    {
+      "item": "Exposed /.env",
+      "check": "exposed-files",
+      "location": "weak /.env",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Exposed /.git/config",
+      "check": "exposed-files",
+      "location": "weak /.git/config",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Exposed /actuator/env",
+      "check": "exposed-files",
+      "location": "weak /actuator/env",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Exposed /server-status",
+      "check": "exposed-files",
+      "location": "weak /server-status",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Missing CSP",
+      "check": "security-headers",
+      "location": "weak headers",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Missing HSTS",
+      "check": "security-headers",
+      "location": "weak headers",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Missing X-Frame-Options",
+      "check": "security-headers",
+      "location": "weak headers",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Missing X-Content-Type-Options",
+      "check": "security-headers",
+      "location": "weak headers",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Missing Referrer-Policy",
+      "check": "security-headers",
+      "location": "weak headers",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Missing Permissions-Policy",
+      "check": "security-headers",
+      "location": "weak headers",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Cookie missing HttpOnly",
+      "check": "cookies",
+      "location": "weak Set-Cookie",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Cookie missing SameSite",
+      "check": "cookies",
+      "location": "weak Set-Cookie",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Cacheable sensitive response",
+      "check": "cache",
+      "location": "weak Cache-Control",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Credentialed CORS wildcard",
+      "check": "cors",
+      "location": "weak CORS",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "TRACE enabled",
+      "check": "http-methods",
+      "location": "weak OPTIONS",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "PUT enabled",
+      "check": "http-methods",
+      "location": "weak OPTIONS",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Directory listing",
+      "check": "directory-listing",
+      "location": "weak /files/",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Reflected XSS",
+      "check": "reflection",
+      "location": "weak /search",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Open redirect",
+      "check": "open-redirect",
+      "location": "weak /go",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Cache-key poisoning (XFH)",
+      "check": "cache-key",
+      "location": "weak /",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Unauthenticated IDOR",
+      "check": "idor-bac",
+      "location": "weak /api/orders/{id}",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Double payment (state)",
+      "check": "state-machine",
+      "location": "weak /api/orders/{id}/pay",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Spurious transition (state)",
+      "check": "state-machine",
+      "location": "weak /api/orders/{id}/cancel",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Coupon race",
+      "check": "race",
+      "location": "weak /api/coupons/redeem",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "SSRF internal read",
+      "check": "ssrf",
+      "location": "weak /fetch",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "SSTI",
+      "check": "template-injection",
+      "location": "weak /greet",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Admin guard sibling",
+      "check": "sibling-sweep",
+      "location": "weak /admin/",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Redirect guard sibling",
+      "check": "sibling-sweep",
+      "location": "weak /go",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "JWT alg=none",
+      "check": "jwt-none",
+      "location": "weak /api/profile",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Path traversal",
+      "check": "path-traversal",
+      "location": "weak /files",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Mass assignment",
+      "check": "mass-assignment",
+      "location": "weak /api/profile",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Object injection",
+      "check": "object-injection",
+      "location": "weak /api/import",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "GraphQL introspection",
+      "check": "graphql-introspection",
+      "location": "weak /graphql",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Reset host poisoning",
+      "check": "reset-poisoning",
+      "location": "weak /reset",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "X-Powered-By leak",
+      "check": "info-leak",
+      "location": "weak headers",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Incomplete security.txt",
+      "check": "security-txt",
+      "location": "weak /.well-known",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Metrics exposed",
+      "check": "monitoring",
+      "location": "weak /metrics",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "No request-id (logging signal)",
+      "check": "monitoring",
+      "location": "weak headers",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Negative quantity accepted",
+      "check": "state-machine",
+      "location": "weak POST /api/orders",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Cacheable response without Vary",
+      "check": "cache-key",
+      "location": "weak /",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Robots sensitive disallow",
+      "check": "robots-disclosure",
+      "location": "weak /robots.txt",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Source map exposed",
+      "check": "sourcemap-exposure",
+      "location": "weak /static/app.js.map",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "OpenAPI schema public",
+      "check": "openapi-exposure",
+      "location": "weak /openapi.json",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Error stack trace",
+      "check": "error-disclosure",
+      "location": "weak /boom",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Session fixation",
+      "check": "auth-session",
+      "location": "weak /login",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Logout reuse",
+      "check": "auth-session",
+      "location": "weak /logout",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Post-auth cookie flags",
+      "check": "auth-session",
+      "location": "weak /login",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Cross-account read (BAC)",
+      "check": "authz-boundary",
+      "location": "weak /api/orders/1001 as bob",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Cross-account write (BAC)",
+      "check": "authz-boundary",
+      "location": "weak PUT /api/orders/1002 as alice",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "No login lockout",
+      "check": "auth-lockout",
+      "location": "weak /login",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Vulnerable lodash",
+      "check": "dependencies",
+      "location": "OSV lodash 4.17.20",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Vulnerable express",
+      "check": "dependencies",
+      "location": "OSV express 4.17.1",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Dockerfile copies secrets",
+      "check": "config-dockerfile",
+      "location": "demo/configs/Dockerfile",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Dockerfile runs as root",
+      "check": "config-dockerfile",
+      "location": "demo/configs/Dockerfile",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Dockerfile curl|sh",
+      "check": "config-dockerfile",
+      "location": "demo/configs/Dockerfile",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Dockerfile unpinned base",
+      "check": "config-dockerfile",
+      "location": "demo/configs/Dockerfile",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Server config: no sensitive-path deny",
+      "check": "exposed-files",
+      "location": "demo/configs/*.conf",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Config CORS wildcard",
+      "check": "cors",
+      "location": "demo/configs/nginx.conf",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "JWT kid path traversal",
+      "check": "jwt-kid",
+      "location": "weak /api/profile2",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Login user enumeration",
+      "check": "user-enumeration",
+      "location": "weak /login distinct errors",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "CORS null-origin reflection",
+      "check": "cors",
+      "location": "weak CORS",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Cookie __Host- prefix violation",
+      "check": "cookies",
+      "location": "weak Set-Cookie",
+      "detected": true,
+      "detected_with_plugin": true
+    },
+    {
+      "item": "Server banner version (MISS: plugin-only)",
+      "check": "server-banner",
+      "location": "weak Server header",
+      "detected": false,
+      "detected_with_plugin": true
+    }
+  ]
+}

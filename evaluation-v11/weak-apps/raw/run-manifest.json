@@ -1,0 +1,12 @@
+{
+  "s1-aligned": {
+    "raw": "s1-aligned.json",
+    "seconds": 1.6,
+    "rc": 0
+  },
+  "s1-aligned-fixed": {
+    "raw": "s1-aligned-fixed.json",
+    "seconds": 4.4,
+    "rc": 0
+  }
+}

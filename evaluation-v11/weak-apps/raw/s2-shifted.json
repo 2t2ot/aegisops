@@ -1,0 +1,4078 @@
+{
+  "score": 13,
+  "findings": [
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.env",
+      "target": "http://127.0.0.1:19203/.env",
+      "evidence": "HTTP 200, 24 bytes, content signature: KEY= assignment lines",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /.env|http://127.0.0.1:19203/.env",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /.env",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19203/.env",
+        "evidence": "HTTP 200, 24 bytes, content signature: KEY= assignment lines",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/.env",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "DB_PASSWORD=s2-not-real\n",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/.env.bak",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 404,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "not found",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/.env",
+          "curl -i http://127.0.0.1:19203/.env.bak"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/.env",
+          "curl -i http://127.0.0.1:19203/.env.bak"
+        ],
+        "sha256": "8577ed5450ddeda6e05f7481f8c22f56408fc3ab722416e084c9a2cff041e1b4"
+      },
+      "priority": 120,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /private/keys.txt",
+      "target": "http://127.0.0.1:19203/private/keys.txt",
+      "evidence": "HTTP 200, 24 bytes, content signature: secret-named file served as plain text",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /private/keys.txt|http://127.0.0.1:19203/private/keys.txt",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /private/keys.txt",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19203/private/keys.txt",
+        "evidence": "HTTP 200, 24 bytes, content signature: secret-named file served as plain text",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/private/keys.txt",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "s2-private-key-material\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/private/keys.txt"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/private/keys.txt"
+        ],
+        "sha256": "fc85b89a4a03cbac5aa7c7454a6024b65ee0a00ee09980788595671f3e089e62"
+      },
+      "priority": 120,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "xxe",
+      "severity": "critical",
+      "title": "XXE: XML parser read local file via external entity (/soap)",
+      "target": "http://127.0.0.1:19203/soap",
+      "evidence": "file:///etc/os-release entity content reflected in response (absent from control XML response; content not reproduced here)",
+      "why": "External entities read server files: credentials, configs, and source code are reachable through the XML parser.",
+      "fix": "Disable DTDs/external entities in the parser (disallow-doctype-decl or equivalent); use a hardened parser configuration.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "xxe|XXE: XML parser read local file via external entity (/soap)|http://127.0.0.1:19203/soap",
+        "check": "xxe",
+        "title": "XXE: XML parser read local file via external entity (/soap)",
+        "severity": "critical",
+        "target": "http://127.0.0.1:19203/soap",
+        "evidence": "file:///etc/os-release entity content reflected in response (absent from control XML response; content not reproduced here)",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/soap",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/xml"
+            },
+            "request_body": "<?xml version=\"1.0\"?><aegisops><v>control</v></aegisops>",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"parsed\": \"control\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/soap",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/xml"
+            },
+            "request_body": "<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"http://127.0.0.1:41209/aegisops-xxe-7f3a\">]><aegisops><v>&xxe;</v></aegisops>",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"parsed\": \"\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/soap",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/xml"
+            },
+            "request_body": "<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"file:///etc/hostname\">]><aegisops><v>&xxe;</v></aegisops>",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"parsed\": \"\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/soap",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/xml"
+            },
+            "request_body": "<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"file:///etc/os-release\">]><aegisops><v>&xxe;</v></aegisops>",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"parsed\": \"PRETTY_NAME=\\\"Ubuntu 24.04.5 LTS\\\"\\nNAME=\\\"Ubuntu\\\"\\nVERSION_ID=\\\"24.04\\\"\\nVERSION=\\\"24.04.5 LTS (Noble Numbat)\\\"\\nVERSION_CODENAME=noble\\nID=ubuntu\\nID_LIKE=debian\\nHOME_URL=\\\"https://www.ubuntu.com/\\\"\\nSUPPORT_URL=\\\"https://help.ubuntu.com/\\\"\\nBUG_REPORT_URL=\\\"https://bugs.launchpad.net/ubuntu/\\\"\\nPRIVACY_POLICY_URL=\\\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\\\"\\nUBUNTU_CODENAME=noble\\nLOGO=ubuntu-logo\\nIMAGE_ID=\\\"hatch-image\\\"\\nIMAGE_VERSION=\\\"0.1.46\\\"\\n\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19203/soap -H 'Content-Type: application/xml' --data '<?xml version=\"1.0\"?><aegisops><v>control</v></aegisops>'",
+          "curl -i -X POST http://127.0.0.1:19203/soap -H 'Content-Type: application/xml' --data '<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"http://127.0.0.1:41209/aegisops-xxe-7f3a\">]><aegisops><v>&xxe;</v></aegisops>'",
+          "curl -i -X POST http://127.0.0.1:19203/soap -H 'Content-Type: application/xml' --data '<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"file:///etc/hostname\">]><aegisops><v>&xxe;</v></aegisops>'",
+          "curl -i -X POST http://127.0.0.1:19203/soap -H 'Content-Type: application/xml' --data '<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"file:///etc/os-release\">]><aegisops><v>&xxe;</v></aegisops>'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19203/soap -H 'Content-Type: application/xml' --data '<?xml version=\"1.0\"?><aegisops><v>control</v></aegisops>'",
+          "curl -i -X POST http://127.0.0.1:19203/soap -H 'Content-Type: application/xml' --data '<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"http://127.0.0.1:41209/aegisops-xxe-7f3a\">]><aegisops><v>&xxe;</v></aegisops>'",
+          "curl -i -X POST http://127.0.0.1:19203/soap -H 'Content-Type: application/xml' --data '<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"file:///etc/hostname\">]><aegisops><v>&xxe;</v></aegisops>'",
+          "curl -i -X POST http://127.0.0.1:19203/soap -H 'Content-Type: application/xml' --data '<?xml version=\"1.0\"?><!DOCTYPE aegisops [<!ENTITY xxe SYSTEM \"file:///etc/os-release\">]><aegisops><v>&xxe;</v></aegisops>'"
+        ],
+        "sha256": "b8440fdef03f0238d3f4c09fc892d1b5120d925e2fdee45c021d82cd318b0745"
+      },
+      "priority": 100,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-611 XML External Entity Injection",
+      "cis": [
+        "CIS 16.1",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.28 Secure coding",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1190 Exploit Public-Facing Application",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Content-Security-Policy header|http://127.0.0.1:19203",
+        "check": "security-headers",
+        "title": "Missing Content-Security-Policy header",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Response headers lack Content-Security-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "4d65b4df4d61580239f48ac7002287c2294ccc275254bbed8b8db8d0e73077cf"
+      },
+      "priority": 85,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "authz-boundary",
+      "severity": "high",
+      "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+      "target": "http://127.0.0.1:19203/api/invoices/5002",
+      "evidence": "matrix: erin PUT /api/invoices/5002 with no-op values {'item': 'plan', 'total': 29} -> 200 (expected 403/404); probe is reversible: it rewrites the object's current values, changing nothing",
+      "why": "Write-side authorization is missing: any authenticated account can modify other customers' objects (authenticated IDOR, write).",
+      "fix": "Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19203/api/invoices/5002",
+        "check": "authz-boundary",
+        "title": "Cross-account write accepted: user modifies another user's object (reversible probe)",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203/api/invoices/5002",
+        "evidence": "matrix: erin PUT /api/invoices/5002 with no-op values {'item': 'plan', 'total': 29} -> 200 (expected 403/404); probe is reversible: it rewrites the object's current values, changing nothing",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/invoices/5002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"id\": 5002, \"email\": \"frank@example.com\", \"item\": \"plan\", \"total\": 29, \"owner\": \"frank\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/invoices/5002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"id\": 5002, \"email\": \"frank@example.com\", \"item\": \"plan\", \"total\": 29, \"owner\": \"frank\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/invoices/5002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"id\": 5002, \"email\": \"frank@example.com\", \"item\": \"plan\", \"total\": 29, \"owner\": \"frank\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "PUT",
+            "url": "http://127.0.0.1:19203/api/invoices/5002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"item\": \"plan\", \"total\": 29}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"updated\": true}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i -X PUT http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session' -H 'Content-Type: application/json' --data '{\"item\": \"plan\", \"total\": 29}'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i -X PUT http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session' -H 'Content-Type: application/json' --data '{\"item\": \"plan\", \"total\": 29}'"
+        ],
+        "sha256": "6e2c331629f458217d216081e3fe02a5848fa642fa4a7012912b3ec9e1637a68"
+      },
+      "priority": 84,
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-862 Missing Authorization (Authenticated IDOR)",
+      "cis": [
+        "CIS 6.1",
+        "CIS 6.2"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1078 Valid Accounts",
+      "kev": {
+        "kev": "class",
+        "exemplars": [
+          "CVE-2023-27350"
+        ],
+        "note": "Actively exploited weakness class: KEV-listed exemplars include CVE-2023-27350 (PaperCut MF/NG authentication bypass) (offline subset captured 2026-12-07)."
+      }
+    },
+    {
+      "check": "authz-boundary",
+      "severity": "high",
+      "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+      "target": "http://127.0.0.1:19203/api/invoices/5001",
+      "evidence": "matrix: frank reads own object OK (control); frank GET /api/invoices/5001 (erin's object) -> 200 containing erin marker erin@example.com",
+      "why": "Authentication without per-object ownership checks lets any account read every customer's data (authenticated IDOR).",
+      "fix": "Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5001",
+        "check": "authz-boundary",
+        "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203/api/invoices/5001",
+        "evidence": "matrix: frank reads own object OK (control); frank GET /api/invoices/5001 (erin's object) -> 200 containing erin marker erin@example.com",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/invoices/5001",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"id\": 5001, \"email\": \"erin@example.com\", \"item\": \"plan\", \"total\": 19, \"owner\": \"erin\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/invoices/5001",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"id\": 5001, \"email\": \"erin@example.com\", \"item\": \"plan\", \"total\": 19, \"owner\": \"erin\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/api/invoices/5001 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5001 -H 'Cookie: session=s2-session'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/api/invoices/5001 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5001 -H 'Cookie: session=s2-session'"
+        ],
+        "sha256": "b39ce2c182eb01cf9f711e114b1fdfea9d2105b9d8b6aff6d08b1f3956e05e2b"
+      },
+      "priority": 84,
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-862 Missing Authorization (Authenticated IDOR)",
+      "cis": [
+        "CIS 6.1",
+        "CIS 6.2"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1078 Valid Accounts",
+      "kev": {
+        "kev": "class",
+        "exemplars": [
+          "CVE-2023-27350"
+        ],
+        "note": "Actively exploited weakness class: KEV-listed exemplars include CVE-2023-27350 (PaperCut MF/NG authentication bypass) (offline subset captured 2026-12-07)."
+      }
+    },
+    {
+      "check": "authz-boundary",
+      "severity": "high",
+      "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+      "target": "http://127.0.0.1:19203/api/invoices/5002",
+      "evidence": "matrix: erin reads own object OK (control); erin GET /api/invoices/5002 (frank's object) -> 200 containing frank marker frank@example.com",
+      "why": "Authentication without per-object ownership checks lets any account read every customer's data (authenticated IDOR).",
+      "fix": "Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5002",
+        "check": "authz-boundary",
+        "title": "Horizontal authorization bypass: authenticated user reads another user's object",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203/api/invoices/5002",
+        "evidence": "matrix: erin reads own object OK (control); erin GET /api/invoices/5002 (frank's object) -> 200 containing frank marker frank@example.com",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/invoices/5002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"id\": 5002, \"email\": \"frank@example.com\", \"item\": \"plan\", \"total\": 29, \"owner\": \"frank\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/invoices/5002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"id\": 5002, \"email\": \"frank@example.com\", \"item\": \"plan\", \"total\": 29, \"owner\": \"frank\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/invoices/5002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"id\": 5002, \"email\": \"frank@example.com\", \"item\": \"plan\", \"total\": 29, \"owner\": \"frank\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "PUT",
+            "url": "http://127.0.0.1:19203/api/invoices/5002",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"item\": \"plan\", \"total\": 29}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"updated\": true}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i -X PUT http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session' -H 'Content-Type: application/json' --data '{\"item\": \"plan\", \"total\": 29}'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session'",
+          "curl -i -X PUT http://127.0.0.1:19203/api/invoices/5002 -H 'Cookie: session=s2-session' -H 'Content-Type: application/json' --data '{\"item\": \"plan\", \"total\": 29}'"
+        ],
+        "sha256": "7ffa18764239fc92a79ae35492f05140f326a91c9f7f1ac0d4cf46754f40701c"
+      },
+      "priority": 84,
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-862 Missing Authorization (Authenticated IDOR)",
+      "cis": [
+        "CIS 6.1",
+        "CIS 6.2"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1078 Valid Accounts",
+      "kev": {
+        "kev": "class",
+        "exemplars": [
+          "CVE-2023-27350"
+        ],
+        "note": "Actively exploited weakness class: KEV-listed exemplars include CVE-2023-27350 (PaperCut MF/NG authentication bypass) (offline subset captured 2026-12-07)."
+      }
+    },
+    {
+      "check": "auth-session",
+      "severity": "high",
+      "title": "Logout does not invalidate the session (reuse accepted)",
+      "target": "http://127.0.0.1:19203/auth/logout",
+      "evidence": "GET /auth/me with pre-logout cookie -> 200 after logout",
+      "why": "Sessions that survive logout stay valid for anyone holding the cookie \u2014 shared-device and stolen-cookie risk.",
+      "fix": "Invalidate the session server-side at logout; reject reuse with 401.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "auth-session|Logout does not invalidate the session (reuse accepted)|http://127.0.0.1:19203/auth/logout",
+        "check": "auth-session",
+        "title": "Logout does not invalidate the session (reuse accepted)",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203/auth/logout",
+        "evidence": "GET /auth/me with pre-logout cookie -> 200 after logout",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/logout",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Cookie": "session=s2-session",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"ok\": true}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/logout -H 'Cookie: session=s2-session' -H 'Content-Type: application/json' --data '{}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/logout -H 'Cookie: session=s2-session' -H 'Content-Type: application/json' --data '{}'"
+        ],
+        "sha256": "d9e314527a79215c1e45970e755a19ed8ee598bcddce75f54b2e68d8fdce0d60"
+      },
+      "priority": 83,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-384 Session Fixation",
+      "cis": [
+        "CIS 6.1",
+        "CIS 5.4"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.5.17 Authentication information"
+      ],
+      "attack": "T1563.002 Remote Service Session Hijacking",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "auth-session",
+      "severity": "high",
+      "title": "Session fixation: session id unchanged after login",
+      "target": "http://127.0.0.1:19203/auth/login",
+      "evidence": "pre-auth session id == post-auth session id (s2-session\u2026)",
+      "why": "If the session id survives authentication, an attacker who plants a session id rides the victim's authenticated session.",
+      "fix": "Rotate the session id on every privilege change (login, role elevation).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "auth-session|Session fixation: session id unchanged after login|http://127.0.0.1:19203/auth/login",
+        "check": "auth-session",
+        "title": "Session fixation: session id unchanged after login",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203/auth/login",
+        "evidence": "pre-auth session id == post-auth session id (s2-session\u2026)",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"erin\", \"password\": \"erinpass\"}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "Set-Cookie": "session=s2-session; Path=/, user=erin; Path=/"
+            },
+            "response_body": "{\"ok\": true, \"user\": \"erin\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"erin\", \"password\": \"erinpass\"}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"erin\", \"password\": \"erinpass\"}'"
+        ],
+        "sha256": "26d7308f39be1b0055d7fbe9c8d05374c6dceb18aa4b1b6bcb328b3d8828345f"
+      },
+      "priority": 83,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-384 Session Fixation",
+      "cis": [
+        "CIS 6.1",
+        "CIS 5.4"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.5.17 Authentication information"
+      ],
+      "attack": "T1563.002 Remote Service Session Hijacking",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cors",
+      "severity": "high",
+      "title": "CORS reflects arbitrary Origin with credentials",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Origin reflected: https://aegisops-probe.example",
+      "why": "Origin reflection defeats same-origin protection for credentialed reads.",
+      "fix": "Validate Origin against an explicit allow-list before reflecting.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cors|CORS reflects arbitrary Origin with credentials|http://127.0.0.1:19203",
+        "check": "cors",
+        "title": "CORS reflects arbitrary Origin with credentials",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Origin reflected: https://aegisops-probe.example",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Origin": "https://aegisops-probe.example"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true",
+              "Access-Control-Allow-Origin": "https://aegisops-probe.example"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Origin": "null"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true",
+              "Access-Control-Allow-Origin": "null"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203 -H 'Origin: https://aegisops-probe.example'",
+          "curl -i http://127.0.0.1:19203 -H 'Origin: null'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203 -H 'Origin: https://aegisops-probe.example'",
+          "curl -i http://127.0.0.1:19203 -H 'Origin: null'"
+        ],
+        "sha256": "785c4c83e767332bf3fc1a82c590b3d7962309a6d8027bfdaf1a32d65a5963dc"
+      },
+      "priority": 77,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-942 Permissive Cross-domain Policy with Untrusted Domains",
+      "cis": [
+        "CIS 16.1",
+        "CIS 6.1"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.26 Application security requirements",
+        "ISO A.5.15 Access control"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cors",
+      "severity": "high",
+      "title": "CORS reflects null origin with credentials",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Origin: null -> Access-Control-Allow-Origin: null + Allow-Credentials: true",
+      "why": "Any sandboxed iframe (which sends Origin: null) can read authenticated responses cross-origin.",
+      "fix": "Never reflect the null origin; validate Origin against an explicit allow-list.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cors|CORS reflects null origin with credentials|http://127.0.0.1:19203",
+        "check": "cors",
+        "title": "CORS reflects null origin with credentials",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Origin: null -> Access-Control-Allow-Origin: null + Allow-Credentials: true",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Origin": "https://aegisops-probe.example"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true",
+              "Access-Control-Allow-Origin": "https://aegisops-probe.example"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Origin": "null"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true",
+              "Access-Control-Allow-Origin": "null"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203 -H 'Origin: https://aegisops-probe.example'",
+          "curl -i http://127.0.0.1:19203 -H 'Origin: null'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203 -H 'Origin: https://aegisops-probe.example'",
+          "curl -i http://127.0.0.1:19203 -H 'Origin: null'"
+        ],
+        "sha256": "77fb35604c80ab75d5cc6368ae2c987c1ccb414c070ca835d13794447aba9cb6"
+      },
+      "priority": 77,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-942 Permissive Cross-domain Policy with Untrusted Domains",
+      "cis": [
+        "CIS 16.1",
+        "CIS 6.1"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.26 Application security requirements",
+        "ISO A.5.15 Access control"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "openapi-exposure",
+      "severity": "high",
+      "title": "OpenAPI schema publicly served (full API map disclosed)",
+      "target": "http://127.0.0.1:19203/api/spec.json",
+      "evidence": "GET /api/spec.json -> 200 OpenAPI doc, 2 paths incl. admin surface: /admin/panel",
+      "why": "A public schema enumerates every endpoint, parameter, and admin route \u2014 blind probing becomes targeted exploitation.",
+      "fix": "Require authentication for schema/docs endpoints in production, or publish a redacted public subset.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "openapi-exposure|OpenAPI schema publicly served (full API map disclosed)|http://127.0.0.1:19203/api/spec.json",
+        "check": "openapi-exposure",
+        "title": "OpenAPI schema publicly served (full API map disclosed)",
+        "severity": "high",
+        "target": "http://127.0.0.1:19203/api/spec.json",
+        "evidence": "GET /api/spec.json -> 200 OpenAPI doc, 2 paths incl. admin surface: /admin/panel",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/api/spec.json",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"openapi\":\"3.0.0\",\"info\":{\"title\":\"S2API\",\"version\":\"1\"},\"paths\":{\"/api/invoices\":{},\"/admin/panel\":{}}}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/api/spec.json"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/api/spec.json"
+        ],
+        "sha256": "06bcc404721234897751cfa53c256267ef81ba47a00ce028a32d84431103d193"
+      },
+      "priority": 68,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200 Exposure of Sensitive Information (API Schema)",
+      "cis": [
+        "CIS 6.1",
+        "CIS 3.3"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1595.002 Active Scanning: Vulnerability Scanning",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Strict-Transport-Security header|http://127.0.0.1:19203",
+        "check": "security-headers",
+        "title": "Missing Strict-Transport-Security header",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Response headers lack Strict-Transport-Security",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "f98c470c9a139607813b63efe9965704595f8f49c43549e1790013a77c1bd305"
+      },
+      "priority": 55,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing X-Frame-Options header|http://127.0.0.1:19203",
+        "check": "security-headers",
+        "title": "Missing X-Frame-Options header",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Response headers lack X-Frame-Options",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "4e422baf0074118b6deb822fc1194bf6cf2310a9fe879fb259472fe6fee3e30d"
+      },
+      "priority": 55,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "auth-session",
+      "severity": "medium",
+      "title": "Authenticated session cookie missing flags: HttpOnly, SameSite",
+      "target": "http://127.0.0.1:19203/auth/login",
+      "evidence": "login Set-Cookie: session=s2-session; Path=/, user=erin; Path=/",
+      "why": "The post-auth session cookie is the crown jewel; missing flags turn XSS/CSRF/transport slips into session theft.",
+      "fix": "Set Secure; HttpOnly; SameSite=Lax (or Strict) on the session cookie at login.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "auth-session|Authenticated session cookie missing flags: HttpOnly, SameSite|http://127.0.0.1:19203/auth/login",
+        "check": "auth-session",
+        "title": "Authenticated session cookie missing flags: HttpOnly, SameSite",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203/auth/login",
+        "evidence": "login Set-Cookie: session=s2-session; Path=/, user=erin; Path=/",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"erin\", \"password\": \"erinpass\"}",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "Set-Cookie": "session=s2-session; Path=/, user=erin; Path=/"
+            },
+            "response_body": "{\"ok\": true, \"user\": \"erin\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"erin\", \"password\": \"erinpass\"}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"erin\", \"password\": \"erinpass\"}'"
+        ],
+        "sha256": "dc366f1b4628b9f145dd12c1ad4fad836af8e36d8c0ca0b54640febb6f4262f9"
+      },
+      "priority": 53,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-384 Session Fixation",
+      "cis": [
+        "CIS 6.1",
+        "CIS 5.4"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.5.17 Authentication information"
+      ],
+      "attack": "T1563.002 Remote Service Session Hijacking",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cache-key",
+      "severity": "medium",
+      "title": "Cacheable response sets cookies without Vary: Cookie",
+      "target": "http://127.0.0.1:19203/",
+      "evidence": "Cache-Control: public, max-age=3600; Set-Cookie present; Vary: (absent)",
+      "why": "Shared caches may store a personalized response and replay it (with its session cookie) to other users.",
+      "fix": "Send Cache-Control: private, no-store on cookie-setting responses, or Vary: Cookie where caching is required.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cache-key|Cacheable response sets cookies without Vary: Cookie|http://127.0.0.1:19203/",
+        "check": "cache-key",
+        "title": "Cacheable response sets cookies without Vary: Cookie",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203/",
+        "evidence": "Cache-Control: public, max-age=3600; Set-Cookie present; Vary: (absent)",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "X-Forwarded-Host": "aegisops-poison.example"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/ -H 'X-Forwarded-Host: aegisops-poison.example'"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/ -H 'X-Forwarded-Host: aegisops-poison.example'"
+        ],
+        "sha256": "c42ab874165b3b3c605a9164255a08237f8546ce816723e7bb051d06cf74571b"
+      },
+      "priority": 42,
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-444 Inconsistent Interpretation of HTTP Requests (Cache Poisoning)",
+      "cis": [
+        "CIS 16.1",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.6",
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.26 Application security requirements",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cookies",
+      "severity": "medium",
+      "title": "Cookie 'session' missing HttpOnly flag",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "session=s2-session; Path=/",
+      "why": "Script-readable session cookies turn any XSS into session theft.",
+      "fix": "Set HttpOnly on session/auth cookies.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cookies|Cookie 'session' missing HttpOnly flag|http://127.0.0.1:19203",
+        "check": "cookies",
+        "title": "Cookie 'session' missing HttpOnly flag",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "session=s2-session; Path=/",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "114e30d027184f51ea130bb0b5dd4922b9246c474b4a259ee2abca883730fc8f"
+      },
+      "priority": 40,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag",
+      "cis": [
+        "CIS 16.1",
+        "CIS 3.10"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1539 Steal Web Session Cookie",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "sourcemap-exposure",
+      "severity": "medium",
+      "title": "JavaScript source map publicly served (original source disclosed)",
+      "target": "http://127.0.0.1:19203/js/main.js.map",
+      "evidence": "GET http://127.0.0.1:19203/js/main.js.map -> 200 with sourcesContent (118 bytes)",
+      "why": "Source maps reconstruct unminified source \u2014 comments, internal routes, and sometimes secrets \u2014 for anyone who asks.",
+      "fix": "Do not deploy .map files to production, or gate them behind authentication; strip sourcesContent if maps must ship.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "sourcemap-exposure|JavaScript source map publicly served (original source disclosed)|http://127.0.0.1:19203/js/main.js.map",
+        "check": "sourcemap-exposure",
+        "title": "JavaScript source map publicly served (original source disclosed)",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203/js/main.js.map",
+        "evidence": "GET http://127.0.0.1:19203/js/main.js.map -> 200 with sourcesContent (118 bytes)",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/js/main.js.map",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"version\":3,\"file\":\"main.js\",\"sources\":[\"src/main.ts\"],\"sourcesContent\":[\"const K=\\\"s2-secret\\\";\"],\"mappings\":\"AAAA\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/js/main.js.map"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/js/main.js.map"
+        ],
+        "sha256": "b38a93dcd9271e00b0a100cf35b08e256a987050a33354090cd91295ca02fd70"
+      },
+      "priority": 39,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-540 Inclusion of Sensitive Information in Source Code",
+      "cis": [
+        "CIS 16.1",
+        "CIS 3.3"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.28 Secure coding",
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1592.002 Gather Victim Host Information: Software",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "monitoring",
+      "severity": "medium",
+      "title": "Monitoring metrics exposed unauthenticated (/internal/metrics)",
+      "target": "http://127.0.0.1:19203/internal/metrics",
+      "evidence": "GET /internal/metrics -> 200, 88 bytes of internal series",
+      "why": "Internal metrics leak traffic patterns, versions, and infrastructure detail that aid targeted attacks.",
+      "fix": "Require authentication (or network policy) on /metrics and admin telemetry endpoints.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "monitoring|Monitoring metrics exposed unauthenticated (/internal/metrics)|http://127.0.0.1:19203/internal/metrics",
+        "check": "monitoring",
+        "title": "Monitoring metrics exposed unauthenticated (/internal/metrics)",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203/internal/metrics",
+        "evidence": "GET /internal/metrics -> 200, 88 bytes of internal series",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/internal/metrics",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "# HELP http_requests_total Total\nhttp_requests_total 7\nprocess_resident_memory_bytes 99\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/internal/metrics"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/internal/metrics"
+        ],
+        "sha256": "13c7c8d4a700e65292c26bb8883c18308d6f2381b5606555535c80e5e8f9a528"
+      },
+      "priority": 39,
+      "owasp": "A09:2021 Security Logging and Monitoring Failures",
+      "cwe": "CWE-778 Insufficient Logging",
+      "cis": [
+        "CIS 8.2",
+        "CIS 8.5"
+      ],
+      "soc2": [
+        "CC7.2",
+        "CC7.3"
+      ],
+      "iso27001": [
+        "ISO A.8.15 Logging",
+        "ISO A.8.16 Monitoring activities"
+      ],
+      "attack": "T1070 Indicator Removal",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "auth-lockout",
+      "severity": "medium",
+      "title": "No login rate limiting (6 failed attempts unthrottled)",
+      "target": "http://127.0.0.1:19203/auth/login",
+      "evidence": "6 failed logins -> statuses [401, 401, 401, 401, 401, 401] (no 429/423)",
+      "why": "Unthrottled login endpoints allow credential stuffing and password spraying at line rate.",
+      "fix": "Rate-limit per account + IP with progressive delays/lockout and alerting; add MFA for sensitive accounts.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "auth-lockout|No login rate limiting (6 failed attempts unthrottled)|http://127.0.0.1:19203/auth/login",
+        "check": "auth-lockout",
+        "title": "No login rate limiting (6 failed attempts unthrottled)",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203/auth/login",
+        "evidence": "6 failed logins -> statuses [401, 401, 401, 401, 401, 401] (no 429/423)",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 401,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"error\": \"user not found\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 401,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"error\": \"user not found\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 401,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"error\": \"user not found\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 401,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"error\": \"user not found\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 401,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"error\": \"user not found\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 401,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:50 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"error\": \"user not found\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'"
+        ],
+        "sha256": "62e3d8da2a74a811ddb6529cc88300dd4b0f4cbde9710fea9b3696829ab37c9f"
+      },
+      "priority": 38,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-307 Improper Restriction of Excessive Authentication Attempts",
+      "cis": [
+        "CIS 5.4"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC7.2"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication"
+      ],
+      "attack": "T1110 Brute Force",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "user-enumeration",
+      "severity": "medium",
+      "title": "Login user enumeration: known and unknown users get different errors",
+      "target": "http://127.0.0.1:19203/auth/login",
+      "evidence": "known user 'erin' wrong password -> HTTP 401 '{\"error\": \"wrong password\"}'; unknown user -> HTTP 401 '{\"error\": \"user not found\"}'",
+      "why": "Distinct login errors let attackers harvest valid usernames before password spraying, turning a blind attack into a targeted one.",
+      "fix": "Return one generic 'invalid credentials' response (same status, body, and timing) for unknown users and wrong passwords alike.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "user-enumeration|Login user enumeration: known and unknown users get different errors|http://127.0.0.1:19203/auth/login",
+        "check": "user-enumeration",
+        "title": "Login user enumeration: known and unknown users get different errors",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203/auth/login",
+        "evidence": "known user 'erin' wrong password -> HTTP 401 '{\"error\": \"wrong password\"}'; unknown user -> HTTP 401 '{\"error\": \"user not found\"}'",
+        "exchanges": [
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"aegisops-nonexistent-user\", \"password\": \"aegisops-wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 401,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"error\": \"user not found\"}",
+            "response_body_truncated": false
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:19203/auth/login",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0",
+              "Content-Type": "application/json"
+            },
+            "request_body": "{\"username\": \"erin\", \"password\": \"aegisops-wrong-password-probe\"}",
+            "request_body_truncated": false,
+            "status": 401,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "application/json",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "{\"error\": \"wrong password\"}",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-nonexistent-user\", \"password\": \"aegisops-wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"erin\", \"password\": \"aegisops-wrong-password-probe\"}'"
+        ],
+        "reproduce": [
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-nonexistent-user\", \"password\": \"aegisops-wrong-password-probe\"}'",
+          "curl -i -X POST http://127.0.0.1:19203/auth/login -H 'Content-Type: application/json' --data '{\"username\": \"erin\", \"password\": \"aegisops-wrong-password-probe\"}'"
+        ],
+        "sha256": "584dc77ed172c7d8b2d018736bd7789991c28236ec18911e6a064248f4af1adf"
+      },
+      "priority": 36,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-204 Observable Response Discrepancy (User Enumeration)",
+      "cis": [
+        "CIS 6.1",
+        "CIS 5.4"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication"
+      ],
+      "attack": "T1087 Account Discovery",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Permissions-Policy header|http://127.0.0.1:19203",
+        "check": "security-headers",
+        "title": "Missing Permissions-Policy header",
+        "severity": "low",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Response headers lack Permissions-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "c958fe09ada6594e5d65d700fa19afb959e75234fd63f08ec906817b398e2c3d"
+      },
+      "priority": 35,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Referrer-Policy header|http://127.0.0.1:19203",
+        "check": "security-headers",
+        "title": "Missing Referrer-Policy header",
+        "severity": "low",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Response headers lack Referrer-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "6b54b451e91f5e1aeca90a69278006e0258de78138fd93e5c05467ddcf3c6d32"
+      },
+      "priority": 35,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing X-Content-Type-Options header|http://127.0.0.1:19203",
+        "check": "security-headers",
+        "title": "Missing X-Content-Type-Options header",
+        "severity": "low",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Response headers lack X-Content-Type-Options",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "b0798904e376154d9ee8349ed6cf13d582cc889ab5acab92d8f7613a0aeb6da3"
+      },
+      "priority": 35,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "http-methods",
+      "severity": "medium",
+      "title": "HTTP TRACE method enabled",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Allow: GET, POST, OPTIONS, TRACE",
+      "why": "TRACE enables cross-site tracing (XST) header reflection.",
+      "fix": "Disable TRACE at the server/proxy layer.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "http-methods|HTTP TRACE method enabled|http://127.0.0.1:19203",
+        "check": "http-methods",
+        "title": "HTTP TRACE method enabled",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Allow: GET, POST, OPTIONS, TRACE",
+        "exchanges": [
+          {
+            "method": "OPTIONS",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true",
+              "Allow": "GET, POST, OPTIONS, TRACE"
+            },
+            "response_body": "",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i -X OPTIONS http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i -X OPTIONS http://127.0.0.1:19203"
+        ],
+        "sha256": "89e400624b1dddf923687a573562db2ee1b545feb9f81e98e44c49852e73c353"
+      },
+      "priority": 30,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-749 Exposed Dangerous Method or Function",
+      "cis": [
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1190 Exploit Public-Facing Application",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cache",
+      "severity": "medium",
+      "title": "Response sets cookies and is shared-cacheable",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "Cache-Control: public, max-age=3600 with session Set-Cookie present (no private/no-store)",
+      "why": "Shared caches may store and replay cookie-setting responses to other users.",
+      "fix": "Send Cache-Control: private, no-store on cookie-setting responses.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cache|Response sets cookies and is shared-cacheable|http://127.0.0.1:19203",
+        "check": "cache",
+        "title": "Response sets cookies and is shared-cacheable",
+        "severity": "medium",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "Cache-Control: public, max-age=3600 with session Set-Cookie present (no private/no-store)",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "fe89c0d5d9431cf3c01b71087e0b0f8597f0a2bdbbcb868c2eed0c198a6e9c29"
+      },
+      "priority": 30,
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1539 Steal Web Session Cookie",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "cookies",
+      "severity": "low",
+      "title": "Cookie 'session' missing SameSite attribute",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "session=s2-session; Path=/",
+      "why": "Missing SameSite on a session cookie weakens CSRF defenses.",
+      "fix": "Set SameSite=Lax (or Strict for auth cookies).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "cookies|Cookie 'session' missing SameSite attribute|http://127.0.0.1:19203",
+        "check": "cookies",
+        "title": "Cookie 'session' missing SameSite attribute",
+        "severity": "low",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "session=s2-session; Path=/",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "f567c88233506be128938fe265f43b0f75ffd2ec323621e5e1ca4956f64b553f"
+      },
+      "priority": 20,
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-614 Sensitive Cookie Without Secure Flag",
+      "cis": [
+        "CIS 16.1",
+        "CIS 3.10"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.5 Secure authentication",
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1539 Steal Web Session Cookie",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "monitoring",
+      "severity": "low",
+      "title": "Responses carry no request-correlation id",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "no X-Request-Id / X-Correlation-Id (or equivalent) response header",
+      "why": "Without correlation ids, request logs cannot be stitched across services \u2014 incident investigation and audit trails break (OWASP A09).",
+      "fix": "Emit a per-request correlation id header and log it at every hop.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "monitoring|Responses carry no request-correlation id|http://127.0.0.1:19203",
+        "check": "monitoring",
+        "title": "Responses carry no request-correlation id",
+        "severity": "low",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "no X-Request-Id / X-Correlation-Id (or equivalent) response header",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/metrics",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 404,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "not found",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/internal/metrics",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "# HELP http_requests_total Total\nhttp_requests_total 7\nprocess_resident_memory_bytes 99\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/metrics",
+          "curl -i http://127.0.0.1:19203/internal/metrics"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/metrics",
+          "curl -i http://127.0.0.1:19203/internal/metrics"
+        ],
+        "sha256": "ee26d9287f238c1150db4bdc12ffc36ea8737145c5070f8efcbd6fb3d5936360"
+      },
+      "priority": 19,
+      "owasp": "A09:2021 Security Logging and Monitoring Failures",
+      "cwe": "CWE-778 Insufficient Logging",
+      "cis": [
+        "CIS 8.2",
+        "CIS 8.5"
+      ],
+      "soc2": [
+        "CC7.2",
+        "CC7.3"
+      ],
+      "iso27001": [
+        "ISO A.8.15 Logging",
+        "ISO A.8.16 Monitoring activities"
+      ],
+      "attack": "T1070 Indicator Removal",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "robots-disclosure",
+      "severity": "low",
+      "title": "robots.txt advertises sensitive paths",
+      "target": "http://127.0.0.1:19203/robots.txt",
+      "evidence": "sensitive Disallow entries: /private/, /internal/",
+      "why": "robots.txt is public; listing admin/backup/internal paths hands attackers a map of what you most want hidden.",
+      "fix": "Remove sensitive paths from robots.txt; protect them with authentication, not obscurity.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "robots-disclosure|robots.txt advertises sensitive paths|http://127.0.0.1:19203/robots.txt",
+        "check": "robots-disclosure",
+        "title": "robots.txt advertises sensitive paths",
+        "severity": "low",
+        "target": "http://127.0.0.1:19203/robots.txt",
+        "evidence": "sensitive Disallow entries: /private/, /internal/",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/robots.txt",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:49 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "User-agent: *\nDisallow: /console/\nDisallow: /private/\nDisallow: /internal/\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/robots.txt"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/robots.txt"
+        ],
+        "sha256": "807022f81133f5d3d98a6cb6db662afcf9634209cef86390d63cabbec9d807e1"
+      },
+      "priority": 13,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200 Exposure of Sensitive Information (robots.txt)",
+      "cis": [
+        "CIS 3.3"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.3 Information access restriction"
+      ],
+      "attack": "T1595.003 Active Scanning: Wordlist Scanning",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-txt|No security.txt disclosure contact|http://127.0.0.1:19203",
+        "check": "security-txt",
+        "title": "No security.txt disclosure contact",
+        "severity": "low",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "GET /.well-known/security.txt -> HTTP 404",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/.well-known/security.txt",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 404,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "not found",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203/security.txt",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 404,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "not found",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203/.well-known/security.txt",
+          "curl -i http://127.0.0.1:19203/security.txt"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203/.well-known/security.txt",
+          "curl -i http://127.0.0.1:19203/security.txt"
+        ],
+        "sha256": "5d5cf11525d8e76dbbe470b8e4be4f819ff7f69e3c4f25f0cd9d56b4ea438554"
+      },
+      "priority": 10,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation",
+      "cis": [
+        "CIS 17.1"
+      ],
+      "soc2": [
+        "CC7.3"
+      ],
+      "iso27001": [
+        "ISO A.5.24 Information security incident management planning",
+        "ISO A.6.8 Information security event reporting"
+      ],
+      "attack": "\u2014 (defensive process; no direct ATT&CK technique)",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "info-leak",
+      "severity": "low",
+      "title": "X-Powered-By header discloses stack",
+      "target": "http://127.0.0.1:19203",
+      "evidence": "S2Stack/3.1",
+      "why": "Version disclosure speeds up attacker fingerprinting.",
+      "fix": "Remove X-Powered-By at the server/framework layer.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "info-leak|X-Powered-By header discloses stack|http://127.0.0.1:19203",
+        "check": "info-leak",
+        "title": "X-Powered-By header discloses stack",
+        "severity": "low",
+        "target": "http://127.0.0.1:19203",
+        "evidence": "S2Stack/3.1",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:19203",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Server": "BaseHTTP/0.6 Python/3.12.3",
+              "Date": "Mon, 07 Dec 2026 20:49:46 GMT",
+              "Content-Type": "text/html",
+              "X-Powered-By": "S2Stack/3.1",
+              "Set-Cookie": "session=s2-session; Path=/",
+              "Cache-Control": "public, max-age=3600",
+              "Access-Control-Allow-Credentials": "true"
+            },
+            "response_body": "<h1>S2 Home</h1><script src='/js/main.js'></script>",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:19203"
+        ],
+        "sha256": "ac4d610af1c3c755a927ff8da73d9027b46d6f07add3a14a905b172aeac5db56"
+      },
+      "priority": 10,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200 Exposure of Sensitive Information",
+      "cis": [
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1592 Gather Victim Host Information",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.env",
+      "body": "**Target:** http://127.0.0.1:19203/.env\n**Severity:** critical\n**Evidence:** HTTP 200, 24 bytes, content signature: KEY= assignment lines\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /private/keys.txt",
+      "body": "**Target:** http://127.0.0.1:19203/private/keys.txt\n**Severity:** critical\n**Evidence:** HTTP 200, 24 bytes, content signature: secret-named file served as plain text\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] XXE: XML parser read local file via external entity (/soap)",
+      "body": "**Target:** http://127.0.0.1:19203/soap\n**Severity:** critical\n**Evidence:** file:///etc/os-release entity content reflected in response (absent from control XML response; content not reproduced here)\n**Why it matters:** External entities read server files: credentials, configs, and source code are reachable through the XML parser.\n**Fix:** Disable DTDs/external entities in the parser (disallow-doctype-decl or equivalent); use a hardened parser configuration.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Missing Content-Security-Policy header",
+      "body": "**Target:** http://127.0.0.1:19203\n**Severity:** high\n**Evidence:** Response headers lack Content-Security-Policy\n**Why it matters:** Missing CSP allows XSS impact amplification.\n**Fix:** Add header: Content-Security-Policy (see README hardening snippets).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Cross-account write accepted: user modifies another user's object (reversible probe)",
+      "body": "**Target:** http://127.0.0.1:19203/api/invoices/5002\n**Severity:** high\n**Evidence:** matrix: erin PUT /api/invoices/5002 with no-op values {'item': 'plan', 'total': 29} -> 200 (expected 403/404); probe is reversible: it rewrites the object's current values, changing nothing\n**Why it matters:** Write-side authorization is missing: any authenticated account can modify other customers' objects (authenticated IDOR, write).\n**Fix:** Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Horizontal authorization bypass: authenticated user reads another user's object",
+      "body": "**Target:** http://127.0.0.1:19203/api/invoices/5001\n**Severity:** high\n**Evidence:** matrix: frank reads own object OK (control); frank GET /api/invoices/5001 (erin's object) -> 200 containing erin marker erin@example.com\n**Why it matters:** Authentication without per-object ownership checks lets any account read every customer's data (authenticated IDOR).\n**Fix:** Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Horizontal authorization bypass: authenticated user reads another user's object",
+      "body": "**Target:** http://127.0.0.1:19203/api/invoices/5002\n**Severity:** high\n**Evidence:** matrix: erin reads own object OK (control); erin GET /api/invoices/5002 (frank's object) -> 200 containing frank marker frank@example.com\n**Why it matters:** Authentication without per-object ownership checks lets any account read every customer's data (authenticated IDOR).\n**Fix:** Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Logout does not invalidate the session (reuse accepted)",
+      "body": "**Target:** http://127.0.0.1:19203/auth/logout\n**Severity:** high\n**Evidence:** GET /auth/me with pre-logout cookie -> 200 after logout\n**Why it matters:** Sessions that survive logout stay valid for anyone holding the cookie \u2014 shared-device and stolen-cookie risk.\n**Fix:** Invalidate the session server-side at logout; reject reuse with 401.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Session fixation: session id unchanged after login",
+      "body": "**Target:** http://127.0.0.1:19203/auth/login\n**Severity:** high\n**Evidence:** pre-auth session id == post-auth session id (s2-session\u2026)\n**Why it matters:** If the session id survives authentication, an attacker who plants a session id rides the victim's authenticated session.\n**Fix:** Rotate the session id on every privilege change (login, role elevation).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] CORS reflects arbitrary Origin with credentials",
+      "body": "**Target:** http://127.0.0.1:19203\n**Severity:** high\n**Evidence:** Origin reflected: https://aegisops-probe.example\n**Why it matters:** Origin reflection defeats same-origin protection for credentialed reads.\n**Fix:** Validate Origin against an explicit allow-list before reflecting.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] CORS reflects null origin with credentials",
+      "body": "**Target:** http://127.0.0.1:19203\n**Severity:** high\n**Evidence:** Origin: null -> Access-Control-Allow-Origin: null + Allow-Credentials: true\n**Why it matters:** Any sandboxed iframe (which sends Origin: null) can read authenticated responses cross-origin.\n**Fix:** Never reflect the null origin; validate Origin against an explicit allow-list.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] OpenAPI schema publicly served (full API map disclosed)",
+      "body": "**Target:** http://127.0.0.1:19203/api/spec.json\n**Severity:** high\n**Evidence:** GET /api/spec.json -> 200 OpenAPI doc, 2 paths incl. admin surface: /admin/panel\n**Why it matters:** A public schema enumerates every endpoint, parameter, and admin route \u2014 blind probing becomes targeted exploitation.\n**Fix:** Require authentication for schema/docs endpoints in production, or publish a redacted public subset.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Strict-Transport-Security header",
+      "body": "Add header: Strict-Transport-Security (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing X-Frame-Options header",
+      "body": "Add header: X-Frame-Options (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Permissions-Policy header",
+      "body": "Add header: Permissions-Policy (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Referrer-Policy header",
+      "body": "Add header: Referrer-Policy (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing X-Content-Type-Options header",
+      "body": "Add header: X-Content-Type-Options (see README hardening snippets)."
+    },
+    {
+      "type": "nginx-snippet",
+      "title": "Hardening headers (nginx)",
+      "body": "add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header X-Frame-Options \"DENY\" always;"
+    },
+    {
+      "type": "apache-snippet",
+      "title": "Hardening headers (Apache)",
+      "body": "Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\nHeader always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\nHeader always set Referrer-Policy \"no-referrer\"\nHeader always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\nHeader always set X-Content-Type-Options \"nosniff\"\nHeader always set X-Frame-Options \"DENY\""
+    },
+    {
+      "type": "fix-plan",
+      "title": "Prioritized fix plan + retest",
+      "body": "Fix in priority order:\n1. [CRITICAL] Sensitive file publicly reachable: /.env \u2014 Block the path at the edge and rotate any exposed secrets.\n2. [CRITICAL] Sensitive file publicly reachable: /private/keys.txt \u2014 Block the path at the edge and rotate any exposed secrets.\n3. [CRITICAL] XXE: XML parser read local file via external entity (/soap) \u2014 Disable DTDs/external entities in the parser (disallow-doctype-decl or equivalent); use a hardened parser configuration.\n4. [HIGH] Missing Content-Security-Policy header \u2014 Add header: Content-Security-Policy (see README hardening snippets).\n5. [HIGH] Cross-account write accepted: user modifies another user's object (reversible probe) \u2014 Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.\n6. [HIGH] Horizontal authorization bypass: authenticated user reads another user's object \u2014 Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.\n7. [HIGH] Horizontal authorization bypass: authenticated user reads another user's object \u2014 Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.\n8. [HIGH] Logout does not invalidate the session (reuse accepted) \u2014 Invalidate the session server-side at logout; reject reuse with 401.\n9. [HIGH] Session fixation: session id unchanged after login \u2014 Rotate the session id on every privilege change (login, role elevation).\n10. [HIGH] CORS reflects arbitrary Origin with credentials \u2014 Validate Origin against an explicit allow-list before reflecting.\n11. [HIGH] CORS reflects null origin with credentials \u2014 Never reflect the null origin; validate Origin against an explicit allow-list.\n12. [HIGH] OpenAPI schema publicly served (full API map disclosed) \u2014 Require authentication for schema/docs endpoints in production, or publish a redacted public subset.\n13. [MEDIUM] Missing Strict-Transport-Security header \u2014 Add header: Strict-Transport-Security (see README hardening snippets).\n14. [MEDIUM] Missing X-Frame-Options header \u2014 Add header: X-Frame-Options (see README hardening snippets).\n15. [MEDIUM] Authenticated session cookie missing flags: HttpOnly, SameSite \u2014 Set Secure; HttpOnly; SameSite=Lax (or Strict) on the session cookie at login.\n16. [MEDIUM] Cacheable response sets cookies without Vary: Cookie \u2014 Send Cache-Control: private, no-store on cookie-setting responses, or Vary: Cookie where caching is required.\n17. [MEDIUM] Cookie 'session' missing HttpOnly flag \u2014 Set HttpOnly on session/auth cookies.\n18. [MEDIUM] JavaScript source map publicly served (original source disclosed) \u2014 Do not deploy .map files to production, or gate them behind authentication; strip sourcesContent if maps must ship.\n19. [MEDIUM] Monitoring metrics exposed unauthenticated (/internal/metrics) \u2014 Require authentication (or network policy) on /metrics and admin telemetry endpoints.\n20. [MEDIUM] No login rate limiting (6 failed attempts unthrottled) \u2014 Rate-limit per account + IP with progressive delays/lockout and alerting; add MFA for sensitive accounts.\n21. [MEDIUM] Login user enumeration: known and unknown users get different errors \u2014 Return one generic 'invalid credentials' response (same status, body, and timing) for unknown users and wrong passwords alike.\n22. [LOW] Missing Permissions-Policy header \u2014 Add header: Permissions-Policy (see README hardening snippets).\n23. [LOW] Missing Referrer-Policy header \u2014 Add header: Referrer-Policy (see README hardening snippets).\n24. [LOW] Missing X-Content-Type-Options header \u2014 Add header: X-Content-Type-Options (see README hardening snippets).\n25. [MEDIUM] HTTP TRACE method enabled \u2014 Disable TRACE at the server/proxy layer.\n26. [MEDIUM] Response sets cookies and is shared-cacheable \u2014 Send Cache-Control: private, no-store on cookie-setting responses.\n27. [LOW] Cookie 'session' missing SameSite attribute \u2014 Set SameSite=Lax (or Strict for auth cookies).\n28. [LOW] Responses carry no request-correlation id \u2014 Emit a per-request correlation id header and log it at every hop.\n29. [LOW] robots.txt advertises sensitive paths \u2014 Remove sensitive paths from robots.txt; protect them with authentication, not obscurity.\n30. [LOW] No security.txt disclosure contact \u2014 Publish /.well-known/security.txt with a monitored contact (RFC 9116).\n31. [LOW] X-Powered-By header discloses stack \u2014 Remove X-Powered-By at the server/framework layer.\n\nRetest:\npython -m aegisops.agent http://127.0.0.1:19203"
+    },
+    {
+      "type": "nginx-config",
+      "title": "aegisops-nginx-hardening.conf",
+      "body": "# AegisOps hardening \u2014 include inside the server {} block.\n# Generated from live findings; review before deploying.\nadd_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header X-Frame-Options \"DENY\" always;\n\n# Block sensitive paths AegisOps found publicly reachable:\nlocation = /.aws/credentials { return 404; }\nlocation = /.env { return 404; }\nlocation = /.git/config { return 404; }\nlocation = /actuator/env { return 404; }\nlocation = /backup.sql { return 404; }\nlocation = /private/keys.txt { return 404; }\nlocation = /server-status { return 404; }\nlocation ~ /\\.(env|git|svn|aws) { return 404; }\n"
+    },
+    {
+      "type": "apache-config",
+      "title": "aegisops-apache-hardening.conf",
+      "body": "# AegisOps hardening \u2014 place in the VirtualHost or .htaccess.\n# Generated from live findings; review before deploying.\n<IfModule mod_headers.c>\n  Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n  Header always set Referrer-Policy \"no-referrer\"\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\n  Header always set X-Content-Type-Options \"nosniff\"\n  Header always set X-Frame-Options \"DENY\"\n</IfModule>\n\n# Block sensitive paths AegisOps found publicly reachable:\n<LocationMatch \"^/.aws/credentials$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.git/config$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/actuator/env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/backup.sql$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/private/keys.txt$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/server-status$\">\n  Require all denied\n</LocationMatch>\n"
+    },
+    {
+      "type": "patch",
+      "title": "aegisops-hardening.patch",
+      "body": "--- a/nginx.conf\n+++ b/nginx.conf\n@@ server block: add AegisOps hardening headers @@\n+    add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\n+    add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\n+    add_header Referrer-Policy \"no-referrer\" always;\n+    add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\n+    add_header X-Content-Type-Options \"nosniff\" always;\n+    add_header X-Frame-Options \"DENY\" always;\n+    location = /.aws/credentials { return 404; }\n+    location = /.env { return 404; }\n+    location = /.git/config { return 404; }\n+    location = /actuator/env { return 404; }\n+    location = /backup.sql { return 404; }\n+    location = /private/keys.txt { return 404; }\n+    location = /server-status { return 404; }\n"
+    },
+    {
+      "type": "security-txt",
+      "title": "security.txt",
+      "body": "# RFC 9116 \u2014 replace the placeholder contact with a monitored mailbox,\n# then publish at /.well-known/security.txt\nContact: mailto:security@example.com\nExpires: 2027-12-31T23:59:59.000Z\nPreferred-Languages: en\n"
+    }
+  ],
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing http://127.0.0.1:19203"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 7 headers"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> discovered 5 route(s) from {'robots': 3, 'openapi': 2}"
+    },
+    {
+      "phase": "PLAN",
+      "message": "31 findings ranked; top: Sensitive file publicly reachable: /.env"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 24 remediation artifacts (12 issue drafts)"
+    },
+    {
+      "phase": "PLAN",
+      "message": "24 attack path(s) chained; worst blast radius 85"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 13/100"
+    }
+  ],
+  "probeTimings": [
+    {
+      "probe": "auth-lockout",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0063,
+      "findings": 1
+    },
+    {
+      "probe": "auth-session",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0576,
+      "findings": 3
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.1353,
+      "findings": 3
+    },
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0,
+      "findings": 1
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.026,
+      "findings": 1
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0001,
+      "findings": 2
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0556,
+      "findings": 2
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0062,
+      "findings": 0
+    },
+    {
+      "probe": "discovered-routes",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "dom-xss",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0031,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0018,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0264,
+      "findings": 2
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0079,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0282,
+      "findings": 1
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0016,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-kid",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.027,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0267,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0006,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0013,
+      "findings": 2
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0013,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0781,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0039,
+      "findings": 1
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0028,
+      "findings": 0
+    },
+    {
+      "probe": "prototype-pollution",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0119,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 2.0823,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0054,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0008,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0006,
+      "findings": 1
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0,
+      "findings": 7
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0016,
+      "findings": 1
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0279,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0018,
+      "findings": 1
+    },
+    {
+      "probe": "sqli",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0912,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0023,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.001,
+      "findings": 0
+    },
+    {
+      "probe": "subdomain-takeover",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0011,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0026,
+      "findings": 0
+    },
+    {
+      "probe": "user-enumeration",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0021,
+      "findings": 1
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 0.0014,
+      "findings": 0
+    },
+    {
+      "probe": "xxe",
+      "target": "http://127.0.0.1:19203",
+      "seconds": 1.008,
+      "findings": 1
+    }
+  ],
+  "attackPaths": [
+    {
+      "steps": [
+        "auth-lockout|No login rate limiting (6 failed attempts unthrottled)|http://127.0.0.1:19203/auth/login"
+      ],
+      "checks": [
+        "auth-lockout"
+      ],
+      "capabilities": [
+        "account-takeover"
+      ],
+      "impact": "account-takeover",
+      "entry": "unauthenticated",
+      "blast_radius": 85,
+      "narrative": "No login rate limiting (6 failed attempts unthrottled) \u2192 ACCOUNT TAKEOVER",
+      "scenario": "An unauthenticated attacker chains unthrottled login \u2192 account takeover."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.env|http://127.0.0.1:19203/.env"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /.env \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /private/keys.txt|http://127.0.0.1:19203/private/keys.txt"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /private/keys.txt \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.env|http://127.0.0.1:19203/.env",
+        "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "exposed-files",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "credentials",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Sensitive file publicly reachable: /.env \u2192 Cross-account write accepted: user modifies another user's object (reversible probe) \u2192 PII",
+      "scenario": "An unauthenticated attacker chains exposed secret file + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.env|http://127.0.0.1:19203/.env",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5001"
+      ],
+      "checks": [
+        "exposed-files",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "credentials",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Sensitive file publicly reachable: /.env \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains exposed secret file + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /.env|http://127.0.0.1:19203/.env",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "exposed-files",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "credentials",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Sensitive file publicly reachable: /.env \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains exposed secret file + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /private/keys.txt|http://127.0.0.1:19203/private/keys.txt",
+        "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "exposed-files",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "credentials",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Sensitive file publicly reachable: /private/keys.txt \u2192 Cross-account write accepted: user modifies another user's object (reversible probe) \u2192 PII",
+      "scenario": "An unauthenticated attacker chains exposed secret file + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /private/keys.txt|http://127.0.0.1:19203/private/keys.txt",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5001"
+      ],
+      "checks": [
+        "exposed-files",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "credentials",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Sensitive file publicly reachable: /private/keys.txt \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains exposed secret file + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /private/keys.txt|http://127.0.0.1:19203/private/keys.txt",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "exposed-files",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "credentials",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Sensitive file publicly reachable: /private/keys.txt \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains exposed secret file + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "xxe|XXE: XML parser read local file via external entity (/soap)|http://127.0.0.1:19203/soap",
+        "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "xxe",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "internal-access",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "XXE: XML parser read local file via external entity (/soap) \u2192 Cross-account write accepted: user modifies another user's object (reversible probe) \u2192 PII",
+      "scenario": "An unauthenticated attacker chains XXE external-entity fetch + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "xxe|XXE: XML parser read local file via external entity (/soap)|http://127.0.0.1:19203/soap",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5001"
+      ],
+      "checks": [
+        "xxe",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "internal-access",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "XXE: XML parser read local file via external entity (/soap) \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains XXE external-entity fetch + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "xxe|XXE: XML parser read local file via external entity (/soap)|http://127.0.0.1:19203/soap",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "xxe",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "internal-access",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "XXE: XML parser read local file via external entity (/soap) \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains XXE external-entity fetch + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Logout does not invalidate the session (reuse accepted)|http://127.0.0.1:19203/auth/logout",
+        "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Logout does not invalidate the session (reuse accepted) \u2192 Cross-account write accepted: user modifies another user's object (reversible probe) \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Logout does not invalidate the session (reuse accepted)|http://127.0.0.1:19203/auth/logout",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5001"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Logout does not invalidate the session (reuse accepted) \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Logout does not invalidate the session (reuse accepted)|http://127.0.0.1:19203/auth/logout",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Logout does not invalidate the session (reuse accepted) \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Session fixation: session id unchanged after login|http://127.0.0.1:19203/auth/login",
+        "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Session fixation: session id unchanged after login \u2192 Cross-account write accepted: user modifies another user's object (reversible probe) \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Session fixation: session id unchanged after login|http://127.0.0.1:19203/auth/login",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5001"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Session fixation: session id unchanged after login \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Session fixation: session id unchanged after login|http://127.0.0.1:19203/auth/login",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Session fixation: session id unchanged after login \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Authenticated session cookie missing flags: HttpOnly, SameSite|http://127.0.0.1:19203/auth/login",
+        "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Authenticated session cookie missing flags: HttpOnly, SameSite \u2192 Cross-account write accepted: user modifies another user's object (reversible probe) \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Authenticated session cookie missing flags: HttpOnly, SameSite|http://127.0.0.1:19203/auth/login",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5001"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Authenticated session cookie missing flags: HttpOnly, SameSite \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "auth-session|Authenticated session cookie missing flags: HttpOnly, SameSite|http://127.0.0.1:19203/auth/login",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "auth-session",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Authenticated session cookie missing flags: HttpOnly, SameSite \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains session fixation/reuse + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "cache-key|Cacheable response sets cookies without Vary: Cookie|http://127.0.0.1:19203/",
+        "authz-boundary|Cross-account write accepted: user modifies another user's object (reversible probe)|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "cache-key",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Cacheable response sets cookies without Vary: Cookie \u2192 Cross-account write accepted: user modifies another user's object (reversible probe) \u2192 PII",
+      "scenario": "An unauthenticated attacker chains cache poisoning + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "cache-key|Cacheable response sets cookies without Vary: Cookie|http://127.0.0.1:19203/",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5001"
+      ],
+      "checks": [
+        "cache-key",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Cacheable response sets cookies without Vary: Cookie \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains cache poisoning + cross-account IDOR \u2192 customer-data theft."
+    },
+    {
+      "steps": [
+        "cache-key|Cacheable response sets cookies without Vary: Cookie|http://127.0.0.1:19203/",
+        "authz-boundary|Horizontal authorization bypass: authenticated user reads another user's object|http://127.0.0.1:19203/api/invoices/5002"
+      ],
+      "checks": [
+        "cache-key",
+        "authz-boundary"
+      ],
+      "capabilities": [
+        "session",
+        "pii"
+      ],
+      "impact": "pii",
+      "entry": "unauthenticated",
+      "blast_radius": 76,
+      "narrative": "Cacheable response sets cookies without Vary: Cookie \u2192 Horizontal authorization bypass: authenticated user reads another user's object \u2192 PII",
+      "scenario": "An unauthenticated attacker chains cache poisoning + cross-account IDOR \u2192 customer-data theft."
+    }
+  ],
+  "risk": {
+    "paths": [
+      {
+        "impact": "account-takeover",
+        "entry": "unauthenticated",
+        "blast_radius": 85,
+        "checks": [
+          "auth-lockout"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "exposed-files",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "exposed-files",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "exposed-files",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "exposed-files",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "exposed-files",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "exposed-files",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "xxe",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "xxe",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "xxe",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "auth-session",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "cache-key",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "cache-key",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "pii",
+        "entry": "unauthenticated",
+        "blast_radius": 76,
+        "checks": [
+          "cache-key",
+          "authz-boundary"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      }
+    ],
+    "estate": {
+      "low_usd": 6084,
+      "high_usd": 4880000,
+      "note": "Estate range: worst-path floor to capped sum ceiling (paths overlap on records; ceiling capped at the IBM 2024 global average breach cost). ESTIMATE."
+    },
+    "methodology": "records_at_risk \u00d7 $169/record (IBM Cost of a Data Breach Report 2024) \u00d7 exploitation-likelihood band by entry privilege. Ranges only \u2014 never point claims."
+  },
+  "evidenceCompleteness": {
+    "complete": 31,
+    "total": 31,
+    "percent": 100.0,
+    "missing": []
+  },
+  "discoveredRoutes": {
+    "http://127.0.0.1:19203": [
+      {
+        "path": "/api/invoices",
+        "method": "GET",
+        "params": [],
+        "source": "openapi",
+        "form_fields": []
+      },
+      {
+        "path": "/admin/panel",
+        "method": "GET",
+        "params": [],
+        "source": "openapi",
+        "form_fields": []
+      },
+      {
+        "path": "/console/",
+        "method": "GET",
+        "params": [],
+        "source": "robots",
+        "form_fields": []
+      },
+      {
+        "path": "/internal/",
+        "method": "GET",
+        "params": [],
+        "source": "robots",
+        "form_fields": []
+      },
+      {
+        "path": "/private/",
+        "method": "GET",
+        "params": [],
+        "source": "robots",
+        "form_fields": []
+      }
+    ]
+  },
+  "halted": false,
+  "evalMeta": {
+    "url": "http://127.0.0.1:19203",
+    "authProfile": true,
+    "parallel": 1,
+    "seed": 42,
+    "mode": "full-active"
+  }
+}

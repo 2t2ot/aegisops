@@ -1,65 +1,196 @@
-# 🛡 AegisOps — Autonomous Security-Posture Agent
+# AegisOps — Live Web Posture Agent
 
-**Security teams drown in scanner noise; small teams have no security team at all.**
-AegisOps is an autonomous AI agent that continuously audits a web estate and closes
-the loop by itself: it **perceives** (probes targets with real tools), **plans**
-(ranks findings by severity × exposure), **acts** (generates remediation artifacts —
-GitHub issue drafts, header-hardening snippets, tickets), and **verifies** (re-checks
-after fixes and reports what actually closed).
+![Python](https://img.shields.io/badge/Python-stdlib%20only-blue)
+![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1138%20green-success)
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue)
 
-## Why an agent, not another scanner
-- **Closed loop:** scanners stop at a report. AegisOps files the fix and verifies it.
-- **Prioritization with reasoning:** every finding carries evidence, impact, and a
-  concrete fix — ranked by a transparent priority model (optional LLM re-ranking).
-- **Zero-dependency core:** pure Python stdlib. Runs anywhere, no keys required.
-  The LLM layer is an enhancement, never a single point of failure.
+**The only agent that proves its fixes on the live deployment.** AegisOps
+probes a running web site with 39 OWASP-mapped probes, chains findings into
+attack paths with blast-radius scores, generates apply-ready remediation
+(SARIF, `.patch`, server configs, a full PR loop), then **re-probes the
+fixed deployment** to verify closure — and mutation-tests its own fixes to
+prove they hold. Every finding ships reproducible evidence: raw request,
+raw response, a curl command, and a hash-chained manifest.
 
-## What it checks today
-- Security headers (CSP, HSTS, frame/MIME/referrer/permissions policies) + info leaks
-- Publicly exposed sensitive files (`.env`, `.git/config`, backups, credentials…)
-- TLS posture (expiry horizon, deprecated protocol versions)
-- Dependency vulnerabilities via the free OSV API (npm `package.json`)
+- **Live demo (Judge Mode, ~19s):** https://2t2ot.github.io/aegisops/
+- **Repository:** https://github.com/2t2ot/aegisops
+- **Benchmark:** [BENCHMARK.md](BENCHMARK.md) — published recall/precision numbers, methodology, reproducibility
 
-## Quickstart
+## Verified demo result (v10, recorded Dec 7 2026)
+
+| Metric | Result |
+|---|---:|
+| Posture score | **13/100 weak → 100/100 fixed** |
+| Findings | **67** (9 critical · 29 high · 20 medium · 9 low) |
+| Probes | **50** (OWASP Top 10 2021 + CWE mapped, parallel execution, route discovery) |
+| Attack paths | **24** causal chains, worst blast radius **100** |
+| Remediation artifacts | **50** (38 issue drafts + SARIF + patch + configs + PR package) |
+| Verify loop | **60 resolved · 5 still open · 0 new** |
+| Fix survival | **74/74 sibling mutations resisted, 0 breached** |
+| Evidence completeness | **100%** (67/67 findings carry curl + raw HTTP bundles) |
+| Estate mode | **29/100** across 4 storefronts (115 findings), 1.12× parallel speedup (median of 3, shared VM) |
+| Tests | **1138 green** (CI-gated) |
+| Replay | `--replay recording-v11.json` → **identical findings hash, 0 misses, offline** |
+
+The 5 still-open items are OSV dependency advisories (lodash/express) —
+they close by upgrading packages, not by web config. Shown honestly, never
+hidden. Every web finding resolves on the fixed twin.
+
+## Two-minute start
+
 ```bash
-# 1) start the intentionally weak demo target
-python3 demo/target_server.py &
-# 2) run the agent (CLI)
-python3 -m aegisops.agent http://127.0.0.1:8765
-# 3) or open the dashboard
-python3 -m aegisops.server   # http://127.0.0.1:8790
-# audit your own site + dependencies
-python3 -m aegisops.agent https://your-site.example ./package.json
+git clone https://github.com/2t2ot/aegisops && cd aegisops
+python3 demo/run_demo_v11.py            # full loop on loopback twins
+python3 -m aegisops.agent https://your-own-site --safe        # passive posture, any site
+python3 -m aegisops.agent https://your-own-site --deep --require-ownership --ownership-token <tok>
+python3 -m aegisops.agent --replay recording-v11.json         # reproduce the recorded run offline
+python3 -m unittest discover tests      # 1138 tests
 ```
+
+Exit codes: `0` clean (or below `--fail-on`), `1` findings at/above
+`--fail-on <severity>`, `2` usage error. Formats: `json|md|html|sarif`.
+
+## Benchmark (published numbers)
+
+The market is full of promises; published numbers answer the trust problem
+of automated scanning. Full methodology, adjudication rules, and raw-output
+hashes: [BENCHMARK.md](BENCHMARK.md) and [EVAL-V11.md](EVAL-V11.md).
+
+| Measurement | Result |
+|---|---|
+| Seeded-estate ground truth (63 items) | **62/63 detected (98.4% recall)**, 63/63 with the example plugin; the only miss is the deliberately seeded plugin-only class, published |
+| Fixed twin (false-positive proof) | **0 findings** |
+| 50 real sites (passive only) | **precision 98.2%** (333 TP / 6 FP, every finding adjudicated) |
+| Weak apps (local, active) | **recall 85.5%**, precision 99.6% across 8 intentionally vulnerable apps (276 GT) |
+| Evidence completeness | **100%** of findings carry raw request + raw response + reproducing curl |
+
+## What makes it different
+
+- **Attack-path graph** (`aegisops/attackpath.py`): findings chain into
+  causal breach scenarios ("exposed .env + cross-account IDOR →
+  customer-data theft") with blast-radius scores and IBM-2024-based risk
+  ranges (labeled estimates). Competitors list findings; AegisOps shows
+  how they combine into breaches.
+- **Evidence bundles** (`aegisops/evidence.py`): every finding ships curl +
+  raw HTTP + a sha256 hash-chained manifest. Bug-bounty-grade receipts,
+  completeness-tested at 100%.
+- **Fix-survival self-test** (`aegisops/mutations.py`): after verify, the
+  agent mutation-tests its own fixes (encoding/case/order siblings) and
+  proves the fixed target resists them: 74/74.
+- **PR loop** (`aegisops/prloop.py`): finding → fix branch → PR body →
+  merge → automatic retest → verification comment with before/after proof.
+  Code/dependency fixers leave DAST findings manual; this loop closes it.
+- **Deterministic replay** (`aegisops/replay.py`): seed + recorded
+  responses reproduce the identical findings hash offline.
+- **Evidence-bound LLM layer** (`aegisops/llm.py`): the LLM may only
+  explain, tailor fixes to the detected stack, and suggest merges — input
+  is finding+evidence JSON only, and a validator rejects any output
+  referencing facts not in the input. Deterministic fallback offline.
+- **AI-generated-apps pack**: exposed provider keys in JS bundles
+  (evidence-redacted), Supabase open-RLS, Firebase open-rules detectors.
+  Snyk reports roughly half of AI-generated code ships vulnerabilities —
+  this pack hunts exactly those mistakes.
+- **Compliance mapping**: OWASP + CIS Controls + SOC 2 CC + ISO 27001
+  Annex A + MITRE ATT&CK + CISA KEV weakness classes, with an
+  auditor-ready HTML/PDF report export.
+- **Dev-workflow integrations**: ready GitHub Action uploading SARIF to
+  code scanning, Jira issue-payload generator, MCP server
+  (`scan_target`, `get_findings`, `explain_finding`, `generate_fix`,
+  `retest`) for Claude Code / Cursor, REST API with per-tenant keys.
+
+## Safe to run against production estates you own
+
+Trust infrastructure (`aegisops/safety.py`), proven in
+`safety-receipt.json`:
+
+- **Safe Mode is the default** for new targets: passive checks only, zero
+  attack-shaped requests. **Deep Mode** unlocks behind ownership
+  verification (DNS TXT or `/.well-known` token).
+- **Scope allowlist** refuses out-of-scope targets before any probe.
+- **Per-target rate limiting**, **append-only hash-chained audit log**,
+  and a **kill switch** that halts probing mid-run.
+- Credentials for authenticated testing are stored encrypted at rest
+  (local keyfile, encrypt-then-MAC); writes are reversible no-ops only.
+- Probes are non-destructive by design; inconclusive checks are labeled
+  inconclusive, never guessed.
+
+## SaaS core (implemented locally, hosted roadmap in repo)
+
+Tenant-scoped runs with hashed API keys, per-tenant posture history,
+scheduled scans with regression webhooks (closed→reopened alerts),
+auto-retest on deploy webhooks, white-label branding, and an agency
+rollup across clients — demonstrated in `saas-demo-receipt.json`.
+Hosted architecture, pricing, and the 90-day launch plan:
+[SAAS-ROADMAP.md](SAAS-ROADMAP.md).
 
 ## Architecture
-```
-targets ─▶ PERCEIVE (tools.py: headers · exposed files · TLS · OSV deps)
-        ─▶ PLAN     (dedupe + severity×exposure ranking; optional LLM re-rank)
-        ─▶ ACT      (GitHub issue drafts · header snippets · tickets)
-        ─▶ VERIFY   (re-perceive; report resolved vs still-open)
-```
-- `aegisops/agent.py` — agent loop + decision trace
-- `aegisops/tools.py` — perception tools
-- `aegisops/server.py` — dashboard UI + `/api/run`
-- `demo/target_server.py` — weak demo target for the walkthrough
-- `static-demo/index.html` — deployable static snapshot of a real run
 
-## Hardening snippets (what the agent emits)
-```nginx
-add_header Content-Security-Policy "default-src 'self'" always;
-add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-add_header X-Content-Type-Options nosniff always;
-add_header X-Frame-Options DENY always;
-add_header Referrer-Policy no-referrer always;
-location ~ /\.(env|git) { deny all; }
+![Architecture](architecture-v10.png)
+
+```text
+TARGETS → PERCEIVE (discovery + 50 probes, parallel) → PLAN (attack paths · risk · compliance)
+        → ACT (SARIF · patch · configs · PR loop · Jira) → VERIFY (re-probe + mutations)
+        → MONITOR (schedules · regression alerts · time machine) → JUDGE MODE
 ```
 
-## Roadmap
-- Scheduled autonomous runs + drift alerts (Slack/Telegram/webhook)
-- One-click PR generation for header/dependency fixes
-- Authenticated checks (login flows, IDOR probes) behind explicit scope config
-- Multi-tenant SaaS dashboard with per-team posture scores
+- **Perceive** (`aegisops/tools.py`): posture checks with header-*value*
+  analysis, deep TLS (protocol matrix + cert policy), runtime detectors
+  (SSRF fail-open, IDOR/BAC, cache-key poisoning, state machines, races,
+  SSTI, sibling sweep, JWT alg=none, traversal, mass assignment, object
+  injection, GraphQL, reset poisoning), the arsenal pack (JWT `kid`
+  traversal, login user enumeration, CORS null-origin reflection,
+  cookie-prefix rules, HTTP→HTTPS redirect, pre-connected-socket race
+  detector), authenticated two-account matrix, monitoring signals,
+  config-as-code (nginx/Apache/Dockerfile), AI-app pack, OSV audit.
+  Detectors fire on canary/differential evidence, never status codes
+  alone — FP-hardened against soft-404 shells and substring traps by
+  the weak-apps evaluation (45 FP → 2, zero true positives lost).
+- **Plan** (`aegisops/agent.py` + `attackpath.py` + `risk.py` +
+  `compliance.py`): dedupe, severity × exposure ranking, causal attack
+  paths, risk-in-money ranges, standards mapping, recorded decision trace.
+- **Act**: SARIF 2.1.0 (structurally validated), `.patch`, hardened
+  configs, security.txt, issue drafts, PR packages, Jira payloads,
+  compliance reports, trust badge + public score page.
+- **Verify**: re-probes the post-fix deployment; resolved/open/new diff;
+  74-mutation fix-survival self-test.
+- **Monitor**: scheduled re-probes, posture time machine (diff any two
+  runs), regression alerts via Slack-compatible webhooks + email
+  artifacts, deploy-webhook auto-retest.
+- **Estate mode**: multi-target runs with per-target tables and an
+  estate score weighting the worst target at 50%.
 
-## Built for
-SLAY HACKS 2026 · Zyrelyx Global AI Hackathon — by ashly (GitHub: 2t2ot).
+## OWASP coverage
+
+See [OWASP-COVERAGE-v10.md](OWASP-COVERAGE-v10.md) (generated from the
+recorded run). 50 probes across 10 OWASP categories; A09 (logging &
+monitoring) is covered by observable signals (request-correlation ids,
+audit endpoints, security.txt completeness, drift monitoring) — the only
+honest black-box approximation, labeled as such. A02 is covered by the
+deep-TLS probe (protocol matrix, expiry windows, self-signed and
+hostname checks), proven against a local TLS target in
+`tls-receipt.json`.
+
+## Authorized-target scope (read before running)
+
+- **Deep Mode / full suite**: run only against systems you own or are
+  explicitly authorized to test; `--require-ownership` enforces it.
+- **Safe Mode / passive**: safe for any public site — header/cookie/cache
+  posture + security.txt + TLS handshake. This is how the 50-site
+  benchmark was produced (sequential, rate-limited, adjudicated).
+- AegisOps never sends real-money transactions, never needs your
+  production credentials, and reports inconclusive checks as inconclusive.
+
+## Project layout
+
+```text
+aegisops/   agent · tools (50 probes) · attackpath · evidence · mutations · risk
+            compliance · configscan · replay · safety · llm · alerts · jira
+            prloop · badge · mcp_server · server (tenant SaaS core) · sarif
+demo/       weak/fixed/partial/legacy twins · vibe app · TLS target · runners
+tests/      1138 tests (unit · detectors · SARIF · replay · safety · SaaS · demo-data)
+static-demo-v10/ interactive Judge Mode demo (what-if simulator, time machine)
+integrations/ GitHub Action (SARIF upload) · Jira payloads
+```
+
+Built solo by ashly (Mustafa Mohamed) for SLAY HACKS and Zyrelyx Global AI.

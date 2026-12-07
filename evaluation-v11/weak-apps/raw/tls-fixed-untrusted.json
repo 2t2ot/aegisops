@@ -1,0 +1,541 @@
+{
+  "score": 89,
+  "findings": [
+    {
+      "check": "tls",
+      "severity": "high",
+      "title": "TLS certificate expires in 9 days",
+      "target": "127.0.0.1",
+      "evidence": "Dec 17 20:38:31 2026 GMT",
+      "why": "Expired certificates break trust and availability.",
+      "fix": "Renew now and automate renewal (ACME).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "tls|TLS certificate expires in 9 days|127.0.0.1",
+        "check": "tls",
+        "title": "TLS certificate expires in 9 days",
+        "severity": "high",
+        "target": "127.0.0.1",
+        "evidence": "Dec 17 20:38:31 2026 GMT",
+        "exchanges": [
+          {
+            "method": "TLS",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {},
+            "request_body": "TLS handshake probe to 127.0.0.1:443",
+            "status": 200,
+            "response_headers": {},
+            "response_body": "{\n  \"host\": \"127.0.0.1\",\n  \"versions\": {\n    \"TLSv1\": false,\n    \"TLSv1.1\": false,\n    \"TLSv1.2\": true,\n    \"TLSv1.3\": true\n  },\n  \"days_to_expiry\": 9,\n  \"not_after\": \"Dec 17 20:38:31 2026 GMT\",\n  \"self_signed\": true,\n  \"hostname_match\": true,\n  \"negotiated\": \"TLSv1.3\"\n}"
+          }
+        ],
+        "curl": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "reproduce": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "sha256": "3ad908660b0dbce6d01c80c7459e498ee10b167086d2314cc5d4d75be14951d6"
+      },
+      "priority": 65,
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1557 Adversary-in-the-Middle",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    },
+    {
+      "check": "tls",
+      "severity": "medium",
+      "title": "Self-signed TLS certificate in production path",
+      "target": "127.0.0.1",
+      "evidence": "issuer == subject on leaf certificate",
+      "why": "Self-signed certificates cannot be chain-validated by clients and normalize warning click-through.",
+      "fix": "Install a publicly trusted certificate (ACME) or distribute the internal CA to all clients.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "tls|Self-signed TLS certificate in production path|127.0.0.1",
+        "check": "tls",
+        "title": "Self-signed TLS certificate in production path",
+        "severity": "medium",
+        "target": "127.0.0.1",
+        "evidence": "issuer == subject on leaf certificate",
+        "exchanges": [
+          {
+            "method": "TLS",
+            "url": "https://127.0.0.1:443",
+            "request_headers": {},
+            "request_body": "TLS handshake probe to 127.0.0.1:443",
+            "status": 200,
+            "response_headers": {},
+            "response_body": "{\n  \"host\": \"127.0.0.1\",\n  \"versions\": {\n    \"TLSv1\": false,\n    \"TLSv1.1\": false,\n    \"TLSv1.2\": true,\n    \"TLSv1.3\": true\n  },\n  \"days_to_expiry\": 9,\n  \"not_after\": \"Dec 17 20:38:31 2026 GMT\",\n  \"self_signed\": true,\n  \"hostname_match\": true,\n  \"negotiated\": \"TLSv1.3\"\n}"
+          }
+        ],
+        "curl": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "reproduce": [
+          "curl -i -X TLS https://127.0.0.1:443 --data 'TLS handshake probe to 127.0.0.1:443'"
+        ],
+        "sha256": "398c703aa990826f485b71c727a3e734fbf92dc3bec215e55820a831dc92055d"
+      },
+      "priority": 35,
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319 Cleartext Transmission of Sensitive Information",
+      "cis": [
+        "CIS 3.10",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.8.24 Use of cryptography"
+      ],
+      "attack": "T1557 Adversary-in-the-Middle",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] TLS certificate expires in 9 days",
+      "body": "**Target:** 127.0.0.1\n**Severity:** high\n**Evidence:** Dec 17 20:38:31 2026 GMT\n**Why it matters:** Expired certificates break trust and availability.\n**Fix:** Renew now and automate renewal (ACME).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "fix-plan",
+      "title": "Prioritized fix plan + retest",
+      "body": "Fix in priority order:\n1. [HIGH] TLS certificate expires in 9 days \u2014 Renew now and automate renewal (ACME).\n2. [MEDIUM] Self-signed TLS certificate in production path \u2014 Install a publicly trusted certificate (ACME) or distribute the internal CA to all clients.\n\nRetest:\npython -m aegisops.agent https://127.0.0.1:443"
+    },
+    {
+      "type": "nginx-config",
+      "title": "aegisops-nginx-hardening.conf",
+      "body": "# AegisOps hardening \u2014 include inside the server {} block.\n# Generated from live findings; review before deploying.\n\n# Block sensitive paths AegisOps found publicly reachable:\nlocation = /.aws/credentials { return 404; }\nlocation = /.env { return 404; }\nlocation = /.git/config { return 404; }\nlocation = /actuator/env { return 404; }\nlocation = /backup.sql { return 404; }\nlocation = /server-status { return 404; }\nlocation ~ /\\.(env|git|svn|aws) { return 404; }\n"
+    },
+    {
+      "type": "apache-config",
+      "title": "aegisops-apache-hardening.conf",
+      "body": "# AegisOps hardening \u2014 place in the VirtualHost or .htaccess.\n# Generated from live findings; review before deploying.\n<IfModule mod_headers.c>\n</IfModule>\n\n# Block sensitive paths AegisOps found publicly reachable:\n<LocationMatch \"^/.aws/credentials$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.git/config$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/actuator/env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/backup.sql$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/server-status$\">\n  Require all denied\n</LocationMatch>\n"
+    },
+    {
+      "type": "patch",
+      "title": "aegisops-hardening.patch",
+      "body": "--- a/nginx.conf\n+++ b/nginx.conf\n@@ server block: add AegisOps hardening headers @@\n+    location = /.aws/credentials { return 404; }\n+    location = /.env { return 404; }\n+    location = /.git/config { return 404; }\n+    location = /actuator/env { return 404; }\n+    location = /backup.sql { return 404; }\n+    location = /server-status { return 404; }\n"
+    }
+  ],
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing https://127.0.0.1:443"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 13 headers"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> discovered 1 route(s) from {'robots': 1}"
+    },
+    {
+      "phase": "PLAN",
+      "message": "2 findings ranked; top: TLS certificate expires in 9 days"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 5 remediation artifacts (1 issue drafts)"
+    },
+    {
+      "phase": "PLAN",
+      "message": "2 attack path(s) chained; worst blast radius 60"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 89/100"
+    }
+  ],
+  "probeTimings": [
+    {
+      "probe": "auth-lockout",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0393,
+      "findings": 0
+    },
+    {
+      "probe": "auth-session",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0899,
+      "findings": 0
+    },
+    {
+      "probe": "authz-boundary",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.2041,
+      "findings": 0
+    },
+    {
+      "probe": "cache",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cache-key",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0318,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0001,
+      "findings": 0
+    },
+    {
+      "probe": "cors",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0667,
+      "findings": 0
+    },
+    {
+      "probe": "directory-listing",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0262,
+      "findings": 0
+    },
+    {
+      "probe": "discovered-routes",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "dom-xss",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0153,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0205,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0891,
+      "findings": 0
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.007,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0335,
+      "findings": 0
+    },
+    {
+      "probe": "https-redirect",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0283,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0125,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-kid",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.1021,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0343,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0066,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0067,
+      "findings": 0
+    },
+    {
+      "probe": "object-injection",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0145,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.1072,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0402,
+      "findings": 0
+    },
+    {
+      "probe": "path-traversal",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0313,
+      "findings": 0
+    },
+    {
+      "probe": "prototype-pollution",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.078,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "https://127.0.0.1:443",
+      "seconds": 21.1363,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0249,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0063,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0061,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0001,
+      "findings": 0
+    },
+    {
+      "probe": "security-txt",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0117,
+      "findings": 0
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0586,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0129,
+      "findings": 0
+    },
+    {
+      "probe": "sqli",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.5281,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0137,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0369,
+      "findings": 0
+    },
+    {
+      "probe": "subdomain-takeover",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0069,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0183,
+      "findings": 0
+    },
+    {
+      "probe": "tls",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0773,
+      "findings": 2
+    },
+    {
+      "probe": "user-enumeration",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0137,
+      "findings": 0
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.0149,
+      "findings": 0
+    },
+    {
+      "probe": "xxe",
+      "target": "https://127.0.0.1:443",
+      "seconds": 0.5088,
+      "findings": 0
+    }
+  ],
+  "attackPaths": [
+    {
+      "steps": [
+        "tls|TLS certificate expires in 9 days|127.0.0.1"
+      ],
+      "checks": [
+        "tls"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "TLS certificate expires in 9 days \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains weak TLS \u2192 session hijacking."
+    },
+    {
+      "steps": [
+        "tls|Self-signed TLS certificate in production path|127.0.0.1"
+      ],
+      "checks": [
+        "tls"
+      ],
+      "capabilities": [
+        "session"
+      ],
+      "impact": "session",
+      "entry": "unauthenticated",
+      "blast_radius": 60,
+      "narrative": "Self-signed TLS certificate in production path \u2192 SESSION",
+      "scenario": "An unauthenticated attacker chains weak TLS \u2192 session hijacking."
+    }
+  ],
+  "risk": {
+    "paths": [
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "tls"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "session",
+        "entry": "unauthenticated",
+        "blast_radius": 60,
+        "checks": [
+          "tls"
+        ],
+        "low_usd": 3380,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      }
+    ],
+    "estate": {
+      "low_usd": 3380,
+      "high_usd": 2028000,
+      "note": "Estate range: worst-path floor to capped sum ceiling (paths overlap on records; ceiling capped at the IBM 2024 global average breach cost). ESTIMATE."
+    },
+    "methodology": "records_at_risk \u00d7 $169/record (IBM Cost of a Data Breach Report 2024) \u00d7 exploitation-likelihood band by entry privilege. Ranges only \u2014 never point claims."
+  },
+  "evidenceCompleteness": {
+    "complete": 2,
+    "total": 2,
+    "percent": 100.0,
+    "missing": []
+  },
+  "discoveredRoutes": {
+    "https://127.0.0.1:443": [
+      {
+        "path": "/search",
+        "method": "GET",
+        "params": [],
+        "source": "robots",
+        "form_fields": []
+      }
+    ]
+  },
+  "halted": false,
+  "evalMeta": {
+    "url": "https://127.0.0.1:443",
+    "authProfile": true,
+    "parallel": 1,
+    "seed": 42,
+    "mode": "full-active"
+  }
+}
