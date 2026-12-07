@@ -8,8 +8,7 @@ GitHub issue drafts, header-hardening snippets, tickets), and **verifies** (re-c
 after fixes and reports what actually closed).
 
 **Live demo:** https://2t2ot.github.io/aegisops/
-**Demo video:** https://youtu.be/6CAlKpTqBr8
-
+**Demo video:** https://youtu.be/9yM5YuBR6lo
 
 ## Why an agent, not another scanner
 - **Closed loop:** scanners stop at a report. AegisOps files the fix and verifies it.
@@ -47,23 +46,3 @@ targets ─▶ PERCEIVE (tools.py: headers · exposed files · TLS · OSV deps)
 - `aegisops/tools.py` — perception tools
 - `aegisops/server.py` — dashboard UI + `/api/run`
 - `demo/target_server.py` — weak demo target for the walkthrough
-- `static-demo/index.html` — deployable static snapshot of a real run
-
-## Hardening snippets (what the agent emits)
-```nginx
-add_header Content-Security-Policy "default-src 'self'" always;
-add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-add_header X-Content-Type-Options nosniff always;
-add_header X-Frame-Options DENY always;
-add_header Referrer-Policy no-referrer always;
-location ~ /\.(env|git) { deny all; }
-```
-
-## Roadmap
-- Scheduled autonomous runs + drift alerts (Slack/Telegram/webhook)
-- One-click PR generation for header/dependency fixes
-- Authenticated checks (login flows, IDOR probes) behind explicit scope config
-- Multi-tenant SaaS dashboard with per-team posture scores
-
-## Built for
-SLAY HACKS 2026 · Zyrelyx Global AI Hackathon — by ashly (GitHub: 2t2ot).
