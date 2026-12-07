@@ -15,6 +15,7 @@
   button{background:var(--blue);color:#04122b;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer}
   button.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue);font-weight:600}
   input[type=url]{width:min(520px,90%);padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:15px}
+  select{padding:9px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:14px}
   .scorewrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
   .score{font-size:64px;font-weight:800;line-height:1}
   .bar{height:14px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:1;min-width:220px}
@@ -28,12 +29,18 @@
   .fade{animation:fadein .5s} @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
   a{color:var(--blue)} .dl{display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);text-decoration:none}
   .check{color:var(--green);font-weight:800}
+  .path{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0}
+  .path.broken{opacity:.45}
+  .blast{font-weight:800;color:var(--red)}
+  label.fix{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px;cursor:pointer}
+  .kpis{display:flex;gap:14px;flex-wrap:wrap}.kpi{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+  .kpi b{font-size:22px}
 </style>
 </head>
 <body>
 <header>
   <h1>AegisOps — Live Web Posture Agent</h1>
-  <div class="sub">Finds. Prioritizes. Fixes. <b>Verifies on the live deployment.</b> 26 probes · OWASP-mapped · SARIF · downloadable patches · closed-loop re-probe · drift monitoring.</div>
+  <div class="sub">Finds. Prioritizes. Fixes. <b>Verifies on the live deployment.</b> 39 probes · attack-path graph · evidence bundles · fix-survival proof · published benchmark · PR loop · tenant-scoped SaaS core. <span id="dataSource" class="chip pending">loading results…</span></div>
 </header>
 <main>
 
@@ -47,6 +54,7 @@
     <div class="bar"><div id="scoreBar"></div></div>
     <div class="small" id="verifyLine">verify: —</div>
   </div>
+  <div class="kpis" id="kpis" style="margin-top:12px"></div>
   <div id="trace" style="margin-top:12px">Press “Run full judge walkthrough”.</div>
 </div>
 
@@ -56,8 +64,22 @@
   <button class="ghost" id="liveBtn">Live browser check</button>
   <button class="ghost" id="weakPreset">Preset: bundled weak shop (recorded)</button>
   <button class="ghost" id="fixedPreset">Preset: fixed twin (recorded)</button>
-  <p class="small" id="liveOut">Live browser check performs a real fetch from your browser and runs every check CORS permits. Cross-origin responses expose only CORS-safelisted headers, so header verdicts are labeled <b>requires local agent run</b> (<code>python -m aegisops.agent &lt;url&gt; --passive</code>) and the recorded weak-target run below shows exactly what the full agent reports. Presets replay recorded agent runs — labeled as recorded, never presented as live.</p>
+  <p class="small" id="liveOut">Live browser check performs a real fetch from your browser and runs every check CORS permits. Cross-origin responses expose only CORS-safelisted headers, so header verdicts are labeled <b>requires local agent run</b> (<code>python -m aegisops.agent &lt;url&gt; --safe</code>) and the recorded weak-target run below shows exactly what the full agent reports. Presets replay recorded agent runs — labeled as recorded, never presented as live. New targets start in <b>Safe Mode</b> (passive only); Deep Mode unlocks behind ownership verification.</p>
   <div id="liveChecks"></div>
+</div>
+
+<div class="card">
+  <h2>Attack paths — how findings combine into breaches</h2>
+  <p class="small">Competitors list findings. AegisOps chains them into causal exploit paths with a blast-radius score and a plain-language breach scenario. Risk ranges use IBM Cost of a Data Breach 2024 ($169/record) — labeled estimates, never point claims.</p>
+  <div id="pathsBox"></div>
+</div>
+
+<div class="card">
+  <h2>What-if simulator — toggle fixes, watch paths break</h2>
+  <p class="small">Check a finding to simulate fixing it. The predicted score uses the agent's exact scoring formula (capped per-severity deductions), and any attack path that depends on a fixed finding breaks.</p>
+  <div class="scorewrap"><div><div class="score" id="whatifScore">—</div><div class="small">predicted score / 100</div></div>
+  <div class="bar"><div id="whatifBar"></div></div><div class="small" id="whatifPaths">—</div></div>
+  <div id="whatifBox" style="margin-top:10px;max-height:340px;overflow:auto"></div>
 </div>
 
 <div class="card">
@@ -80,9 +102,34 @@
 </div>
 
 <div class="card">
-  <h2>Drift monitoring — scheduled re-probe diff</h2>
-  <p class="small">AegisOps re-probes on a schedule and diffs runs. Recorded drift exercise: between run 1 and run 2 the demo estate fixed its XSS reflection but exposed a new <code>/.aws/credentials</code> path. The diff caught both.</p>
-  <div id="driftBox"></div>
+  <h2>Estate mode — many targets, one posture</h2>
+  <p class="small">Multi-target run over four local storefronts. Estate score weights the worst target at 50%: one weak storefront drags the estate, exactly like real breach risk.</p>
+  <div id="estateBox"></div>
+</div>
+
+<div class="card">
+  <h2>Posture time machine — diff any two runs</h2>
+  <p class="small">Pick two recorded runs; the diff shows score movement and resolved / new / drifted findings. Regression alerts fire when a closed finding reopens.</p>
+  <select id="runA"></select> → <select id="runB"></select>
+  <div id="timelineBox" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+  <h2>Plans / SaaS — tenant-scoped core, agency rollup</h2>
+  <p class="small">Implemented locally and proven in the demo receipts: per-tenant isolation with hashed API keys, scheduled runs, regression webhooks, auto-retest on deploy, white-label branding, agency rollup across clients. Hosted launch plan: <code>SAAS-ROADMAP.md</code> (roadmap where labeled).</p>
+  <div id="saasBox"></div>
+</div>
+
+<div class="card">
+  <h2>Published benchmark — measured, falsifiable</h2>
+  <p class="small">Ground-truth recall on seeded estates, false-positive rates on real sites (anonymized to categories), full methodology in <code>BENCHMARK.md</code>. The market is full of promises; published numbers answer the trust problem of automated scanning.</p>
+  <div id="benchBox"></div>
+</div>
+
+<div class="card">
+  <h2>Trust badge — public score, dated, methodology-linked</h2>
+  <p class="small">Every badge shows the scan date and links to the benchmark methodology. A badge that hides its date is marketing; ours is evidence.</p>
+  <div id="badgeBox"></div>
 </div>
 
 <div class="card">
@@ -95,13 +142,7 @@
   <table id="coverageTable"><tr><th>Capability</th><th>AegisOps</th><th>Field reference</th><th>Evidence</th></tr></table>
 </div>
 
-<div class="card">
-  <h2>Evaluation on real targets (passive mode)</h2>
-  <p class="small">Public targets measured in passive mode only (header/cookie/cache posture + security.txt + TLS) — no probing of third-party systems. Full suite runs only on targets we own. Inconclusive checks are labeled, never guessed.</p>
-  <table id="evalTable"><tr><th>Target</th><th>Mode</th><th>Score</th><th>Findings</th><th>Runtime</th><th>Verify</th></tr></table>
-</div>
-
-<p class="small">AegisOps is stdlib-only Python: <code>python -m aegisops.agent https://your-site --format sarif --artifacts-dir out/</code> · Repo: <a href="https://github.com/2t2ot/aegisops">github.com/2t2ot/aegisops</a></p>
+<p class="small">AegisOps is stdlib-only Python: <code>python -m aegisops.agent https://your-site --format sarif --artifacts-dir out/</code> · Two-minute start in the README · Repo: <a href="https://github.com/2t2ot/aegisops">github.com/2t2ot/aegisops</a></p>
 </main>
 
 <script>
@@ -114,16 +155,98 @@ function probeRows(el,mode,pending){
     const v=pending?"pending":p[mode];
     return `<tr><td>${p.name}${p.findings?` <span class="small">(${p.findings})</span>`:""}</td><td id="${mode}-${p.id}">${chip(v)}</td></tr>`}).join("");
 }
+function renderKpis(){
+  const R=DATA.recordedRun, ec=R.evidenceCompleteness||{}, fs=R.fixSurvival||{};
+  $("kpis").innerHTML=[
+    ["findings", R.findings.length+" ("+R.severityCounts.critical+" critical)"],
+    ["attack paths", R.attackPaths.length],
+    ["evidence bundles", (ec.complete||0)+"/"+(ec.total||0)+" ("+(ec.percent||0)+"%)"],
+    ["fix survival", fs.verdict||"—"],
+    ["artifacts", R.artifacts.length],
+  ].map(k=>`<div class="kpi"><b>${k[1]}</b><br><span class="small">${k[0]}</span></div>`).join("");
+}
 function renderFindings(limit){
   const fs=DATA.recordedRun.findings.slice(0,limit??1e9);
-  $("findingsBox").innerHTML=`<p class="small">${fs.length} of ${DATA.recordedRun.findings.length} findings shown · severity mix ${JSON.stringify(DATA.recordedRun.severityCounts)}</p>`+
+  $("findingsBox").innerHTML=`<p class="small">${fs.length} of ${DATA.recordedRun.findings.length} findings shown · severity mix ${JSON.stringify(DATA.recordedRun.severityCounts)} · every finding carries curl + raw HTTP evidence (hash-chained manifest)</p>`+
    "<table><tr><th>Severity</th><th>Finding</th><th>OWASP / CWE</th><th>Evidence</th><th>Fix</th></tr>"+
    fs.map(f=>`<tr class="fade"><td class="sev-${f.severity}">${f.severity.toUpperCase()}</td><td>${f.title}</td><td class="small">${f.owasp||""}<br>${f.cwe||""}</td><td class="small">${f.evidence}</td><td class="small">${f.fix}</td></tr>`).join("")+"</table>";
 }
 function renderArtifacts(){
-  const names=["aegisops-report.sarif.json","aegisops-nginx-hardening.conf","aegisops-apache-hardening.conf","aegisops-hardening.patch","security.txt","aegisops-fix-plan.md"];
+  const names=["aegisops-report.sarif.json","aegisops-nginx-hardening.conf","aegisops-apache-hardening.conf","aegisops-hardening.patch","security.txt","aegisops-fix-plan.md","aegisops-report-v11.json"];
   $("artifactsBox").innerHTML=names.map(n=>`<a class="dl" href="artifacts/${n}" download>⬇ ${n}</a>`).join("")+
    `<p class="small">Plus ${DATA.recordedRun.artifacts.filter(a=>a.type==="github-issue").length} GitHub issue drafts in <code>artifacts/</code> — ${DATA.recordedRun.artifacts.length} remediation artifacts total.</p>`;
+}
+function renderPaths(){
+  const ps=DATA.recordedRun.attackPaths.slice(0,8);
+  $("pathsBox").innerHTML=ps.map(p=>`<div class="path"><span class="blast">blast ${p.blastRadius}</span> · <b>${p.impact}</b> · entry: ${p.entry}<br><span class="small">${p.scenario}</span><br><span class="small">steps: ${p.steps.map(s=>s.title).join(" → ")}</span>${p.risk?`<br><span class="small">estimated loss range: $${p.risk.lowUsd.toLocaleString()} – $${p.risk.highUsd.toLocaleString()} (${p.risk.label}, ${p.risk.basis})</span>`:""}</div>`).join("")+
+   `<p class="small">${DATA.recordedRun.attackPaths.length} causal attack paths chained in total; worst blast radius ${Math.max(...DATA.recordedRun.attackPaths.map(p=>p.blastRadius))}.</p>`;
+}
+function postureScore(findings){
+  const ded=DATA.whatif.sevDeduction, counts={};
+  findings.forEach(f=>counts[f.severity]=(counts[f.severity]||0)+1);
+  let d=0; for(const sev in ded){d+=Math.min(ded[sev][1], ded[sev][0]*(counts[sev]||0))}
+  return Math.max(0, Math.round(100-d));
+}
+function renderWhatif(){
+  const W=DATA.whatif;
+  $("whatifBox").innerHTML=W.findings.map(f=>`<label class="fix"><input type="checkbox" data-fid="${f.id}" onchange="updateWhatif()"><span><span class="sev-${f.severity}">${f.severity.toUpperCase()}</span> ${f.title}</span></label>`).join("");
+  updateWhatif();
+}
+function updateWhatif(){
+  const fixed=new Set([...document.querySelectorAll("#whatifBox input:checked")].map(i=>i.dataset.fid));
+  const remaining=DATA.whatif.findings.filter(f=>!fixed.has(f.id));
+  const score=postureScore(remaining);
+  $("whatifScore").textContent=score; $("whatifBar").style.width=score+"%";
+  const broken=DATA.whatif.paths.filter(p=>p.findingIds.some(id=>fixed.has(id))).length;
+  $("whatifPaths").textContent=`${broken} of ${DATA.whatif.paths.length} attack paths broken · ${fixed.size} fixes applied`;
+}
+function renderEstate(){
+  const e=DATA.estate; if(!e.perTarget){$("estateBox").innerHTML='<p class="small">Estate receipt pending.</p>';return}
+  const rows=Object.entries(e.perTarget).map(([u,v])=>`<tr><td>${u}</td><td>${v.score}</td><td>${v.findings}</td></tr>`).join("");
+  $("estateBox").innerHTML=`<p class="small">Estate score <b>${e.estateScore}/100</b> · ${e.totalFindings} findings across ${Object.keys(e.perTarget).length} targets · formula: ${e.formula}</p><table><tr><th>Target</th><th>Score</th><th>Findings</th></tr>${rows}</table><p class="small">Parallel probe execution: sequential ${e.timing.sequential_s}s → parallel(${e.timing.workers}) ${e.timing.parallel_s}s = ${e.timing.speedup}× speedup (median of 3, measured).</p>`;
+}
+function renderTimeline(){
+  const h=DATA.history.history||[];
+  const opts=h.map((r,i)=>`<option value="${i}">${r.label} — score ${r.score}</option>`).join("");
+  $("runA").innerHTML=opts; $("runB").innerHTML=opts;
+  if(h.length>1)$("runB").value=h.length-1;
+  const show=()=>{
+    const a=h[+$("runA").value], b=h[+$("runB").value]; if(!a||!b)return;
+    const key=`${a.label} -> ${b.label}`;
+    const d=(DATA.history.diffs||{})[key];
+    if(!d){$("timelineBox").innerHTML=`<p class="small">Score ${a.score} → ${b.score}. (Diff precomputed for consecutive runs; pick a consecutive pair.)</p>`;return}
+    $("timelineBox").innerHTML=`<p class="small">Score ${d.scoreBefore} → ${d.scoreAfter}</p><table><tr><th>Change</th><th>Finding</th></tr>`+
+     d.resolved.map(t=>`<tr><td><span class="chip pass">RESOLVED</span></td><td>${t}</td></tr>`).join("")+
+     d.new.map(t=>`<tr><td><span class="chip fail">NEW</span></td><td>${t}</td></tr>`).join("")+
+     d.drifted.map(t=>`<tr><td><span class="chip pending">DRIFTED</span></td><td>${t}</td></tr>`).join("")+"</table>";
+  };
+  $("runA").onchange=show; $("runB").onchange=show; show();
+}
+function renderSaas(){
+  const s=DATA.saas||{};
+  if(!s.isolation){$("saasBox").innerHTML='<p class="small">SaaS receipt pending.</p>';return}
+  $("saasBox").innerHTML=`<table><tr><th>Capability</th><th>Proven result</th></tr>
+   <tr><td>Tenant isolation (cross-tenant read blocked)</td><td>${s.isolation.cross_read_blocked?"✓ proven":"—"}</td></tr>
+   <tr><td>API keys hashed at rest</td><td>${s.isolation.keys_hashed_at_rest?"✓ proven":"—"}</td></tr>
+   <tr><td>Scheduled runs + regression webhook alert</td><td>${s.scheduled.executed} executed · ${s.scheduled.webhook_payloads_received} payload received</td></tr>
+   <tr><td>Auto-retest on deploy webhook</td><td>score ${s.deploy_retest.score_before} → ${s.deploy_retest.score_after}, ${s.deploy_retest.resolved} resolved</td></tr>
+   <tr><td>Agency rollup</td><td>${s.agency.clients} clients · agency score ${s.agency.agency_score}/100</td></tr>
+   <tr><td>Plans (roadmap pricing)</td><td>Starter $29 · Pro $79 · Agency $199 / month — see SAAS-ROADMAP.md</td></tr></table>`;
+}
+function renderBench(){
+  const b=DATA.benchmark||{};
+  let html="";
+  if(b.ground_truth){html+=`<p class="small">Seeded-estate ground truth: <b>${b.detected_core}/${b.ground_truth} detected (${Math.round(b.recall_core*1000)/10}% recall)</b> · ${b.detected_with_plugin}/${b.ground_truth} with the example plugin · fixed-twin findings (false-positive proof): <b>${b.fixed_findings}</b> · misses are the 2 deliberately seeded no-probe classes, published in the table.</p>`}
+  if(DATA.real50&&DATA.real50.aggregate){const a=DATA.real50.aggregate;html+=`<p class="small">50 real sites (passive only): <b>precision ${a.precision_percent}%</b> — ${a.tp} true positives, ${a.fp} false positives, every finding adjudicated with a written reason. Sites anonymized to categories in public docs.</p>`}
+  if(DATA.weakapps&&DATA.weakapps.aggregate){const a=DATA.weakapps.aggregate;html+=`<p class="small">Weak apps (local, active): <b>recall ${a.recall_percent}%</b> across ${a.apps} intentionally vulnerable apps; false positives adjudicated per app.</p>`}
+  html+=`<p class="small">Evidence completeness: ${DATA.recordedRun.evidenceCompleteness.percent}% of findings carry raw request + raw response + reproducing curl. Reproducibility: <code>--replay recording-v11.json</code> reproduces the identical findings hash offline.</p>`;
+  $("benchBox").innerHTML=html||'<p class="small">Benchmark receipt pending.</p>';
+}
+function renderBadge(){
+  const score=DATA.recordedRun.scoreAfter;
+  const color=score>=90?"#3fb68b":score>=70?"#6ea8fe":score>=40?"#ffb454":"#ff6b6b";
+  $("badgeBox").innerHTML=`<svg width="230" height="34" xmlns="http://www.w3.org/2000/svg"><rect width="230" height="34" rx="6" fill="#0d1628"/><text x="10" y="22" font-family="monospace" font-size="13" fill="#e6edf3">AegisOps posture</text><rect x="140" y="5" width="82" height="24" rx="5" fill="${color}"/><text x="181" y="22" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#04122b">${score}/100</text></svg>
+  <p class="small">Scanned 2026-12-07 · methodology: BENCHMARK.md · embed: <code>&lt;img src="badge.svg" alt="AegisOps posture ${score}/100, scanned 2026-12-07"&gt;</code></p>`;
 }
 function renderCoverage(){
   $("coverageTable").innerHTML="<tr><th>Capability</th><th>AegisOps</th><th>Field reference</th><th>Evidence</th></tr>"+
@@ -132,19 +255,6 @@ function renderCoverage(){
 function renderOwasp(){
   $("owaspTable").innerHTML="<tr><th>OWASP category</th><th>Probes</th><th>Findings (recorded run)</th><th>CWE</th></tr>"+
    DATA.owasp.map(o=>`<tr><td>${o.category}</td><td>${o.probes}</td><td>${o.findings}</td><td class="small">${o.cwes.join(", ")}</td></tr>`).join("");
-}
-function renderDrift(){
-  const d=DATA.drift; if(!d){$("driftBox").innerHTML='<p class="small">Drift report pending.</p>';return}
-  $("driftBox").innerHTML=`<table><tr><th>Change</th><th>Finding</th></tr>`+
-   d.resolved.map(t=>`<tr><td><span class="chip pass">RESOLVED</span></td><td>${t}</td></tr>`).join("")+
-   d.new.map(t=>`<tr><td><span class="chip fail">NEW</span></td><td>${t}</td></tr>`).join("")+
-   d.drifted.map(t=>`<tr><td><span class="chip pending">DRIFTED</span></td><td>${t}</td></tr>`).join("")+
-   `</table><p class="small">Score ${d.scoreBefore} → ${d.scoreAfter} between scheduled runs. Full diff: <code>drift-report.md</code> in the repo.</p>`;
-}
-function renderEval(){
-  const rows=Array.isArray(DATA.eval)?DATA.eval:(DATA.eval.rows||[]);
-  $("evalTable").innerHTML="<tr><th>Target</th><th>Mode</th><th>Score</th><th>Findings</th><th>Runtime</th><th>Verify</th></tr>"+
-   rows.map(r=>`<tr><td>${r.target||r.name||""}</td><td>${r.mode||""}</td><td>${r.score??""}</td><td>${r.total??r.findings??""}</td><td>${r.runtime_s?r.runtime_s+"s":""}</td><td class="small">${r.verify?JSON.stringify(r.verify):"—"}</td></tr>`).join("");
 }
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
@@ -167,8 +277,8 @@ function judgeMode(instant){
   later(()=>{
     R.probes.filter(p=>p.fixed==="fail").forEach(p=>{const c=$("fixed-"+p.id);if(c)c.innerHTML=chip("fail")});
     setScore(R.scoreAfter);
-    $("verifyLine").textContent=`verify: ${R.verify.resolved} resolved · ${R.verify.stillOpen} still open (dependency advisories — upgrade packages) · ${R.verify.newlyIntroduced} newly introduced`;
-    trace.textContent+=`[VERIFY] re-probe complete: ${R.verify.resolved} resolved, ${R.verify.stillOpen} still open, ${R.verify.newlyIntroduced} new\n[DONE] Posture 13 → 100. The only agent that proves its fixes on the live deployment.\n`;
+    $("verifyLine").textContent=`verify: ${R.verify.resolved} resolved · ${R.verify.stillOpen} still open (dependency advisories — upgrade packages) · ${R.verify.newlyIntroduced} newly introduced · fixes survived ${R.fixSurvival.mutations} sibling mutations`;
+    trace.textContent+=`[VERIFY] re-probe complete: ${R.verify.resolved} resolved, ${R.verify.stillOpen} still open, ${R.verify.newlyIntroduced} new\n[VERIFY] ${R.fixSurvival.verdict}\n[DONE] Posture 13 → 100. The only agent that proves its fixes on the live deployment.\n`;
     trace.scrollTop=trace.scrollHeight;
     $("judgeRuntime").textContent=instant?"instant (skip)":Math.round((performance.now()-t0)/1000)+"s measured";
   },t+=step*2);
@@ -178,7 +288,7 @@ $("skipBtn").onclick=()=>judgeMode(true);
 $("weakPreset").onclick=()=>{judgeMode(true);$("liveOut").innerHTML="Preset loaded: <b>Recorded run</b> of the bundled weak shop (loopback). Full probing of your own target <b>requires local agent run</b>."};
 $("fixedPreset").onclick=()=>{clearTimers();setScore(100);probeRows($("weakProbes"),"weak",false);probeRows($("fixedProbes"),"fixed",false);
   $("findingsBox").innerHTML='<p class="small">Fixed twin (recorded): 0 web findings. 5 dependency advisories remain until lodash/express are upgraded.</p>';
-  $("verifyLine").textContent="verify: 38 resolved · 5 still open (dependencies) · 0 newly introduced";renderArtifacts()};
+  $("verifyLine").textContent="verify: 56 resolved · 5 still open (dependencies) · 0 newly introduced";renderArtifacts()};
 $("liveBtn").onclick=async()=>{
   const url=$("urlInput").value.trim(); const out=$("liveOut"), box=$("liveChecks");
   out.textContent="Fetching "+url+" from your browser…"; box.innerHTML="";
@@ -192,19 +302,55 @@ $("liveBtn").onclick=async()=>{
     rows.push(["Cookie flags (live)","hidden by CORS — requires local agent run","pending"]);
     const body=await r.text().catch(()=>"");
     rows.push(["Page fingerprint (live)",body?body.length+" bytes, title: "+((body.match(/<title>([^<]*)<\/title>/i)||[])[1]||"(none)"):"(no body)","pass"]);
-    out.innerHTML=`Live checks ran on <b>${url}</b> — a site you chose. Checks CORS blocks are labeled and fall back to the recorded weak-target run below; run <code>python -m aegisops.agent ${url} --passive</code> for the full passive posture, or the full 26-probe suite on targets you own.`;
+    out.innerHTML=`Live checks ran on <b>${url}</b> — a site you chose. Checks CORS blocks are labeled and fall back to the recorded weak-target run below; run <code>python -m aegisops.agent ${url} --safe</code> for the full passive posture, or the full 39-probe suite on targets you own.`;
   }catch(e){
     rows.push(["Reachability (live)","fetch blocked: "+e.message,"pending"]);
     rows.push(["All header checks","CORS-blocked — requires local agent run","pending"]);
-    out.innerHTML=`Live fetch blocked (${e.message}) — expected for most cross-origin sites without CORS. Labeled checks fall back to the recorded weak-target run below. Full posture <b>requires local agent run</b>: <code>python -m aegisops.agent ${url} --passive</code>.`;
+    out.innerHTML=`Live fetch blocked (${e.message}) — expected for most cross-origin sites without CORS. Labeled checks fall back to the recorded weak-target run below. Full posture <b>requires local agent run</b>: <code>python -m aegisops.agent ${url} --safe</code>.`;
   }
   box.innerHTML="<table><tr><th>Check</th><th>Result</th><th></th></tr>"+rows.map(r=>`<tr><td>${r[0]}</td><td class="small">${r[1]}</td><td>${chip(r[2])}</td></tr>`).join("")+"</table>";
 };
-fetch("demo-data.json").then(r=>r.json()).then(d=>{DATA=d;
+// Live fetch (ashly-approved Dec 7 16:59 EET): load the latest published
+// results JSON from the repo at page load; fall back to the bundled
+// snapshot. Live numbers are labeled LIVE with the fetch timestamp;
+// snapshot numbers are labeled Snapshot with their recorded date.
+// Static data is never presented as live.
+const LIVE_RESULTS_URL="https://raw.githubusercontent.com/2t2ot/aegisops/main/demo-data.json";
+function setDataSourceBadge(live, when){
+  const el=$("dataSource"); if(!el) return;
+  el.textContent = live ? `LIVE · results fetched ${when}` : `Snapshot · bundled recorded run (${when})`;
+  el.className = "chip " + (live ? "pass" : "pending");
+}
+function bootDemo(d){
+  DATA=d;
   probeRows($("weakProbes"),"weak",false);probeRows($("fixedProbes"),"fixed",false);
-  renderFindings(1e9);renderArtifacts();renderCoverage();renderOwasp();renderDrift();renderEval();setScore(DATA.recordedRun.scoreBefore);
+  renderFindings(1e9);renderArtifacts();renderCoverage();renderOwasp();renderKpis();renderPaths();renderWhatif();renderEstate();renderTimeline();renderSaas();renderBench();renderBadge();setScore(DATA.recordedRun.scoreBefore);
   $("verifyLine").textContent=`verify (recorded): ${DATA.recordedRun.verify.resolved} resolved · ${DATA.recordedRun.verify.stillOpen} still open · ${DATA.recordedRun.verify.newlyIntroduced} new`;
-}).catch(e=>{$("trace").textContent="demo-data.json failed to load: "+e.message});
+}
+async function loadDemoData(){
+  const snapshotDate=(window.DEMO_SNAPSHOT_DATE||"Dec 7 2026");
+  try{
+    const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),6000);
+    const r=await fetch(LIVE_RESULTS_URL,{signal:ctrl.signal,cache:"no-store"});
+    clearTimeout(timer);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    if(!d || !d.recordedRun) throw new Error("unexpected results shape");
+    setDataSourceBadge(true, new Date().toLocaleString());
+    bootDemo(d);
+  }catch(e){
+    try{
+      const r=await fetch("demo-data.json");
+      const d=await r.json();
+      setDataSourceBadge(false, snapshotDate+" · live fetch unavailable: "+e.message);
+      bootDemo(d);
+    }catch(e2){
+      setDataSourceBadge(false, snapshotDate);
+      $("trace").textContent="demo-data.json failed to load: "+e2.message;
+    }
+  }
+}
+loadDemoData();
 </script>
 </body>
 </html>
