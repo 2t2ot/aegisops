@@ -1,0 +1,163 @@
+{
+  "score": 10,
+  "findings": [
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.env",
+      "target": "http://127.0.0.1:8765/.env",
+      "evidence": "HTTP 200, 43 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "priority": 105
+    },
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /.git/config",
+      "target": "http://127.0.0.1:8765/.git/config",
+      "evidence": "HTTP 200, 36 bytes served",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "priority": 105
+    },
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "priority": 85
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "priority": 55
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options header",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Response headers lack X-Frame-Options",
+      "why": "Missing frame protection enables clickjacking.",
+      "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+      "priority": 55
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options header",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Response headers lack X-Content-Type-Options",
+      "why": "Missing nosniff enables MIME sniffing.",
+      "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+      "priority": 35
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "priority": 35
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "priority": 35
+    },
+    {
+      "check": "info-leak",
+      "severity": "low",
+      "title": "X-Powered-By header discloses stack",
+      "target": "http://127.0.0.1:8765",
+      "evidence": "DemoStack/0.9",
+      "why": "Version disclosure speeds up attacker fingerprinting.",
+      "fix": "Remove X-Powered-By at the server/framework layer.",
+      "priority": 10
+    }
+  ],
+  "actions": [
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.env",
+      "body": "**Target:** http://127.0.0.1:8765/.env\n**Severity:** critical\n**Evidence:** HTTP 200, 43 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /.git/config",
+      "body": "**Target:** http://127.0.0.1:8765/.git/config\n**Severity:** critical\n**Evidence:** HTTP 200, 36 bytes served\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Missing Content-Security-Policy header",
+      "body": "**Target:** http://127.0.0.1:8765\n**Severity:** high\n**Evidence:** Response headers lack Content-Security-Policy\n**Why it matters:** Missing CSP allows XSS impact amplification.\n**Fix:** Add header: Content-Security-Policy (see README hardening snippets).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Strict-Transport-Security header",
+      "body": "Add header: Strict-Transport-Security (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing X-Frame-Options header",
+      "body": "Add header: X-Frame-Options (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing X-Content-Type-Options header",
+      "body": "Add header: X-Content-Type-Options (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Referrer-Policy header",
+      "body": "Add header: Referrer-Policy (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Permissions-Policy header",
+      "body": "Add header: Permissions-Policy (see README hardening snippets)."
+    }
+  ],
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing http://127.0.0.1:8765"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 4 headers"
+    },
+    {
+      "phase": "PLAN",
+      "message": "9 findings ranked; top: Sensitive file publicly reachable: /.env"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 8 remediation artifacts (3 issue drafts)"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 10/100"
+    }
+  ]
+}
