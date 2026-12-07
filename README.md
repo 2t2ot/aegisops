@@ -7,6 +7,10 @@ the loop by itself: it **perceives** (probes targets with real tools), **plans**
 GitHub issue drafts, header-hardening snippets, tickets), and **verifies** (re-checks
 after fixes and reports what actually closed).
 
+**Live demo:** https://2t2ot.github.io/aegisops/
+**Demo video:** https://youtu.be/6CAlKpTqBr8
+
+
 ## Why an agent, not another scanner
 - **Closed loop:** scanners stop at a report. AegisOps files the fix and verifies it.
 - **Prioritization with reasoning:** every finding carries evidence, impact, and a
