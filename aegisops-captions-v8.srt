@@ -1,0 +1,40 @@
+1
+00:00:00,500 --> 00:00:03,774
+AegisOps. Autonomous Security-Posture Agent.
+
+2
+00:00:07,422 --> 00:00:16,443
+Meet AegisOps, an autonomous security agent. Not another scanner: it finds, prioritizes, files the fix, and verifies closure.
+
+3
+00:00:19,290 --> 00:00:27,789
+We point it at a demo shop with real-world mistakes: exposed secrets, unsafe cookies, wildcard CORS, and no security headers.
+
+4
+00:00:30,636 --> 00:00:41,085
+Watch the loop: perceive with real tools, plan by severity and exposure, act by generating remediation artifacts, then verify against the fixed deployment.
+
+5
+00:00:43,932 --> 00:00:55,368
+Six criticals come first: exposed secrets and source, server status, actuator data, an SSRF that reads internal services, and unauthenticated order access.
+
+6
+00:00:58,216 --> 00:01:13,866
+Version eight adds seven detectors from current research: cache poisoning, IDOR matrices, spurious state transitions, race conditions, template injection, and incomplete-fix siblings. Each fires on the weak target and stays silent on the fixed one.
+
+7
+00:01:16,714 --> 00:01:28,753
+The agent drafts fourteen GitHub issues, hardening snippets for nginx and Apache, and a prioritized fix plan with exact retest commands. A human approves. The agent does the legwork.
+
+8
+00:01:31,601 --> 00:01:42,839
+It also audits dependencies against the live OSV database. In this build environment OSV was unreachable, so the agent reports that honestly instead of inventing results.
+
+9
+00:01:45,687 --> 00:01:54,926
+After fixes, AegisOps re-checks the deployment. Thirty-two findings resolved, zero regressions introduced. The only open item is the unavailable OSV lookup.
+
+10
+00:01:57,774 --> 00:02:09,953
+Posture score thirteen out of one hundred on the weak target, one hundred on the fixed web target. Thirty-three findings, twenty-two artifacts, fourteen tests green. AegisOps: security that runs itself.
+
