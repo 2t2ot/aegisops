@@ -3,9 +3,8 @@
 ![Python](https://img.shields.io/badge/Python-stdlib%20only-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
 ![Tests](https://img.shields.io/badge/tests-1138%20green-success)
-![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue)
 
-**The only agent that proves its fixes on the live deployment.** AegisOps
+**AegisOps closes the loop: finding → PR → retest → proof on the live deployment.** AegisOps
 probes a running web site with 50 OWASP-mapped checks (route discovery
 included), chains findings into
 attack paths with blast-radius scores, generates apply-ready remediation
@@ -43,7 +42,7 @@ unchanged. Full detail: [V11-NOTES.md](V11-NOTES.md),
 | Fix survival | **74/74 sibling mutations resisted, 0 breached** |
 | Evidence completeness | **100%** (67/67 findings carry curl + raw HTTP bundles) |
 | Estate mode | **29/100** across 4 storefronts (115 findings), 1.12× parallel speedup (median of 3, shared VM) |
-| Tests | **1138 green** (CI-gated) |
+| Tests | **1138 green** (3 consecutive full-suite runs) |
 | Replay | `--replay recording-v11.json` → **identical findings hash, 0 misses, offline** |
 
 The 5 still-open items are OSV dependency advisories (lodash/express) —
@@ -72,10 +71,10 @@ hashes: [BENCHMARK.md](BENCHMARK.md) and [EVAL-V11.md](EVAL-V11.md).
 
 | Measurement | Result |
 |---|---|
-| Seeded-estate ground truth (63 items) | **62/63 detected (98.4% recall)**, 63/63 with the example plugin; the only miss is the deliberately seeded plugin-only class, published |
+| Weak apps (local, active) — headline benchmark | **recall 85.5%**, precision 99.6% across 8 intentionally vulnerable apps (276 GT) — apps we did not build |
 | Fixed twin (false-positive proof) | **0 findings** |
-| 50 real sites (passive only) | **precision 98.2%** (333 TP / 6 FP, every finding adjudicated) |
-| Weak apps (local, active) | **recall 85.5%**, precision 99.6% across 8 intentionally vulnerable apps (276 GT) |
+| 50 real sites (passive only) | **precision 98.2%** (333 TP / 6 FP, adjudicated). Recall on real sites is not measurable and is not claimed; active detectors (IDOR/SSRF/race/SQLi) are benchmarked on the local weak apps above, not on production sites |
+| Seeded-estate ground truth (63 items, our own estate — sanity check, not the headline) | 62/63 detected; the estate is ours, so treat this as a regression gate, not independent evidence |
 | Evidence completeness | **100%** of findings carry raw request + raw response + reproducing curl |
 
 ## What makes it different
@@ -83,8 +82,7 @@ hashes: [BENCHMARK.md](BENCHMARK.md) and [EVAL-V11.md](EVAL-V11.md).
 - **Attack-path graph** (`aegisops/attackpath.py`): findings chain into
   causal breach scenarios ("exposed .env + cross-account IDOR →
   customer-data theft") with blast-radius scores and IBM-2024-based risk
-  ranges (labeled estimates). Competitors list findings; AegisOps shows
-  how they combine into breaches.
+  ranges (labeled estimates). AegisOps shows how findings combine into breaches, not just a list.
 - **Evidence bundles** (`aegisops/evidence.py`): every finding ships curl +
   raw HTTP + a sha256 hash-chained manifest. Bug-bounty-grade receipts,
   completeness-tested at 100%.
@@ -188,8 +186,8 @@ hostname checks), proven against a local TLS target in
 
 - **Deep Mode / full suite**: run only against systems you own or are
   explicitly authorized to test; `--require-ownership` enforces it.
-- **Safe Mode / passive**: safe for any public site — header/cookie/cache
-  posture + security.txt + TLS handshake. This is how the 50-site
+- **Safe Mode / passive**: passive checks only — header/cookie/cache
+  posture + security.txt + TLS handshake; no attack-shaped requests. (Lower-risk is not a legal authorization; test only what you are allowed to test.) This is how the 50-site
   benchmark was produced (sequential, rate-limited, adjudicated).
 - AegisOps never sends real-money transactions, never needs your
   production credentials, and reports inconclusive checks as inconclusive.
@@ -207,3 +205,7 @@ integrations/ GitHub Action (SARIF upload) · Jira payloads
 ```
 
 Built solo by ashly (Mustafa Mohamed) for SLAY HACKS and Zyrelyx Global AI.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
