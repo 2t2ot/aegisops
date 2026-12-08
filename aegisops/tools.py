@@ -949,9 +949,16 @@ def check_dependencies_osv(packages):
                                  "fix": (f"Upgrade {n} to {fixed}; re-run AegisOps to verify."
                                          if fixed else "Upgrade to a fixed version; re-run AegisOps to verify.")})
     except Exception as e:
+        # Evidence must stay byte-stable across live runs and replays:
+        # the findings hash covers "evidence", and the live error text
+        # ("Tunnel connection failed: 403...") never matches the replay
+        # error ("OSV replay status 0"). Keep the volatile error in
+        # "detail", which the hash canon excludes.
         findings.append({"check": "dependencies", "severity": "info",
                          "title": "OSV lookup unavailable", "target": "osv.dev",
-                         "evidence": str(e)[:120], "why": "Network/API error.",
+                         "evidence": "OSV API unreachable",
+                         "detail": f"{type(e).__name__}: {e}"[:200],
+                         "why": "Network/API error.",
                          "fix": "Retry later."})
     return findings
 

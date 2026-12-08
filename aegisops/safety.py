@@ -38,6 +38,23 @@ def generate_verification_token():
     return TOKEN_PREFIX + secrets.token_hex(16)
 
 
+# A token shorter than this can never prove ownership: "" is a substring
+# of every body, so an empty (or trivially short) token would pass the
+# well-known check against any host that answers 200 on every path
+# (SPA catch-alls). Generated tokens are TOKEN_PREFIX + 32 hex chars.
+# Require the prefix plus at least 16 chars of entropy so hand-typed
+# short strings ("tok", "aegisops-verify=abc") can never satisfy the
+# gate either.
+MIN_OWNERSHIP_TOKEN_LEN = len(TOKEN_PREFIX) + 16
+
+
+def _valid_ownership_token(token):
+    return (isinstance(token, str)
+            and token == token.strip()
+            and token.startswith(TOKEN_PREFIX)
+            and len(token) >= MIN_OWNERSHIP_TOKEN_LEN)
+
+
 def dns_txt_records(host, resolver=None):
     """TXT records via DNS-over-HTTPS (resolver injectable for tests)."""
     if resolver is not None:
@@ -54,6 +71,8 @@ def dns_txt_records(host, resolver=None):
 
 
 def verify_ownership_dns(host, token, resolver=None):
+    if not _valid_ownership_token(token):
+        return False
     try:
         return token in dns_txt_records(host, resolver=resolver)
     except Exception:
@@ -62,6 +81,8 @@ def verify_ownership_dns(host, token, resolver=None):
 
 def verify_ownership_wellknown(base_url, token, fetcher=None):
     """Check /.well-known/aegisops-verification.txt contains the token."""
+    if not _valid_ownership_token(token):
+        return False
     url = base_url.rstrip("/") + WELL_KNOWN_PATH
     try:
         if fetcher is not None:
@@ -77,6 +98,8 @@ def verify_ownership_wellknown(base_url, token, fetcher=None):
 
 def verify_ownership(base_url, token, resolver=None, fetcher=None):
     """Either path proves ownership. Returns (ok, method)."""
+    if not _valid_ownership_token(token):
+        return False, ""
     host = urlparse(base_url).hostname or ""
     if host and verify_ownership_dns(host, token, resolver=resolver):
         return True, "dns-txt"

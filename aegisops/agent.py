@@ -349,7 +349,8 @@ class AegisAgent:
         except Exception as e:  # probe isolation: surface, never crash the run
             findings = [{"check": name, "severity": "info",
                          "title": f"Probe '{name}' errored",
-                         "target": url, "evidence": f"{type(e).__name__}: {e}"[:160],
+                         "target": url, "evidence": "probe raised an exception",
+                         "detail": f"{type(e).__name__}: {e}"[:200],
                          "why": "A failing probe must be visible, not silently skipped.",
                          "fix": "Investigate the probe/target interaction."}]
         elapsed = time.perf_counter() - t0

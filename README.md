@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-stdlib%20only-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
-![Tests](https://img.shields.io/badge/tests-1166%20green-success)
+![Tests](https://img.shields.io/badge/tests-1170%20green-success)
 
 **AegisOps closes the loop: finding → PR → retest → proof on the live deployment.** AegisOps
 probes a running web site with 52 OWASP-mapped checks (route discovery
@@ -47,7 +47,7 @@ Full detail: [V12-NOTES.md](V12-NOTES.md), [EVAL-V11.md](EVAL-V11.md).
 | Fix survival | **74/74 sibling mutations resisted, 0 breached** |
 | Evidence completeness | **100%** (67/67 findings carry curl + raw HTTP bundles) |
 | Estate mode | **29/100** across 4 storefronts (115 findings), 1.12× parallel speedup (median of 3, shared VM) |
-| Tests | **1166 green** (3 consecutive full-suite runs) |
+| Tests | **1170 green** (full-suite run after v13 safety fixes) |
 | Replay | `--replay recording-v12.json` → **identical findings hash, 0 misses, offline** |
 
 The 5 still-open items are OSV dependency advisories (lodash/express) —
@@ -62,7 +62,7 @@ python3 demo/run_demo_v12.py            # full loop on loopback twins
 python3 -m aegisops.agent https://your-own-site --safe        # passive posture, any site
 python3 -m aegisops.agent https://your-own-site --deep --require-ownership --ownership-token <tok>
 python3 -m aegisops.agent --replay recording-v12.json         # reproduce the recorded run offline
-python3 -m unittest discover tests      # 1166 tests
+python3 -m unittest discover tests      # 1170 tests
 ```
 
 Exit codes: `0` clean (or below `--fail-on`), `1` findings at/above
@@ -214,7 +214,7 @@ aegisops/   agent · tools (52 probes) · attackpath · evidence · mutations ·
             compliance · configscan · replay · safety · llm · alerts · jira
             prloop · badge · mcp_server · server (tenant SaaS core) · sarif
 demo/       weak/fixed/partial/legacy twins · vibe app · TLS target · runners
-tests/      1166 tests (unit · detectors · SARIF · replay · safety · SaaS · demo-data)
+tests/      1170 tests (unit · detectors · SARIF · replay · safety · SaaS · demo-data)
 static-demo-v10/ interactive Judge Mode demo (what-if simulator, time machine)
 integrations/ GitHub Action (SARIF upload) · Jira payloads
 ```

@@ -605,7 +605,8 @@ class RunPluginProbeTests(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0]["severity"], "info")
         self.assertEqual(findings[0]["title"], "Plugin probe 'crasher' crashed")
-        self.assertIn("KeyError", findings[0]["evidence"])
+        self.assertEqual(findings[0]["evidence"], "plugin probe raised an exception")
+        self.assertIn("KeyError", findings[0]["detail"])
 
 
 class ExamplePluginTests(unittest.TestCase):
@@ -819,6 +820,38 @@ class MutationRegistryTests(unittest.TestCase):
             mutations.MUTATIONS["race"] = original
         self.assertEqual(seen["base"], "http://x.example")
 
+
+
+class OsvReplayHashStabilityTests(unittest.TestCase):
+    """Regression: OSV-unavailable evidence carried the raw exception
+    text, so a live run ("Tunnel connection failed: 403...") hashed
+    differently from its replay ("OSV replay status 0"). Evidence is
+    now a stable string; the volatile error lives in "detail", which
+    the findings-hash canon excludes."""
+
+    def _osv_findings_with_error(self, exc):
+        original = tools._osv_querybatch
+
+        def boom(queries):
+            raise exc
+
+        tools._osv_querybatch = boom
+        try:
+            return tools.check_dependencies_osv(
+                [("requests", "2.19.0", "PyPI")])
+        finally:
+            tools._osv_querybatch = original
+
+    def test_evidence_stable_across_live_and_replay_errors(self):
+        live = self._osv_findings_with_error(
+            RuntimeError("Tunnel connection failed: 403 Forbidden"))
+        replay = self._osv_findings_with_error(
+            RuntimeError("OSV replay status 0"))
+        self.assertEqual(live[0]["evidence"], "OSV API unreachable")
+        self.assertEqual(replay[0]["evidence"], "OSV API unreachable")
+        self.assertIn("Tunnel connection failed", live[0]["detail"])
+        self.assertIn("OSV replay status 0", replay[0]["detail"])
+        self.assertEqual(findings_hash(live), findings_hash(replay))
 
 if __name__ == "__main__":
     unittest.main()

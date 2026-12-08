@@ -116,7 +116,7 @@ class OwnershipTests(unittest.TestCase):
         self.assertEqual(records, ["a", "b"])
 
     def test_verify_dns_hit_and_miss(self):
-        token = "aegisops-verify=abc"
+        token = "aegisops-verify=0123456789abcdef0123456789abcdef"
         self.assertTrue(safety.verify_ownership_dns(
             "x.example", token, resolver=lambda h: ["other", token]))
         self.assertFalse(safety.verify_ownership_dns(
@@ -133,38 +133,38 @@ class OwnershipTests(unittest.TestCase):
 
         def fetcher(url):
             seen["url"] = url
-            return 200, "aegisops-verify=abc\n"
+            return 200, "aegisops-verify=0123456789abcdef0123456789abcdef\n"
 
         self.assertTrue(safety.verify_ownership_wellknown(
-            "http://x.example/", "aegisops-verify=abc", fetcher=fetcher))
+            "http://x.example/", "aegisops-verify=0123456789abcdef0123456789abcdef", fetcher=fetcher))
         self.assertEqual(seen["url"], "http://x.example/.well-known/aegisops-verification.txt")
 
     def test_wellknown_miss_cases(self):
         self.assertFalse(safety.verify_ownership_wellknown(
-            "http://x.example", "tok", fetcher=lambda u: (200, "nope")))
+            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", fetcher=lambda u: (200, "nope")))
         self.assertFalse(safety.verify_ownership_wellknown(
-            "http://x.example", "tok", fetcher=lambda u: (404, "tok")))
+            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", fetcher=lambda u: (404, "aegisops-verify=0123456789abcdef0123456789abcdef")))
 
         def boom(url):
             raise OSError("down")
 
-        self.assertFalse(safety.verify_ownership_wellknown("http://x.example", "tok", fetcher=boom))
+        self.assertFalse(safety.verify_ownership_wellknown("http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", fetcher=boom))
 
     def test_verify_ownership_dns_wins(self):
         ok, method = safety.verify_ownership(
-            "http://x.example", "tok", resolver=lambda h: ["tok"],
+            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: ["aegisops-verify=0123456789abcdef0123456789abcdef"],
             fetcher=lambda u: (404, ""))
         self.assertEqual((ok, method), (True, "dns-txt"))
 
     def test_verify_ownership_wellknown_fallback(self):
         ok, method = safety.verify_ownership(
-            "http://x.example", "tok", resolver=lambda h: [],
-            fetcher=lambda u: (200, "tok"))
+            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: [],
+            fetcher=lambda u: (200, "aegisops-verify=0123456789abcdef0123456789abcdef"))
         self.assertEqual((ok, method), (True, "well-known"))
 
     def test_verify_ownership_both_miss(self):
         ok, method = safety.verify_ownership(
-            "http://x.example", "tok", resolver=lambda h: [],
+            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: [],
             fetcher=lambda u: (404, ""))
         self.assertEqual((ok, method), (False, ""))
 
@@ -480,7 +480,7 @@ class AgentSafetyTests(unittest.TestCase):
 
     def test_ownership_gate_blocks_unverified(self):
         agent = AegisAgent([self.stub], require_ownership=True,
-                           ownership_token="aegisops-verify=abc", log=lambda *_: None)
+                           ownership_token="aegisops-verify=0123456789abcdef0123456789abcdef", log=lambda *_: None)
         with self.assertRaises(safety.ScopeError) as ctx:
             agent.run()
         self.assertIn("ownership not verified", str(ctx.exception))
@@ -489,10 +489,10 @@ class AgentSafetyTests(unittest.TestCase):
         StubHandler.routes = {
             ("GET", "/"): (200, {}, "ok"),
             ("GET", "/.well-known/aegisops-verification.txt"):
-                (200, {}, "aegisops-verify=abc123"),
+                (200, {}, "aegisops-verify=0123456789abcdef0123456789abcdef"),
         }
         agent = AegisAgent([self.stub], require_ownership=True,
-                           ownership_token="aegisops-verify=abc123", passive=True,
+                           ownership_token="aegisops-verify=0123456789abcdef0123456789abcdef", passive=True,
                            log=lambda *_: None)
         # Passive mode skips the gate by design; deep (non-passive) proves it.
         agent.passive = False
@@ -504,7 +504,7 @@ class AgentSafetyTests(unittest.TestCase):
     def test_ownership_gate_skipped_in_passive_mode(self):
         StubHandler.routes = {("GET", "/"): (200, {}, "ok")}
         agent = AegisAgent([self.stub], require_ownership=True,
-                           ownership_token="aegisops-verify=abc", passive=True,
+                           ownership_token="aegisops-verify=0123456789abcdef0123456789abcdef", passive=True,
                            log=lambda *_: None)
         result = agent.run()
         self.assertIn("score", result)
@@ -1553,7 +1553,7 @@ class CliSafetyFlagsTests(unittest.TestCase):
 
     def test_require_ownership_refusal_exit_3(self):
         code, _out, stdout = self.run_cli(
-            [self.stub, "--require-ownership", "--ownership-token", "aegisops-verify=abc"])
+            [self.stub, "--require-ownership", "--ownership-token", "aegisops-verify=0123456789abcdef0123456789abcdef"])
         self.assertEqual(code, 3)
         self.assertIn("ownership not verified", stdout)
 
@@ -1619,6 +1619,34 @@ class CliSafetyFlagsTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIsNone(tools._RATE_LIMITER)
 
+
+
+class EmptyTokenOwnershipRefusalTests(unittest.TestCase):
+    """Regression: "" is a substring of every body, so an empty token
+    passed the well-known gate against any host answering 200 on every
+    path (SPA catch-alls). Ownership must refuse empty/short tokens."""
+
+    def test_empty_token_refused_on_catchall_200(self):
+        catchall = lambda u: (200, "<html>spa shell</html>")
+        self.assertFalse(safety.verify_ownership_wellknown(
+            "http://x.example", "", fetcher=catchall))
+        ok, method = safety.verify_ownership(
+            "http://x.example", "", resolver=lambda h: [],
+            fetcher=catchall)
+        self.assertEqual((ok, method), (False, ""))
+
+    def test_whitespace_and_short_tokens_refused(self):
+        catchall = lambda u: (200, "anything at all")
+        for bad in ("   ", "tok", "aegisops-verify=abc", None):
+            self.assertFalse(safety.verify_ownership_wellknown(
+                "http://x.example", bad, fetcher=catchall))
+            self.assertFalse(safety.verify_ownership_dns(
+                "x.example", bad, resolver=lambda h: [bad] if bad else []))
+
+    def test_generated_token_still_verifies(self):
+        token = safety.generate_verification_token()
+        self.assertTrue(safety.verify_ownership_wellknown(
+            "http://x.example", token, fetcher=lambda u: (200, token)))
 
 if __name__ == "__main__":
     unittest.main()

@@ -75,7 +75,8 @@ def run_plugin_probe(probe, base):
     except Exception as e:
         return [{"check": probe["name"], "severity": "info",
                  "title": f"Plugin probe '{probe['name']}' crashed",
-                 "target": base, "evidence": f"{type(e).__name__}: {e}"[:160],
+                 "target": base, "evidence": "plugin probe raised an exception",
+                 "detail": f"{type(e).__name__}: {e}"[:200],
                  "why": "A crashing probe must surface honestly, not silently skip coverage.",
                  "fix": "Fix the plugin; AegisOps isolated the failure and continued."}]
     out = []

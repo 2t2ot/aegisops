@@ -569,7 +569,8 @@ class RunProbeTests(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0]["severity"], "info")
         self.assertEqual(findings[0]["title"], "Probe 'ssrf' errored")
-        self.assertIn("ValueError: kaboom", findings[0]["evidence"])
+        self.assertEqual(findings[0]["evidence"], "probe raised an exception")
+        self.assertIn("ValueError: kaboom", findings[0]["detail"])
 
     def test_none_return_is_empty(self):
         _n, findings, _r, _e = self.agent._run_probe(
