@@ -3,6 +3,8 @@
 ![Python](https://img.shields.io/badge/Python-stdlib%20only-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
 ![Tests](https://img.shields.io/badge/tests-1342%20green-success)
+![CI](https://github.com/2t2ot/aegisops/actions/workflows/ci.yml/badge.svg)
+![CodeQL](https://github.com/2t2ot/aegisops/actions/workflows/codeql.yml/badge.svg)
 
 **AegisOps closes the loop: finding → PR → retest → proof on the live deployment.** AegisOps
 probes a running web site with 52 OWASP-mapped checks (route discovery
@@ -47,7 +49,8 @@ Full detail: [V12-NOTES.md](V12-NOTES.md), [EVAL-V11.md](EVAL-V11.md).
 | Fix survival | **74/74 sibling mutations resisted, 0 breached** |
 | Evidence completeness | **100%** (67/67 findings carry curl + raw HTTP bundles) |
 | Estate mode | **29/100** across 4 storefronts (115 findings), 1.12× parallel speedup (median of 3, shared VM) |
-| Tests | **1342 green** (full-suite run after v14 hardening) |
+| Tests | **1342 green** (full-suite run after v14 hardening; CI-gated on every push) |
+| CI | GitHub Actions: pytest + ruff + mypy + pip-audit + SARIF/replay smoke + demo eval, CodeQL, secret scan, SBOM — all SHA-pinned |
 | Replay | `--replay recording-v12.json` → **identical findings hash, 0 misses, offline** |
 
 The 5 still-open items are OSV dependency advisories (lodash/express) —
