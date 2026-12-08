@@ -18,12 +18,12 @@ import tempfile
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from aegisops import alerts, badge, jira, llm, mcp_server, prloop, safety, tools, triage
 from aegisops.agent import AegisAgent, main
+from aegisops.authz import context_for_targets
 from aegisops.compliance_report import (
     _control_rows, _pdf_escape, render_compliance_html, render_compliance_pdf,
     write_compliance_report,
@@ -380,7 +380,9 @@ class CredentialStoreTests(unittest.TestCase):
         raw = open(self.store).read()
         self.assertNotIn("wonderland", raw)
         blob = json.loads(raw)
-        self.assertEqual(blob["format"], "aegisops-creds-v1")
+        # v14: new saves use the AEAD v2 envelope (v1 remains readable).
+        self.assertEqual(blob["format"], "aegisops-creds-v2")
+        self.assertIn(blob["alg"], ("aes-256-gcm", "chacha20-poly1305"))
         self.assertEqual(stat.S_IMODE(os.stat(self.store).st_mode), 0o600)
 
     def test_tampered_ciphertext_rejected(self):
@@ -479,7 +481,7 @@ class AgentSafetyTests(unittest.TestCase):
         self.assertIn("score", result)
 
     def test_ownership_gate_blocks_unverified(self):
-        agent = AegisAgent([self.stub], require_ownership=True,
+        agent = AegisAgent([self.stub], require_ownership=True, mode="deep",
                            ownership_token="aegisops-verify=0123456789abcdef0123456789abcdef", log=lambda *_: None)
         with self.assertRaises(safety.ScopeError) as ctx:
             agent.run()
@@ -796,12 +798,12 @@ class VibeProbeTests(unittest.TestCase):
         self.assertEqual(findings[0]["target"], self.base + "/.json")
 
     def test_vibe_tasks_gated_on_config(self):
-        plain = AegisAgent([self.base], log=lambda *_: None)
+        plain = AegisAgent([self.base], passive=False, log=lambda *_: None)
         names = [n for n, _ in plain._probe_tasks(self.base, {})]
         self.assertIn("vibe-keys", names)
         self.assertNotIn("supabase-rls", names)
         self.assertNotIn("firebase-rules", names)
-        configured = AegisAgent([self.base], vibe={"supabase_url": self.base,
+        configured = AegisAgent([self.base], passive=False, vibe={"supabase_url": self.base,
                                                    "anon_key": "k",
                                                    "firebase_url": self.base},
                                 log=lambda *_: None)
@@ -1541,7 +1543,11 @@ class CliSafetyFlagsTests(unittest.TestCase):
         self.assertNotIn("ssrf", checks)
 
     def test_deep_flag_loopback_runs_full(self):
-        code, out, _ = self.run_cli([self.weak, "--deep"])
+        # v14: --deep requires an authorization context (test owns fixture).
+        authz = os.path.join(tempfile.mkdtemp(prefix="aegisops-authz-"), "ctx.json")
+        with open(authz, "w") as fh:
+            json.dump(context_for_targets([self.weak], "test-fixture").to_dict(), fh)
+        code, out, _ = self.run_cli([self.weak, "--deep", "--authz-file", authz])
         self.assertEqual(code, 0)
         checks = {f["check"] for f in json.load(open(out))["findings"]}
         self.assertIn("ssrf", checks)
@@ -1553,7 +1559,7 @@ class CliSafetyFlagsTests(unittest.TestCase):
 
     def test_require_ownership_refusal_exit_3(self):
         code, _out, stdout = self.run_cli(
-            [self.stub, "--require-ownership", "--ownership-token", "aegisops-verify=0123456789abcdef0123456789abcdef"])
+            [self.stub, "--deep", "--require-ownership", "--ownership-token", "aegisops-verify=0123456789abcdef0123456789abcdef"])
         self.assertEqual(code, 3)
         self.assertIn("ownership not verified", stdout)
 
@@ -1608,8 +1614,12 @@ class CliSafetyFlagsTests(unittest.TestCase):
             self.assertIn("Saved encrypted auth profile", stdout)
             self.assertNotIn("wonderland", open(auth_file).read())
             # Load it back: auth pack runs against the weak target.
+            authz = os.path.join(tmp, "ctx.json")
+            with open(authz, "w") as fh:
+                json.dump(context_for_targets([self.weak], "test-fixture").to_dict(), fh)
             code, out, _ = self.run_cli(
-                [self.weak, "--auth-file", auth_file, "--auth-keyfile", keyfile])
+                [self.weak, "--deep", "--authz-file", authz,
+                 "--auth-file", auth_file, "--auth-keyfile", keyfile])
             self.assertEqual(code, 0)
             checks = {f["check"] for f in json.load(open(out))["findings"]}
             self.assertIn("auth-session", checks)

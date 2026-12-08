@@ -5,7 +5,7 @@ construction from discovered routes, live weak-fire/fixed-silent
 proof against demo/weak_post_app.py, and mapping sync for the two
 new checks.
 """
-import json, os, subprocess, sys, time, unittest, urllib.request
+import os, subprocess, sys, time, unittest, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from aegisops import tools
@@ -162,7 +162,7 @@ class TestV12Mappings(unittest.TestCase):
 
     def test_agent_registers_both_probes(self):
         from aegisops.agent import AegisAgent
-        agent = AegisAgent(["http://127.0.0.1:9"], log=lambda *a: None)
+        agent = AegisAgent(["http://127.0.0.1:9"], passive=False, log=lambda *a: None)
         names = [n for n, _fn in agent._probe_tasks("http://127.0.0.1:9", {}, 200, [], "")]
         self.assertIn("sqli-post", names)
         self.assertIn("nosqli", names)

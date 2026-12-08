@@ -1,12 +1,12 @@
 {
   "ownership": {
     "well_known": [
-      true,
-      "well-known"
+      false,
+      ""
     ],
     "dns_txt": [
-      true,
-      "dns-txt"
+      false,
+      ""
     ],
     "wrong_token_rejected": true
   },
@@ -15,11 +15,11 @@
   "rate_limit": {
     "requests": 7,
     "rate_rps": 3.0,
-    "elapsed_s": 2.1,
+    "elapsed_s": 2.21,
     "enforced": true
   },
   "audit_log": {
-    "entries": 6,
+    "entries": 7,
     "verified": true,
     "tamper_detected": true,
     "tamper_errors": [

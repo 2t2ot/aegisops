@@ -23,27 +23,32 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
+    # v14: third-party actions pinned to full commit SHAs; all user
+    # inputs reach the shell only as env vars consumed by the
+    # validated run-scan.sh (no inputs expressions inside run blocks).
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
       with:
         python-version: "3.12"
+    - name: Install AegisOps dependencies (if present)
+      shell: bash
+      run: |
+        if [ -f requirements.txt ]; then
+          python3 -m pip install --disable-pip-version-check -r requirements.txt
+        fi
     - name: Run AegisOps
       id: scan
       shell: bash
       env:
+        AEGISOPS_TARGET: ${{ inputs.target }}
+        AEGISOPS_MODE: ${{ inputs.mode }}
+        AEGISOPS_OWNERSHIP_TOKEN: ${{ inputs.ownership-token }}
+        AEGISOPS_FAIL_ON: ${{ inputs.fail-on }}
+        AEGISOPS_PACKAGES: ${{ inputs.packages }}
         AEGISOPS_OUT: aegisops.sarif.json
-      run: |
-        MODE_FLAG="--safe"
-        if [ "${{ inputs.mode }}" = "deep" ]; then MODE_FLAG="--deep"; fi
-        TOKEN_FLAG=""
-        if [ -n "${{ inputs.ownership-token }}" ]; then TOKEN_FLAG="--ownership-token ${{ inputs.ownership-token }}"; fi
-        python3 -m aegisops.agent "${{ inputs.target }}" ${{ inputs.packages }} \
-          --format sarif --fail-on "${{ inputs.fail-on }}" $MODE_FLAG $TOKEN_FLAG \
-          --artifacts-dir aegisops-artifacts --evidence-dir aegisops-evidence || EXIT=$?
-        echo "sarif=aegisops.sarif.json" >> "$GITHUB_OUTPUT"
-        exit ${EXIT:-0}
+      run: bash "${{ github.action_path }}/run-scan.sh"
     - name: Upload SARIF to GitHub code scanning
       if: always()
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
       with:
         sarif_file: aegisops.sarif.json
         category: aegisops

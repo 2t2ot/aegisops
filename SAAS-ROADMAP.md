@@ -117,6 +117,41 @@ the retention engine.
 - **CVE-window watch:** retest triggers when a dependency CVE drops
   for a tenant's stack.
 
+## v14 status (Phase 1 security items — done in code, local)
+
+Phase 1 of the hosted plan was "make the core safe to host". v14
+completed these in the local codebase (tests in `tests/test_v14_*.py`;
+see `CHANGELOG.md` and `docs/THREAT-MODEL.md`):
+
+- ✅ Centralized authorization engine: one `AuthorizationContext` gate
+  for CLI/API/scheduler/retest/webhooks/MCP; deep mode requires
+  in-scope context + verified ownership (ADR-001).
+- ✅ SSRF destination policy: canonicalization, destination
+  classification, DNS-rebinding defense (resolve-once + IP pinning),
+  per-redirect revalidation.
+- ✅ Cryptography upgrade: AES-256-GCM credential storage with HKDF
+  key separation (+ RFC 8439-verified ChaCha20-Poly1305 fallback),
+  legacy migration, key rotation; HMAC-signed audit checkpoints
+  (ADR-002).
+- ✅ GitHub Action shell-injection fix (env-passed inputs, validated
+  runner script, SHA-pinned actions).
+- ✅ Server reliability: structured scheduler logging + `/healthz`
+  error accounting, `/api/run` idempotency keys, per-tenant
+  concurrency cap (429), run cancellation.
+- ✅ Finding confidence (deterministic rubric) + lifecycle
+  (fingerprints, first/last seen, Resolved→Reopened regressions).
+- ✅ Evidence-bundle secret redaction before storage/export.
+- ✅ Docs + CI definitions (SECURITY.md, threat model, ADRs, CodeQL /
+  gitleaks / SBOM / ruff+mypy+pytest+pip-audit workflows). Workflow
+  files still need a push with a workflow-scope token before CI is
+  live — not claimed as running until then.
+
+Still roadmap (not built, unchanged from the plan below): Postgres
+store, queue + workers, magic-link/OAuth auth, Paddle billing,
+hosted dashboard redesign, status page, and the **GitHub App**
+(`prloop.py` still produces a PR *package* — patch + PR body +
+retest plan — not a real GitHub PR; that remains Days 31–60 work).
+
 ## What is proven today (receipts in repo)
 
 Tenant isolation + hashed keys + history + schedules + regression

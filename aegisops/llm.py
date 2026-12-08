@@ -82,7 +82,7 @@ def stack_specific_fix(finding, stack=None):
     stack = (stack or ["generic"])[0]
     check = finding.get("check", "")
     if check == "security-headers":
-        m = re.search(r"(?:Missing|Weak|Unsafe|Short|Header value|CSP|HSTS)[^A-Z]*([A-Z][A-Za-z-]+(?:-[A-Za-z]+)+)?",
+        re.search(r"(?:Missing|Weak|Unsafe|Short|Header value|CSP|HSTS)[^A-Z]*([A-Z][A-Za-z-]+(?:-[A-Za-z]+)+)?",
                       finding.get("title", ""))
         header = None
         for name in HEADER_VALUES:

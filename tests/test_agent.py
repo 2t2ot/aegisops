@@ -8,6 +8,7 @@ from http.server import ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from aegisops.agent import AegisAgent, main, posture_score
+from aegisops.authz import context_for_targets
 from aegisops.report import render_html, render_markdown
 from aegisops.tools import parse_requirements
 from demo.fixed_target_server import FixedHandler
@@ -38,7 +39,11 @@ class AegisOpsTests(unittest.TestCase):
         cls.fixed_server.shutdown(); cls.fixed_server.server_close()
 
     def run_agent(self, url):
-        return AegisAgent([url], log=lambda *_: None).run()
+        # v14: active probing requires an authorization context; the
+        # test owns these loopback fixture servers.
+        ctx = context_for_targets([WEAK, FIXED], "test-fixture")
+        return AegisAgent([url], log=lambda *_: None, mode="deep",
+                          authorization_context=ctx).run()
 
     def test_weak_target_findings(self):
         result = self.run_agent(WEAK)
@@ -71,7 +76,9 @@ class AegisOpsTests(unittest.TestCase):
         self.assertEqual(result["score"], 100)
 
     def test_verify_against_fixed_target(self):
-        agent = AegisAgent([WEAK], log=lambda *_: None)
+        ctx = context_for_targets([WEAK, FIXED], "test-fixture")
+        agent = AegisAgent([WEAK], log=lambda *_: None, mode="deep",
+                           authorization_context=ctx)
         agent.run()
         verify = agent.verify_against([FIXED])
         self.assertEqual(verify["still_open"], [])

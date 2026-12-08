@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from aegisops import mcp_server, tools
 from aegisops.agent import AegisAgent, posture_score
+from aegisops.authz import AuthorizationContext, context_for_replay, context_for_targets
 from aegisops.mutations import run_fix_survival
 from aegisops.replay import findings_hash, replay_recording
 from demo import fixed_target_server as fixed_mod
@@ -84,8 +85,16 @@ class DemoIntegrationTests(unittest.TestCase):
     def setUp(self):
         reset_demo_state()
 
+    def deep_ctx(self):
+        # v14: active probing requires an authorization context; the
+        # test owns these loopback fixture servers.
+        return context_for_targets(list(self.urls.values()), "test-fixture")
+
     def run_target(self, name, **kw):
         kw.setdefault("log", lambda *_: None)
+        if not kw.get("passive"):
+            kw.setdefault("mode", "deep")
+            kw.setdefault("authorization_context", self.deep_ctx())
         return AegisAgent([self.urls[name]], **kw).run()
 
     # -- weak shop with auth: the recorded v10 estate numbers ---------------
@@ -226,7 +235,8 @@ class DemoIntegrationTests(unittest.TestCase):
 
     def test_estate_rollup(self):
         agent = AegisAgent([self.urls[k] for k in ("weak", "fixed", "partial", "legacy")],
-                           auth=AUTH, log=lambda *_: None)
+                           auth=AUTH, log=lambda *_: None, mode="deep",
+                           authorization_context=self.deep_ctx())
         result = agent.run()
         self.assertEqual(len(result["findings"]), 115)
         estate = result["estate"]
@@ -248,7 +258,8 @@ class DemoIntegrationTests(unittest.TestCase):
     # -- verify loop ----------------------------------------------------------
 
     def test_verify_weak_to_fixed_closes_everything(self):
-        agent = AegisAgent([self.urls["weak"]], auth=AUTH, log=lambda *_: None)
+        agent = AegisAgent([self.urls["weak"]], auth=AUTH, log=lambda *_: None,
+                           mode="deep", authorization_context=self.deep_ctx())
         agent.run()
         reset_demo_state()
         verdict = agent.verify_against([self.urls["fixed"]])
@@ -268,7 +279,8 @@ class DemoIntegrationTests(unittest.TestCase):
         with mock.patch.object(tools, "_osv_querybatch",
                                return_value={"results": [{"vulns": [vuln]}]}):
             agent = AegisAgent([self.urls["weak"]], [("lodash", "4.17.20", "npm")],
-                               log=lambda *_: None)
+                               log=lambda *_: None, mode="deep",
+                               authorization_context=self.deep_ctx())
             agent.run()
         dep_titles = [f["title"] for f in agent.findings if f["check"] == "dependencies"]
         self.assertEqual(dep_titles, ["lodash 4.17.20 affected by CVE-2021-23337"])
@@ -293,7 +305,8 @@ class DemoIntegrationTests(unittest.TestCase):
         with mock.patch.object(tools, "_osv_querybatch",
                                return_value={"results": [{"vulns": [vuln]}]}):
             agent = AegisAgent([self.urls["weak"]], [("lodash", "4.17.20", "npm")],
-                               log=lambda *_: None)
+                               log=lambda *_: None, mode="deep",
+                               authorization_context=self.deep_ctx())
             agent.run()
         reset_demo_state()
         with mock.patch.object(tools, "_osv_querybatch", side_effect=OSError("osv down")):
@@ -357,9 +370,13 @@ class DemoIntegrationTests(unittest.TestCase):
         self.assertTrue(recording["exchanges"])
 
         def factory(config):
+            ctx = AuthorizationContext.from_dict(config.get("authorization"))
+            if ctx is None and not config.get("passive", True):
+                ctx = context_for_replay(config["targets"])
             return AegisAgent(config["targets"],
                               [tuple(p) for p in config["packages"]],
-                              passive=config.get("passive", False),
+                              passive=config.get("passive", True),
+                              authorization_context=ctx,
                               auth=config.get("auth"), parallel=1,
                               seed=config.get("seed", 42),
                               records_range=tuple(config.get("records_range", (100, 10000))),
@@ -648,7 +665,9 @@ class HoneytokenTests(unittest.TestCase):
         CanaryHandler.payload = {"hits": [{"source": "198.51.100.7",
                                            "time": "2026-12-07T00:00:00Z",
                                            "key": "canary-xyz"}]}
-        agent = AegisAgent([self.weak], canary_log_url=self.canary, log=lambda *_: None)
+        agent = AegisAgent([self.weak], canary_log_url=self.canary, log=lambda *_: None,
+                           mode="deep",
+                           authorization_context=context_for_targets([self.weak], "test-fixture"))
         names = [n for n, _ in agent._probe_tasks(self.weak, {})]
         self.assertIn("honeytoken", names)
         result = agent.run()
@@ -811,9 +830,13 @@ class BundledArtifactsTests(unittest.TestCase):
 
     def _replay_bundled(self):
         def factory(config):
+            ctx = AuthorizationContext.from_dict(config.get("authorization"))
+            if ctx is None and not config.get("passive", True):
+                ctx = context_for_replay(config["targets"])
             return AegisAgent(config["targets"],
                               [tuple(p) for p in config["packages"]],
-                              passive=config.get("passive", False),
+                              passive=config.get("passive", True),
+                              authorization_context=ctx,
                               auth=config.get("auth"), parallel=1,
                               seed=config.get("seed", 42),
                               records_range=tuple(config.get("records_range", (100, 10000))),

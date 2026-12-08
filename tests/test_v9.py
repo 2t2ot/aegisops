@@ -12,6 +12,7 @@ from http.server import ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from aegisops.agent import AegisAgent, build_downloadable_artifacts, main, write_artifacts
+from aegisops.authz import context_for_targets
 from aegisops.sarif import LEVEL, SECURITY_SEVERITY, render_sarif, validate_sarif
 from demo.fixed_target_server import FixedHandler
 from demo.target_server import WeakHandler
@@ -36,7 +37,10 @@ class SarifTests(unittest.TestCase):
     def setUpClass(cls):
         cls.weak_server = serve(WeakHandler, WEAK_PORT)
         cls.fixed_server = serve(FixedHandler, FIXED_PORT)
-        cls.result = AegisAgent([WEAK], log=lambda *_: None).run()
+        # v14: deep run needs an authorization context (test-owned fixture).
+        cls.result = AegisAgent(
+            [WEAK], log=lambda *_: None, mode="deep",
+            authorization_context=context_for_targets([WEAK, FIXED], "test-fixture")).run()
         cls.sarif = render_sarif(cls.result)
 
     @classmethod

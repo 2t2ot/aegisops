@@ -476,7 +476,8 @@ class ProbeTasksTests(unittest.TestCase):
         self.assertIn("https-redirect", names)
 
     def test_full_http_has_runtime_probes_no_tls_no_auth(self):
-        agent = AegisAgent(["http://x.example"], log=lambda *_: None)
+        # v14: default is safe; full-mode probe list needs passive=False.
+        agent = AegisAgent(["http://x.example"], passive=False, log=lambda *_: None)
         names = self.names(agent)
         for expected in ("exposed-files", "cors", "ssrf", "jwt-none", "race",
                          "monitoring", "openapi-exposure", "error-disclosure"):
@@ -491,25 +492,25 @@ class ProbeTasksTests(unittest.TestCase):
 
     def test_auth_pack_gated_on_profile(self):
         agent = AegisAgent(["http://x.example"], auth={"username": "a", "password": "b"},
-                           log=lambda *_: None)
+                           passive=False, log=lambda *_: None)
         names = self.names(agent)
         for expected in ("auth-session", "authz-boundary", "auth-lockout"):
             self.assertIn(expected, names)
 
     def test_honeytoken_gated_on_canary_url(self):
         agent = AegisAgent(["http://x.example"], canary_log_url="http://x.example/log",
-                           log=lambda *_: None)
+                           passive=False, log=lambda *_: None)
         self.assertIn("honeytoken", self.names(agent))
 
     def test_plugin_included_in_full_mode(self):
-        agent = AegisAgent(["http://x.example"], log=lambda *_: None)
+        agent = AegisAgent(["http://x.example"], passive=False, log=lambda *_: None)
         registry = ProbeRegistry()
         registry.register("my-probe", lambda base: [], owasp="A05", cwe="CWE-200")
         agent._plugin_registry = registry
         self.assertIn("my-probe", self.names(agent))
 
     def test_auth_plugin_skipped_without_profile(self):
-        agent = AegisAgent(["http://x.example"], log=lambda *_: None)
+        agent = AegisAgent(["http://x.example"], passive=False, log=lambda *_: None)
         registry = ProbeRegistry()
         registry.register("auth-probe", lambda base: [], owasp="A07", cwe="CWE-307",
                           auth=True)
@@ -518,7 +519,7 @@ class ProbeTasksTests(unittest.TestCase):
 
     def test_auth_plugin_included_with_profile(self):
         agent = AegisAgent(["http://x.example"], auth={"username": "a", "password": "b"},
-                           log=lambda *_: None)
+                           passive=False, log=lambda *_: None)
         registry = ProbeRegistry()
         registry.register("auth-probe", lambda base: [], owasp="A07", cwe="CWE-307",
                           auth=True)

@@ -321,8 +321,8 @@ def render_paths_svg(paths, findings, width=1080):
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
              f'viewBox="0 0 {width} {height}" role="img" aria-label="Attack path graph">',
              f'<rect width="{width}" height="{height}" fill="#0d1628"/>']
-    parts.append(f'<text x="20" y="22" fill="#9db2d5" font-size="13" font-family="monospace">'
-                 f'INTERNET (unauthenticated) → findings chain → IMPACT · blast radius 0-100</text>')
+    parts.append('<text x="20" y="22" fill="#9db2d5" font-size="13" font-family="monospace">'
+                 'INTERNET (unauthenticated) → findings chain → IMPACT · blast radius 0-100</text>')
     for p, yy in rows:
         x = col_x[0]
         parts.append(f'<rect x="{x}" y="{yy}" width="120" height="34" rx="6" fill="#131c30" stroke="#26324d"/>')

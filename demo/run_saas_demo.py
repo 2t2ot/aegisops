@@ -93,7 +93,12 @@ def main():
         print("deploy retest:", record["score_before"], "->", record["score_after"],
               "| resolved:", len(record["resolved"]), "still open:", len(record["still_open"]))
 
-        rollup = store.agency_rollup()
+        # v14: the rollup is agency-scoped — group the three clients
+        # into one agency and read it as an agency-admin member.
+        agency_id = store.create_agency("Demo Agency")
+        for tid, _key in tenants.values():
+            store.assign_tenant_agency(tid, agency_id)
+        rollup = store.agency_rollup(store.authenticate(tenants["Bakery Co"][1]))
         print("agency score:", rollup["agency_score"], "| clients:", len(rollup["clients"]))
 
         receipt = {

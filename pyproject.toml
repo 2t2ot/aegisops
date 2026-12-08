@@ -1,0 +1,19 @@
+# Tool configuration only (AegisOps is run from source; no build backend
+# is declared because the project does not publish a wheel today).
+
+[tool.ruff]
+# Baseline gate: syntax errors + pyflakes (unused imports/variables,
+# undefined names). Style rules (E1-E7, W) are intentionally not gated
+# yet — the codebase predates the linter; tighten incrementally.
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+# The codebase is largely untyped; mypy gates annotated code and
+# module-level invariants today. Tighten (disallow_untyped_defs etc.)
+# incrementally as annotations land.
+warn_unused_ignores = false

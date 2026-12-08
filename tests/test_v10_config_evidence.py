@@ -359,18 +359,20 @@ class BundleTests(unittest.TestCase):
     def test_exact_url_match_preferred(self):
         other = dict(REC, url="http://x.example/other")
         bundle = ev.bundle_for_finding(_finding(), [other, REC])
-        self.assertEqual(bundle["exchanges"], [REC])
+        # v14: bundles carry redacted records (REC body is secret-shaped).
+        self.assertEqual(bundle["exchanges"], [ev.redact_record(REC)])
 
     def test_prefix_match_before_query(self):
         f = _finding(target="http://x.example/files?name=")
         rec = dict(REC, url="http://x.example/files?name=../secret.txt")
         bundle = ev.bundle_for_finding(f, [rec])
-        self.assertEqual(bundle["exchanges"], [rec])
+        self.assertEqual(bundle["exchanges"], [ev.redact_record(rec)])
 
     def test_fallback_to_all_records(self):
         f = _finding(target="http://x.example/api/orders/{id}")
         bundle = ev.bundle_for_finding(f, [REC, REC_POST])
-        self.assertEqual(bundle["exchanges"], [REC, REC_POST])
+        self.assertEqual(bundle["exchanges"],
+                         [ev.redact_record(REC), ev.redact_record(REC_POST)])
 
     def test_bundle_fields_and_curl_parallel(self):
         bundle = ev.bundle_for_finding(_finding(), [REC])

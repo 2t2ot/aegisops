@@ -12,7 +12,6 @@ import html
 import os
 import textwrap
 
-from .compliance import ISO_NAMES
 
 FRAMEWORKS = ("OWASP Top 10 (2021)", "CIS Controls v8", "SOC 2", "ISO/IEC 27001 Annex A")
 

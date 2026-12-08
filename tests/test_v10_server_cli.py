@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from aegisops import server as server_mod
 from aegisops import tools
 from aegisops.agent import main
+from aegisops.authz import context_for_targets
 from aegisops.evidence import verify_manifest
 from aegisops.sarif import validate_sarif
 from demo.fixed_target_server import FixedHandler
@@ -571,9 +572,17 @@ class CliTests(unittest.TestCase):
         self.assertEqual(deps[0]["target"], "PyPI:requests@2.19.0")
         self.assertEqual(deps[0]["severity"], "high")  # default when no CVSS score
 
+    def authz_file(self):
+        # v14: deep CLI runs need an authorization context (test owns fixture).
+        path = os.path.join(tempfile.mkdtemp(prefix="aegisops-authz-"), "ctx.json")
+        with open(path, "w") as fh:
+            json.dump(context_for_targets([self.weak, self.fixed], "test-fixture").to_dict(), fh)
+        return path
+
     def test_auth_flags_enable_auth_pack(self):
         _code, out, _ = self.run_cli(
-            [self.weak, "--auth-user", "alice", "--auth-pass", "wonderland",
+            [self.weak, "--deep", "--authz-file", self.authz_file(),
+             "--auth-user", "alice", "--auth-pass", "wonderland",
              "--auth-other-user", "bob", "--auth-other-pass", "builder",
              "--victim-marker", "alice@example.com"])
         checks = {f["check"] for f in json.load(open(out))["findings"]}
@@ -618,7 +627,8 @@ def _fail_on_make(case):
 
     def test(self):
         target = self.weak if which == "weak" else self.fixed
-        code, _out, stdout = self.run_cli([target, "--fail-on", level])
+        code, _out, stdout = self.run_cli(
+            [target, "--deep", "--authz-file", self.authz_file(), "--fail-on", level])
         self.assertEqual(code, expected)
         if expected == 1:
             self.assertIn(f"FAIL: findings at or above '{level}' present", stdout)

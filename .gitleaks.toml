@@ -1,0 +1,31 @@
+# Gitleaks configuration: default rules, with allowlists for
+# intentionally-planted test secrets and generated demo artifacts.
+# Real credentials must never be committed; test fixtures use
+# obviously-fake values (e.g. "planted-password-hunter2") to prove
+# evidence redaction works.
+title = "AegisOps gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures with planted fake secrets + generated artifacts"
+paths = [
+  '''tests/test_v14_confidence_lifecycle\.py''',
+  '''tests/test_v14_crypto\.py''',
+  '''.*\.sarif\.json$''',
+  '''aegisops-report.*\.json$''',
+  '''recording-.*\.json$''',
+  '''demo-data\.json$''',
+]
+regexes = [
+  '''planted-[a-z0-9-]+''',
+  '''sk-live-plantedtoken123456''',
+  '''AKIAIOSFODNN7EXAMPLE''',
+  # Format/version constants, not secrets (gitleaks generic-api-key FPs):
+  '''aegisops-verify=''',
+  '''aegisops-creds-v2''',
+  # Pre-existing detector test fixtures (fake keys for redaction tests):
+  '''sk_live_1234567890abcdef''',
+  '''s2-private-key-material''',
+]

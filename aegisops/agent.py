@@ -156,19 +156,26 @@ def write_artifacts(actions, outdir):
 
 
 class AegisAgent:
-    def __init__(self, targets, packages=None, log=print, passive=False,
+    def __init__(self, targets, packages=None, log=print, passive=True,
                  auth=None, parallel=8, plugins_dir=None, config_dir=None,
                  seed=None, records_range=(100, 10000), canary_log_url=None,
                  scope=None, require_ownership=False, ownership_token=None,
                  rate_limit_rps=None, audit_log_path=None, kill_switch=None,
-                 mode=None, vibe=None):
+                 mode=None, vibe=None, authorization_context=None,
+                 should_cancel=None):
         self.targets = targets
         self.packages = packages or []
         self.log = log
         # Safe Mode (v10 product mode): passive checks only — zero
-        # attack-shaped requests. Deep Mode: full probes; non-loopback
-        # targets must pass the ownership-verification gate first.
-        self.mode = mode
+        # attack-shaped requests. Deep Mode: full probes. v14 (PR-1):
+        # the default is safe/passive; active probing (deep mode or
+        # passive=False) must pass the centralized authorization gate
+        # in perceive() — a valid AuthorizationContext covering the
+        # target plus satisfied ownership verification. Unknown modes
+        # are rejected here, before any traffic.
+        if mode is not None and mode not in ("safe", "deep"):
+            raise ValueError(
+                f"unknown scan mode: {mode!r} (expected 'safe' or 'deep')")
         if mode == "safe":
             passive = True
         elif mode == "deep":
@@ -176,6 +183,9 @@ class AegisAgent:
             hosts = {(urlparse(t).hostname or "") for t in targets}
             if not hosts <= {"127.0.0.1", "localhost", "::1"}:
                 require_ownership = True
+        self.mode = mode or ("safe" if passive else "deep")
+        from .authz import coerce_context
+        self.authorization_context = coerce_context(authorization_context)
         self.passive = passive  # passive: header/TLS/cookie posture only (third-party safe)
         self.auth = auth  # scope-gated test-account profile (dict) or None
         self.parallel = max(1, int(parallel))
@@ -192,6 +202,10 @@ class AegisAgent:
         self.ownership_token = ownership_token
         self.rate_limit_rps = rate_limit_rps
         self.kill_switch = kill_switch
+        # v14 (Worker C): server-set cancellation callback, checked
+        # between probes like the kill switch. None = never cancelled.
+        self.should_cancel = should_cancel
+        self.cancelled = False
         self.halted = False
         self._audit = None
         if audit_log_path:
@@ -216,6 +230,12 @@ class AegisAgent:
 
     def _kill_triggered(self):
         return self.kill_switch is not None and self.kill_switch.triggered()
+
+    def _cancel_triggered(self):
+        try:
+            return bool(self.should_cancel and self.should_cancel())
+        except Exception:
+            return False
 
     def _probe_tasks(self, url, headers, status=200, routes=None, initial_body=""):
         """(probe_name, callable) list for one target. Passive set is the
@@ -338,6 +358,11 @@ class AegisAgent:
         return tasks
 
     def _run_probe(self, url, name, fn):
+        if self._cancel_triggered():
+            self.cancelled = True
+            self.halted = True
+            self._audit_event("probe_skipped_cancelled", {"probe": name, "target": url})
+            return name, [], [], 0.0
         if self._kill_triggered():
             self.halted = True
             self._audit_event("probe_skipped_kill_switch", {"probe": name, "target": url})
@@ -384,20 +409,108 @@ class AegisAgent:
                                              "seconds": round(elapsed, 4)})
         return name, findings, records, elapsed
 
-    def perceive(self):
-        # Safety gates run BEFORE any probe traffic.
-        from .safety import enforce_scope, verify_ownership, ScopeError, RateLimiter
-        enforce_scope(self.targets, self.scope)
-        if self.require_ownership and not self.passive:
+    def _enforce_authorization(self):
+        """Centralized authorization gate (v14 PR-1).
+
+        Every run path funnels through perceive() (run, verify,
+        verify_against, replay), so this is the ONE gate all entry
+        paths pass. Safe/passive probing needs no context. Active
+        (deep) probing requires, for every target: a valid
+        AuthorizationContext whose scope covers the target (domain,
+        port, mode, expiry, revocation — authz.check_scope) AND
+        ownership verification satisfied (recorded on the context at
+        build time, or live safety.verify_ownership with the supplied
+        token; a successful live verification synthesizes a context so
+        the legacy --require-ownership CLI flow keeps working).
+        Scope is checked before any ownership traffic.
+        """
+        from .safety import verify_ownership, ScopeError
+        from .authz import check_scope, context_for_targets
+        if self.passive or not self.targets:
+            self._audit_event("authorization_check",
+                              {"mode": "safe", "ok": True,
+                               "context": self.authorization_context is not None})
+            return
+        ctx = self.authorization_context
+        if ctx is not None:
             for url in self.targets:
-                ok, method = verify_ownership(url, self.ownership_token or "")
-                self._audit_event("ownership_check", {"target": url, "ok": ok, "method": method})
+                ok, reason = check_scope(ctx, url, "deep")
+                self._audit_event("authorization_check",
+                                  {"target": url, "ok": ok, "reason": reason})
+                if not ok:
+                    raise ScopeError(
+                        f"authorization refused: {reason} (target {url}); "
+                        f"active probing refused")
+        ownership_ok = bool(ctx and ctx.ownership_verified)
+        method = ""
+        if ownership_ok:
+            method = ctx.ownership_method or ctx.authorization_method
+        elif self.ownership_token or self.require_ownership:
+            for url in self.targets:
+                ok, m = verify_ownership(url, self.ownership_token or "")
+                self._audit_event("ownership_check",
+                                  {"target": url, "ok": ok, "method": m})
                 if not ok:
                     raise ScopeError(
                         f"ownership not verified for {url} (DNS TXT or "
                         f"/.well-known/aegisops-verification.txt token required); "
                         f"active probing refused")
-                self._step("PERCEIVE", f"Ownership verified for {url} via {method}")
+                method = m
+                self._step("PERCEIVE", f"Ownership verified for {url} via {m}")
+            ownership_ok = True
+            if ctx is None:
+                ctx = context_for_targets(self.targets, method)
+                self.authorization_context = ctx
+                for url in self.targets:
+                    ok, reason = check_scope(ctx, url, "deep")
+                    if not ok:
+                        raise ScopeError(
+                            f"authorization refused: {reason} (target {url}); "
+                            f"active probing refused")
+        if ctx is None:
+            raise ScopeError(
+                "authorization refused: active (deep) probing requires a "
+                "valid AuthorizationContext covering the target; none "
+                "supplied (supply an authorization context or verify "
+                "ownership with --require-ownership --ownership-token); "
+                "active probing refused")
+        if not ownership_ok:
+            raise ScopeError(
+                f"ownership not verified for {self.targets[0]} (DNS TXT or "
+                f"/.well-known/aegisops-verification.txt token required); "
+                f"active probing refused")
+        if ctx.per_target_rate_limit and not self.rate_limit_rps:
+            self.rate_limit_rps = ctx.per_target_rate_limit
+        for url in self.targets:
+            self._step("PERCEIVE",
+                       f"Authorization verified for {url} via "
+                       f"{method or ctx.authorization_method or 'authorization-context'}")
+
+    def perceive(self):
+        # Safety gates run BEFORE any probe traffic.
+        from .safety import enforce_scope, RateLimiter
+        enforce_scope(self.targets, self.scope)
+        self._enforce_authorization()
+        # v14 integration: when the run carries an AuthorizationContext,
+        # the transport's destination policy derives from it, so
+        # per-tenant authorized domains/ports and lab flags bind every
+        # outbound request of this run, redirects included. Lab flags
+        # already installed by the operator/test harness are preserved
+        # (never silently dropped). Passive runs without a context keep
+        # the ambient policy (public-only default / env lab flags).
+        if self.authorization_context is not None:
+            from dataclasses import replace as _dc_replace
+            from .netpolicy import NetPolicy
+            _policy = NetPolicy.from_context(self.authorization_context)
+            _current = tools.get_netpolicy()
+            if _current.allow_loopback_lab or _current.allow_private_lab:
+                _policy = _dc_replace(
+                    _policy,
+                    allow_loopback_lab=_policy.allow_loopback_lab
+                    or _current.allow_loopback_lab,
+                    allow_private_lab=_policy.allow_private_lab
+                    or _current.allow_private_lab)
+            tools.set_netpolicy(_policy)
         if self.rate_limit_rps:
             tools.set_rate_limiter(RateLimiter(rate_per_second=self.rate_limit_rps))
         if self.seed is not None:
@@ -408,6 +521,12 @@ class AegisAgent:
             self._step("PERCEIVE", f"Loaded {len(self._plugin_registry)} plugin probe(s)"
                        + (f"; errors: {self._plugin_errors}" if self._plugin_errors else ""))
         for url in self.targets:
+            if self._cancel_triggered():
+                self.cancelled = True
+                self.halted = True
+                self._step("PERCEIVE", "Run cancelled — halting before next target")
+                self._audit_event("run_cancelled", {"before_target": url})
+                break
             if self._kill_triggered():
                 self.halted = True
                 self._step("PERCEIVE", "Kill switch triggered — halting before next target")
@@ -533,6 +652,11 @@ class AegisAgent:
         self.findings = sorted(deduped, key=lambda f: (-f["priority"], f["title"], f["target"]))
         _annotate_owasp(self.findings)
         _annotate_compliance(self.findings)
+        # v14 (Worker C): deterministic confidence + fingerprint +
+        # initial verification_state per finding (lifecycle store
+        # refines state across runs server-side).
+        from .lifecycle import annotate_findings as _annotate_lifecycle
+        _annotate_lifecycle(self.findings)
         self._step("PLAN", f"{len(self.findings)} findings ranked; top: "
                    + (self.findings[0]["title"] if self.findings else "none"))
 
@@ -674,11 +798,12 @@ class AegisAgent:
         from .evidence import bundle_completeness
         completeness = bundle_completeness(self.findings)
         result = {"score": score, "findings": self.findings, "actions": actions,
+                  "scanMode": self.mode, "passive": self.passive,
                   "trace": self.trace, "probeTimings": self.probe_timings,
                   "attackPaths": paths, "risk": risk,
                   "evidenceCompleteness": completeness,
                   "discoveredRoutes": self._discovered_routes,
-                  "halted": self.halted}
+                  "halted": self.halted, "cancelled": self.cancelled}
         # v12: environment-labeled counts travel with the result so the
         # demo, README, and reports render identical arithmetic.
         from .report import environment_summary
@@ -704,7 +829,10 @@ class AegisAgent:
                         except Exception:
                             pass
             config = {"targets": self.targets, "packages": self.packages,
-                      "passive": self.passive, "auth": self.auth,
+                      "passive": self.passive, "mode": self.mode,
+                      "authorization": (self.authorization_context.to_dict()
+                                        if self.authorization_context else None),
+                      "auth": self.auth,
                       "seed": self.seed if self.seed is not None else 42,
                       "parallel": 1, "records_range": list(self.records_range),
                       "config_dir": self.config_dir, "config_files": config_files,
@@ -724,7 +852,7 @@ def main(argv=None):
     argv = list(argv if argv is not None else sys.argv[1:])
     fmt = "json"
     fail_on = None
-    passive = False
+    passive = True  # v14: default is safe/passive; --deep opts into active probing
     artifacts_dir = None
     evidence_dir = None
     targets = []
@@ -748,6 +876,7 @@ def main(argv=None):
     jira_project = "SEC"
     compliance_out = None
     mode = None
+    authz_file = None
     auth_file = None
     auth_keyfile = None
     save_auth_file = None
@@ -817,6 +946,10 @@ def main(argv=None):
             mode = "safe"; i += 1; continue
         if a == "--deep":
             mode = "deep"; i += 1; continue
+        if a == "--mode" and i + 1 < len(argv):
+            mode = argv[i + 1]; i += 2; continue
+        if a == "--authz-file" and i + 1 < len(argv):
+            authz_file = argv[i + 1]; i += 2; continue
         if a == "--auth-file" and i + 1 < len(argv):
             auth_file = argv[i + 1]; i += 2; continue
         if a == "--auth-keyfile" and i + 1 < len(argv):
@@ -834,8 +967,17 @@ def main(argv=None):
         from .replay import replay_recording
         recording = json.load(open(replay_path))
         def _factory(config):
+            # Replay is offline (recording installed as transport, zero
+            # network). Prefer the context snapshot stored at record
+            # time; fall back to a replay context covering exactly the
+            # recorded targets for pre-v14 recordings.
+            from .authz import AuthorizationContext, context_for_replay
+            ctx = AuthorizationContext.from_dict(config.get("authorization"))
+            if ctx is None and not config.get("passive", True):
+                ctx = context_for_replay(config["targets"])
             return AegisAgent(config["targets"], [tuple(p) for p in config["packages"]],
-                              passive=config.get("passive", False),
+                              passive=config.get("passive", True),
+                              authorization_context=ctx,
                               auth=config.get("auth"), parallel=1,
                               seed=config.get("seed", 42),
                               records_range=tuple(config.get("records_range", (100, 10000))),
@@ -850,7 +992,8 @@ def main(argv=None):
     if not targets:
         print("usage: python -m aegisops.agent <url> [url...] [package.json|requirements.txt] "
               "[--format json|md|html|sarif] [--fail-on critical|high|medium|low] "
-              "[--targets file] [--passive] [--artifacts-dir DIR] [--evidence-dir DIR] "
+              "[--targets file] [--passive|--deep|--mode safe|deep] [--authz-file FILE] "
+              "[--require-ownership --ownership-token TOKEN] [--artifacts-dir DIR] [--evidence-dir DIR] "
               "[--auth-user U --auth-pass P [--auth-other-user U2 --auth-other-pass P2]] "
               "[--parallel N] [--plugins DIR] [--config-dir DIR] "
               "[--record FILE] [--replay FILE] [--seed N] [--canary-log URL]")
@@ -863,16 +1006,29 @@ def main(argv=None):
         from .safety import save_credentials
         save_credentials(save_auth_file, auth_keyfile, auth)
         print(f"Saved encrypted auth profile to {save_auth_file}")
-    agent = AegisAgent(targets, packages, passive=passive, mode=mode,
-                       auth=auth or None, parallel=parallel,
-                       plugins_dir=plugins_dir, config_dir=config_dir,
-                       seed=seed, records_range=records_range,
-                       canary_log_url=canary_log_url, scope=scope,
-                       require_ownership=require_ownership,
-                       ownership_token=ownership_token,
-                       rate_limit_rps=rate_limit_rps,
-                       audit_log_path=audit_log_path,
-                       kill_switch=KillSwitch(kill_file) if kill_file else None)
+    authorization_context = None
+    if authz_file:
+        from .authz import AuthorizationContext
+        authorization_context = AuthorizationContext.from_dict(
+            json.load(open(authz_file)))
+        if authorization_context is None:
+            print(f"REFUSED: --authz-file {authz_file} is not a valid authorization context")
+            return 3
+    try:
+        agent = AegisAgent(targets, packages, passive=passive, mode=mode,
+                           auth=auth or None, parallel=parallel,
+                           plugins_dir=plugins_dir, config_dir=config_dir,
+                           seed=seed, records_range=records_range,
+                           canary_log_url=canary_log_url, scope=scope,
+                           require_ownership=require_ownership,
+                           ownership_token=ownership_token,
+                           authorization_context=authorization_context,
+                           rate_limit_rps=rate_limit_rps,
+                           audit_log_path=audit_log_path,
+                           kill_switch=KillSwitch(kill_file) if kill_file else None)
+    except ValueError as e:
+        print(f"REFUSED: {e}")
+        return 3
     try:
         result = agent.run(record_path=record_path)
     except ScopeError as e:

@@ -1,6 +1,5 @@
 """AegisOps v9 detector tests: each new detector fires on the weak target
 and stays silent on the fixed target. Loopback only."""
-import json
 import os
 import sys
 import threading
@@ -11,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from aegisops import tools
 from aegisops.agent import AegisAgent
+from aegisops.authz import context_for_targets
 from demo.fixed_target_server import FixedHandler
 from demo.target_server import WeakHandler
 
@@ -68,9 +68,12 @@ class V9DetectorTests(unittest.TestCase):
                                   "reset-poisoning", "high")
 
     def test_full_run_counts_and_verify(self):
+        # v14: deep run needs an authorization context (test-owned fixture).
         agent = AegisAgent([WEAK], [("lodash", "4.17.20", "npm"),
                                     ("express", "4.17.1", "npm")],
-                           log=lambda *_: None)
+                           log=lambda *_: None, mode="deep",
+                           authorization_context=context_for_targets(
+                               [WEAK, FIXED], "test-fixture"))
         result = agent.run()
         checks = {f["check"] for f in result["findings"]}
         for expected in ("jwt-none", "path-traversal", "mass-assignment",

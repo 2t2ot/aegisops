@@ -3,18 +3,105 @@
 Every finding ships the raw HTTP exchange(s) that proved it, a
 reproducible curl command, and a sha256 hash-chained manifest entry —
 tampering with any bundle breaks the chain and is detectable offline.
+
+v14 redaction: bundles are redacted BEFORE hashing/storage/export.
+Authorization/Cookie/Set-Cookie/X-Api-Key (and kin) headers, Bearer /
+Basic credentials, JWT-shaped strings, AWS access-key shapes, URL
+userinfo passwords, and api_key=/password=/token= style assignments
+are replaced with ``<redacted:sha256:xxxxxxxx>`` markers — enough to
+correlate the same secret across exchanges while debugging, never
+enough to replay it. Redaction is idempotent, so re-redacting an
+already-redacted bundle changes nothing.
 """
 import hashlib
 import json
 import os
+import re
 import shlex
 
 CHAIN_SEED = "aegisops-evidence-v1"
 
+SENSITIVE_HEADERS = {
+    "authorization", "proxy-authorization", "cookie", "set-cookie",
+    "x-api-key", "api-key", "x-auth-token", "x-amz-security-token",
+    "x-session-token", "x-csrf-token",
+}
+
+_SECRET_PATTERNS = [
+    # JWT-shaped strings (three base64url segments, header starts eyJ)
+    (re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b"), "jwt"),
+    # AWS access key ids
+    (re.compile(r"\b(?:AKIA|ASIA|ABIA|ACCA)[0-9A-Z]{16}\b"), "aws-key"),
+    # Bearer / Basic credentials (scheme preserved, secret replaced)
+    (re.compile(r"(?i)\b(Bearer|Basic)\s+([A-Za-z0-9._~+/=-]{8,})"), "scheme"),
+    # key=value / key: value assignments for obvious secret names
+    # (quoted JSON values included: "password": "value")
+    (re.compile(r"(?i)\b(api[_-]?key|apikey|access[_-]?token|auth[_-]?token|"
+                r"password|passwd|secret|token|session[_-]?id|client[_-]?secret)"
+                r"(\"?\s*[:=]\s*\"?)([^\s&;\"',}]+)"), "kv"),
+    # URL userinfo password: scheme://user:pass@host
+    (re.compile(r"(\b[a-zA-Z][a-zA-Z0-9+.-]*://[^/\s:@]+:)([^/\s@]+)(@)"), "userinfo"),
+]
+
+
+def _marker(secret):
+    digest = hashlib.sha256(str(secret).encode()).hexdigest()[:8]
+    return f"<redacted:sha256:{digest}>"
+
+
+def redact_text(text):
+    """Replace secret-shaped substrings with sha256 correlation markers."""
+    if not text:
+        return text
+    out = str(text)
+    for pattern, kind in _SECRET_PATTERNS:
+        if kind == "scheme":
+            out = pattern.sub(lambda m: f"{m.group(1)} {_marker(m.group(2))}", out)
+        elif kind == "kv":
+            out = pattern.sub(
+                lambda m: (m.group(0) if m.group(3).startswith("<redacted")
+                           else f"{m.group(1)}{m.group(2)}{_marker(m.group(3))}"),
+                out)
+        elif kind == "userinfo":
+            out = pattern.sub(lambda m: f"{m.group(1)}{_marker(m.group(2))}{m.group(3)}", out)
+        else:
+            out = pattern.sub(lambda m: _marker(m.group(0)), out)
+    return out
+
+
+def redact_headers(headers):
+    """Redact sensitive header values; keep names and benign values."""
+    out = {}
+    for k, v in (headers or {}).items():
+        if k.lower() in SENSITIVE_HEADERS:
+            value = str(v)
+            if "<redacted:sha256:" in value:
+                out[k] = value  # already redacted: idempotent
+                continue
+            scheme = value.split(" ", 1)[0] if " " in value else ""
+            if scheme.lower() in ("bearer", "basic"):
+                out[k] = f"{scheme} {_marker(value.split(' ', 1)[1])}"
+            else:
+                out[k] = _marker(value)
+        else:
+            out[k] = redact_text(v)
+    return out
+
+
+def redact_record(record):
+    """Deep-redact one recorded exchange (returns a new dict)."""
+    rec = dict(record)
+    rec["request_headers"] = redact_headers(record.get("request_headers"))
+    rec["response_headers"] = redact_headers(record.get("response_headers"))
+    for field in ("url", "request_body", "response_body"):
+        if rec.get(field):
+            rec[field] = redact_text(rec[field])
+    return rec
+
 
 def finding_key(finding):
     return (f"{finding.get('check','')}|{finding.get('title','')}"
-            f"|{finding.get('target','')}")
+            f"|{redact_text(finding.get('target',''))}")
 
 
 def curl_command(record):
@@ -61,14 +148,15 @@ def bundle_for_finding(finding, records):
     target = finding.get("target", "")
     matched = [r for r in records
                if r.get("url") == target or (target and r.get("url", "").startswith(target.split("?")[0]))]
-    chosen = matched or list(records)
+    # v14: redact before hashing so no secret reaches storage/export.
+    chosen = [redact_record(r) for r in (matched or list(records))]
     bundle = {
         "finding": finding_key(finding),
         "check": finding.get("check", ""),
         "title": finding.get("title", ""),
         "severity": finding.get("severity", ""),
-        "target": target,
-        "evidence": finding.get("evidence", ""),
+        "target": redact_text(target),
+        "evidence": redact_text(finding.get("evidence", "")),
         "exchanges": chosen,
         "curl": [curl_command(r) for r in chosen],
         "reproduce": [curl_command(r) for r in chosen],
@@ -88,20 +176,20 @@ def bundle_for_config_finding(finding, file_text, config_dir=""):
     fname = finding.get("target", "")
     reproduce = (f"python3 -m aegisops.agent --config-dir {config_dir or '<config-dir>'} "
                  f"# re-scans {fname}; finding: {finding.get('title', '')}")
-    record = {
+    record = redact_record({
         "method": "SCAN", "url": fname,
         "request_headers": {}, "request_body": reproduce,
         "status": 200, "response_headers": {"Content-Type": "text/plain"},
         "response_body": (file_text or "")[:16000],
         "response_body_truncated": len(file_text or "") > 16000,
-    }
+    })
     bundle = {
         "finding": finding_key(finding),
         "check": finding.get("check", ""),
         "title": finding.get("title", ""),
         "severity": finding.get("severity", ""),
         "target": fname,
-        "evidence": finding.get("evidence", ""),
+        "evidence": redact_text(finding.get("evidence", "")),
         "exchanges": [record],
         "curl": [reproduce],
         "reproduce": [reproduce],
@@ -169,6 +257,20 @@ def verify_manifest(manifest, bundles):
     return (not errors), errors
 
 
+def _redacted_bundle(bundle):
+    """Defense-in-depth: redact a bundle (idempotent) and re-hash."""
+    out = dict(bundle)
+    out["evidence"] = redact_text(out.get("evidence", ""))
+    out["target"] = redact_text(out.get("target", ""))
+    out["exchanges"] = [redact_record(r) for r in out.get("exchanges") or []]
+    out["curl"] = [curl_command(r) for r in out["exchanges"]]
+    out["reproduce"] = list(out["curl"])
+    out["sha256"] = hashlib.sha256(json.dumps(
+        {k: v for k, v in out.items() if k != "sha256"},
+        sort_keys=True).encode()).hexdigest()
+    return out
+
+
 def write_evidence_dir(findings, outdir):
     """Write per-finding .http receipts + manifest.json. Returns manifest."""
     os.makedirs(outdir, exist_ok=True)
@@ -176,7 +278,7 @@ def write_evidence_dir(findings, outdir):
     for f in findings:
         bundle = f.get("evidenceBundle")
         if bundle:
-            bundles.append(bundle)
+            bundles.append(_redacted_bundle(bundle))
     manifest = build_manifest(bundles)
     for bundle in bundles:
         slug = "".join(c if c.isalnum() else "-" for c in bundle["finding"].lower())[:70].strip("-")

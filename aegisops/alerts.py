@@ -92,13 +92,30 @@ def email_artifact(alert, to_addr="security@example.com"):
 
 
 def send_webhook(url, payload, timeout=8):
-    """POST a webhook payload. Returns (ok, status_or_error)."""
+    """POST a webhook payload. Returns (ok, status_or_error).
+
+    v14: the URL is tenant-controlled, so the request goes through
+    the network policy transport (public destinations only by
+    default; metadata/private/loopback blocked unless the operator
+    set the explicit lab env flags). Redirects are not followed.
+    """
     try:
         req = urllib.request.Request(
             url, data=json.dumps(payload).encode(),
             headers={"Content-Type": "application/json",
                      "User-Agent": "AegisOps-Agent/1.0"}, method="POST")
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return (200 <= r.status < 300), r.status
+        from . import tools as _tools
+        from .netpolicy import NetPolicy, NetPolicyError, _env_flag
+        policy = NetPolicy(
+            allow_loopback_lab=_env_flag("AEGISOPS_ALLOW_LOOPBACK_LAB"),
+            allow_private_lab=_env_flag("AEGISOPS_ALLOW_PRIVATE_LAB"))
+        try:
+            with _tools.netpolicy_context(policy):
+                r, _unverified = _tools._open_with_tls_retry(
+                    req, timeout, follow_redirects=False)
+                with r:
+                    return (200 <= r.status < 300), r.status
+        except NetPolicyError as e:
+            return False, f"blocked by network policy: {e}"
     except Exception as e:
         return False, f"{type(e).__name__}: {e}"

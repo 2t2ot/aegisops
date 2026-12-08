@@ -1,6 +1,9 @@
 """AegisOps agent tools: perception + action primitives (stdlib only)."""
-import json, re, socket, ssl, threading, time, urllib.request, urllib.error
+import http.client, json, os, re, socket, ssl, threading, time
+import urllib.request, urllib.error
 from datetime import datetime, timezone
+
+from . import netpolicy as _netpolicy
 
 # ---------------------------------------------------------------------------
 # Evidence recording (v10): when enabled on the current thread, every HTTP
@@ -46,7 +49,7 @@ def extend_current_recording(records):
 # ---------------------------------------------------------------------------
 import hashlib as _hashlib
 _REPLAY = None
-_REPLAY_MISSES = []
+_REPLAY_MISSES: list = []
 _SEED = None
 _RACE_COUNTER = 0
 
@@ -197,7 +200,7 @@ def _throttle(url):
 # exchange carries an explicit marker so evidence stays honest about
 # how the bytes were obtained.
 TLS_UNVERIFIED_MARKER = "X-AegisOps-TLS-Unverified-Retry"
-_tls_unverified_hosts = set()
+_tls_unverified_hosts: set = set()
 
 
 def _is_cert_failure(exc):
@@ -210,20 +213,206 @@ def _unverified_context():
     return ssl._create_unverified_context()
 
 
-def _open_with_tls_retry(req, timeout, opener=None):
-    """Open req; on certificate-verification failure retry unverified.
-    Returns (response, used_unverified). Raises on other failures."""
-    open_fn = opener.open if opener is not None else urllib.request.urlopen
+# ---------------------------------------------------------------------------
+# Network destination policy (v14): every outbound request — initial and
+# every redirect hop — is validated by aegisops.netpolicy before a socket
+# opens, and direct connections dial the validated ("pinned") IP while
+# preserving the Host header and TLS SNI/certificate hostname. Default:
+# public destinations only. Authorized-lab loopback/private access is an
+# explicit operator flag (set_netpolicy / netpolicy_context, or the
+# AEGISOPS_ALLOW_LOOPBACK_LAB / AEGISOPS_ALLOW_PRIVATE_LAB env vars) —
+# never a silent default. Replay mode never touches the network and is
+# resolved before policy checks in the helpers below.
+# ---------------------------------------------------------------------------
+_NETPOLICY = None
+
+def _env_flag(name):
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes")
+
+def _default_netpolicy():
+    return _netpolicy.NetPolicy(
+        allow_loopback_lab=_env_flag("AEGISOPS_ALLOW_LOOPBACK_LAB"),
+        allow_private_lab=_env_flag("AEGISOPS_ALLOW_PRIVATE_LAB"))
+
+def get_netpolicy():
+    """The transport's current destination policy."""
+    return _NETPOLICY if _NETPOLICY is not None else _default_netpolicy()
+
+def set_netpolicy(policy):
+    """Install the transport destination policy; returns the previous."""
+    global _NETPOLICY
+    previous = _NETPOLICY
+    _NETPOLICY = policy
+    return previous
+
+@_contextlib.contextmanager
+def netpolicy_context(policy):
+    """Run a block under `policy`, restoring the previous policy after."""
+    previous = set_netpolicy(policy)
     try:
-        return open_fn(req, timeout=timeout), False
+        yield policy
+    finally:
+        set_netpolicy(previous)
+
+class _PinnedHTTPConnection(http.client.HTTPConnection):
+    """HTTP connection that dials a pre-validated IP.
+
+    self.host stays the URL hostname, so the Host header http.client
+    emits names the intended vhost; only the TCP destination is pinned.
+    """
+    def __init__(self, *args, pinned_ip=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._pinned_ip = str(pinned_ip)
+
+    def connect(self):
+        self.sock = socket.create_connection(
+            (self._pinned_ip, self.port), self.timeout, self.source_address)
+        if self._tunnel_host:
+            self._tunnel()
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """HTTPS connection pinned to a validated IP; SNI and certificate
+    hostname verification still use the URL hostname (self.host)."""
+    def __init__(self, *args, pinned_ip=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._pinned_ip = str(pinned_ip)
+
+    def connect(self):
+        sock = socket.create_connection(
+            (self._pinned_ip, self.port), self.timeout, self.source_address)
+        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+
+class _PinnedHTTPHandler(urllib.request.HTTPHandler):
+    def __init__(self, pinned_ip):
+        super().__init__()
+        self._pinned_ip = pinned_ip
+
+    def http_open(self, req):
+        return self.do_open(
+            lambda host, **kw: _PinnedHTTPConnection(
+                host, pinned_ip=self._pinned_ip, **kw), req)
+
+class _PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    def __init__(self, pinned_ip, context=None):
+        super().__init__(context=context)
+        self._pinned_ip = pinned_ip
+
+    def https_open(self, req):
+        return self.do_open(
+            lambda host, **kw: _PinnedHTTPSConnection(
+                host, pinned_ip=self._pinned_ip, **kw),
+            req, context=self._context)
+
+def _proxy_applies(dest):
+    """True when an env HTTP proxy would carry this destination.
+
+    Loopback destinations always go direct (mirrors _proxy_connect).
+    When a proxy does apply, the proxy performs final resolution: the
+    caller still validates the URL and its own DNS answer immediately
+    before the request is handed over, but the connect cannot be
+    pinned from here — a documented residual TOCTOU (see netpolicy).
+    """
+    if dest.canonical.ip is not None and \
+            _netpolicy.classify_ip(dest.canonical.ip) == "loopback":
+        return False
+    if dest.host == "localhost" or dest.host.endswith(".localhost"):
+        return False
+    # A destination pinned to a loopback address is this host, whatever
+    # name resolved to it: proxying it would send the request to the
+    # proxy's loopback (or nowhere), never the validated destination.
+    if _netpolicy.classify_ip(dest.pinned_ip) == "loopback":
+        return False
+    if dest.scheme not in urllib.request.getproxies():
+        return False
+    return not urllib.request.proxy_bypass(dest.host)
+
+def _policy_opener(dest, unverified):
+    context = _unverified_context() if unverified else ssl.create_default_context()
+    handlers = [_NoRedirect()]
+    if _proxy_applies(dest):
+        handlers.append(urllib.request.ProxyHandler())
+        handlers.append(urllib.request.HTTPSHandler(context=context))
+    else:
+        handlers.append(urllib.request.ProxyHandler({}))
+        handlers.append(_PinnedHTTPHandler(dest.pinned_ip))
+        handlers.append(_PinnedHTTPSHandler(dest.pinned_ip, context=context))
+    return urllib.request.build_opener(*handlers)
+
+_REDIRECT_CODES = (301, 302, 303, 307, 308)
+
+def _policy_open(req, timeout, follow_redirects=True, unverified=False):
+    """Open req under the destination policy.
+
+    Validates the initial URL, connects to the pinned IP, and
+    revalidates every redirect hop before following it. Raises
+    NetPolicyError on policy refusal and HTTPError for HTTP error
+    statuses (including unfollowed redirects), matching the urllib
+    behavior the helpers were built on.
+    """
+    from urllib.parse import urljoin as _urljoin
+    policy = get_netpolicy()
+    url = req.full_url
+    method = req.get_method()
+    data = req.data
+    headers = dict(req.headers)
+    redirects = 0
+    while True:
+        dest = _netpolicy.validate_url(url, policy)
+        # One connection per request: ask the server to close so
+        # keep-alive sockets never linger in CLOSE-WAIT (observed as
+        # multi-minute stalls against HTTP/1.1 test servers).
+        if not any(k.lower() == "connection" for k in headers):
+            headers["Connection"] = "close"
+        hop_req = urllib.request.Request(dest.url, data=data,
+                                         headers=headers, method=method)
+        opener = _policy_opener(dest, unverified)
+        try:
+            resp = opener.open(hop_req, timeout=timeout)
+            status, resp_headers = resp.status, resp.headers
+        except urllib.error.HTTPError as e:
+            resp, status, resp_headers = e, e.code, e.headers
+        if status in _REDIRECT_CODES:
+            location = resp_headers.get("Location") if resp_headers else None
+            if follow_redirects and location:
+                try:
+                    resp.close()
+                except Exception:
+                    pass
+                redirects += 1
+                if redirects > policy.max_redirects:
+                    raise _netpolicy.NetPolicyError(
+                        f"too many redirects (>{policy.max_redirects})")
+                if status in (301, 302, 303) and method not in ("GET", "HEAD"):
+                    method, data = "GET", None
+                    headers = {k: v for k, v in headers.items()
+                               if k.lower() not in ("content-length", "content-type")}
+                else:
+                    headers = {k: v for k, v in headers.items()
+                               if k.lower() != "content-length"}
+                url = _urljoin(dest.url, location)
+                continue
+            if isinstance(resp, urllib.error.HTTPError):
+                raise resp
+            raise urllib.error.HTTPError(dest.url, status,
+                                         "redirect not followed",
+                                         resp_headers, resp)
+        if isinstance(resp, urllib.error.HTTPError):
+            raise resp
+        return resp
+
+def _open_with_tls_retry(req, timeout, follow_redirects=True):
+    """Open req under policy; on certificate-verification failure retry
+    unverified (the retry revalidates and re-pins every hop).
+    Returns (response, used_unverified). Raises on other failures."""
+    try:
+        return _policy_open(req, timeout, follow_redirects), False
     except Exception as e:
-        if not _is_cert_failure(e):
+        if isinstance(e, _netpolicy.NetPolicyError) or not _is_cert_failure(e):
             raise
         host = urllib.request.urlparse(req.full_url).hostname or ""
         _tls_unverified_hosts.add(host)
-        retry_opener = urllib.request.build_opener(
-            urllib.request.HTTPSHandler(context=_unverified_context()))
-        return retry_opener.open(req, timeout=timeout), True
+        return _policy_open(req, timeout, follow_redirects,
+                            unverified=True), True
 
 
 def tls_unverified_hosts():
@@ -303,9 +492,9 @@ def http_request(url, method="GET", headers=None, timeout=8, follow_redirects=Tr
         return replayed
     _throttle(url)
     req = urllib.request.Request(url, headers=hdrs, method=method)
-    opener = urllib.request.build_opener() if follow_redirects else urllib.request.build_opener(_NoRedirect)
     try:
-        r, unverified = _open_with_tls_retry(req, timeout, opener=opener)
+        r, unverified = _open_with_tls_retry(req, timeout,
+                                             follow_redirects=follow_redirects)
         with r:
             body = r.read(65536).decode("utf-8", "replace")
             rec_hdrs = dict(hdrs)
@@ -580,7 +769,7 @@ def evaluate_tls_observations(obs):
         findings.append({"check": "tls", "severity": "medium",
                          "title": f"Deprecated TLS version(s) offered: {', '.join(deprecated)}",
                          "target": host,
-                         "evidence": f"protocol matrix: " + ", ".join(
+                         "evidence": "protocol matrix: " + ", ".join(
                              f"{v}={'offered' if versions.get(v) else 'refused'}" for v in TLS_VERSIONS),
                          "why": "TLS 1.0/1.1 have known weaknesses (BEAST/POODLE class) and are banned by PCI DSS and modern baselines.",
                          "fix": "Disable TLS < 1.2 at the terminator; offer TLS 1.2+ only."})
@@ -636,11 +825,27 @@ def _proxy_connect(host, port, timeout=6):
     from urllib.parse import urlparse as _up
     proxy = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") or \
         os.environ.get("http_proxy") or os.environ.get("HTTP_PROXY")
+    # v14 destination policy: the TLS probe's target is judged before
+    # any socket opens (literal/localhost/metadata checks always apply;
+    # DNS answers must all pass). The pinned IP is dialed directly, or
+    # named in the proxy CONNECT so the proxy cannot be rebound to a
+    # different address than the one validated here.
+    pinned = None
+    try:
+        pinned = _netpolicy.validate_host_destination(host, port,
+                                                      get_netpolicy())
+    except _netpolicy.NetPolicyError as e:
+        if e.kind != "resolution" or not proxy:
+            raise OSError(str(e))
+        # Resolution failed locally but a proxy will resolve the name;
+        # literal/metadata/domain checks above already passed.
     if not proxy or host in ("127.0.0.1", "localhost", "::1"):
-        return socket.create_connection((host, port), timeout=timeout)
+        return socket.create_connection((str(pinned) if pinned else host, port),
+                                        timeout=timeout)
     p = _up(proxy if "://" in proxy else "http://" + proxy)
     sock = socket.create_connection((p.hostname, p.port or 8080), timeout=timeout)
-    req = f"CONNECT {host}:{port} HTTP/1.1\r\nHost: {host}:{port}\r\n"
+    authority = f"{pinned}:{port}" if pinned else f"{host}:{port}"
+    req = f"CONNECT {authority} HTTP/1.1\r\nHost: {authority}\r\n"
     if p.username:
         import base64
         cred = base64.b64encode(f"{p.username}:{p.password or ''}".encode()).decode()
@@ -745,7 +950,7 @@ def _tls_cert_unverified(host, port):
     except Exception:
         return {}
 
-_TLS_OBS_LOG = []
+_TLS_OBS_LOG: list = []
 _REPLAY_TLS = None
 
 def set_replay_tls(obs_by_host):
@@ -825,7 +1030,7 @@ def check_tls(host, port=443):
     _TLS_OBS_LOG.append(obs)
     return evaluate_tls_observations(obs)
 
-_OSV_CACHE = {}
+_OSV_CACHE: dict = {}
 
 def _osv_querybatch(queries):
     """OSV batch query through the evidence/replay transport.
@@ -851,7 +1056,10 @@ def _osv_querybatch(queries):
     for attempt in range(5):
         try:
             req = urllib.request.Request(url, data=payload.encode(), headers=hdrs)
-            with urllib.request.urlopen(req, timeout=25) as r:
+            # v14: even this fixed first-party endpoint goes through the
+            # policy-bound transport (validated + pinned like any probe).
+            r, _unverified = _open_with_tls_retry(req, timeout=25)
+            with r:
                 body = r.read().decode()
                 _record("POST", url, hdrs, payload, r.status, dict(r.headers), body)
                 parsed = json.loads(body)
@@ -1422,7 +1630,7 @@ def check_idor_bac(base):
                          "title": "Unauthenticated IDOR: sequential order objects readable"
                                   + (" and writable" if write_open else ""),
                          "target": base + "/api/orders/{id}",
-                         "evidence": f"GET /api/orders/1001 and /1002 -> 200 unauthenticated, distinct bodies"
+                         "evidence": "GET /api/orders/1001 and /1002 -> 200 unauthenticated, distinct bodies"
                                      + (" containing email PII" if pii else "")
                                      + f"; PUT /api/orders/1001 -> HTTP {wstatus}",
                          "why": "Anyone can enumerate other customers' orders by incrementing the id; write access turns disclosure into tampering.",
@@ -1537,8 +1745,13 @@ def check_idempotency_race(base):
             break
         socks = []
         try:
+            # v14: pre-connected race sockets dial the policy-pinned IP
+            # (Host header below still names the target host). A policy
+            # refusal leaves socks empty and the http_send fallback —
+            # equally policy-bound — reports status 0.
+            dial_host = str(_netpolicy.validate_url(url, get_netpolicy()).pinned_ip)
             for _ in range(8):
-                s = socket.create_connection((host, port), timeout=6)
+                s = socket.create_connection((dial_host, port), timeout=6)
                 s.settimeout(6)
                 socks.append(s)
         except Exception:
@@ -2543,7 +2756,18 @@ def check_honeytoken(canary_log_url):
     listener log: a hit means something harvested and used the canary —
     detection proof, not just prevention.
     """
-    status, _h, body = http_get(canary_log_url, timeout=5)
+    # v14: the canary listener is operator infrastructure, not a scan
+    # target, so the target-scoped run policy (authorized domains /
+    # ports) must not block it. Destination-class policy still
+    # applies: metadata/private blocked; loopback only for an
+    # explicit loopback canary or the operator lab env flag.
+    host = (urllib.request.urlparse(canary_log_url).hostname or "").lower()
+    policy = _netpolicy.NetPolicy(
+        allow_loopback_lab=host in ("127.0.0.1", "localhost", "::1")
+        or _env_flag("AEGISOPS_ALLOW_LOOPBACK_LAB"),
+        allow_private_lab=_env_flag("AEGISOPS_ALLOW_PRIVATE_LAB"))
+    with netpolicy_context(policy):
+        status, _h, body = http_get(canary_log_url, timeout=5)
     if status != 200:
         return []
     try:
@@ -2960,9 +3184,9 @@ def check_nosqli(base, routes=None):
                 "check": "nosqli", "severity": "medium",
                 "title": f"NoSQL operator injection candidate ({path})",
                 "target": base + path,
-                "evidence": (f"operator payload accepted while plain wrong credentials were rejected, "
-                             f"but the $eq control was also accepted — endpoint may accept broadly; "
-                             f"needs manual confirmation"),
+                "evidence": ("operator payload accepted while plain wrong credentials were rejected, "
+                             "but the $eq control was also accepted — endpoint may accept broadly; "
+                             "needs manual confirmation"),
                 "why": "Operator-shaped input changed the auth outcome, but the control leg did not separate; treated as a candidate, not proof.",
                 "fix": "Confirm manually, then reject non-string credential fields."})
             break
@@ -2979,8 +3203,6 @@ def check_discovered_routes(base, routes):
     SSTI arithmetic, and open-redirect legs, each with its control."""
     findings = []
     base = base.rstrip("/")
-    from urllib.parse import quote
-    conventional = {"/search", "/greet", "/redirect", "/login", "/fetch"}
     for r in (routes or [])[:40]:
         if r["method"] != "GET" or not r["params"]:
             continue

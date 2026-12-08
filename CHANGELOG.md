@@ -1,0 +1,121 @@
+# Changelog
+
+## v14 (unreleased, in development)
+
+Hardening release driven by an external security review. Every item
+below was verified in code before and after the change; v14 entries
+list only work actually built in this cycle.
+
+### Cryptography (`aegisops/safety.py`)
+
+- Credential storage upgraded from the v10 custom HMAC-XOR keystream
+  (same key for encryption and MAC) to authenticated encryption:
+  AES-256-GCM via the `cryptography` package (new `requirements.txt`),
+  with a vendored ChaCha20-Poly1305 fallback verified against the
+  RFC 8439 AEAD test vector for zero-dependency runs. Versioned v2
+  envelope records the algorithm.
+- HKDF-SHA256 key separation: credential-encryption key and
+  audit-checkpoint key derive independently from the master keyfile.
+- Legacy v1 credential blobs still decrypt and migrate to v2 on read;
+  `rotate_credentials()` re-encrypts a store under a new keyfile.
+- Audit log gains HMAC-signed checkpoints (head + count + timestamp,
+  separate checkpoint file). A file owner who rewrites history and
+  recomputes the hash chain — undetectable in v13 — now fails
+  checkpoint verification; truncation is detected too.
+
+### Authorization & network policy (PR-1 / PR-2)
+
+- Centralized authorization engine (`aegisops/authz.py`): one
+  `AuthorizationContext` gate for CLI, HTTP API, scheduler, retest,
+  webhooks, and MCP. Deep probing requires in-scope context plus
+  satisfied ownership; caller-supplied ownership flags are never
+  trusted without stored/live verification.
+- SSRF destination policy (`aegisops/netpolicy.py`): strict URL
+  canonicalization, obfuscated-IP decoding, destination
+  classification (metadata/loopback/private/link-local/CGNAT/…),
+  DNS-rebinding defense via resolve-once + IP pinning, per-redirect
+  revalidation, optional per-tenant allowlists.
+
+### GitHub Action (`integrations/github-action/`)
+
+- Fixed shell injection: inputs no longer interpolate into `run:`
+  blocks. They pass via `env:` to a validated `run-scan.sh` (URL
+  scheme allowlist, mode/fail-on allowlists, token/path format
+  checks, bash arrays, every expansion quoted). Hostile-input tests
+  assert no injection executes.
+- Third-party actions pinned to full commit SHAs.
+
+### Server reliability (`aegisops/server.py`)
+
+- Scheduler no longer swallows exceptions: structured JSON logging,
+  per-schedule error isolation, and an error counter surfaced on the
+  new unauthenticated `/healthz` endpoint.
+- `/api/run` honors `Idempotency-Key` (duplicate key replays the
+  original run), enforces a per-tenant concurrency cap (default 2,
+  `AEGISOPS_MAX_CONCURRENT_PER_TENANT`; excess → HTTP 429), and
+  supports cancellation (`POST /api/runs/<run_id>/cancel`, honored
+  between probes).
+
+### Confidence & finding lifecycle (`aegisops/lifecycle.py`)
+
+- Deterministic per-finding confidence (High/Medium/Low) from
+  evidence signals — differential confirmation, reproducibility,
+  independent signal count, bundle completeness, known
+  false-positive patterns. Never LLM-derived; rubric documented in
+  code.
+- Stable finding fingerprints (detector + normalized target +
+  normalized evidence anchor) with a per-tenant lifecycle store:
+  first/last seen, seen count, `verification_state`
+  (Confirmed/Unconfirmed/Inconclusive/AcceptedRisk/Resolved/Reopened),
+  and regression detection (Resolved → Reopened).
+
+### Evidence redaction (`aegisops/evidence.py`)
+
+- Bundles redact Authorization/Cookie/Set-Cookie/X-Api-Key headers,
+  Bearer/Basic credentials, JWT-shaped strings, AWS key shapes, URL
+  userinfo passwords, and `api_key=`/`password=`-style assignments
+  before hashing, storage, or export, using
+  `<redacted:sha256:xxxxxxxx>` correlation markers.
+
+### Docs & CI
+
+- `SECURITY.md`, this changelog, `docs/THREAT-MODEL.md`, and ADRs
+  001–003 (authorization engine, cryptography, tenant isolation).
+- CI workflows: lint/type/test/pip-audit, CodeQL, gitleaks secret
+  scan, Syft SBOM — all actions SHA-pinned. (Workflow files are
+  written locally; pushing them requires a token with workflow
+  scope, so they are not claimed as live until pushed.)
+
+### Not in v14 (roadmap, honestly)
+
+- Real GitHub PR creation: `prloop.py` still produces a PR *package*
+  (patch + PR body + retest plan) only. A GitHub App integration is
+  roadmap (see `SAAS-ROADMAP.md`), not built.
+- Postgres/queue/worker hosting, dashboard redesign, billing.
+
+## v13 (2026-12-08)
+
+- Fixed empty-token ownership bypass: an empty/short ownership token
+  no longer satisfies the well-known-file check (`token in body` was
+  vacuously true). Tokens must carry the `aegisops-verify=` prefix
+  plus ≥16 chars of entropy on both DNS-TXT and well-known paths.
+- Replay determinism: volatile error text moved out of finding
+  `evidence` into `detail`, so live and replayed runs hash
+  identically.
+- 1,170 tests green at tag.
+
+## v12 (2026-12-08)
+
+- POST/JSON injection suite (`sqli-post`, `nosqli`), 52 checks,
+  environment-labeled finding counts, 1,166 tests.
+
+## v11 (2026-12-07)
+
+- Route discovery, SQLi/XXE/DOM-XSS/prototype-pollution probes,
+  honest-claims benchmark pass (85.5% headline on weak apps), MIT
+  license.
+
+## v10 and earlier
+
+- See `V10-NOTES.md`, `V11-NOTES.md`, `V12-NOTES.md`, `V13-NOTES.md`
+  and the versioned reports in the repo root.
