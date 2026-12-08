@@ -27,4 +27,9 @@ jobs:
           python -c "import json;from aegisops.sarif import validate_sarif;assert validate_sarif(json.load(open('aegisops-report-v12.sarif.json')))==[]"
           python -m aegisops.agent --replay recording-v12.json
       - name: POST/JSON injection eval (weak-fire / fixed-silent)
+        env:
+          # Authorized local lab: the eval spins its own demo apps on
+          # loopback; v14 netpolicy blocks loopback unless this explicit
+          # lab flag lifts that category (metadata stays blocked).
+          AEGISOPS_ALLOW_LOOPBACK_LAB: "1"
         run: python demo/run_post_injection_eval.py
