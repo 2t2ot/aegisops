@@ -58,6 +58,9 @@ MAPPING = {
     "discovered-reflection": ("A03:2021 Injection", "CWE-79", "Cross-site Scripting (Reflected, Discovered Route)"),
     "discovered-ssti": ("A03:2021 Injection", "CWE-1336", "Template Injection (Discovered Route)"),
     "discovered-open-redirect": ("A01:2021 Broken Access Control", "CWE-601", "URL Redirection to Untrusted Site (Discovered Route)"),
+    # v12 probe classes
+    "sqli-post": ("A03:2021 Injection", "CWE-89", "SQL Injection (POST Body)"),
+    "nosqli": ("A03:2021 Injection", "CWE-943", "NoSQL Operator Injection"),
 }
 
 def annotate(findings):

@@ -14,13 +14,56 @@ def _counts(findings):
         c[f["severity"]] = c.get(f["severity"], 0) + 1
     return c
 
+def environment_summary(result):
+    """Environment-labeled finding counts (v12).
+
+    A run's headline count depends on its environment — most visibly
+    OSV dependency data: with OSV reachable, each vulnerable package
+    is a finding; without it, the run reports one 'OSV lookup
+    unavailable' notice instead. Demo, README, and report must never
+    appear to disagree, so every surface renders the same labeled
+    arithmetic from this one function.
+
+    Returns dict: total, bySource, osvAvailable, osvFindings,
+    withoutOsvTotal, label (one human sentence)."""
+    findings = result.get("findings", [])
+    by_source = {}
+    for f in findings:
+        src = f.get("source", "runtime")
+        by_source[src] = by_source.get(src, 0) + 1
+    dep = [f for f in findings if f.get("check") == "dependencies"]
+    osv_unavailable = any(f.get("title") == "OSV lookup unavailable" for f in dep)
+    osv_findings = len([f for f in dep if f.get("title") != "OSV lookup unavailable"])
+    total = len(findings)
+    # Counterfactual: same run with OSV unreachable — dependency
+    # advisories collapse into the single unavailable notice.
+    without_osv = total - osv_findings + (0 if osv_unavailable or osv_findings == 0 else 1)
+    if osv_unavailable:
+        label = (f"{total} findings (OSV dependency data unavailable this run: "
+                 f"dependency advisories are replaced by 1 'OSV lookup unavailable' notice)")
+    elif osv_findings:
+        label = (f"{total} findings with OSV dependency data "
+                 f"({total - osv_findings} runtime/config + {osv_findings} dependency advisories); "
+                 f"the same run without OSV reports {without_osv} "
+                 f"({total - osv_findings} + 1 'OSV lookup unavailable' notice)")
+    else:
+        label = f"{total} findings (no dependency advisories in this run's environment)"
+    return {"total": total, "bySource": by_source,
+            "osvAvailable": not osv_unavailable,
+            "osvFindings": osv_findings,
+            "withoutOsvTotal": without_osv,
+            "label": label}
+
 def render_markdown(result):
     findings = result.get("findings", [])
     counts = _counts(findings)
+    env = result.get("environment") or environment_summary(result)
     lines = [
         "# AegisOps Security Posture Report",
         "",
         f"**Posture score:** {result.get('score', 0)}/100",
+        "",
+        f"**Findings (environment-labeled):** {env['label']}",
         "",
         "| Severity | Count |",
         "|---|---|",
@@ -195,6 +238,7 @@ pre{{white-space:pre-wrap;font-size:.85em;color:#c9d8f2}}small{{color:#9db2d5}}
 .sev-critical,.sev-high,.sev-medium,.sev-low,.sev-info{{color:#111}}}}</style></head><body>
 <h1>AegisOps Security Posture Report</h1>
 <div class='card'><span class='score'>{score}/100</span><p>{badges}</p>
+<p><small>Findings (environment-labeled): {html.escape((result.get('environment') or environment_summary(result))['label'])}</small></p>
 <button class='fbtn noprint' onclick='window.print()'>Print / save PDF</button></div>
 {estate_html}
 {history_html}

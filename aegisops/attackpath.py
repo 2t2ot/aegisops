@@ -67,6 +67,9 @@ CHAIN_RULES = {
     "discovered-reflection": (None, "session-script", "victim-interaction"),
     "discovered-ssti": (None, "code-execution", "unauthenticated"),
     "discovered-open-redirect": (None, "account-takeover", "victim-interaction"),
+    # v12 probe classes
+    "sqli-post": (None, "pii", "unauthenticated"),
+    "nosqli": (None, "account-takeover", "unauthenticated"),
     "http-methods": (None, "data-manipulation", "unauthenticated"),
     "security-headers": (None, "recon", "unauthenticated"),
     "cache": (None, "session", "unauthenticated"),
@@ -120,6 +123,7 @@ STEP_LABELS = {
     "discovered-reflection": "reflected XSS (discovered route)",
     "discovered-ssti": "template injection (discovered route)",
     "discovered-open-redirect": "open redirect (discovered route)",
+    "sqli-post": "SQL injection (POST body)", "nosqli": "NoSQL operator injection",
 }
 IMPACT_PHRASES = {
     "code-execution": "server takeover (remote code execution)",

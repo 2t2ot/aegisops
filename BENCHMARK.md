@@ -6,23 +6,29 @@ recall on known-vulnerable targets, precision on real sites, and the
 exact method used to produce both — so any reader can judge the tool,
 reproduce the measurements, or falsify them.
 
-**Tool version:** AegisOps v10 (recorded run Dec 7, 2026; 42 probes).
+**Tool version:** AegisOps v12 (recorded run Dec 8, 2026; 52 checks).
 **Reproducibility:** every recorded run ships a seed + recorded responses;
-`python3 -m aegisops.agent --replay recording-v10.json` reproduces the
+`python3 -m aegisops.agent --replay recording-v12.json` reproduces the
 identical findings hash offline (verified: hash match, 0 misses).
 
 ## Results summary
 
+The headline accuracy number is the weak-apps measurement — apps we
+did not build. The seeded-estate number is a regression gate for
+detector correctness, not a coverage claim.
+
 | Measurement | Result | Evidence |
 |---|---|---|
-| Seeded-estate ground truth (63 items) | **62/63 detected — 98.4% recall** (63/63 = 100% with the example plugin) | `benchmark-results.json`, `benchmark/GROUND-TRUTH.md` |
-| Fixed twin (false-positive proof) | **0 findings** on the remediated deployment | `benchmark-results.json` |
-| Evidence completeness | **100%** — 67/67 findings carry raw request + raw response + reproducing curl | `aegisops-report-v10.json` (`evidenceCompleteness`), completeness test in CI |
-| Fix survival | **74/74 sibling mutations resisted, 0 breached** | `verify-v10.json` |
-| 50 real sites, passive only | **precision 98.2%** (333 TP / 6 FP) | `evaluation-v10/real50/` |
-| Weak apps, local active | **recall 69.2%** across 8 apps | `evaluation-v10/weak-apps/` |
+| **Weak apps, local active (headline)** | **recall 85.5% (236/276), precision 99.6% (265 TP / 1 FP)** — v11 measurement; v12 adds POST/JSON injection probes measured separately below | `evaluation-v11/weak-apps/`, `EVAL-V11.md` |
+| v12 POST/JSON injection eval | **3/3 seeded classes fire on the weak app** (POST form SQLi, POST JSON SQLi, NoSQL operator auth bypass), **0 findings on the fixed twin** | `evaluation-v12/post-injection.json`, `demo/run_post_injection_eval.py` |
+| Seeded-estate ground truth (63 items, regression gate) | **62/63 detected** (63/63 with the example plugin) | `benchmark-results.json`, `benchmark/GROUND-TRUTH.md` |
+| Fixed twin (false-positive proof) | **0 findings** on the remediated deployment | `benchmark-results.json`, `aegisops-report-v12.json` |
+| Evidence completeness | **100%** — 67/67 findings carry raw request + raw response + reproducing curl | `aegisops-report-v12.json` (`evidenceCompleteness`) |
+| Finding counts (environment-labeled) | **67 with OSV dependency data** (62 runtime/config + 5 lodash/express advisories); the same run without OSV reports **63** (62 + 1 "OSV lookup unavailable" notice) | `environment` field in `aegisops-report-v12.json`, rendered identically in Markdown/HTML reports |
+| Fix survival | **74/74 sibling mutations resisted, 0 breached** | `verify-v12.json` |
+| 50 real sites, passive checks only | **precision 98.23%** (333 TP / 6 FP), archived-response measurement | `evaluation-v11/real50/`, `EVAL-V11.md` |
 
-## 1. Seeded-estate ground truth (recall)
+## 1. Seeded-estate ground truth (regression gate)
 
 **Target:** the bundled weak shop (loopback), seeded with known weaknesses
 across every probe class, plus one deliberately seeded class the core
@@ -38,7 +44,7 @@ check id (and keyword, where a check emits several classes) fires.
 Unmatched findings (findings not in ground truth) are listed and must be
 zero or adjudicated as genuine.
 
-**Result:** 62/63 core (98.4%); 63/63 with the `server-banner` plugin.
+**Result:** 62/63 core; 63/63 with the `server-banner` plugin. (Regression-gate figure — detector correctness on classes we seeded, not a coverage claim.)
 The only miss is the seeded plugin-only class. The fixed twin —
 same shop with every weakness remediated — produces **0 findings**:
 the false-positive proof. Full per-item table:
@@ -49,7 +55,7 @@ measures detector correctness, not coverage of unknown vulnerability
 classes. The weak-apps evaluation (§3) measures coverage against apps we
 did not design.
 
-## 2. Fifty real sites (precision, passive only)
+## 2. Fifty real sites (precision, passive checks only)
 
 **Site selection:** 50 public sites across categories — government,
 education, commerce, news, developer tools, and our own demo Pages —
@@ -58,7 +64,7 @@ Sites are **anonymized to categories** in all public documents: we do
 not name a real site's weaknesses publicly. The raw per-site outputs are
 archived locally with a sha256 manifest (`EVAL-V10.md`).
 
-**Passive limits:** Safe Mode only — header/cookie/cache posture,
+**Passive limits:** passive checks only (Safe Mode) — header/cookie/cache posture,
 security.txt, and TLS handshake observations. No path probing beyond
 well-known public paths, no authenticated checks, no attack-shaped
 requests. Runs were sequential with ≥0.7s pauses (rate-limited).
@@ -108,28 +114,34 @@ classes; recall = detected / ground truth. Every extra finding was
 adjudicated manually: genuine bonus finding vs false positive. Where a
 fixed/patched mode exists, findings on it count as false-positive proof.
 
-**Result:** aggregate recall **69.2%** (191/276 ground-truth items)
-across 8 apps, with 11 genuine bonus findings. Precision was 81.8%
-before FP fixes and **99.0% after** (see below). Per-app: demo estate
-and S1 aligned-weak 90.6–100% recall (upper bound by construction —
-routes align with probes); S2 shifted-weak 47.9% and OWASP Juice Shop
-27.8% are the honest generalization signal (shifted routes defeat
-hard-coded probe paths; SQLi/XXE/DOM-XSS are no-probe classes). Fixed
-twins: 0 findings on every seeded/demo twin. The 45 pre-fix false
-positives were dominated by soft-404 exposed-file Criticals (26);
-after the FP fixes in `EVAL-V10.md` §3, re-measurement gives S3
-precision 9.1% → 75.0% (30 FP → 1) and Juice Shop 30.0% → 100%
-(14 FP → 0), with zero true positives lost. Full tables, proofs, and
-per-item misses: `evaluation-v10/weak-apps/WEAK-APPS.md`.
+**Result (v11 measurement, current headline):** aggregate recall
+**85.5%** (236/276 ground-truth items) across 8 apps, precision
+**99.6%** (265 TP / 1 FP). The v10→v11 jump (69.2% → 85.5%) came
+from route discovery plus the SQLi/XXE/DOM-XSS/prototype-pollution
+probe classes and a TLS perception fix; per-app tables, FP
+adjudication, and per-item misses: `EVAL-V11.md`,
+`evaluation-v11/weak-apps/`. Fixed twins: 0 findings on every
+seeded/demo twin. Active-detector accuracy figures in this section
+are scoped to these local weak apps — they are not a claim about
+any real site.
+
+**v12 addition (measured separately, not yet folded into the
+weak-apps aggregate):** the POST/JSON injection suite fires all 3
+seeded classes on its weak app (POST form SQLi, POST JSON SQLi,
+NoSQL operator auth bypass) and reports 0 findings on the fixed
+twin (`evaluation-v12/post-injection.json`). The weak-apps
+aggregate will be re-measured with the v12 probes in a later
+session; until then the 85.5% headline stands as the v11 number,
+labeled as such.
 
 ## 4. Evidence completeness
 
 Every finding in a recorded run must carry a non-empty evidence bundle:
 raw request, raw response (or handshake observation / config excerpt for
 TLS and config findings), and a curl command that reproduces the check.
-A CI test asserts 100% completeness on the recorded run
+A test in the suite asserts 100% completeness on the recorded run
 (`evidenceCompleteness: 67/67 = 100%`). Bundles are hash-chained
-(sha256 manifest, tamper-evident) under `evidence-v10/`.
+(sha256 manifest, tamper-evident) under `evidence-v12/`.
 
 ## 5. What this benchmark does not claim
 
@@ -148,10 +160,11 @@ A CI test asserts 100% completeness on the recorded run
 
 ```bash
 python3 demo/run_benchmark.py        # seeded ground truth (writes benchmark/GROUND-TRUTH.md)
-python3 demo/run_demo_v10.py         # recorded run + verify + fix-survival
-python3 -m aegisops.agent --replay recording-v10.json   # offline reproduction, hash-checked
-python3 evaluation-v10/real50/run_real50.py             # 50-site passive eval (rate-limited)
-python3 evaluation-v10/weak-apps/run_weak_apps.py       # weak-apps eval (loopback only)
+python3 demo/run_demo_v12.py         # recorded run + verify + fix-survival
+python3 -m aegisops.agent --replay recording-v12.json   # offline reproduction, hash-checked
+python3 evaluation-v11/real50/run_real50.py             # 50-site passive-checks eval (rate-limited)
+python3 evaluation-v11/weak-apps/run_weak_apps.py       # weak-apps eval (loopback only)
+python3 demo/run_post_injection_eval.py                 # v12 POST/JSON injection eval (loopback only)
 ```
 
-Raw outputs and their sha256 manifest: `EVAL-V10.md`.
+Raw outputs and their sha256 manifest: `EVAL-V11.md` (weak-apps + real-50), `evaluation-v12/post-injection.json` (v12 injection eval).

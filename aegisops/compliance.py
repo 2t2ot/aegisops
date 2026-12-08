@@ -122,6 +122,11 @@ MAPPING = {
                         "attack": ("T1059", "Command and Scripting Interpreter")},
     "discovered-open-redirect": {"cis": ["16.1", "6.1"], "soc2": ["CC6.1"],
                                  "attack": ("T1204.001", "User Execution: Malicious Link")},
+    # v12 probe classes
+    "sqli-post": {"cis": ["16.1", "6.1"], "soc2": ["CC6.1", "CC6.7"],
+                  "attack": ("T1190", "Exploit Public-Facing Application")},
+    "nosqli": {"cis": ["16.1", "6.1"], "soc2": ["CC6.1", "CC6.7"],
+               "attack": ("T1190", "Exploit Public-Facing Application")},
 }
 
 # Offline KEV subset: weakness-class exemplars + exact-CVE entries.
@@ -200,6 +205,7 @@ ISO_MAPPING = {
     "subdomain-takeover": ["A.8.22", "A.5.15"],
     "discovered-reflection": ["A.8.28", "A.8.26"],
     "discovered-ssti": ["A.8.28"], "discovered-open-redirect": ["A.8.28"],
+    "sqli-post": ["A.8.28", "A.8.3"], "nosqli": ["A.8.28", "A.8.3"],
 }
 ISO_NAMES = {
     "A.5.15": "Access control", "A.5.17": "Authentication information",

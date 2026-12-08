@@ -19,7 +19,7 @@
     },
     {
       "category": "A03:2021 Injection",
-      "probes": 6,
+      "probes": 8,
       "findings": 2,
       "cwes": [
         "CWE-1336",
@@ -140,7 +140,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -162,7 +162,7 @@
               "status": 404,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -182,7 +182,7 @@
             "curl -i http://127.0.0.1:8765/.env",
             "curl -i http://127.0.0.1:8765/.env.bak"
           ],
-          "sha256": "b7278dcc8229e9daecd87dfb381af7515f26b62933971cbf8e2d9da70a0f269d"
+          "sha256": "0cc587b02d8630eee2526807429b376acd64771f30a42209b0ba13f716efb46c"
         },
         "priority": 140,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -235,7 +235,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -253,7 +253,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/.git/config"
           ],
-          "sha256": "5623e0604b081cbcdc80359ab48d8155b8f10ee707417f0f403ffec0ac2a1180"
+          "sha256": "1d4124a084b65fb1ff4ce44cfcefecc195954ce1cdc2d05ea7a8fa397f07b28d"
         },
         "priority": 140,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -306,7 +306,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -324,7 +324,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/actuator/env"
           ],
-          "sha256": "160dd11aee4e974f722ad16b6e88d6cee1b5daa0c70640b2af9c39cd6c84673e"
+          "sha256": "8681b423bab9001e04e7d8c2b63af6f871ecccd9aa4e03f91046e39a9395f00b"
         },
         "priority": 140,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -377,7 +377,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -395,7 +395,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/server-status"
           ],
-          "sha256": "9d00a4b13a9a4c472491b696e446872d9acf74acd2f34dd18cf34590f90a9b50"
+          "sha256": "ef5f5e54474f7316cdca4cc7a54c6a3174ad7586929c11977c7e3108684ab5f2"
         },
         "priority": 140,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -509,7 +509,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -532,7 +532,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -552,7 +552,7 @@
             "curl -i http://127.0.0.1:8765/api/profile -H 'Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJhZG1pbiJ9.'",
             "curl -i http://127.0.0.1:8765/api/profile -H 'Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJ1c2VyIn0.'"
           ],
-          "sha256": "928c830a57c331329cbefd99a4e938c32ca1962657f8fc66d33ab3a8d8e9abbd"
+          "sha256": "d0026dc5bce3f1ecbd1bc7ed2a132bb44e285a2645adc8b73601e77b061b2e8b"
         },
         "priority": 115,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -605,7 +605,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -628,7 +628,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -648,7 +648,7 @@
             "curl -i http://127.0.0.1:8765/api/profile2 -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImtleTEifQ.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJhZG1pbiJ9.w58UoDVPz9b-gbaAUA6WLm3D8t6HxKNzvgeNeBB-57c'",
             "curl -i http://127.0.0.1:8765/api/profile2 -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ii4uLy4uL2Rldi9udWxsIn0.eyJzdWIiOiJhZWdpc29wcy1wcm9iZSIsInJvbGUiOiJhZG1pbiJ9.0k5o_6s-LNWlnOzRlnZkf1Hk5VlZylobSJwsWOGwDg0'"
           ],
-          "sha256": "636da36125a0c2818592b84c1293492a9e8601893df6e8fa186f522d04b2add2"
+          "sha256": "7f890113c2d618b911b00fccb5bba3a40e512d1aaa8698e9791ffcbba1553ed8"
         },
         "priority": 115,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -700,7 +700,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -722,7 +722,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -742,7 +742,7 @@
             "curl -i 'http://127.0.0.1:8765/fetch?url=http%3A%2F%2F127.0.0.1%3A8765%2Finternal-canary'",
             "curl -i 'http://127.0.0.1:8765/fetch?url=http%3A%2F%2Flocalhost%3A8765%2Finternal-canary'"
           ],
-          "sha256": "b8be19f7c45aa38358a1f6a9fef1e0bf5335e23f6e825f64015b520c5fde20b1"
+          "sha256": "9927e517e5fb621a173765f3b406bdfdd7c8307f3647da13dac96ab1bb9e3b7c"
         },
         "priority": 115,
         "owasp": "A10:2021 Server-Side Request Forgery",
@@ -796,7 +796,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -818,7 +818,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -841,7 +841,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -863,7 +863,7 @@
             "curl -i http://127.0.0.1:8765/api/orders/1002",
             "curl -i -X PUT http://127.0.0.1:8765/api/orders/1001 -H 'Content-Type: application/json' --data '{}'"
           ],
-          "sha256": "578532f4d924991629ac1b82cee3ff5bd0b248645bdb05cb293ac27e0bd8e444"
+          "sha256": "cb58cb17c2b290cf2c07cd3a882f4992ada7cab4d0bea60f191b1d966c29c2e3"
         },
         "priority": 114,
         "owasp": "A01:2021 Broken Access Control",
@@ -1038,10 +1038,10 @@
               "status": 200,
               "response_headers": {
                 "content-type": "application/json",
-                "date": "Mon, 07 Dec 2026 20:52:09 GMT",
+                "date": "Tue, 08 Dec 2026 08:20:35 GMT",
                 "server": "Google Frontend",
-                "traceparent": "00-12f873549160f592ca7fc5d2dc3248b6-e9878a351c5a791b-00",
-                "x-cloud-trace-context": "12f873549160f592ca7fc5d2dc3248b6/16827570493406738715",
+                "x-cloud-trace-context": "3876c44a7a90c595ca0690bb3f7b06ff/4405783885582876338",
+                "traceparent": "00-3876c44a7a90c595ca0690bb3f7b06ff-3d247d19e14ebeb2-00",
                 "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
                 "grpc-status": "0",
                 "grpc-message": "",
@@ -1059,7 +1059,7 @@
           "reproduce": [
             "curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{\"queries\": [{\"package\": {\"name\": \"lodash\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.20\"}, {\"package\": {\"name\": \"express\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.1\"}]}'"
           ],
-          "sha256": "c3bf6e9cc5a85eae7e0fd2c11ed6d91e48b4cb4d52956c510a1a2f7e106660c6"
+          "sha256": "ae160fef3db0651ac22cd052892c579afd06ff6874f92419251d06704e042d3c"
         },
         "priority": 88,
         "owasp": "A06:2021 Vulnerable and Outdated Components",
@@ -1114,10 +1114,10 @@
               "status": 200,
               "response_headers": {
                 "content-type": "application/json",
-                "date": "Mon, 07 Dec 2026 20:52:09 GMT",
+                "date": "Tue, 08 Dec 2026 08:20:35 GMT",
                 "server": "Google Frontend",
-                "traceparent": "00-12f873549160f592ca7fc5d2dc3248b6-e9878a351c5a791b-00",
-                "x-cloud-trace-context": "12f873549160f592ca7fc5d2dc3248b6/16827570493406738715",
+                "x-cloud-trace-context": "3876c44a7a90c595ca0690bb3f7b06ff/4405783885582876338",
+                "traceparent": "00-3876c44a7a90c595ca0690bb3f7b06ff-3d247d19e14ebeb2-00",
                 "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
                 "grpc-status": "0",
                 "grpc-message": "",
@@ -1135,7 +1135,7 @@
           "reproduce": [
             "curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{\"queries\": [{\"package\": {\"name\": \"lodash\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.20\"}, {\"package\": {\"name\": \"express\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.1\"}]}'"
           ],
-          "sha256": "64a2adbafdd3201f6215ecc10e759a0245e24639400ef718bc36b4719eb0b13c"
+          "sha256": "53a254f9d46b6cfdd21ac55b9e0bd4bb733a70c5245f2a0e4ecae0674f617461"
         },
         "priority": 88,
         "owasp": "A06:2021 Vulnerable and Outdated Components",
@@ -1190,10 +1190,10 @@
               "status": 200,
               "response_headers": {
                 "content-type": "application/json",
-                "date": "Mon, 07 Dec 2026 20:52:09 GMT",
+                "date": "Tue, 08 Dec 2026 08:20:35 GMT",
                 "server": "Google Frontend",
-                "traceparent": "00-12f873549160f592ca7fc5d2dc3248b6-e9878a351c5a791b-00",
-                "x-cloud-trace-context": "12f873549160f592ca7fc5d2dc3248b6/16827570493406738715",
+                "x-cloud-trace-context": "3876c44a7a90c595ca0690bb3f7b06ff/4405783885582876338",
+                "traceparent": "00-3876c44a7a90c595ca0690bb3f7b06ff-3d247d19e14ebeb2-00",
                 "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
                 "grpc-status": "0",
                 "grpc-message": "",
@@ -1211,7 +1211,7 @@
           "reproduce": [
             "curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{\"queries\": [{\"package\": {\"name\": \"lodash\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.20\"}, {\"package\": {\"name\": \"express\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.1\"}]}'"
           ],
-          "sha256": "bce65cf13dc3cbb86d44bb20aa76c4481ace073022be3365bcb1d8126fbd6d51"
+          "sha256": "20f19265648c7f41c0dbab6d83f5118e5ad6882d44c248539e45e682e979d612"
         },
         "priority": 88,
         "owasp": "A06:2021 Vulnerable and Outdated Components",
@@ -1266,10 +1266,10 @@
               "status": 200,
               "response_headers": {
                 "content-type": "application/json",
-                "date": "Mon, 07 Dec 2026 20:52:09 GMT",
+                "date": "Tue, 08 Dec 2026 08:20:35 GMT",
                 "server": "Google Frontend",
-                "traceparent": "00-12f873549160f592ca7fc5d2dc3248b6-e9878a351c5a791b-00",
-                "x-cloud-trace-context": "12f873549160f592ca7fc5d2dc3248b6/16827570493406738715",
+                "x-cloud-trace-context": "3876c44a7a90c595ca0690bb3f7b06ff/4405783885582876338",
+                "traceparent": "00-3876c44a7a90c595ca0690bb3f7b06ff-3d247d19e14ebeb2-00",
                 "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
                 "grpc-status": "0",
                 "grpc-message": "",
@@ -1287,7 +1287,7 @@
           "reproduce": [
             "curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{\"queries\": [{\"package\": {\"name\": \"lodash\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.20\"}, {\"package\": {\"name\": \"express\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.1\"}]}'"
           ],
-          "sha256": "31f429f87348cc660b9d98306c3956b6158ea651cd275d4f1e3989c83a4efe50"
+          "sha256": "2c37e01760a001ecb7681b681cb126ad03e4075b24b62849e53c4dfc7a78ff41"
         },
         "priority": 88,
         "owasp": "A06:2021 Vulnerable and Outdated Components",
@@ -1342,10 +1342,10 @@
               "status": 200,
               "response_headers": {
                 "content-type": "application/json",
-                "date": "Mon, 07 Dec 2026 20:52:09 GMT",
+                "date": "Tue, 08 Dec 2026 08:20:35 GMT",
                 "server": "Google Frontend",
-                "traceparent": "00-12f873549160f592ca7fc5d2dc3248b6-e9878a351c5a791b-00",
-                "x-cloud-trace-context": "12f873549160f592ca7fc5d2dc3248b6/16827570493406738715",
+                "x-cloud-trace-context": "3876c44a7a90c595ca0690bb3f7b06ff/4405783885582876338",
+                "traceparent": "00-3876c44a7a90c595ca0690bb3f7b06ff-3d247d19e14ebeb2-00",
                 "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
                 "grpc-status": "0",
                 "grpc-message": "",
@@ -1363,7 +1363,7 @@
           "reproduce": [
             "curl -i -X POST https://api.osv.dev/v1/querybatch -H 'Content-Type: application/json' --data '{\"queries\": [{\"package\": {\"name\": \"lodash\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.20\"}, {\"package\": {\"name\": \"express\", \"ecosystem\": \"npm\"}, \"version\": \"4.17.1\"}]}'"
           ],
-          "sha256": "7a406bb149e40c1261bf015a840ff4dda83d093e6387582f85704054a8d18a4c"
+          "sha256": "1b33a2e1659dc033114301cef6cf56cc6ca843c17829f0f3062ee282d919d97e"
         },
         "priority": 88,
         "owasp": "A06:2021 Vulnerable and Outdated Components",
@@ -1537,7 +1537,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1555,7 +1555,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "7883a51fd4897ef906c3aa865bdb95f01d9f26826b9c8673c455ca8994626a76"
+          "sha256": "54feed473528c944893db0134214fee203e61e1f6a631e5787b0b35fa9a07378"
         },
         "config_evidence": "nginx config sets no Content-Security-Policy (config scan)",
         "priority": 85,
@@ -1609,7 +1609,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1632,7 +1632,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:24 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1655,7 +1655,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:24 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1679,7 +1679,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:24 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1703,7 +1703,7 @@
             "curl -i http://127.0.0.1:8765/api/orders/1002 -H 'Cookie: __Host-session=demo-session'",
             "curl -i -X PUT http://127.0.0.1:8765/api/orders/1002 -H 'Cookie: __Host-session=demo-session' -H 'Content-Type: application/json' --data '{\"item\": \"lamp\", \"total\": 87}'"
           ],
-          "sha256": "468fb19e014bd7871a7c8f7d2ec677e8b7f2cba30778e3b1324020da7460d9b4"
+          "sha256": "c01f2291063cd8c5f3c907bc1bd36c056401c40168f788f8d854fcb4ea425024"
         },
         "priority": 84,
         "owasp": "A01:2021 Broken Access Control",
@@ -1757,7 +1757,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1780,7 +1780,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:24 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1800,7 +1800,7 @@
             "curl -i http://127.0.0.1:8765/api/orders/1001 -H 'Cookie: __Host-session=demo-session'",
             "curl -i http://127.0.0.1:8765/api/orders/1001 -H 'Cookie: __Host-session=demo-session'"
           ],
-          "sha256": "78e4d2d339106621d833af80ae49b639ef66444d5cc11ff2ae2bc7e5400e74b8"
+          "sha256": "6420a56b8e331169c7e969b2ba164b883b989093f52e9501267bbd5679679c52"
         },
         "priority": 84,
         "owasp": "A01:2021 Broken Access Control",
@@ -1854,7 +1854,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1877,7 +1877,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:24 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1900,7 +1900,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:24 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1924,7 +1924,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:24 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -1948,7 +1948,7 @@
             "curl -i http://127.0.0.1:8765/api/orders/1002 -H 'Cookie: __Host-session=demo-session'",
             "curl -i -X PUT http://127.0.0.1:8765/api/orders/1002 -H 'Cookie: __Host-session=demo-session' -H 'Content-Type: application/json' --data '{\"item\": \"lamp\", \"total\": 87}'"
           ],
-          "sha256": "0f461b712851dab7522882974a7358211df7d0c9d789d101431a40bc82258f96"
+          "sha256": "8c46d3576c6a4bae70033c89d3e869be0d1d163757c7146d05fba6a4a257f45d"
         },
         "priority": 84,
         "owasp": "A01:2021 Broken Access Control",
@@ -2003,7 +2003,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2021,7 +2021,7 @@
           "reproduce": [
             "curl -i -X POST http://127.0.0.1:8765/logout -H 'Cookie: __Host-session=demo-session' -H 'Content-Type: application/json' --data '{}'"
           ],
-          "sha256": "7921d8b9313f2ac88dcc448f36437fe59c526be4c74f9f329c2f23d62d8c84ab"
+          "sha256": "16609473854016b8d245f9af660006e0814e60f24a20fb47b183ec50c3d839f3"
         },
         "priority": 83,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -2073,7 +2073,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "Set-Cookie": "__Host-session=demo-session; Path=/, user=alice; Path=/"
               },
@@ -2087,7 +2087,7 @@
           "reproduce": [
             "curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{\"username\": \"alice\", \"password\": \"wonderland\"}'"
           ],
-          "sha256": "a26e8b5b808852886acbd920874762b7c6ced55af3de795ac58797e7c012334e"
+          "sha256": "e657e91608ba248c39c7c216f1cc4ebfedb81b647bc6c55d7901db8e64411512"
         },
         "priority": 83,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -2139,7 +2139,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2162,7 +2162,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2182,7 +2182,7 @@
             "curl -i http://127.0.0.1:8765 -H 'Origin: https://aegisops-probe.example'",
             "curl -i http://127.0.0.1:8765 -H 'Origin: null'"
           ],
-          "sha256": "a9cb827ea96db56f235b9020a05d9e8570f98453bb4f09f2ba81b03babab7b5b"
+          "sha256": "74344f6eb5b50ee2bfa36f00e46ec856ee415b92c50c3790059436d550eb3f66"
         },
         "priority": 82,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -2234,7 +2234,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2257,7 +2257,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2277,7 +2277,7 @@
             "curl -i http://127.0.0.1:8765 -H 'Origin: https://aegisops-probe.example'",
             "curl -i http://127.0.0.1:8765 -H 'Origin: null'"
           ],
-          "sha256": "54da2e4687e95dc52fa85555b85051e05d25d0cff6a33478b6a33d0727458887"
+          "sha256": "c198dc947be7339bd24b54e387f021a2359a099c0e941bb806cf874b13cc9fbc"
         },
         "priority": 82,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -2329,7 +2329,7 @@
               "status": 201,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2351,7 +2351,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2373,7 +2373,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2395,7 +2395,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2417,7 +2417,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2440,7 +2440,7 @@
               "status": 201,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2468,7 +2468,7 @@
             "curl -i -X POST http://127.0.0.1:8765/api/orders/2000/pay --data '{}'",
             "curl -i -X POST http://127.0.0.1:8765/api/orders -H 'Content-Type: application/json' --data '{\"item\": \"book\", \"qty\": -5}'"
           ],
-          "sha256": "2c48bacaed08cf9ffb6bfae32ccf5cdb2c19b94ed5a6d3e7b92c6c556ab902e9"
+          "sha256": "ecb5cce06ea2d9ffbdbdee51b8ec9ed0919a047ce6ac6e8592112aa76a61a78e"
         },
         "priority": 80,
         "owasp": "A04:2021 Insecure Design",
@@ -2519,7 +2519,7 @@
               "status": 201,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2541,7 +2541,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2563,7 +2563,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2585,7 +2585,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2607,7 +2607,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2630,7 +2630,7 @@
               "status": 201,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2658,7 +2658,7 @@
             "curl -i -X POST http://127.0.0.1:8765/api/orders/2000/pay --data '{}'",
             "curl -i -X POST http://127.0.0.1:8765/api/orders -H 'Content-Type: application/json' --data '{\"item\": \"book\", \"qty\": -5}'"
           ],
-          "sha256": "1d054affc5c4b56130a9a6be20a75eae416116f7812df72adb8710e2378f2775"
+          "sha256": "d36dc1b26dcbb71601654397cf000d15b7dfd836d26738de7c8d4034d2ffef5c"
         },
         "priority": 80,
         "owasp": "A04:2021 Insecure Design",
@@ -2709,7 +2709,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2727,7 +2727,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/ -H 'X-Forwarded-Host: aegisops-poison.example'"
           ],
-          "sha256": "df4fc788a97307406610975c432b9a325b57455d86da782d5f0e0a6738882b62"
+          "sha256": "4f8c732e28c7ac3e004ae5c0b054f0585a6b8e9452ea2b8f0c21e9533fecda79"
         },
         "priority": 77,
         "owasp": "A04:2021 Insecure Design",
@@ -2779,7 +2779,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2797,7 +2797,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/admin/"
           ],
-          "sha256": "2e590653ea6c2c14fecba214cc1401a182c0f853323a8deece383a28bd9b408c"
+          "sha256": "fc7df0d6a6bd967f853b0c9f47cf75153d6c9df6d037e008fd11d52f0f7ec540"
         },
         "priority": 74,
         "owasp": "A01:2021 Broken Access Control",
@@ -2849,7 +2849,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2867,7 +2867,7 @@
           "reproduce": [
             "curl -i -X POST http://127.0.0.1:8765/api/profile/update -H 'Content-Type: application/json' --data '{\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}'"
           ],
-          "sha256": "8c0294d9cc2daa66cdea0e6a44297e0357d4d3e1ced9afec7f2d59541708c464"
+          "sha256": "fced0ce47a3f745fad560370c06727436e559599e016ebf6573916de970de783"
         },
         "priority": 73,
         "owasp": "A01:2021 Broken Access Control",
@@ -2921,7 +2921,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2944,7 +2944,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -2964,7 +2964,7 @@
             "curl -i -X POST http://127.0.0.1:8765/api/import-profile -H 'Content-Type: application/json' --data '{\"data\": \"a:1:{s:4:\\\"name\\\";s:3:\\\"bob\\\";}\"}'",
             "curl -i -X POST http://127.0.0.1:8765/api/import-profile -H 'Content-Type: application/json' --data '{\"data\": \"O:11:\\\"AdminExport\\\":1:{s:3:\\\"cmd\\\";s:6:\\\"canary\\\";}\"}'"
           ],
-          "sha256": "f8001b7469198dfe878ce7c549eb51ff840ad49d695851897b82a3b351244079"
+          "sha256": "03a1cb7ee19fb65e72b8439c0fae5663b37a687fa1e72796cf177a9efd405346"
         },
         "priority": 72,
         "owasp": "A08:2021 Software and Data Integrity Failures",
@@ -3018,7 +3018,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3036,7 +3036,7 @@
           "reproduce": [
             "curl -i -X POST http://127.0.0.1:8765/api/password-reset -H 'Content-Type: application/json' -H 'X-Forwarded-Host: aegisops-poison.example' --data '{\"email\": \"victim@example.com\"}'"
           ],
-          "sha256": "c7489eefa6e772b96f6d93e02f52ca21129f35d8eb6726a0e0a551d13d94f0f7"
+          "sha256": "6bc7604d9003f46fae4d0648585282d9352745a62c8a5bbb798a7f904d3a9da2"
         },
         "priority": 72,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -3087,7 +3087,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3109,7 +3109,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3131,7 +3131,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3153,7 +3153,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3177,7 +3177,7 @@
             "curl -i 'http://127.0.0.1:8765/files?name=..%2fsecret.txt'",
             "curl -i 'http://127.0.0.1:8765/files?name=....%2F%2Fsecret.txt'"
           ],
-          "sha256": "afec83270430c3b7a055febfe345470cbbb0bddb25334c96d51faba27e54251c"
+          "sha256": "9cb19760c606411c2ad8d36f4af174fc9cc1f178e74aad85828c2babb38097a6"
         },
         "priority": 72,
         "owasp": "A01:2021 Broken Access Control",
@@ -3232,7 +3232,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3254,7 +3254,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3276,7 +3276,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3298,7 +3298,7 @@
             "curl -i 'http://127.0.0.1:8765/greet?name=%7B%7B7%2A7%7D%7D'",
             "curl -i 'http://127.0.0.1:8765/greet?name=%7B%7B8%2A8%7D%7D'"
           ],
-          "sha256": "cd1d7b6e21340339919d88676d0df8bdce94f8709c977e07738111afd641a1b1"
+          "sha256": "c0b817ef528920bf7347b441d10d4a91414ea2eaa16b0bef6354ce93203809f1"
         },
         "priority": 72,
         "owasp": "A03:2021 Injection",
@@ -3520,7 +3520,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3538,7 +3538,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/openapi.json"
           ],
-          "sha256": "6f32e1246fec47840a85dda2bb172b0a954a5897fd1dca492f2565652828db5f"
+          "sha256": "4f3af1e9003df953c320ae644a9cd6976d1728a4ef5408868f947e692fc0d675"
         },
         "priority": 68,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -3591,7 +3591,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3609,7 +3609,7 @@
           "reproduce": [
             "curl -i -X POST http://127.0.0.1:8765/graphql -H 'Content-Type: application/json' --data '{\"query\": \"{__schema{types{name}}}\"}'"
           ],
-          "sha256": "928d00b186f5487394895c58120199fe4e31a8999c5fbed28e227e3807ee5520"
+          "sha256": "0f02041395287f2740820459d8c2448e8eee4d334e532cc20bbf72abbb9f925a"
         },
         "priority": 67,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -3719,7 +3719,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3737,7 +3737,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "444a96f994072ca156c135a6756f25c2855f921887d93845874aeb813674c792"
+          "sha256": "184b5326b75b9132fd5dcdeca2e6e384fde558730a1518b34623d99ea4897e71"
         },
         "config_evidence": "nginx config sets no Strict-Transport-Security (config scan)",
         "priority": 55,
@@ -3790,7 +3790,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -3808,7 +3808,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "4fcf0393e5199418e401b7f002a927dd64b657ed4bd1cd4d7c2aedcc594daaa3"
+          "sha256": "32453ca9f41690e735ead093c965ebf581b16145c651ac54e34ab6f9a86337d2"
         },
         "config_evidence": "apache config sets no X-Frame-Options (config scan)",
         "priority": 55,
@@ -3862,7 +3862,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "Set-Cookie": "__Host-session=demo-session; Path=/, user=alice; Path=/"
               },
@@ -3876,7 +3876,7 @@
           "reproduce": [
             "curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{\"username\": \"alice\", \"password\": \"wonderland\"}'"
           ],
-          "sha256": "681636c989c318ee69dc8679d57cefdf1866acde1db4eb2da646d5591e2b330b"
+          "sha256": "55bbbd489eb5bda4e680fcf10f6ba579b09e4d250d2b5d6170195d482f62db0b"
         },
         "priority": 53,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -3987,7 +3987,7 @@
               "status": 201,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4009,7 +4009,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4031,7 +4031,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4053,7 +4053,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4075,7 +4075,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4098,7 +4098,7 @@
               "status": 201,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4126,7 +4126,7 @@
             "curl -i -X POST http://127.0.0.1:8765/api/orders/2000/pay --data '{}'",
             "curl -i -X POST http://127.0.0.1:8765/api/orders -H 'Content-Type: application/json' --data '{\"item\": \"book\", \"qty\": -5}'"
           ],
-          "sha256": "5d319fcf0b5b4127d9ebfae35f59bb274e1d494f01fbcbb9485bcd39f4cad091"
+          "sha256": "a6d41b111d1a08581fc169a2eaa1abcefddc34daa35fa00b02e58b3e985002ff"
         },
         "priority": 50,
         "owasp": "A04:2021 Insecure Design",
@@ -4177,7 +4177,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4195,7 +4195,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/ -H 'X-Forwarded-Host: aegisops-poison.example'"
           ],
-          "sha256": "8c831bab04af23d23168446907ef2bfdf286e4c64487979e77a25e3a278cfb9a"
+          "sha256": "3c53788abceba106937990a955bf3a4030d3b081f60210a167111bfbbaec8562"
         },
         "priority": 47,
         "owasp": "A04:2021 Insecure Design",
@@ -4247,7 +4247,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4265,7 +4265,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "5a04ea38fe778783a283476326893e131a1f6e4a5cb61bd34b843c311620a2b8"
+          "sha256": "a1cc564149e82cbc25e845f1742415e4f064a2ad653e3c272a6288dda957e189"
         },
         "priority": 45,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -4317,7 +4317,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4335,7 +4335,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "6d582bab3585db72c86300d812c832ce583589545c3427af41d5c6ba948f079c"
+          "sha256": "c034cca24dac67ce28a5e1daee855342ba861571e1c4f6ebd4dfdcfcb620883e"
         },
         "priority": 45,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -4387,7 +4387,7 @@
               "status": 302,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4406,7 +4406,7 @@
           "reproduce": [
             "curl -i 'http://127.0.0.1:8765/go?next=//example.com/aegisops-probe'"
           ],
-          "sha256": "b868809531fdff97967d84827c725e0e3f5051e1d1ede50661c036971b163697"
+          "sha256": "f3eff1d7e086c844488c77ac9874a38b34817cc6dcec844ef0bd2a8e31889018"
         },
         "priority": 44,
         "owasp": "A01:2021 Broken Access Control",
@@ -4457,7 +4457,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4475,7 +4475,7 @@
           "reproduce": [
             "curl -i 'http://127.0.0.1:8765/search?q=aegisops7f3a%3Cprobe%3E'"
           ],
-          "sha256": "5b2f7d008d2f35e24877a14ea66f6bc77f459dc0cb7fb87dd50eda27b92a6b68"
+          "sha256": "38978a49e39e0c19c8a702b74c0ab28dfbf52a241689712990d7f0a0aa8192df"
         },
         "priority": 40,
         "owasp": "A03:2021 Injection",
@@ -4527,7 +4527,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4545,7 +4545,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/static/app.js.map"
           ],
-          "sha256": "53762f6c174d0f36b919a614f92d01c06c2f7e86f870b4a18bac619d0f51593b"
+          "sha256": "ac814b9e3d9093e176bb0719f02e4dd2d6be25ff9ba5bba1ee7ef13a13698b90"
         },
         "priority": 39,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -4596,7 +4596,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4614,7 +4614,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/metrics"
           ],
-          "sha256": "0c0264bef1564e37c4ac6ffb2784ab1828a79ba5f0647ab8b78709b54ebf326b"
+          "sha256": "f260353a19127c3f4e3537ba71374f058c5b31337852c285f2ae6ecd1fac71bf"
         },
         "priority": 39,
         "owasp": "A09:2021 Security Logging and Monitoring Failures",
@@ -4667,7 +4667,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4690,7 +4690,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4713,7 +4713,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4736,7 +4736,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4759,7 +4759,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4782,7 +4782,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:23 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4810,7 +4810,7 @@
             "curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'",
             "curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-lockout-probe\", \"password\": \"wrong-password-probe\"}'"
           ],
-          "sha256": "2c338767ffbe7025d92f779e8b21df45523847bbe1193e780c26978c8d7c4ef9"
+          "sha256": "6b8393bc2a8c13ed1f74479954b46c63b509814c8aa360754355eb38574f723c"
         },
         "priority": 38,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -4860,7 +4860,7 @@
               "status": 302,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4879,7 +4879,7 @@
           "reproduce": [
             "curl -i 'http://127.0.0.1:8765/redirect?next=https://example.com/aegisops-probe'"
           ],
-          "sha256": "dd724af3b058df8a118318cf0102680a9d7cf5085c78b2255d01ffc09b81ffe7"
+          "sha256": "6ee01fd24d63a17583cceac0cbd083f8be6e899fe81c1e71e830e3379762405a"
         },
         "priority": 38,
         "owasp": "A01:2021 Broken Access Control",
@@ -4929,7 +4929,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4952,7 +4952,7 @@
               "status": 401,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "application/json",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -4972,7 +4972,7 @@
             "curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{\"username\": \"aegisops-nonexistent-user\", \"password\": \"aegisops-wrong-password-probe\"}'",
             "curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{\"username\": \"alice\", \"password\": \"aegisops-wrong-password-probe\"}'"
           ],
-          "sha256": "6bcc452568a58b51b6faae2330b2e36920885f57d67f95886f4229d74eb22f78"
+          "sha256": "909c2e1c15214ba4125d4a66ea661d3f09b3e601a0cc7dc3586509b5a5b0666a"
         },
         "priority": 36,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -5022,7 +5022,7 @@
               "status": 500,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5040,7 +5040,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/boom"
           ],
-          "sha256": "b0aae200529405b9f18777f6073281a55e40abc4f54084b2b2436707399b9c17"
+          "sha256": "87ce26965d897f028d6c79b26d799ddb44bc0cc21e16b064f14fb6ed3fd5ac8b"
         },
         "priority": 36,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -5089,7 +5089,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5108,7 +5108,7 @@
           "reproduce": [
             "curl -i -X OPTIONS http://127.0.0.1:8765"
           ],
-          "sha256": "41c7256ee6b07be27389cb97845fd8f51342e13acdf8a6f37648e9e3652d892b"
+          "sha256": "2c471c7760157b7a62cb87b2c384d704056c5bbffc4a3dd2a669632f0b914775"
         },
         "priority": 35,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -5158,7 +5158,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5176,7 +5176,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "5c7ed526d7332180a76ea3c3414b9c5d80759c1e4d7a79072b38e01768d5f2f6"
+          "sha256": "8bad3d28d0e9fff78a22905d37d32f3a84d41ff9f05a907dd968d1e7374b3acb"
         },
         "config_evidence": "nginx config sets no Permissions-Policy (config scan)",
         "priority": 35,
@@ -5229,7 +5229,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5247,7 +5247,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "92e842fa10a73721954e45e76d560cff46e2b33a050db266846c5709aebcb1cd"
+          "sha256": "10688e6d7e23f4900fc7597e8106fe7a061d29cbd26f267da349013a64deac59"
         },
         "config_evidence": "nginx config sets no Referrer-Policy (config scan)",
         "priority": 35,
@@ -5300,7 +5300,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5318,7 +5318,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "44b091528c3e01d438eb0aac49d85ff6ea6d1a53e02ddfa4a0e35bf8a8edcc0e"
+          "sha256": "48906c10de98ebb411b7e0df17ff6a6b93aa93047beb599f86bbcdeb232dbe82"
         },
         "config_evidence": "nginx config sets no X-Content-Type-Options (config scan)",
         "priority": 35,
@@ -5371,7 +5371,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5389,7 +5389,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/files/"
           ],
-          "sha256": "203b308a21bd7d903a678194767169df45c4b88441999b44d449c61adc0a4bfa"
+          "sha256": "ec3f7c5904bf70dfdd19dc01af703c0b330a454386014bbee40859c08c1bcaaa"
         },
         "priority": 30,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -5440,7 +5440,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5458,7 +5458,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "6b7ffbc3771a566442ca9549840141a0b7cb2c221d491417f075e8781ffc4234"
+          "sha256": "7359efb4ec6fcebbf8105d0280f9a7e161c6cc56e3c81cd068a0d1efb0683450"
         },
         "priority": 30,
         "owasp": "A04:2021 Insecure Design",
@@ -5509,7 +5509,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5527,7 +5527,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "8d69c0656d6ba1571297b7d4984bef9f8d28a404eb0d60e11284ea5462f61225"
+          "sha256": "9668d88f36b7193de187b3573b2252ae7cb81bb7af50667a4d500507d585d7d5"
         },
         "priority": 25,
         "owasp": "A07:2021 Identification and Authentication Failures",
@@ -5579,7 +5579,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5597,7 +5597,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/metrics"
           ],
-          "sha256": "0726d68a8017739bb434bd688758ceb770d81bf9a1c077c73c01a64cff7b25b5"
+          "sha256": "80de624c795a07cccdfd31af4d6a977870ee809480ebcce27ef08fb76e424212"
         },
         "priority": 19,
         "owasp": "A09:2021 Security Logging and Monitoring Failures",
@@ -5649,7 +5649,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5668,7 +5668,7 @@
           "reproduce": [
             "curl -i -X OPTIONS http://127.0.0.1:8765"
           ],
-          "sha256": "2f0a8155c8fd42b247395dbebb09fae3cce5ea6c473a1ce22c73b0e01a389eac"
+          "sha256": "5f6bd607ac2198df3259796265fad4f108f3206adcace67f636b6302b436b2a6"
         },
         "priority": 15,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -5718,7 +5718,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5736,7 +5736,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765/robots.txt"
           ],
-          "sha256": "e260e55e77f04f4eb2bb7a4640737c7a6abaf62997efbffab8b5627721c6b587"
+          "sha256": "6ce36a8e92ecd978aa1634110caca05c800c5a99b74a538065787759dbafa0f4"
         },
         "priority": 13,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -5785,7 +5785,7 @@
               "status": 404,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5807,7 +5807,7 @@
               "status": 404,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5827,7 +5827,7 @@
             "curl -i http://127.0.0.1:8765/.well-known/security.txt",
             "curl -i http://127.0.0.1:8765/security.txt"
           ],
-          "sha256": "e3d2336fd196adcbd9a96c4d018132e799fffa338ceb1854a822ba3cea66ab00"
+          "sha256": "206698a4788de7a486d45c9ebca18f8eae5f1692126ae7ea635ca1feb3ac8ad7"
         },
         "priority": 10,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -5877,7 +5877,7 @@
               "status": 200,
               "response_headers": {
                 "Server": "BaseHTTP/0.6 Python/3.12.3",
-                "Date": "Mon, 07 Dec 2026 20:52:04 GMT",
+                "Date": "Tue, 08 Dec 2026 08:20:22 GMT",
                 "Content-Type": "text/html",
                 "X-Powered-By": "DemoStack/0.9",
                 "Set-Cookie": "__Host-session=demo-session; Path=/",
@@ -5895,7 +5895,7 @@
           "reproduce": [
             "curl -i http://127.0.0.1:8765"
           ],
-          "sha256": "93d888e76638747df39ff46d1ca4834a2fa3412f0d70133ef045ae60c0852f4d"
+          "sha256": "43c2e1c76f272276bedeae5cbe0ecf29cecd3b6da8617c304a99da842eef626a"
         },
         "priority": 10,
         "owasp": "A05:2021 Security Misconfiguration",
@@ -6212,7 +6212,7 @@
       },
       {
         "phase": "DONE",
-        "message": "Recording written to /home/hatch/workspace/hackathons/agent-project/recording-v11.json (findings hash b80a4e1b225aeca5\u2026)"
+        "message": "Recording written to /home/hatch/workspace/hackathons/agent-project/recording-v12.json (findings hash b80a4e1b225aeca5\u2026)"
       },
       {
         "phase": "PERCEIVE",
@@ -6602,6 +6602,20 @@
       {
         "id": "discovered-open-redirect",
         "name": "Open redirect on discovered routes",
+        "weak": "pass",
+        "fixed": "pass",
+        "findings": 0
+      },
+      {
+        "id": "sqli-post",
+        "name": "SQL injection in POST bodies (form + JSON)",
+        "weak": "pass",
+        "fixed": "pass",
+        "findings": 0
+      },
+      {
+        "id": "nosqli",
+        "name": "NoSQL operator injection (auth-bypass differential)",
         "weak": "pass",
         "fixed": "pass",
         "findings": 0
@@ -7145,19 +7159,19 @@
       {
         "probe": "auth-lockout",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.023,
+        "seconds": 0.1273,
         "findings": 1
       },
       {
         "probe": "auth-session",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.1973,
+        "seconds": 0.3258,
         "findings": 3
       },
       {
         "probe": "authz-boundary",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.2887,
+        "seconds": 0.8399,
         "findings": 3
       },
       {
@@ -7169,7 +7183,7 @@
       {
         "probe": "cache-key",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.135,
+        "seconds": 0.0952,
         "findings": 2
       },
       {
@@ -7181,13 +7195,13 @@
       {
         "probe": "cors",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.2615,
+        "seconds": 0.2075,
         "findings": 2
       },
       {
         "probe": "directory-listing",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0283,
+        "seconds": 0.1072,
         "findings": 1
       },
       {
@@ -7199,115 +7213,121 @@
       {
         "probe": "dom-xss",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0132,
+        "seconds": 0.0462,
         "findings": 0
       },
       {
         "probe": "error-disclosure",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0018,
+        "seconds": 0.066,
         "findings": 1
       },
       {
         "probe": "exposed-files",
         "target": "http://127.0.0.1:8765",
-        "seconds": 1.1646,
+        "seconds": 1.3824,
         "findings": 4
       },
       {
         "probe": "graphql-introspection",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0019,
+        "seconds": 0.0025,
         "findings": 1
       },
       {
         "probe": "http-methods",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.1195,
+        "seconds": 0.1617,
         "findings": 2
       },
       {
         "probe": "idor-bac",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0121,
+        "seconds": 0.0213,
         "findings": 1
       },
       {
         "probe": "jwt-kid",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.2894,
+        "seconds": 0.2387,
         "findings": 1
       },
       {
         "probe": "jwt-none",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.2824,
+        "seconds": 0.2978,
         "findings": 1
       },
       {
         "probe": "mass-assignment",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0072,
+        "seconds": 0.0064,
         "findings": 1
       },
       {
         "probe": "monitoring",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0029,
+        "seconds": 0.002,
         "findings": 2
+      },
+      {
+        "probe": "nosqli",
+        "target": "http://127.0.0.1:8765",
+        "seconds": 0.4185,
+        "findings": 0
       },
       {
         "probe": "object-injection",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0083,
+        "seconds": 0.0073,
         "findings": 1
       },
       {
         "probe": "open-redirect",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.1489,
+        "seconds": 0.0736,
         "findings": 1
       },
       {
         "probe": "openapi-exposure",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0049,
+        "seconds": 0.0041,
         "findings": 1
       },
       {
         "probe": "path-traversal",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0608,
+        "seconds": 0.0105,
         "findings": 1
       },
       {
         "probe": "prototype-pollution",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.1199,
+        "seconds": 0.2338,
         "findings": 0
       },
       {
         "probe": "race",
         "target": "http://127.0.0.1:8765",
-        "seconds": 1.088,
+        "seconds": 1.1224,
         "findings": 1
       },
       {
         "probe": "reflection",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0039,
+        "seconds": 0.0226,
         "findings": 1
       },
       {
         "probe": "reset-poisoning",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0039,
+        "seconds": 0.0034,
         "findings": 1
       },
       {
         "probe": "robots-disclosure",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0178,
+        "seconds": 0.0033,
         "findings": 1
       },
       {
@@ -7319,85 +7339,91 @@
       {
         "probe": "security-txt",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0117,
+        "seconds": 0.0321,
         "findings": 1
       },
       {
         "probe": "sibling-sweep",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.1104,
+        "seconds": 0.2063,
         "findings": 2
       },
       {
         "probe": "sourcemap-exposure",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0243,
+        "seconds": 0.0119,
         "findings": 1
       },
       {
         "probe": "sqli",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.4759,
+        "seconds": 1.7066,
+        "findings": 0
+      },
+      {
+        "probe": "sqli-post",
+        "target": "http://127.0.0.1:8765",
+        "seconds": 2.3562,
         "findings": 0
       },
       {
         "probe": "ssrf",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0205,
+        "seconds": 0.0245,
         "findings": 1
       },
       {
         "probe": "state-machine",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0951,
+        "seconds": 0.0382,
         "findings": 3
       },
       {
         "probe": "subdomain-takeover",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0642,
+        "seconds": 0.035,
         "findings": 0
       },
       {
         "probe": "template-injection",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0133,
+        "seconds": 0.0332,
         "findings": 1
       },
       {
         "probe": "user-enumeration",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0553,
+        "seconds": 0.0164,
         "findings": 1
       },
       {
         "probe": "vibe-keys",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.0636,
+        "seconds": 0.0138,
         "findings": 0
       },
       {
         "probe": "xxe",
         "target": "http://127.0.0.1:8765",
-        "seconds": 0.5011,
+        "seconds": 0.505,
         "findings": 0
       },
       {
         "probe": "auth-lockout",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0183,
+        "seconds": 0.0275,
         "findings": 0
       },
       {
         "probe": "auth-session",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.1853,
+        "seconds": 0.491,
         "findings": 0
       },
       {
         "probe": "authz-boundary",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.3606,
+        "seconds": 0.6055,
         "findings": 0
       },
       {
@@ -7409,7 +7435,7 @@
       {
         "probe": "cache-key",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.2023,
+        "seconds": 0.2179,
         "findings": 0
       },
       {
@@ -7421,13 +7447,13 @@
       {
         "probe": "cors",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.5178,
+        "seconds": 0.4808,
         "findings": 0
       },
       {
         "probe": "directory-listing",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0126,
+        "seconds": 0.0693,
         "findings": 0
       },
       {
@@ -7439,187 +7465,199 @@
       {
         "probe": "dom-xss",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0106,
+        "seconds": 0.0699,
         "findings": 0
       },
       {
         "probe": "error-disclosure",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0706,
+        "seconds": 0.0154,
         "findings": 0
       },
       {
         "probe": "exposed-files",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.1211,
+        "seconds": 0.2082,
         "findings": 0
       },
       {
         "probe": "graphql-introspection",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0069,
+        "seconds": 0.0482,
         "findings": 0
       },
       {
         "probe": "http-methods",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.2,
+        "seconds": 0.3048,
         "findings": 0
       },
       {
         "probe": "idor-bac",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0636,
+        "seconds": 0.0146,
         "findings": 0
       },
       {
         "probe": "jwt-kid",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.4206,
+        "seconds": 0.6073,
         "findings": 0
       },
       {
         "probe": "jwt-none",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.2917,
+        "seconds": 0.3962,
         "findings": 0
       },
       {
         "probe": "mass-assignment",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0033,
+        "seconds": 0.0042,
         "findings": 0
       },
       {
         "probe": "monitoring",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0748,
+        "seconds": 0.0076,
+        "findings": 0
+      },
+      {
+        "probe": "nosqli",
+        "target": "http://127.0.0.1:8766",
+        "seconds": 1.6559,
         "findings": 0
       },
       {
         "probe": "object-injection",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0184,
+        "seconds": 0.0058,
         "findings": 0
       },
       {
         "probe": "open-redirect",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.6202,
+        "seconds": 0.7198,
         "findings": 0
       },
       {
         "probe": "openapi-exposure",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0803,
+        "seconds": 0.1039,
         "findings": 0
       },
       {
         "probe": "path-traversal",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0197,
+        "seconds": 0.0131,
         "findings": 0
       },
       {
         "probe": "prototype-pollution",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0976,
+        "seconds": 0.1888,
         "findings": 0
       },
       {
         "probe": "race",
         "target": "http://127.0.0.1:8766",
-        "seconds": 1.0716,
+        "seconds": 2.1339,
         "findings": 0
       },
       {
         "probe": "reflection",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0094,
+        "seconds": 0.0367,
         "findings": 0
       },
       {
         "probe": "reset-poisoning",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0057,
+        "seconds": 0.0012,
         "findings": 0
       },
       {
         "probe": "robots-disclosure",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0033,
+        "seconds": 0.0039,
         "findings": 0
       },
       {
         "probe": "security-headers",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0002,
+        "seconds": 0.0003,
         "findings": 0
       },
       {
         "probe": "security-txt",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0143,
+        "seconds": 0.0501,
         "findings": 0
       },
       {
         "probe": "sibling-sweep",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.3006,
+        "seconds": 0.2954,
         "findings": 0
       },
       {
         "probe": "sourcemap-exposure",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0066,
+        "seconds": 0.0089,
         "findings": 0
       },
       {
         "probe": "sqli",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.3889,
+        "seconds": 1.2606,
+        "findings": 0
+      },
+      {
+        "probe": "sqli-post",
+        "target": "http://127.0.0.1:8766",
+        "seconds": 2.5637,
         "findings": 0
       },
       {
         "probe": "ssrf",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0688,
+        "seconds": 0.0245,
         "findings": 0
       },
       {
         "probe": "state-machine",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0236,
+        "seconds": 0.067,
         "findings": 0
       },
       {
         "probe": "subdomain-takeover",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0035,
+        "seconds": 0.0092,
         "findings": 0
       },
       {
         "probe": "template-injection",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.0103,
+        "seconds": 0.0902,
         "findings": 0
       },
       {
         "probe": "user-enumeration",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.01,
+        "seconds": 0.0219,
         "findings": 0
       },
       {
         "probe": "vibe-keys",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.014,
+        "seconds": 0.0668,
         "findings": 0
       },
       {
         "probe": "xxe",
         "target": "http://127.0.0.1:8766",
-        "seconds": 0.5014,
+        "seconds": 0.5371,
         "findings": 0
       }
     ]
@@ -8062,6 +8100,18 @@
     "missed": [
       "Server banner version (MISS: plugin-only)"
     ]
+  },
+  "environment": {
+    "total": 67,
+    "bySource": {
+      "runtime": 54,
+      "config": 7,
+      "runtime+config": 6
+    },
+    "osvAvailable": true,
+    "osvFindings": 5,
+    "withoutOsvTotal": 63,
+    "label": "67 findings with OSV dependency data (62 runtime/config + 5 dependency advisories); the same run without OSV reports 63 (62 + 1 'OSV lookup unavailable' notice)"
   },
   "saas": {
     "isolation": {
@@ -12542,7 +12592,7 @@
   },
   "coverage": [
     {
-      "feature": "Live runtime probing of the deployed site (50 probes + route discovery)",
+      "feature": "Live runtime probing of the deployed site (52 probes + route discovery)",
       "aegisops": true,
       "field": "PatchGuard/AegisPR audit repos statically",
       "evidence": "BENCHMARK.md + aegisops/tools.py"
@@ -12551,25 +12601,25 @@
       "feature": "Attack-path graph: findings chained into breach scenarios",
       "aegisops": true,
       "field": "Field lists findings; chaining is manual",
-      "evidence": "attackPaths in aegisops-report-v11.json"
+      "evidence": "attackPaths in aegisops-report-v12.json"
     },
     {
       "feature": "Evidence bundle per finding (curl + raw HTTP + hash chain)",
       "aegisops": true,
       "field": "Reports assert; receipts are rare",
-      "evidence": "evidence-v11/ + completeness 100%"
+      "evidence": "evidence-v12/ + completeness 100%"
     },
     {
-      "feature": "Fix-survival proof: 66 sibling mutations resisted",
+      "feature": "Fix-survival proof: 74 sibling mutations resisted",
       "aegisops": true,
       "field": "Re-probe checks the fix; mutation-proof is unheard of",
-      "evidence": "verify-v11.json"
+      "evidence": "verify-v12.json"
     },
     {
       "feature": "Published ground-truth benchmark (recall + FP rates)",
       "aegisops": true,
       "field": "SecondLook: 137-run eval; accuracy rates unpublished",
-      "evidence": "BENCHMARK.md + EVAL-V11.md"
+      "evidence": "BENCHMARK.md + EVAL-V12.md"
     },
     {
       "feature": "PR loop: finding \u2192 fix branch \u2192 retest \u2192 proof comment",
@@ -12581,13 +12631,13 @@
       "feature": "Full test suite beyond the field (unit/detector/integration)",
       "aegisops": true,
       "field": "ChartLock: 319 tests; Gatekeeper: 322 tests",
-      "evidence": "tests/ (count in V11-REPORT.md)"
+      "evidence": "tests/ (count in V12-REPORT.md)"
     },
     {
       "feature": "Deterministic replay (seed + recorded responses)",
       "aegisops": true,
       "field": "Scanner runs are rarely reproducible offline",
-      "evidence": "--replay recording-v11.json \u2192 hash match"
+      "evidence": "--replay recording-v12.json \u2192 hash match"
     },
     {
       "feature": "Tenant-scoped SaaS core + agency rollup (local proof)",

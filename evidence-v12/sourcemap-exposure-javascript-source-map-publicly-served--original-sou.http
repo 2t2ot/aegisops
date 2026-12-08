@@ -1,0 +1,23 @@
+# AegisOps evidence bundle
+# Finding: JavaScript source map publicly served (original source disclosed)
+# Severity: medium · Check: sourcemap-exposure
+# Bundle sha256: ac814b9e3d9093e176bb0719f02e4dd2d6be25ff9ba5bba1ee7ef13a13698b90
+
+GET http://127.0.0.1:8765/static/app.js.map HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:22 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+{"version":3,"file":"app.js","sources":["src/app.ts"],"sourcesContent":["const API_KEY = \"demo-internal-key\";\nfetch(\"/api/admin/users\");"],"mappings":"AAAA"}
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/static/app.js.map
+

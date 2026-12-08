@@ -1,0 +1,27 @@
+# AegisOps evidence bundle
+# Finding: Logout does not invalidate the session (reuse accepted)
+# Severity: high · Check: auth-session
+# Bundle sha256: 16609473854016b8d245f9af660006e0814e60f24a20fb47b183ec50c3d839f3
+
+POST http://127.0.0.1:8765/logout HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+Cookie: __Host-session=demo-session
+Content-Type: application/json
+
+{}
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:23 GMT
+Content-Type: application/json
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+{"ok": true}
+
+--- reproducible curl ---
+curl -i -X POST http://127.0.0.1:8765/logout -H 'Cookie: __Host-session=demo-session' -H 'Content-Type: application/json' --data '{}'
+

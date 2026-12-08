@@ -1,0 +1,25 @@
+# AegisOps evidence bundle
+# Finding: Sensitive file publicly reachable: /.git/config
+# Severity: critical · Check: exposed-files
+# Bundle sha256: 1d4124a084b65fb1ff4ce44cfcefecc195954ce1cdc2d05ea7a8fa397f07b28d
+
+GET http://127.0.0.1:8765/.git/config HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:22 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+[core]
+	repositoryformatversion = 0
+
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/.git/config
+

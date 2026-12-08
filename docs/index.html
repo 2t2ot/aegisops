@@ -46,7 +46,7 @@
 
 <div class="card">
   <h2>▶ Judge Mode — full walkthrough in under 60 seconds, zero setup</h2>
-  <p class="small">Replays the <b>Recorded run</b> (bundled weak shop, loopback, Dec 7 2026) exactly as the agent executed it: perceive → plan → act → verify, posture score animating 13 → 100 as re-probes close findings. Measured walkthrough runtime: <span id="judgeRuntime">≤60s</span>. Nothing is faked live: live browser checks are labeled, and full probing <b>requires local agent run</b>.</p>
+  <p class="small">Replays the <b>Recorded run</b> (bundled weak shop, loopback, Dec 8 2026) exactly as the agent executed it: perceive → plan → act → verify, posture score animating 13 → 100 as re-probes close findings. Measured walkthrough runtime: <span id="judgeRuntime">≤60s</span>. Nothing is faked live: live browser checks are labeled, and full probing <b>requires local agent run</b>.</p>
   <button id="judgeBtn">Run full judge walkthrough</button>
   <button class="ghost" id="skipBtn">Skip to end</button>
   <div class="scorewrap" style="margin-top:14px">
@@ -172,7 +172,7 @@ function renderFindings(limit){
    fs.map(f=>`<tr class="fade"><td class="sev-${f.severity}">${f.severity.toUpperCase()}</td><td>${f.title}</td><td class="small">${f.owasp||""}<br>${f.cwe||""}</td><td class="small">${f.evidence}</td><td class="small">${f.fix}</td></tr>`).join("")+"</table>";
 }
 function renderArtifacts(){
-  const names=["aegisops-report.sarif.json","aegisops-nginx-hardening.conf","aegisops-apache-hardening.conf","aegisops-hardening.patch","security.txt","aegisops-fix-plan.md","aegisops-report-v11.json"];
+  const names=["aegisops-report.sarif.json","aegisops-nginx-hardening.conf","aegisops-apache-hardening.conf","aegisops-hardening.patch","security.txt","aegisops-fix-plan.md","aegisops-report-v12.json"];
   $("artifactsBox").innerHTML=names.map(n=>`<a class="dl" href="artifacts/${n}" download>⬇ ${n}</a>`).join("")+
    `<p class="small">Plus ${DATA.recordedRun.artifacts.filter(a=>a.type==="github-issue").length} GitHub issue drafts in <code>artifacts/</code> — ${DATA.recordedRun.artifacts.length} remediation artifacts total.</p>`;
 }
@@ -239,7 +239,7 @@ function renderBench(){
   if(b.ground_truth){html+=`<p class="small">Seeded-estate ground truth: <b>${b.detected_core}/${b.ground_truth} detected (${Math.round(b.recall_core*1000)/10}% recall)</b> · ${b.detected_with_plugin}/${b.ground_truth} with the example plugin · fixed-twin findings (false-positive proof): <b>${b.fixed_findings}</b> · misses are the 2 deliberately seeded no-probe classes, published in the table.</p>`}
   if(DATA.real50&&DATA.real50.aggregate){const a=DATA.real50.aggregate;html+=`<p class="small">50 real sites (passive only): <b>precision ${a.precision_percent}%</b> — ${a.tp} true positives, ${a.fp} false positives, every finding adjudicated with a written reason. Sites anonymized to categories in public docs.</p>`}
   if(DATA.weakapps&&DATA.weakapps.aggregate){const a=DATA.weakapps.aggregate;html+=`<p class="small">Weak apps (local, active): <b>recall ${a.recall_percent}%</b> across ${a.apps} intentionally vulnerable apps; false positives adjudicated per app.</p>`}
-  html+=`<p class="small">Evidence completeness: ${DATA.recordedRun.evidenceCompleteness.percent}% of findings carry raw request + raw response + reproducing curl. Reproducibility: <code>--replay recording-v11.json</code> reproduces the identical findings hash offline.</p>`;
+  html+=`<p class="small">Evidence completeness: ${DATA.recordedRun.evidenceCompleteness.percent}% of findings carry raw request + raw response + reproducing curl. ${DATA.environment?('Findings (environment-labeled): '+DATA.environment.label+'.'):''} Reproducibility: <code>--replay recording-v12.json</code> reproduces the identical findings hash offline.</p>`;
   $("benchBox").innerHTML=html||'<p class="small">Benchmark receipt pending.</p>';
 }
 function renderBadge(){
@@ -328,7 +328,7 @@ function bootDemo(d){
   $("verifyLine").textContent=`verify (recorded): ${DATA.recordedRun.verify.resolved} resolved · ${DATA.recordedRun.verify.stillOpen} still open · ${DATA.recordedRun.verify.newlyIntroduced} new`;
 }
 async function loadDemoData(){
-  const snapshotDate=(window.DEMO_SNAPSHOT_DATE||"Dec 7 2026");
+  const snapshotDate=(window.DEMO_SNAPSHOT_DATE||"Dec 8 2026");
   try{
     const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),6000);
     const r=await fetch(LIVE_RESULTS_URL,{signal:ctrl.signal,cache:"no-store"});

@@ -1,0 +1,23 @@
+# AegisOps evidence bundle
+# Finding: Incomplete-fix sibling: /admin/ bypasses /admin guard
+# Severity: high · Check: sibling-sweep
+# Bundle sha256: fc7df0d6a6bd967f853b0c9f47cf75153d6c9df6d037e008fd11d52f0f7ec540
+
+GET http://127.0.0.1:8765/admin/ HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:22 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+<h1>Admin Console</h1><p>demo admin</p>
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/admin/
+

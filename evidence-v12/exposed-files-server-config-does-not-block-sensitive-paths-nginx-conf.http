@@ -1,0 +1,30 @@
+# AegisOps evidence bundle
+# Finding: Server config does not block sensitive paths
+# Severity: high · Check: exposed-files
+# Bundle sha256: 77b5d7fafe88e2d614fd5f495adf32e9a20ad72c9800cb7df9f2661befabb488
+
+SCAN nginx.conf HTTP/1.1
+
+python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans nginx.conf; finding: Server config does not block sensitive paths
+
+HTTP/1.1 200
+Content-Type: text/plain
+
+# Demo shop nginx config (weak, pre-remediation) — config-as-code scan target.
+server {
+    listen 80;
+    server_name shop.example;
+    root /var/www/shop;
+
+    add_header Access-Control-Allow-Origin "*" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+
+--- reproducible curl ---
+curl -i -X SCAN nginx.conf --data 'python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans nginx.conf; finding: Server config does not block sensitive paths'
+

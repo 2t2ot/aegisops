@@ -1,0 +1,23 @@
+# AegisOps evidence bundle
+# Finding: Cookie '__Host-session' missing HttpOnly flag
+# Severity: medium · Check: cookies
+# Bundle sha256: a1cc564149e82cbc25e845f1742415e4f064a2ad653e3c272a6288dda957e189
+
+GET http://127.0.0.1:8765 HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:22 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+<h1>Demo Shop</h1><link rel='canonical' href='https://127.0.0.1:8765/'><p>Welcome.</p><script src='/static/app.js'></script>
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765
+

@@ -2728,6 +2728,240 @@ def check_sqli(base, routes=None):
     return findings
 
 
+# ---------------------------------------------------------------------------
+# v12: POST/JSON injection suite. v11's SQLi probe was GET-only — the
+# dominant real-world injection surface (login/search forms, JSON APIs)
+# went unprobed. Same evidence bar as v11: 'confirmed' needs the error
+# differential AND the boolean differential; a single leg is a labeled
+# candidate. NoSQL operator injection gets an auth-bypass differential
+# with an $eq control so a permissive-but-honest endpoint cannot fire it.
+# ---------------------------------------------------------------------------
+
+SQLI_POST_CONVENTIONAL = (
+    ("/search", ("q",)), ("/api/search", ("q",)),
+    ("/login", ("username",)), ("/api/login", ("username",)),
+    ("/api/products/search", ("q",)), ("/products/search", ("q",)),
+    ("/api/items", ("id",)), ("/item", ("id",)),
+)
+
+NOSQL_LOGIN_PATHS = ("/api/login", "/login", "/api/auth/login",
+                     "/auth/login", "/api/users/login")
+
+
+def _post_candidates(routes):
+    """(path, fields) POST candidates: discovered POST routes first
+    (form fields + params), then conventional POST endpoints."""
+    out, seen = [], set()
+    for r in (routes or []):
+        if r["method"] in ("POST", "PUT", "PATCH") and "{" not in r["path"]:
+            fields = tuple(r.get("form_fields") or ()) + tuple(r["params"])
+            fields = tuple(dict.fromkeys(fields)) or ("q",)
+            if r["path"] not in seen:
+                seen.add(r["path"])
+                out.append((r["path"], fields[:3]))
+    for path, fields in SQLI_POST_CONVENTIONAL:
+        if path not in seen:
+            seen.add(path)
+            out.append((path, fields))
+    return out[:16]
+
+
+def _post_form(base, path, fields, field, value):
+    from urllib.parse import urlencode
+    data = {f: ("aegisops1" if f != field else value) for f in fields}
+    if field not in data:
+        data[field] = value
+    return http_send(base + path, method="POST", data=urlencode(data),
+                     headers={"Content-Type": "application/x-www-form-urlencoded"},
+                     timeout=5)
+
+
+def _post_json(base, path, fields, field, value):
+    data = {f: ("aegisops1" if f != field else value) for f in fields}
+    if field not in data:
+        data[field] = value
+    return http_send(base + path, method="POST", data=json.dumps(data),
+                     headers={"Content-Type": "application/json"}, timeout=5)
+
+
+def _sqli_post_leg(post_fn, base, path, fields, field):
+    """One encoding leg (form or JSON) of the POST SQLi differential.
+    Returns the merged verdict dict (same shape as the GET probe)."""
+    s0, _h, baseline = post_fn(base, path, fields, field, "aegisops1")
+    if s0 == 0:
+        return None
+    _s, _h, quote_body = post_fn(base, path, fields, field, "aegisops1'")
+    v_err = evaluate_sqli_differential(baseline, quote_body, baseline, baseline)
+    if v_err["error_engine"] is None:
+        _s, _h, num_quote = post_fn(base, path, fields, field, "1'")
+        _s, _h, num_base = post_fn(base, path, fields, field, "1")
+        v_num = evaluate_sqli_differential(num_base, num_quote, num_base, num_base)
+        if v_num["error_engine"] is not None:
+            v_err = v_num
+    _s, _h, baseline_empty = post_fn(base, path, fields, field, "")
+    _s, _h, baseline_one = post_fn(base, path, fields, field, "1")
+    verdict = None
+    for true_val, false_val, pair_baseline in (
+            ("' AND '1'='1", "' AND '1'='2", baseline_empty),
+            ("' OR '1'='1", "' OR '1'='2", baseline_empty),
+            ("%' AND '1'='1' AND '%'='", "%' AND '1'='2' AND '%'='", baseline_empty),
+            ("1 AND 1=1", "1 AND 1=2", baseline_one),
+            ("1 OR 1=1", "1 OR 1=2", baseline_one)):
+        _s, _h, true_body = post_fn(base, path, fields, field, true_val)
+        _s, _h, false_body = post_fn(base, path, fields, field, false_val)
+        v = evaluate_sqli_differential(pair_baseline, pair_baseline, true_body, false_body)
+        if v["boolean_differential"]:
+            verdict = v
+            break
+        if verdict is None:
+            verdict = v
+    error_diff = v_err["error_engine"] is not None
+    boolean_diff = bool(verdict and verdict["boolean_differential"])
+    return {"error_engine": v_err["error_engine"],
+            "error_signature": v_err["error_signature"],
+            "boolean_differential": boolean_diff,
+            "sim_true": verdict["sim_true"] if verdict else 0.0,
+            "sim_false": verdict["sim_false"] if verdict else 0.0,
+            "verdict": ("confirmed" if error_diff and boolean_diff
+                        else "candidate" if error_diff or boolean_diff else None)}
+
+
+def check_sqli_post(base, routes=None):
+    """SQL injection in POST bodies (form-encoded and JSON). Mirrors
+    the GET probe's two-differential bar on the surface v11 could not
+    see: login/search forms and JSON API parameters."""
+    findings = []
+    base = base.rstrip("/")
+    for path, fields in _post_candidates(routes):
+        for field in fields:
+            best = None
+            for encoding, post_fn in (("form", _post_form), ("JSON", _post_json)):
+                v = _sqli_post_leg(post_fn, base, path, fields, field)
+                if v is None:
+                    continue
+                if v["verdict"] == "confirmed":
+                    best = (encoding, v)
+                    break
+                if v["verdict"] == "candidate" and best is None:
+                    best = (encoding, v)
+            if not best:
+                continue
+            encoding, verdict = best
+            if verdict["verdict"] == "confirmed":
+                findings.append({
+                    "check": "sqli-post", "severity": "critical",
+                    "title": f"SQL injection in POST body confirmed by error + boolean differential ({path} field '{field}', {encoding})",
+                    "target": base + path,
+                    "evidence": (f"{verdict['error_engine']} error signature "
+                                 f"'{verdict['error_signature']}' on quote payload (absent in baseline); "
+                                 f"boolean pair: true-similarity {verdict['sim_true']}, "
+                                 f"false-similarity {verdict['sim_false']} ({encoding} body)"),
+                    "why": "Attacker-controlled SQL in a POST body reaches the database: data theft, auth bypass, and (engine-dependent) file write / command execution.",
+                    "fix": "Parameterized queries / prepared statements everywhere; least-privilege DB user; never concatenate input into SQL."})
+            else:
+                leg = ("DB error signature differential" if verdict["error_engine"]
+                       else "boolean differential")
+                findings.append({
+                    "check": "sqli-post", "severity": "medium",
+                    "title": f"SQL injection candidate in POST body — {leg} only ({path} field '{field}', {encoding})",
+                    "target": base + path,
+                    "evidence": (f"single differential fired ({leg}); error_engine="
+                                 f"{verdict['error_engine']}, sim_true={verdict['sim_true']}, "
+                                 f"sim_false={verdict['sim_false']} — needs manual confirmation"),
+                    "why": "One injection differential fired but the second did not; treated as a candidate, not proof.",
+                    "fix": "Confirm manually, then parameterize the query."})
+    return findings
+
+
+def evaluate_nosqli_differential(wrong_status, wrong_body, op_status, op_body,
+                                 eq_status, eq_body):
+    """Pure verdict for JSON operator injection. Confirmed requires:
+    plain wrong credentials rejected, operator payload accepted, and
+    the $eq control (operator syntax, non-matching value) rejected —
+    so an endpoint that accepts everything cannot fire this."""
+    def accepted(status, body):
+        if status in (200, 201) and body:
+            low = body.lower()
+            if any(m in low for m in ('"token"', '"session"', "welcome",
+                                      '"success": true', '"success":true',
+                                      '"authenticated": true', '"authenticated":true')):
+                return True
+            if any(m in low for m in ("invalid", "incorrect", "denied",
+                                      "unauthorized", "failed")):
+                return False
+            return status == 200
+        return False
+    wrong_ok = accepted(wrong_status, wrong_body)
+    op_ok = accepted(op_status, op_body)
+    eq_ok = accepted(eq_status, eq_body)
+    verdict = None
+    if op_ok and not wrong_ok and not eq_ok:
+        verdict = "confirmed"
+    elif op_ok and not wrong_ok:
+        verdict = "candidate"
+    return {"wrong_accepted": wrong_ok, "operator_accepted": op_ok,
+            "eq_control_accepted": eq_ok, "verdict": verdict}
+
+
+def check_nosqli(base, routes=None):
+    """NoSQL (Mongo-style) operator injection in JSON login bodies:
+    {"$ne": null} / {"$gt": ""} credentials must authenticate while
+    plain wrong credentials and an $eq control are rejected."""
+    findings = []
+    base = base.rstrip("/")
+    paths = list(NOSQL_LOGIN_PATHS)
+    for r in (routes or []):
+        if r["method"] in ("POST", "PUT") and "login" in r["path"] and r["path"] not in paths:
+            paths.insert(0, r["path"])
+    user_fields = ("username", "email", "user")
+    for path in paths[:8]:
+        for uf in user_fields:
+            wrong = {uf: "aegisops-nope", "password": "aegisops-nope"}
+            ws, _h, wb = http_send(base + path, method="POST", data=json.dumps(wrong),
+                                   headers={"Content-Type": "application/json"}, timeout=5)
+            if ws == 0 or ws == 404:
+                break  # endpoint absent; other user fields won't help
+            verdict = None
+            op_used = None
+            for op in ({"$ne": None}, {"$gt": ""}, {"$regex": "^a"}):
+                payload = {uf: op, "password": op}
+                os_, _h, ob = http_send(base + path, method="POST", data=json.dumps(payload),
+                                        headers={"Content-Type": "application/json"}, timeout=5)
+                eq_payload = {uf: {"$eq": "aegisops-nope"}, "password": {"$eq": "aegisops-nope"}}
+                es, _h, eb = http_send(base + path, method="POST", data=json.dumps(eq_payload),
+                                       headers={"Content-Type": "application/json"}, timeout=5)
+                v = evaluate_nosqli_differential(ws, wb, os_, ob, es, eb)
+                if v["verdict"] == "confirmed":
+                    verdict, op_used = v, op
+                    break
+                if v["verdict"] == "candidate" and verdict is None:
+                    verdict, op_used = v, op
+            if not verdict:
+                continue
+            if verdict["verdict"] == "confirmed":
+                findings.append({
+                    "check": "nosqli", "severity": "critical",
+                    "title": f"NoSQL operator injection — authentication bypass ({path})",
+                    "target": base + path,
+                    "evidence": (f"plain wrong credentials rejected (HTTP {ws}); operator payload "
+                                 f"{json.dumps({uf: op_used, 'password': op_used})} accepted (HTTP {os_}); "
+                                 f"$eq control rejected — operator semantics reach the query"),
+                    "why": "JSON operator objects are passed into the database query unsanitized: anyone can authenticate as the first matching user without credentials.",
+                    "fix": "Reject non-string credential fields; cast/validate types before querying; use parameterized query builders that never interpret user objects as operators."})
+                break
+            findings.append({
+                "check": "nosqli", "severity": "medium",
+                "title": f"NoSQL operator injection candidate ({path})",
+                "target": base + path,
+                "evidence": (f"operator payload accepted while plain wrong credentials were rejected, "
+                             f"but the $eq control was also accepted — endpoint may accept broadly; "
+                             f"needs manual confirmation"),
+                "why": "Operator-shaped input changed the auth outcome, but the control leg did not separate; treated as a candidate, not proof.",
+                "fix": "Confirm manually, then reject non-string credential fields."})
+            break
+    return findings
+
+
 REDIRECT_PARAMS = ("next", "url", "redirect", "return", "returnurl",
                    "callback", "continue", "dest", "destination", "target")
 

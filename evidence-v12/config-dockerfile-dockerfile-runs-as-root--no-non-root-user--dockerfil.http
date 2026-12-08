@@ -1,0 +1,25 @@
+# AegisOps evidence bundle
+# Finding: Dockerfile runs as root (no non-root USER)
+# Severity: high · Check: config-dockerfile
+# Bundle sha256: 7eac5749f8b4696cec8dead94738be8133557eefebf83270b4ba40d92de42468
+
+SCAN Dockerfile HTTP/1.1
+
+python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans Dockerfile; finding: Dockerfile runs as root (no non-root USER)
+
+HTTP/1.1 200
+Content-Type: text/plain
+
+# Demo shop image (weak) — config-as-code scan target.
+FROM python:latest
+WORKDIR /app
+COPY .env /app/.env
+COPY . /app
+RUN curl -sL https://example.com/install.sh | sh
+EXPOSE 8765
+CMD ["python3", "app.py"]
+
+
+--- reproducible curl ---
+curl -i -X SCAN Dockerfile --data 'python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans Dockerfile; finding: Dockerfile runs as root (no non-root USER)'
+

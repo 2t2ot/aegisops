@@ -1,0 +1,78 @@
+{
+  "weak": {
+    "mode": "weak",
+    "routes": [
+      {
+        "path": "/api/login",
+        "method": "POST",
+        "params": [],
+        "source": "html-form",
+        "form_fields": [
+          "password",
+          "username"
+        ]
+      },
+      {
+        "path": "/search",
+        "method": "POST",
+        "params": [],
+        "source": "html-form",
+        "form_fields": [
+          "q"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "check": "sqli-post",
+        "severity": "critical",
+        "title": "SQL injection in POST body confirmed by error + boolean differential (/search field 'q', form)",
+        "evidence": "sqlite error signature 'sqlite3.operationalerror' on quote payload (absent in baseline); boolean pair: true-similarity 1.0, false-similarity 0.0 (form body)"
+      },
+      {
+        "check": "sqli-post",
+        "severity": "critical",
+        "title": "SQL injection in POST body confirmed by error + boolean differential (/api/search field 'q', JSON)",
+        "evidence": "sqlite error signature 'sqlite3.operationalerror' on quote payload (absent in baseline); boolean pair: true-similarity 1.0, false-similarity 0.25 (JSON body)"
+      },
+      {
+        "check": "nosqli",
+        "severity": "critical",
+        "title": "NoSQL operator injection \u2014 authentication bypass (/api/login)",
+        "evidence": "plain wrong credentials rejected (HTTP 401); operator payload {\"username\": {\"$ne\": null}, \"password\": {\"$ne\": null}} accepted (HTTP 200); $eq control rejected \u2014 operator semantics reach the query"
+      }
+    ]
+  },
+  "fixed": {
+    "mode": "fixed",
+    "routes": [
+      {
+        "path": "/api/login",
+        "method": "POST",
+        "params": [],
+        "source": "html-form",
+        "form_fields": [
+          "password",
+          "username"
+        ]
+      },
+      {
+        "path": "/search",
+        "method": "POST",
+        "params": [],
+        "source": "html-form",
+        "form_fields": [
+          "q"
+        ]
+      }
+    ],
+    "findings": []
+  },
+  "checks": {
+    "form_sqli_fired": true,
+    "json_sqli_fired": true,
+    "nosqli_fired": true,
+    "fixed_silent": true
+  },
+  "passed": true
+}

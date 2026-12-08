@@ -254,7 +254,7 @@ class ArsenalDetectorTests(unittest.TestCase):
         self.assertEqual(owasp.MAPPING["https-redirect"][1], "CWE-319")
         # 42 at v10; v11 adds 8 probe classes (sqli, xxe, dom-xss,
         # prototype-pollution, subdomain-takeover, 3 discovered-*).
-        self.assertEqual(len(owasp.MAPPING), 50)
+        self.assertEqual(len(owasp.MAPPING), 52)
 
     def test_compliance_mapping_new_probes(self):
         for check in ("jwt-kid", "user-enumeration", "https-redirect"):

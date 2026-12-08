@@ -1,0 +1,22 @@
+# AegisOps evidence bundle
+# Finding: Session fixation: session id unchanged after login
+# Severity: high · Check: auth-session
+# Bundle sha256: e657e91608ba248c39c7c216f1cc4ebfedb81b647bc6c55d7901db8e64411512
+
+POST http://127.0.0.1:8765/login HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+Content-Type: application/json
+
+{"username": "alice", "password": "wonderland"}
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:23 GMT
+Content-Type: application/json
+Set-Cookie: __Host-session=demo-session; Path=/, user=alice; Path=/
+
+{"ok": true, "user": "alice"}
+
+--- reproducible curl ---
+curl -i -X POST http://127.0.0.1:8765/login -H 'Content-Type: application/json' --data '{"username": "alice", "password": "wonderland"}'
+

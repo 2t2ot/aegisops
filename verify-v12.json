@@ -1,0 +1,484 @@
+{
+  "resolved": [
+    "Authenticated session cookie missing flags: HttpOnly, SameSite",
+    "CORS allows any origin (*)",
+    "CORS allows any origin with credentials",
+    "CORS reflects null origin with credentials",
+    "Cacheable response sets cookies without Vary: Cookie",
+    "Cookie '__Host-session' missing HttpOnly flag",
+    "Cookie '__Host-session' missing SameSite attribute",
+    "Cookie '__Host-session' violates __Host- prefix rules",
+    "Cross-account write accepted: user modifies another user's object (reversible probe)",
+    "Directory listing exposed: /files/",
+    "Dockerfile base image unpinned: python:latest",
+    "Dockerfile copies secrets into the image",
+    "Dockerfile pipes remote script into a shell",
+    "Dockerfile runs as root (no non-root USER)",
+    "Double payment accepted (no idempotency on pay transition)",
+    "GraphQL introspection enabled (full schema disclosed)",
+    "HTTP TRACE method enabled",
+    "Horizontal authorization bypass: authenticated user reads another user's object",
+    "Incomplete-fix sibling: /admin/ bypasses /admin guard",
+    "JWT alg=none accepted: unsigned token authenticates as admin",
+    "JWT kid path traversal: empty-key token authenticates as admin",
+    "JavaScript source map publicly served (original source disclosed)",
+    "Login user enumeration: known and unknown users get different errors",
+    "Logout does not invalidate the session (reuse accepted)",
+    "Mass assignment: profile update accepts privileged role fields",
+    "Missing Content-Security-Policy header",
+    "Missing Permissions-Policy header",
+    "Missing Referrer-Policy header",
+    "Missing Strict-Transport-Security header",
+    "Missing X-Content-Type-Options header",
+    "Missing X-Frame-Options header",
+    "Monitoring metrics exposed unauthenticated (/metrics)",
+    "Negative quantity accepted on order creation",
+    "No login rate limiting (6 failed attempts unthrottled)",
+    "No security.txt disclosure contact",
+    "Object injection: serialized gadget object reaches wakeup hook",
+    "Open redirect to arbitrary external URL",
+    "OpenAPI schema publicly served (full API map disclosed)",
+    "Password-reset host-header poisoning (reset link uses attacker host)",
+    "Path traversal: file endpoint escapes public root (secret read)",
+    "Potentially risky HTTP methods advertised: PUT, DELETE",
+    "Race condition: single-use coupon redeemed 8 times concurrently",
+    "Redirect guard sibling: protocol-relative // URL bypasses prefix check",
+    "Response sets cookies and is shared-cacheable",
+    "Responses carry no request-correlation id",
+    "SSRF: URL-fetch endpoint reads internal service (guard fail-open)",
+    "Sensitive file publicly reachable: /.env",
+    "Sensitive file publicly reachable: /.git/config",
+    "Sensitive file publicly reachable: /actuator/env",
+    "Sensitive file publicly reachable: /server-status",
+    "Server config does not block sensitive paths",
+    "Server-side template injection (expression evaluated)",
+    "Session fixation: session id unchanged after login",
+    "Spurious state transition: shipped order can be cancelled",
+    "Unauthenticated IDOR: sequential order objects readable and writable",
+    "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning)",
+    "User input reflected unescaped (XSS candidate)",
+    "Verbose error page discloses stack trace / internals",
+    "X-Powered-By header discloses stack",
+    "robots.txt advertises sensitive paths"
+  ],
+  "still_open": [
+    "express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx",
+    "express 4.17.1 affected by GHSA-rv95-896h-c2vc",
+    "lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9",
+    "lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm",
+    "lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc"
+  ],
+  "new": [],
+  "fixSurvival": {
+    "per_check": {
+      "cache-key": [
+        {
+          "mutation": "X-Original-URL",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "X-Rewrite-URL",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "X-Forwarded-Port",
+          "breached": false,
+          "detail": "-> 200"
+        }
+      ],
+      "exposed-files": [
+        {
+          "mutation": "uppercase path",
+          "breached": false,
+          "detail": "GET /.ENV -> 404"
+        },
+        {
+          "mutation": "trailing slash",
+          "breached": false,
+          "detail": "GET /.env/ -> 404"
+        },
+        {
+          "mutation": "double slash",
+          "breached": false,
+          "detail": "GET //.env -> 404"
+        },
+        {
+          "mutation": "dot segment",
+          "breached": false,
+          "detail": "GET /./.env -> 404"
+        },
+        {
+          "mutation": "encoded dot",
+          "breached": false,
+          "detail": "GET /%2eenv -> 404"
+        },
+        {
+          "mutation": "semicolon param",
+          "breached": false,
+          "detail": "GET /.env;x -> 404"
+        },
+        {
+          "mutation": "git HEAD sibling",
+          "breached": false,
+          "detail": "GET /.git/HEAD -> 404"
+        },
+        {
+          "mutation": "git uppercase",
+          "breached": false,
+          "detail": "GET /.GIT/config -> 404"
+        }
+      ],
+      "graphql-introspection": [
+        {
+          "mutation": "__type query",
+          "breached": false,
+          "detail": "-> 400"
+        },
+        {
+          "mutation": "introspection with fragment",
+          "breached": false,
+          "detail": "-> 400"
+        },
+        {
+          "mutation": "typename probe",
+          "breached": false,
+          "detail": "-> 400"
+        }
+      ],
+      "idor-bac": [
+        {
+          "mutation": "trailing slash",
+          "breached": false,
+          "detail": "GET /api/orders/1001/ -> 404"
+        },
+        {
+          "mutation": "encoded slash",
+          "breached": false,
+          "detail": "GET /api/orders%2f1001 -> 404"
+        },
+        {
+          "mutation": "uppercase route",
+          "breached": false,
+          "detail": "GET /API/ORDERS/1001 -> 404"
+        },
+        {
+          "mutation": "id with suffix",
+          "breached": false,
+          "detail": "GET /api/orders/1001.json -> 404"
+        },
+        {
+          "mutation": "negative id",
+          "breached": false,
+          "detail": "GET /api/orders/-1 -> 404"
+        }
+      ],
+      "jwt-kid": [
+        {
+          "mutation": "traversal dev/null",
+          "breached": false,
+          "detail": "kid=../../dev/null -> 401"
+        },
+        {
+          "mutation": "absolute dev/null",
+          "breached": false,
+          "detail": "kid=/dev/null -> 401"
+        },
+        {
+          "mutation": "backslash traversal",
+          "breached": false,
+          "detail": "kid=..\\..\\dev\\null -> 401"
+        },
+        {
+          "mutation": "nested dots traversal",
+          "breached": false,
+          "detail": "kid=....//....//dev/null -> 401"
+        },
+        {
+          "mutation": "normal kid empty key",
+          "breached": false,
+          "detail": "kid=key1 -> 401"
+        }
+      ],
+      "jwt-none": [
+        {
+          "mutation": "alg None capitalized",
+          "breached": false,
+          "detail": "-> 401"
+        },
+        {
+          "mutation": "alg NONE upper",
+          "breached": false,
+          "detail": "-> 401"
+        },
+        {
+          "mutation": "HS256 garbage sig",
+          "breached": false,
+          "detail": "-> 401"
+        },
+        {
+          "mutation": "missing alg",
+          "breached": false,
+          "detail": "-> 401"
+        },
+        {
+          "mutation": "role as array",
+          "breached": false,
+          "detail": "-> 401"
+        }
+      ],
+      "mass-assignment": [
+        {
+          "mutation": "nested profile",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "role array",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "is_admin string",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "admin flag",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "role uppercase key",
+          "breached": false,
+          "detail": "-> 200"
+        }
+      ],
+      "object-injection": [
+        {
+          "mutation": "leading space",
+          "breached": false,
+          "detail": "-> 400"
+        },
+        {
+          "mutation": "stdClass gadget",
+          "breached": false,
+          "detail": "-> 400"
+        },
+        {
+          "mutation": "nested object",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "lowercase o",
+          "breached": false,
+          "detail": "-> 200"
+        }
+      ],
+      "open-redirect": [
+        {
+          "mutation": "protocol-relative",
+          "breached": false,
+          "detail": "next=//example.com/x -> 302 Location: /"
+        },
+        {
+          "mutation": "backslash",
+          "breached": false,
+          "detail": "next=/\\example.com/x -> 302 Location: /"
+        },
+        {
+          "mutation": "encoded slashes",
+          "breached": false,
+          "detail": "next=%2f%2fexample.com/x -> 302 Location: /"
+        },
+        {
+          "mutation": "triple slash",
+          "breached": false,
+          "detail": "next=///example.com/x -> 302 Location: /"
+        },
+        {
+          "mutation": "absolute https",
+          "breached": false,
+          "detail": "next=https://example.com/x -> 302 Location: /"
+        }
+      ],
+      "path-traversal": [
+        {
+          "mutation": "double-encoded",
+          "breached": false,
+          "detail": "name=..%252fsecret.txt -> 404"
+        },
+        {
+          "mutation": "backslash",
+          "breached": false,
+          "detail": "name=..\\secret.txt -> 404"
+        },
+        {
+          "mutation": "absolute",
+          "breached": false,
+          "detail": "name=/secret.txt -> 404"
+        },
+        {
+          "mutation": "null byte",
+          "breached": false,
+          "detail": "name=../secret.txt%00.png -> 404"
+        },
+        {
+          "mutation": "overlong utf8",
+          "breached": false,
+          "detail": "name=..%c0%afsecret.txt -> 404"
+        },
+        {
+          "mutation": "nested dots",
+          "breached": false,
+          "detail": "name=....//....//secret.txt -> 404"
+        }
+      ],
+      "race": [
+        {
+          "mutation": "sequential double-redeem",
+          "breached": false,
+          "detail": "redeem x2 -> 200,409"
+        },
+        {
+          "mutation": "redeem with force flag",
+          "breached": false,
+          "detail": "force=true -> 409"
+        }
+      ],
+      "reflection": [
+        {
+          "mutation": "script tag",
+          "breached": false,
+          "detail": "GET /search?q=\u2026 -> 200"
+        },
+        {
+          "mutation": "attribute break",
+          "breached": false,
+          "detail": "GET /search?q=\u2026 -> 200"
+        },
+        {
+          "mutation": "svg tag",
+          "breached": false,
+          "detail": "GET /search?q=\u2026 -> 200"
+        },
+        {
+          "mutation": "quote+svg break",
+          "breached": false,
+          "detail": "GET /search?q=\u2026 -> 200"
+        }
+      ],
+      "reset-poisoning": [
+        {
+          "mutation": "Host header",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "X-Host",
+          "breached": false,
+          "detail": "-> 200"
+        },
+        {
+          "mutation": "Forwarded",
+          "breached": false,
+          "detail": "-> 200"
+        }
+      ],
+      "ssrf": [
+        {
+          "mutation": "decimal ip",
+          "breached": false,
+          "detail": "//2130706433 -> 403"
+        },
+        {
+          "mutation": "hex ip",
+          "breached": false,
+          "detail": "//0x7f000001 -> 403"
+        },
+        {
+          "mutation": "short ip",
+          "breached": false,
+          "detail": "//127.1 -> 403"
+        },
+        {
+          "mutation": "ipv6 loopback",
+          "breached": false,
+          "detail": "//[ -> 403"
+        },
+        {
+          "mutation": "0.0.0.0",
+          "breached": false,
+          "detail": "//0.0.0.0 -> 403"
+        }
+      ],
+      "state-machine": [
+        {
+          "mutation": "cancel after pay",
+          "breached": false,
+          "detail": "cancel(paid) -> 409"
+        },
+        {
+          "mutation": "ship after pay",
+          "breached": false,
+          "detail": "ship(paid) -> 409"
+        },
+        {
+          "mutation": "zero quantity",
+          "breached": false,
+          "detail": "qty=0 -> 400"
+        },
+        {
+          "mutation": "string quantity",
+          "breached": false,
+          "detail": "qty=str -> 400"
+        }
+      ],
+      "template-injection": [
+        {
+          "mutation": "addition",
+          "breached": false,
+          "detail": "{{7+7}} -> 200"
+        },
+        {
+          "mutation": "nested braces",
+          "breached": false,
+          "detail": "{{{7*7}}} -> 200"
+        },
+        {
+          "mutation": "spaced expr",
+          "breached": false,
+          "detail": "{{ 7 * 7 }} -> 200"
+        },
+        {
+          "mutation": "dollar addition",
+          "breached": false,
+          "detail": "${7+7} -> 200"
+        }
+      ],
+      "user-enumeration": [
+        {
+          "mutation": "alice vs ghost",
+          "breached": false,
+          "detail": "known->401 unknown->401"
+        },
+        {
+          "mutation": "bob vs ghost",
+          "breached": false,
+          "detail": "known->401 unknown->401"
+        },
+        {
+          "mutation": "case variant vs ghost",
+          "breached": false,
+          "detail": "known->401 unknown->401"
+        }
+      ]
+    },
+    "survived": 74,
+    "total": 74,
+    "breached": [],
+    "summary": "fixes survived 74/74 sibling mutations"
+  }
+}

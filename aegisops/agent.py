@@ -296,6 +296,9 @@ class AegisAgent:
             # areas: shifted routes, SQLi/XXE/DOM-XSS classes).
             ("discovered-routes", lambda: tools.check_discovered_routes(url, routes or [])),
             ("sqli", lambda: tools.check_sqli(url, routes)),
+            # v12: POST/JSON injection suite (v11 SQLi was GET-only).
+            ("sqli-post", lambda: tools.check_sqli_post(url, routes)),
+            ("nosqli", lambda: tools.check_nosqli(url, routes)),
             ("xxe", lambda: tools.check_xxe(url, routes)),
             ("dom-xss", lambda: tools.check_dom_xss(url)),
             ("prototype-pollution", lambda: tools.check_prototype_pollution(url, routes)),
@@ -675,6 +678,10 @@ class AegisAgent:
                   "evidenceCompleteness": completeness,
                   "discoveredRoutes": self._discovered_routes,
                   "halted": self.halted}
+        # v12: environment-labeled counts travel with the result so the
+        # demo, README, and reports render identical arithmetic.
+        from .report import environment_summary
+        result["environment"] = environment_summary(result)
         if len(self.targets) > 1:
             result["estate"] = self.estate_rollup()
             self._step("DONE", f"Estate score: {result['estate']['estateScore']}/100 "

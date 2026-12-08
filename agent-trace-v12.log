@@ -1,0 +1,18 @@
+[START] AegisOps run over 1 target(s)
+[PERCEIVE] Probing http://127.0.0.1:8765
+[PERCEIVE]   -> HTTP 200, 8 headers
+[PERCEIVE]   -> discovered 8 route(s) from {'html': 1, 'robots': 4, 'openapi': 3}
+[PERCEIVE] Config-as-code scan: 17 config finding(s)
+[PERCEIVE] Checking 2 dependencies against OSV
+[PLAN] 67 findings ranked; top: Sensitive file publicly reachable: /.env
+[ACT] Generated 50 remediation artifacts (38 issue drafts)
+[PLAN] 24 attack path(s) chained; worst blast radius 100
+[DONE] Posture score: 13/100
+[DONE] Recording written to /home/hatch/workspace/hackathons/agent-project/recording-v12.json (findings hash b80a4e1b225aeca5…)
+[PERCEIVE] Probing http://127.0.0.1:8766
+[PERCEIVE]   -> HTTP 200, 13 headers
+[PERCEIVE]   -> discovered 1 route(s) from {'robots': 1}
+[PERCEIVE] Config-as-code scan: 0 config finding(s)
+[PERCEIVE] Checking 2 dependencies against OSV
+[VERIFY] post-fix deployment: 60 findings resolved, 5 still open, 0 newly introduced
+[VERIFY] fix-survival: fixes survived 74/74 sibling mutations

@@ -1,0 +1,24 @@
+# AegisOps evidence bundle
+# Finding: HTTP TRACE method enabled
+# Severity: medium · Check: http-methods
+# Bundle sha256: 2c471c7760157b7a62cb87b2c384d704056c5bbffc4a3dd2a669632f0b914775
+
+OPTIONS http://127.0.0.1:8765 HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:22 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE
+
+
+
+--- reproducible curl ---
+curl -i -X OPTIONS http://127.0.0.1:8765
+

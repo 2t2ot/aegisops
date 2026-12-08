@@ -1,0 +1,25 @@
+# AegisOps evidence bundle
+# Finding: Server config does not block sensitive paths
+# Severity: high · Check: exposed-files
+# Bundle sha256: 8975e858d4dbd2ac911e3ba8726687cb1ccbb9cdd32eeacdb502c32758210d41
+
+SCAN apache.conf HTTP/1.1
+
+python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans apache.conf; finding: Server config does not block sensitive paths
+
+HTTP/1.1 200
+Content-Type: text/plain
+
+# Demo shop Apache config (weak) — config-as-code scan target.
+<VirtualHost *:80>
+    ServerName shop.example
+    DocumentRoot /var/www/shop
+    <IfModule mod_headers.c>
+        Header always set X-Content-Type-Options "nosniff"
+    </IfModule>
+</VirtualHost>
+
+
+--- reproducible curl ---
+curl -i -X SCAN apache.conf --data 'python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans apache.conf; finding: Server config does not block sensitive paths'
+

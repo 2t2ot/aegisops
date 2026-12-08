@@ -1,0 +1,41 @@
+# AegisOps evidence bundle
+# Finding: No security.txt disclosure contact
+# Severity: low · Check: security-txt
+# Bundle sha256: 206698a4788de7a486d45c9ebca18f8eae5f1692126ae7ea635ca1feb3ac8ad7
+
+GET http://127.0.0.1:8765/.well-known/security.txt HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 404
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:22 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+not found
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/.well-known/security.txt
+
+GET http://127.0.0.1:8765/security.txt HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 404
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:22 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+not found
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/security.txt
+

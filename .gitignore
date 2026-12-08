@@ -13,3 +13,4 @@ demo-video-*.mp4
 evaluation-v10/weak-apps/external/
 evaluation-v11/weak-apps/external/
 voices/
+.github/workflows/

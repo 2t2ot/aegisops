@@ -1,0 +1,30 @@
+# AegisOps evidence bundle
+# Finding: CORS allows any origin (*)
+# Severity: medium · Check: cors
+# Bundle sha256: fe5553bf61850b86e10c6f7fc2232015210fd91908452750f1b0dc5f9c89174c
+
+SCAN nginx.conf HTTP/1.1
+
+python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans nginx.conf; finding: CORS allows any origin (*)
+
+HTTP/1.1 200
+Content-Type: text/plain
+
+# Demo shop nginx config (weak, pre-remediation) — config-as-code scan target.
+server {
+    listen 80;
+    server_name shop.example;
+    root /var/www/shop;
+
+    add_header Access-Control-Allow-Origin "*" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+
+--- reproducible curl ---
+curl -i -X SCAN nginx.conf --data 'python3 -m aegisops.agent --config-dir /home/hatch/workspace/hackathons/agent-project/demo/configs # re-scans nginx.conf; finding: CORS allows any origin (*)'
+

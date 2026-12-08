@@ -1,0 +1,27 @@
+# AegisOps evidence bundle
+# Finding: Responses carry no request-correlation id
+# Severity: low · Check: monitoring
+# Bundle sha256: 80de624c795a07cccdfd31af4d6a977870ee809480ebcce27ef08fb76e424212
+
+GET http://127.0.0.1:8765/metrics HTTP/1.1
+User-Agent: AegisOps-Agent/1.0
+
+HTTP/1.1 200
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 08:20:22 GMT
+Content-Type: text/html
+X-Powered-By: DemoStack/0.9
+Set-Cookie: __Host-session=demo-session; Path=/
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=3600
+
+# HELP http_requests_total Total HTTP requests
+http_requests_total 4213
+process_resident_memory_bytes 73400320
+db_pool_active 7
+
+
+--- reproducible curl ---
+curl -i http://127.0.0.1:8765/metrics
+

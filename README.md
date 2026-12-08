@@ -2,11 +2,11 @@
 
 ![Python](https://img.shields.io/badge/Python-stdlib%20only-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
-![Tests](https://img.shields.io/badge/tests-1138%20green-success)
+![Tests](https://img.shields.io/badge/tests-1166%20green-success)
 
 **AegisOps closes the loop: finding → PR → retest → proof on the live deployment.** AegisOps
-probes a running web site with 50 OWASP-mapped checks (route discovery
-included), chains findings into
+probes a running web site with 52 OWASP-mapped checks (route discovery
+and POST/JSON injection included), chains findings into
 attack paths with blast-radius scores, generates apply-ready remediation
 (SARIF, `.patch`, server configs, a full PR loop), then **re-probes the
 fixed deployment** to verify closure — and mutation-tests its own fixes to
@@ -17,33 +17,38 @@ raw response, a curl command, and a hash-chained manifest.
 - **Repository:** https://github.com/2t2ot/aegisops
 - **Benchmark:** [BENCHMARK.md](BENCHMARK.md) — published recall/precision numbers, methodology, reproducibility
 
-## Verified demo result (v11, recorded Dec 7 2026)
+## Verified demo result (v12, recorded Dec 8 2026)
 
-v11 adds route discovery (HTML/JS/source-map/robots/sitemap/OpenAPI
-harvesting + bounded crawl), 8 new probe classes (SQLi, XXE, DOM-XSS,
-prototype pollution, subdomain takeover, discovered-route differentials —
-50 checks total), a TLS perception fix, and a live-fetch demo that labels
-fetched results LIVE with a timestamp and never presents the bundled
-snapshot as live. The demo-estate finding set is identical to v10 (the
-estate seeds none of the new classes; the new probes correctly stay
-silent and the fixed twin reports 0 findings). Weak-apps recall rose to
-85.5% at 99.6% precision; the archived 50-site precision (98.23%) is
-unchanged. Full detail: [V11-NOTES.md](V11-NOTES.md),
-[EVAL-V11.md](EVAL-V11.md).
+v12 adds a POST/JSON injection suite — SQL injection in POST bodies
+(form-encoded and JSON) and NoSQL operator injection with an auth-bypass
+differential guarded by an `$eq` control — closing the GET-only gap v11
+left open (52 checks total). On its weak app all three seeded classes
+fire as Critical; the fixed twin reports 0 findings
+(`evaluation-v12/post-injection.json`). v12 also labels finding counts
+by environment everywhere they appear: the demo estate reports **67
+findings with OSV dependency data** (62 runtime/config + 5
+lodash/express advisories); the same run without OSV reports **63**
+(62 + 1 "OSV lookup unavailable" notice) — one function renders the
+label in JSON, Markdown, and HTML so demo and docs cannot disagree.
+The demo-estate finding set is identical to v11 (the estate seeds no
+POST-injection classes; the new probes correctly stay silent there).
+Weak-apps recall stands at 85.5% at 99.6% precision (v11 measurement,
+labeled as such); the archived 50-site precision (98.23%) is unchanged.
+Full detail: [V12-NOTES.md](V12-NOTES.md), [EVAL-V11.md](EVAL-V11.md).
 
 | Metric | Result |
 |---|---:|
 | Posture score | **13/100 weak → 100/100 fixed** |
-| Findings | **67** (9 critical · 29 high · 20 medium · 9 low) |
-| Probes | **50** (OWASP Top 10 2021 + CWE mapped, parallel execution, route discovery) |
+| Findings | **67 with OSV dependency data** (9 critical · 29 high · 20 medium · 9 low); **63 without OSV** (62 runtime/config + 1 OSV-unavailable notice) |
+| Probes | **52** (OWASP Top 10 2021 + CWE mapped, parallel execution, route discovery, POST/JSON injection) |
 | Attack paths | **24** causal chains, worst blast radius **100** |
 | Remediation artifacts | **50** (38 issue drafts + SARIF + patch + configs + PR package) |
 | Verify loop | **60 resolved · 5 still open · 0 new** |
 | Fix survival | **74/74 sibling mutations resisted, 0 breached** |
 | Evidence completeness | **100%** (67/67 findings carry curl + raw HTTP bundles) |
 | Estate mode | **29/100** across 4 storefronts (115 findings), 1.12× parallel speedup (median of 3, shared VM) |
-| Tests | **1138 green** (3 consecutive full-suite runs) |
-| Replay | `--replay recording-v11.json` → **identical findings hash, 0 misses, offline** |
+| Tests | **1166 green** (3 consecutive full-suite runs) |
+| Replay | `--replay recording-v12.json` → **identical findings hash, 0 misses, offline** |
 
 The 5 still-open items are OSV dependency advisories (lodash/express) —
 they close by upgrading packages, not by web config. Shown honestly, never
@@ -53,11 +58,11 @@ hidden. Every web finding resolves on the fixed twin.
 
 ```bash
 git clone https://github.com/2t2ot/aegisops && cd aegisops
-python3 demo/run_demo_v11.py            # full loop on loopback twins
+python3 demo/run_demo_v12.py            # full loop on loopback twins
 python3 -m aegisops.agent https://your-own-site --safe        # passive posture, any site
 python3 -m aegisops.agent https://your-own-site --deep --require-ownership --ownership-token <tok>
-python3 -m aegisops.agent --replay recording-v11.json         # reproduce the recorded run offline
-python3 -m unittest discover tests      # 1138 tests
+python3 -m aegisops.agent --replay recording-v12.json         # reproduce the recorded run offline
+python3 -m unittest discover tests      # 1166 tests
 ```
 
 Exit codes: `0` clean (or below `--fail-on`), `1` findings at/above
@@ -73,7 +78,8 @@ hashes: [BENCHMARK.md](BENCHMARK.md) and [EVAL-V11.md](EVAL-V11.md).
 |---|---|
 | Weak apps (local, active) — headline benchmark | **recall 85.5%**, precision 99.6% across 8 intentionally vulnerable apps (276 GT) — apps we did not build |
 | Fixed twin (false-positive proof) | **0 findings** |
-| 50 real sites (passive only) | **precision 98.2%** (333 TP / 6 FP, adjudicated). Recall on real sites is not measurable and is not claimed; active detectors (IDOR/SSRF/race/SQLi) are benchmarked on the local weak apps above, not on production sites |
+| v12 POST/JSON injection eval | **3/3 seeded classes fire** (POST form SQLi, POST JSON SQLi, NoSQL operator auth bypass); **0 findings** on the fixed twin |
+| 50 real sites (passive checks only) | **precision 98.23%** (333 TP / 6 FP, adjudicated). Recall on real sites is not measurable and is not claimed; active detectors (IDOR/SSRF/race/SQLi) are benchmarked on the local weak apps above, not on production sites |
 | Seeded-estate ground truth (63 items, our own estate — sanity check, not the headline) | 62/63 detected; the estate is ours, so treat this as a regression gate, not independent evidence |
 | Evidence completeness | **100%** of findings carry raw request + raw response + reproducing curl |
 
@@ -92,6 +98,15 @@ hashes: [BENCHMARK.md](BENCHMARK.md) and [EVAL-V11.md](EVAL-V11.md).
 - **PR loop** (`aegisops/prloop.py`): finding → fix branch → PR body →
   merge → automatic retest → verification comment with before/after proof.
   Code/dependency fixers leave DAST findings manual; this loop closes it.
+- **POST/JSON injection suite** (`aegisops/tools.py`, v12): SQL injection
+  in POST bodies (form + JSON) and NoSQL operator injection, each held
+  to a two-differential evidence bar (error + boolean; operator-accepted
+  + `$eq`-control-rejected) so single-signal noise stays a labeled
+  candidate, never a Critical.
+- **Environment-labeled counts**: every surface renders the same labeled
+  arithmetic (e.g. "67 findings with OSV dependency data; the same run
+  without OSV reports 63"), so demo, README, and reports cannot
+  silently disagree when an environment differs.
 - **Deterministic replay** (`aegisops/replay.py`): seed + recorded
   responses reproduce the identical findings hash offline.
 - **Evidence-bound LLM layer** (`aegisops/llm.py`): the LLM may only
@@ -140,7 +155,7 @@ Hosted architecture, pricing, and the 90-day launch plan:
 ![Architecture](architecture-v10.png)
 
 ```text
-TARGETS → PERCEIVE (discovery + 50 probes, parallel) → PLAN (attack paths · risk · compliance)
+TARGETS → PERCEIVE (discovery + 52 probes, parallel) → PLAN (attack paths · risk · compliance)
         → ACT (SARIF · patch · configs · PR loop · Jira) → VERIFY (re-probe + mutations)
         → MONITOR (schedules · regression alerts · time machine) → JUDGE MODE
 ```
@@ -174,7 +189,7 @@ TARGETS → PERCEIVE (discovery + 50 probes, parallel) → PLAN (attack paths ·
 ## OWASP coverage
 
 See [OWASP-COVERAGE-v11.md](OWASP-COVERAGE-v11.md) (generated from the
-recorded run). 50 checks across 10 OWASP categories; A09 (logging &
+recorded run). 52 checks across 10 OWASP categories; A09 (logging &
 monitoring) is covered by observable signals (request-correlation ids,
 audit endpoints, security.txt completeness, drift monitoring) — the only
 honest black-box approximation, labeled as such. A02 is covered by the
@@ -195,11 +210,11 @@ hostname checks), proven against a local TLS target in
 ## Project layout
 
 ```text
-aegisops/   agent · tools (50 probes) · attackpath · evidence · mutations · risk
+aegisops/   agent · tools (52 probes) · attackpath · evidence · mutations · risk
             compliance · configscan · replay · safety · llm · alerts · jira
             prloop · badge · mcp_server · server (tenant SaaS core) · sarif
 demo/       weak/fixed/partial/legacy twins · vibe app · TLS target · runners
-tests/      1138 tests (unit · detectors · SARIF · replay · safety · SaaS · demo-data)
+tests/      1166 tests (unit · detectors · SARIF · replay · safety · SaaS · demo-data)
 static-demo-v10/ interactive Judge Mode demo (what-if simulator, time machine)
 integrations/ GitHub Action (SARIF upload) · Jira payloads
 ```
