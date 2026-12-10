@@ -1,0 +1,143 @@
+{
+  "version": "v15",
+  "engine": "framework-aware DOM-XSS dataflow (flow-sensitive taint, interprocedural summaries, framework sinks, postMessage origin modeling)",
+  "patterns": [
+    {
+      "pattern": "multi-hop assignment chain",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 4: source location.hash -> a assigned (line 1) -> b assigned (line 2) -> c assigned (line 3) -> sink .innerHTML assignment (line 4) :: el.innerHTML = c;"
+    },
+    {
+      "pattern": "helper sink function (interprocedural)",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 3: source location.hash -> q assigned (line 2) -> argument to render() -> sink .innerHTML assignment inside render() (line 1) (line 3) :: render(q);"
+    },
+    {
+      "pattern": "helper return taint",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source location.search -> passed through wrap() -> sink .innerHTML assignment (line 2) :: el.innerHTML = wrap(location.search);"
+    },
+    {
+      "pattern": "chained helpers",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 3: source location.hash -> passed through outer() -> sink .innerHTML assignment (line 3) :: el.innerHTML = outer(location.hash);"
+    },
+    {
+      "pattern": "React dangerouslySetInnerHTML + router param",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source useParams( -> id destructured (line 1) -> sink dangerouslySetInnerHTML (__html) (line 2) :: const el = <div dangerouslySetInnerHTML={{__html: id}} />;"
+    },
+    {
+      "pattern": "Vue v-html + route query",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source route.query -> q assigned (line 1) -> sink Vue v-html binding (line 2) :: const tpl = '<div v-html=\"q\"></div>';"
+    },
+    {
+      "pattern": "Angular trust bypass",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source route.params -> q assigned (line 1) -> sink bypassSecurityTrustHtml() (line 2) :: this.html = this.sanitizer.bypassSecurityTrustHtml(q);"
+    },
+    {
+      "pattern": "Angular [innerHTML] binding",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source route.query -> q assigned (line 1) -> sink Angular [innerHTML] binding (line 2) :: const tpl = '<div [innerHTML]=\"q\"></div>';"
+    },
+    {
+      "pattern": "Svelte {@html}",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source location.search -> q assigned (line 1) -> sink Svelte {@html} block (line 2) :: const tpl = '{@html q}';"
+    },
+    {
+      "pattern": "jQuery .html()",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source location.hash -> h assigned (line 1) -> sink jQuery HTML insertion (line 2) :: $('#x').html(h);"
+    },
+    {
+      "pattern": "postMessage without origin check",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 1: source postMessage event.data (handler has no origin validation) -> sink .innerHTML assignment (line 1) :: el.innerHTML = e.data;"
+    },
+    {
+      "pattern": "postMessage sanitized data",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 1: source postMessage event.data (handler has no origin validation) -> sink .innerHTML assignment (line 1) :: el.innerHTML = e.data;"
+    },
+    {
+      "pattern": "sanitizer alias",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source location.hash -> q assigned (line 1) -> sink .innerHTML assignment (line 2) :: el.innerHTML = q;"
+    },
+    {
+      "pattern": "clean reassignment kills taint",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source location.hash -> q assigned (line 1) -> sink .innerHTML assignment (line 2) :: el.innerHTML = q;"
+    },
+    {
+      "pattern": "eval code sink (high)",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 1: source location.hash -> sink eval() (line 1) :: eval(location.hash);"
+    },
+    {
+      "pattern": "setTimeout string sink",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source location.hash -> c assigned (line 1) -> sink setTimeout() string (line 2) :: setTimeout(c, 100);"
+    },
+    {
+      "pattern": "template literal sink",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 2: source location.search -> q assigned (line 1) -> sink .innerHTML assignment (line 2) :: el.innerHTML = `<p>${q}</p>`;"
+    },
+    {
+      "pattern": "partial sanitize still fires",
+      "weak_findings": 1,
+      "fixed_findings": 0,
+      "pass": true,
+      "weak_evidence": "http://127.0.0.1/app.js line 1: source location.search -> sink .innerHTML assignment (line 1) :: el.innerHTML = DOMPurify.sanitize(location.hash) + location.search;"
+    }
+  ],
+  "patterns_passed": 18,
+  "patterns_total": 18,
+  "http_weak_findings": 4,
+  "http_fixed_findings": 0,
+  "http_weak_evidence": [
+    "http://127.0.0.1:28841/app.js line 4: source useParams( -> id destructured (line 3) -> argument to render() -> sink .innerHTML assignment inside render() (line 1) (line 4) :: render(id);",
+    "http://127.0.0.1:28841/app.js line 8: source route.query -> q assigned (line 6) -> sink dangerouslySetInnerHTML (__html) (line 8) :: const el = <div dangerouslySetInnerHTML={{__html: q}} />;",
+    "http://127.0.0.1:28841/app.js line 5: source postMessage event.data (handler has no origin validation) -> sink .innerHTML assignment (line 5) :: document.getElementById('msg').innerHTML = e.data;",
+    "http://127.0.0.1:28841/app.js line 7: source route.query -> q assigned (line 6) -> sink Vue v-html binding (line 7) :: const tpl = '<div v-html=\"q\"></div>';"
+  ],
+  "all_pass": true
+}

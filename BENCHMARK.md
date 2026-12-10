@@ -21,6 +21,7 @@ detector correctness, not a coverage claim.
 |---|---|---|
 | **Weak apps, local active (headline)** | **recall 85.5% (236/276), precision 99.6% (265 TP / 1 FP)** — v11 measurement; v12 adds POST/JSON injection probes measured separately below | `evaluation-v11/weak-apps/`, `EVAL-V11.md` |
 | v12 POST/JSON injection eval | **3/3 seeded classes fire on the weak app** (POST form SQLi, POST JSON SQLi, NoSQL operator auth bypass), **0 findings on the fixed twin** | `evaluation-v12/post-injection.json`, `demo/run_post_injection_eval.py` |
+| v15 DOM-XSS dataflow eval | **18/18 weak/fixed pattern pairs pass** (flow-sensitive taint, interprocedural helpers, React/Vue/Angular/Svelte/jQuery sinks, postMessage origin modeling); HTTP bundles: **4 findings weak / 0 fixed** | `evaluation-v15/domxss.json`, `demo/run_domxss_eval.py` |
 | Seeded-estate ground truth (63 items, regression gate) | **62/63 detected** (63/63 with the example plugin) | `benchmark-results.json`, `benchmark/GROUND-TRUTH.md` |
 | Fixed twin (false-positive proof) | **0 findings** on the remediated deployment | `benchmark-results.json`, `aegisops-report-v12.json` |
 | Evidence completeness | **100%** — 67/67 findings carry raw request + raw response + reproducing curl | `aegisops-report-v12.json` (`evidenceCompleteness`) |
@@ -133,6 +134,15 @@ twin (`evaluation-v12/post-injection.json`). The weak-apps
 aggregate will be re-measured with the v12 probes in a later
 session; until then the 85.5% headline stands as the v11 number,
 labeled as such.
+
+**v15 addition (measured separately):** the DOM-XSS check is now a
+flow-sensitive dataflow engine (multi-hop taint, helper-function
+summaries, sanitizer aliases, framework sinks, postMessage origin
+modeling). Its eval passes 18/18 weak/fixed pattern pairs and
+fires 4 findings on the weak SPA bundle vs 0 on the fixed twin
+(`evaluation-v15/domxss.json`). Static analysis only — no JS
+execution, no cross-file module resolution; the weak-apps
+aggregate is unchanged until re-measured.
 
 ## 4. Evidence completeness
 

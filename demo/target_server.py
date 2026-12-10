@@ -251,7 +251,9 @@ class WeakHandler(BaseHTTPRequestHandler):
             user = data.get("username", "")
             # Weak: user enumeration via distinct errors; no lockout;
             # session id never rotates (fixation); cookie lacks flags.
-            if user not in USERS_DB:
+            # (Non-string usernames are simply unknown users — the
+            # seeded weakness is enumeration, not a handler crash.)
+            if not isinstance(user, str) or user not in USERS_DB:
                 self._json(401, {"error": "user not found"})
                 return
             if USERS_DB[user] != data.get("password", ""):

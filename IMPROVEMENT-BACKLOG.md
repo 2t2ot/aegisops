@@ -15,34 +15,44 @@ Honest-claims rules (Dec 8 critique pass) apply to all docs.
   JSON + Markdown + HTML from one function; CI workflow refreshed
   locally (push pending ashly's workflow-scope approval).
   52 checks. See V12-NOTES.md.
+- **v14 (Dec 8):** security-hardening release (centralized
+  authorization/scope engine, tenant isolation, SSRF network
+  policy, AES-256-GCM crypto, signed audit checkpoints, lifecycle
+  confidence). CI workflows pushed and green; 1,342 tests.
+  See V14-NOTES.md.
+- **v15 (Dec 10):** framework-aware DOM-XSS dataflow (J02) —
+  flow-sensitive taint, interprocedural helper summaries,
+  sanitizer aliases + numeric coercion, React/Vue/Angular/Svelte/
+  jQuery sinks, router sources, postMessage origin modeling.
+  18/18 eval pairs, +49 tests. See V15-NOTES.md.
 
 ## Next (ranked)
 
-1. **Framework-aware DOM-XSS dataflow (J02)** — taint tracking through
-   common SPA patterns (React/Vue sinks, sanitizer recognition beyond
-   name matching). Biggest remaining probe-class gap.
-2. **Authenticated multi-account depth** — role-matrix differential:
+1. **Authenticated multi-account depth** — role-matrix differential:
    same object across 3+ principals (owner / peer / admin), write-path
    IDOR, tenant-boundary probes with per-principal evidence.
-3. **GraphQL suite** — batching/alias abuse, field-suggestion schema
+2. **GraphQL suite** — batching/alias abuse, field-suggestion schema
    reconstruction when introspection is off, depth/complexity probes
    (non-destructive), mutation authz differentials.
-4. **SSRF out-of-band via local listener** — loopback canary already
+3. **SSRF out-of-band via local listener** — loopback canary already
    exists for XXE; generalize to URL-fetch parameters with
    timing + callback correlation.
-5. **JWT attack depth** — RS256→HS256 confusion with fetched JWKS,
+4. **JWT attack depth** — RS256→HS256 confusion with fetched JWKS,
    `jku`/`x5u` header injection against local weak app, weak-secret
    dictionary check (bounded, local wordlist).
-6. **Cache-poisoning depth** — unkeyed header/cookie reflection
+5. **Cache-poisoning depth** — unkeyed header/cookie reflection
    differentials with cacheability proof (second-request persistence).
-7. **OpenAPI/API ingestion depth** — request-body schema fuzzing from
+6. **OpenAPI/API ingestion depth** — request-body schema fuzzing from
    spec (types, required fields), undocumented-method differentials.
-8. **Coverage dashboard per OWASP category** — demo surface showing
+7. **Coverage dashboard per OWASP category** — demo surface showing
    probe coverage + last-fire evidence per category.
-9. **PR-loop auto-fix quality** — framework-aware patches (Express/
+8. **PR-loop auto-fix quality** — framework-aware patches (Express/
    Django/Flask snippets) with retest proof per patch.
-10. **Race-condition depth** — single-packet-style parallel bursts on
-    discovered state-changing POST routes (bounded, local only).
+9. **Race-condition depth** — single-packet-style parallel bursts on
+   discovered state-changing POST routes (bounded, local only).
+10. **DOM-XSS cross-file module resolution** — follow imports across
+    same-origin script files so helpers defined in another bundle
+    resolve (v15 resolves same-file helpers only).
 
 ## Standing rules
 

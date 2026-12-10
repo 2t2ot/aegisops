@@ -1,6 +1,25 @@
 # Changelog
 
-## v14 (unreleased, in development)
+## v15 (Dec 10, 2026)
+
+- Framework-aware DOM-XSS dataflow: the `dom-xss` check now runs a
+  flow-sensitive taint engine — multi-hop assignments with
+  clean-reassignment kill, destructuring, template literals,
+  interprocedural helper summaries (sink-param / return-taint /
+  sanitizing-return), sanitizer aliases and numeric-coercion
+  recognition, framework sources (router params) and sinks (React
+  `dangerouslySetInnerHTML`, Vue `v-html`, Angular trust bypass +
+  `[innerHTML]`, Svelte `{@html}`, jQuery HTML insertion), and
+  postMessage origin-check modeling. Findings carry the full taint
+  path. Eval: 18/18 weak/fixed pairs, 4/0 HTTP bundles
+  (`evaluation-v15/domxss.json`); +49 tests (1391 green). Check
+  count unchanged (52) — the existing check deepened. Also: demo
+  benchmark harness now authorizes its loopback lab targets
+  explicitly (v14 gate had silently degraded it to passive), and
+  both demo twins no longer crash on operator-object credentials.
+  See V15-NOTES.md.
+
+## v14 (Dec 8, 2026)
 
 Hardening release driven by an external security review. Every item
 below was verified in code before and after the change; v14 entries

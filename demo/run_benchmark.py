@@ -18,6 +18,18 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler
 from demo.fixed_target_server import FixedHandler
 from aegisops.agent import AegisAgent
+from aegisops.authz import context_for_targets
+
+
+def lab_agent(targets, packages=None, **kw):
+    """Deep-mode agent for loopback lab targets with an explicit
+    authorization context (v14 gate: default agents are passive, so
+    the benchmark must authorize its own lab targets explicitly —
+    the context is the authorization act, loopback-scoped)."""
+    ctx = context_for_targets(targets, method="local-lab",
+                              operator="benchmark", ownership_verified=True)
+    return AegisAgent(targets, packages, mode="deep",
+                      authorization_context=ctx, **kw)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTH = {"username": "alice", "password": "wonderland",
@@ -113,7 +125,7 @@ def main():
     weak = serve(WeakHandler, 8798)
     fixed = serve(FixedHandler, 8799)
     try:
-        result = AegisAgent(["http://127.0.0.1:8798"],
+        result = lab_agent(["http://127.0.0.1:8798"],
                             [("lodash", "4.17.20", "npm"), ("express", "4.17.1", "npm")],
                             auth=AUTH, config_dir=os.path.join(ROOT, "demo", "configs"),
                             log=lambda *_: None, seed=42).run()
@@ -123,12 +135,12 @@ def main():
         _ts.STATE["coupons"].clear()
         weak.shutdown(); weak.server_close()
         weak = serve(WeakHandler, 8798)
-        plugin_result = AegisAgent(["http://127.0.0.1:8798"],
+        plugin_result = lab_agent(["http://127.0.0.1:8798"],
                                    [("lodash", "4.17.20", "npm"), ("express", "4.17.1", "npm")],
                                    auth=AUTH, config_dir=os.path.join(ROOT, "demo", "configs"),
                                    plugins_dir=os.path.join(ROOT, "plugins"),
                                    log=lambda *_: None, seed=42).run()
-        fixed_result = AegisAgent(["http://127.0.0.1:8799"], auth=AUTH,
+        fixed_result = lab_agent(["http://127.0.0.1:8799"], auth=AUTH,
                                   config_dir=os.path.join(ROOT, "demo", "configs-fixed"),
                                   log=lambda *_: None, seed=42).run()
         rows = []

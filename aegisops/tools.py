@@ -2984,8 +2984,8 @@ def _post_candidates(routes):
     (form fields + params), then conventional POST endpoints."""
     out, seen = [], set()
     for r in (routes or []):
-        if r["method"] in ("POST", "PUT", "PATCH") and "{" not in r["path"]:
-            fields = tuple(r.get("form_fields") or ()) + tuple(r["params"])
+        if r.get("method") in ("POST", "PUT", "PATCH") and "{" not in r.get("path", ""):
+            fields = tuple(r.get("form_fields") or ()) + tuple(r.get("params") or ())
             fields = tuple(dict.fromkeys(fields)) or ("q",)
             if r["path"] not in seen:
                 seen.add(r["path"])
@@ -3067,7 +3067,12 @@ def check_sqli_post(base, routes=None):
         for field in fields:
             best = None
             for encoding, post_fn in (("form", _post_form), ("JSON", _post_json)):
-                v = _sqli_post_leg(post_fn, base, path, fields, field)
+                try:
+                    v = _sqli_post_leg(post_fn, base, path, fields, field)
+                except Exception:
+                    # One candidate's transport/parse failure makes that
+                    # leg inconclusive; it must not error the whole probe.
+                    continue
                 if v is None:
                     continue
                 if v["verdict"] == "confirmed":
@@ -3142,7 +3147,7 @@ def check_nosqli(base, routes=None):
     base = base.rstrip("/")
     paths = list(NOSQL_LOGIN_PATHS)
     for r in (routes or []):
-        if r["method"] in ("POST", "PUT") and "login" in r["path"] and r["path"] not in paths:
+        if r.get("method") in ("POST", "PUT") and "login" in r.get("path", "") and r["path"] not in paths:
             paths.insert(0, r["path"])
     user_fields = ("username", "email", "user")
     for path in paths[:8]:
@@ -3397,58 +3402,491 @@ DOM_SINKS = ("innerHTML", "outerHTML", "document.write", "insertAdjacentHTML",
 DOM_SANITIZERS = ("DOMPurify.sanitize", "sanitizeHtml", "escapeHtml",
                   "textContent", "encodeURIComponent", "createTextNode")
 
+# --- v15: framework-aware DOM-XSS dataflow engine ---------------------------
+# Replaces the v11 line scan with flow-sensitive taint tracking:
+# multi-hop assignments (reassignment to a clean value kills taint),
+# destructuring, template literals, one-level interprocedural summaries
+# (helper functions that return tainted data or sink a parameter),
+# sanitizer modeling beyond name matching (aliases, numeric coercion,
+# sanitizer-call span removal), framework sources/sinks (React
+# dangerouslySetInnerHTML, Vue v-html, Angular trust bypass + [innerHTML],
+# Svelte {@html}, jQuery HTML insertion, router params), and postMessage
+# handlers (event.data is a source only when the handler performs no
+# origin validation). Every finding carries its full taint path.
+# Framework text interpolation (React {x}, Vue {{ x }}, Angular {{ x }})
+# is escaped by the framework and is deliberately NOT a sink.
+
+_DOM_SOURCE_RES = (
+    (re.compile(r"\blocation\.(hash|search|href)\b"), "location"),
+    (re.compile(r"\bdocument\.(referrer|URL|documentURI)\b"), "document"),
+    (re.compile(r"\bdocument\.cookie\b"), "document.cookie"),
+    (re.compile(r"\bwindow\.name\b"), "window.name"),
+    (re.compile(r"\bURLSearchParams\b"), "URLSearchParams"),
+    (re.compile(r"\buseParams\s*\("), "useParams() (router param)"),
+    (re.compile(r"\buseSearchParams\s*\("), "useSearchParams() (router query)"),
+    (re.compile(r"\buseLocation\s*\("), "useLocation() (router location)"),
+    (re.compile(r"\$?route\.(query|params)\b"), "route.query/params (router)"),
+    (re.compile(r"\bsearchParams\.get\s*\("), "searchParams.get() (router query)"),
+)
+_DOM_SANITIZER_NAMES = (
+    "DOMPurify.sanitize", "sanitizeHtml", "sanitizeHTML", "escapeHtml",
+    "escapeHTML", "encodeURIComponent", "encodeURI", "he.encode",
+    "_.escape", "lodash.escape", "validator.escape", "xss",
+    "Number", "parseInt", "parseFloat", "Boolean",
+)
+_IDENT = r"[A-Za-z_$][\w$]*"
+
+
+def _strip_js_comments(text):
+    out, i, n, state = [], 0, len(text), None
+    while i < n:
+        c = text[i]
+        if state in ("'", '"', "`"):
+            out.append(c)
+            if c == "\\" and i + 1 < n:
+                out.append(text[i + 1]); i += 2; continue
+            if c == state:
+                state = None
+            i += 1; continue
+        if c in ("'", '"', "`"):
+            state = c; out.append(c); i += 1; continue
+        if c == "/" and i + 1 < n and text[i + 1] == "/":
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+        if c == "/" and i + 1 < n and text[i + 1] == "*":
+            i += 2
+            while i + 1 < n and not (text[i] == "*" and text[i + 1] == "/"):
+                out.append("\n" if text[i] == "\n" else " "); i += 1
+            i += 2; continue
+        out.append(c); i += 1
+    return "".join(out)
+
+
+def _split_statements(text):
+    """Split JS into (start_line, statement) pairs, joining lines while
+    bracket depth > 0 or the line ends with a continuation operator."""
+    stmts, buf, start, depth = [], [], 1, 0
+    for ln, line in enumerate(text.splitlines(), 1):
+        if not buf:
+            start = ln
+        buf.append(line)
+        depth += sum(line.count(ch) for ch in "([{") - sum(line.count(ch) for ch in ")]}")
+        stripped = line.rstrip()
+        cont = depth > 0 or (stripped and stripped[-1] in ",+?:|&=") or stripped.endswith("=>")
+        if not cont:
+            stmts.append((start, "\n".join(buf))); buf = []; depth = 0
+    if buf:
+        stmts.append((start, "\n".join(buf)))
+    return stmts
+
+
+def _match_brace(text, open_idx):
+    depth, i, state = 0, open_idx, None
+    while i < len(text):
+        c = text[i]
+        if state:
+            if c == "\\":
+                i += 2; continue
+            if c == state:
+                state = None
+        elif c in ("'", '"', "`"):
+            state = c
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return len(text) - 1
+
+
+def _split_args(argstr):
+    args, buf, depth, state = [], [], 0, None
+    for c in argstr:
+        if state:
+            buf.append(c)
+            if c == state:
+                state = None
+            continue
+        if c in ("'", '"', "`"):
+            state = c; buf.append(c); continue
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        if c == "," and depth == 0:
+            args.append("".join(buf).strip()); buf = []; continue
+        buf.append(c)
+    if buf or argstr.strip():
+        args.append("".join(buf).strip())
+    return args
+
+
+def _call_args(text, open_idx):
+    """open_idx at '('; return (args list, index just past ')')."""
+    depth, i, state = 0, open_idx, None
+    while i < len(text):
+        c = text[i]
+        if state:
+            if c == "\\":
+                i += 2; continue
+            if c == state:
+                state = None
+        elif c in ("'", '"', "`"):
+            state = c
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                return _split_args(text[open_idx + 1:i]), i + 1
+        i += 1
+    return _split_args(text[open_idx + 1:]), len(text)
+
+
+class _Taint:
+    __slots__ = ("source", "path")
+
+    def __init__(self, source, path):
+        self.source, self.path = source, path
+
+    def hop(self, desc):
+        return _Taint(self.source, self.path + [desc])
+
+
+class _DomFlow:
+    def __init__(self, url):
+        self.url = url
+        self.findings = []
+        self._seen = set()
+        self.sanitizer_aliases = set()
+        self.functions = {}      # name -> (params, body_stmts, def_line)
+        self.summaries = {}      # name -> {"ret_params": set, "ret_source": str|None, "sink_params": {idx: (sink,line)}}
+
+    # -- expression taint -------------------------------------------------
+    def _strip_sanitizers(self, expr):
+        names = list(_DOM_SANITIZER_NAMES) + sorted(self.sanitizer_aliases)
+        for name in names:
+            pat = re.compile(re.escape(name) + r"\s*\(")
+            while True:
+                m = pat.search(expr)
+                if not m:
+                    break
+                _args, end = _call_args(expr, m.end() - 1)
+                expr = expr[:m.start()] + "''" + expr[end:]
+        return expr
+
+    def expr_taint(self, expr, env):
+        if not expr:
+            return None
+        clean = self._strip_sanitizers(expr)
+        # Reduce calls to in-file functions via their summaries first:
+        # a helper that sanitizes its return makes clean(tainted) clean,
+        # even though the tainted variable appears inside the call.
+        for _ in range(8):
+            reduced = False
+            for fname, summ in self.summaries.items():
+                m = re.search(rf"\b{re.escape(fname)}\s*\(", clean)
+                if not m:
+                    continue
+                args, end = _call_args(clean, m.end() - 1)
+                call_taint = None
+                if summ["ret_source"]:
+                    call_taint = _Taint(summ["ret_source"],
+                                        [f"source {summ['ret_source']}",
+                                         f"returned by {fname}()"])
+                else:
+                    for idx in summ["ret_params"]:
+                        if idx < len(args):
+                            at = self.expr_taint(args[idx], env)
+                            if at:
+                                call_taint = at.hop(f"passed through {fname}()")
+                                break
+                if call_taint:
+                    return call_taint
+                clean = clean[:m.start()] + "''" + clean[end:]
+                reduced = True
+                break
+            if not reduced:
+                break
+        for rx, label in _DOM_SOURCE_RES:
+            m = rx.search(clean)
+            if m:
+                return _Taint(m.group(0), [f"source {m.group(0)}"])
+        for var, t in env.items():
+            if re.search(rf"\b{re.escape(var)}\b", clean):
+                return t
+        return None
+
+    # -- sinks -------------------------------------------------------------
+    def _fire(self, line, sink, taint, stmt, severity="medium", title=None):
+        key = (line, sink, taint.source)
+        if key in self._seen:
+            return
+        self._seen.add(key)
+        path = " -> ".join(taint.path + [f"sink {sink} (line {line})"])
+        self.findings.append({
+            "check": "dom-xss", "severity": severity,
+            # Source+sink-specific title: the agent dedupes by
+            # (title, target), so distinct flows must not share one
+            # generic title or they collapse into a single finding.
+            "title": title or f"DOM XSS: {taint.source} reaches {sink} (dataflow-proven)",
+            "target": self.url,
+            "evidence": f"{self.url} line {line}: {path} :: {stmt.strip()[:180]}",
+            "why": "Attacker-controlled data (URL, router state, or cross-origin message) reaches a sink that parses it as HTML or code, executing script in the victim's origin.",
+            "fix": "Write text via textContent/createTextNode or framework text interpolation, or sanitize with DOMPurify before any HTML sink; validate event.origin in message handlers."})
+
+    def check_sinks(self, line, stmt, env):
+        def t_of(expr):
+            return self.expr_taint(expr, env)
+        # assignment sinks: el.innerHTML = ..., el.outerHTML, iframe.srcdoc
+        for m in re.finditer(r"\.(innerHTML|outerHTML|srcdoc)\s*\+?=\s*(.+)", stmt, re.S):
+            t = t_of(m.group(2).rstrip(";"))
+            if t:
+                self._fire(line, f".{m.group(1)} assignment", t, stmt)
+        # React: dangerouslySetInnerHTML={{__html: expr}}
+        for m in re.finditer(r"__html\s*:\s*([^,}]+)", stmt):
+            t = t_of(m.group(1))
+            if t:
+                self._fire(line, "dangerouslySetInnerHTML (__html)", t, stmt)
+        # Angular trust bypass of tainted data
+        for m in re.finditer(r"bypassSecurityTrustHtml\s*\(", stmt):
+            args, _e = _call_args(stmt, m.end() - 1)
+            if args:
+                t = t_of(args[0])
+                if t:
+                    self._fire(line, "bypassSecurityTrustHtml()", t, stmt)
+        # call sinks
+        call_sinks = (
+            (r"document\.write(?:ln)?\s*\(", "document.write()", 0, "medium"),
+            (r"insertAdjacentHTML\s*\(", "insertAdjacentHTML()", 1, "medium"),
+            (r"\beval\s*\(", "eval()", 0, "high"),
+            (r"\bFunction\s*\(", "Function()", 0, "high"),
+            (r"\.(html|append|prepend|after|before|replaceWith)\s*\(", "jQuery HTML insertion", 0, "medium"),
+        )
+        for pat, label, argi, sev in call_sinks:
+            for m in re.finditer(pat, stmt):
+                args, _e = _call_args(stmt, m.end() - 1)
+                if argi < len(args):
+                    t = t_of(args[argi])
+                    if t:
+                        self._fire(line, label, t, stmt, severity=sev)
+        # setTimeout/setInterval with a tainted string (not a function ref)
+        for m in re.finditer(r"\bset(Timeout|Interval)\s*\(", stmt):
+            args, _e = _call_args(stmt, m.end() - 1)
+            if args and not re.match(rf"^\s*(function|\(|{_IDENT}\s*=>)", args[0]):
+                t = t_of(args[0])
+                if t:
+                    self._fire(line, f"set{m.group(1)}() string", t, stmt, severity="high")
+        # jQuery $(taintedHtml) constructor parses HTML
+        for m in re.finditer(r"\$\s*\(", stmt):
+            args, _e = _call_args(stmt, m.end() - 1)
+            if args and not args[0].lstrip().startswith(("'", '"', "document", "window", "this")):
+                t = t_of(args[0])
+                if t:
+                    self._fire(line, "$(...) HTML-string constructor", t, stmt)
+        # calls into sink-functions: helper(tainted) where helper sinks param
+        for fname, summ in self.summaries.items():
+            if not summ["sink_params"]:
+                continue
+            for m in re.finditer(rf"\b{re.escape(fname)}\s*\(", stmt):
+                args, _e = _call_args(stmt, m.end() - 1)
+                for idx, (sink, sline) in summ["sink_params"].items():
+                    if idx < len(args):
+                        t = t_of(args[idx])
+                        if t:
+                            self._fire(line, f"{sink} inside {fname}() (line {sline})",
+                                       t.hop(f"argument to {fname}()"), stmt)
+
+    # -- template bindings (HTML / SFC text) --------------------------------
+    def check_templates(self, text, env):
+        pats = (
+            (r"""v-html\s*=\s*"([^"]+)\"""", "Vue v-html binding"),
+            (r"""v-html\s*=\s*'([^']+)'""", "Vue v-html binding"),
+            (r"""\[innerHTML\]\s*=\s*"([^"]+)\"""", "Angular [innerHTML] binding"),
+            (r"\{@html\s+([^}]+)\}", "Svelte {@html} block"),
+        )
+        for ln, line_text in enumerate(text.splitlines(), 1):
+            for pat, label in pats:
+                for m in re.finditer(pat, line_text):
+                    t = self.expr_taint(m.group(1), env)
+                    if t:
+                        self._fire(ln, label, t, line_text)
+
+    # -- statement processing ------------------------------------------------
+    def process(self, stmts, env, collect=None):
+        """Run statements against env (mutated). collect: dict for
+        function-summary mode (records return taint)."""
+        for line, stmt in stmts:
+            s = stmt.strip()
+            if not s:
+                continue
+            # sanitizer alias: const clean = DOMPurify.sanitize / const {sanitize} = DOMPurify
+            am = re.match(rf"(?:const|let|var)\s+({_IDENT})\s*=\s*([\w$.]+)\s*;?$", s)
+            if am and am.group(2) in _DOM_SANITIZER_NAMES:
+                self.sanitizer_aliases.add(am.group(1)); continue
+            dm = re.match(r"(?:const|let|var)\s*\{([^}]+)\}\s*=\s*DOMPurify\s*;?$", s)
+            if dm:
+                for part in dm.group(1).split(","):
+                    name = part.split(":")[-1].strip()
+                    if name:
+                        self.sanitizer_aliases.add(name)
+                continue
+            # destructuring: const {a, b: c} = EXPR / const [a, b] = EXPR
+            dm = re.match(r"(?:const|let|var)\s*[\{\[]([^}\]]+)[\}\]]\s*=\s*(.+)", s, re.S)
+            if dm:
+                t = self.expr_taint(dm.group(2).rstrip(";"), env)
+                for part in dm.group(1).split(","):
+                    name = part.split(":")[-1].split("=")[0].strip()
+                    if re.match(rf"^{_IDENT}$", name):
+                        if t:
+                            env[name] = t.hop(f"{name} destructured (line {line})")
+                        else:
+                            env.pop(name, None)
+                self.check_sinks(line, stmt, env)
+                continue
+            # return (summary mode)
+            if collect is not None:
+                rm = re.match(r"return\s+(.+)", s, re.S)
+                if rm:
+                    t = self.expr_taint(rm.group(1).rstrip(";"), env)
+                    if t:
+                        collect["returns"].append(t)
+                    continue
+            # assignment: [const|let|var] name[.prop] (+)= EXPR
+            am = re.match(rf"(?:const|let|var)?\s*({_IDENT}(?:\.{_IDENT})*)\s*(\+?=)\s*(.+)", s, re.S)
+            if am and not s.startswith(("if", "for", "while", "return")) \
+                    and not am.group(3).lstrip().startswith("="):
+                lhs, op, rhs = am.group(1), am.group(2), am.group(3).rstrip(";")
+                if lhs.split(".")[-1] not in ("innerHTML", "outerHTML", "srcdoc"):
+                    t = self.expr_taint(rhs, env)
+                    if t:
+                        env[lhs] = t.hop(f"{lhs} assigned (line {line})")
+                        if "." in lhs:
+                            env.setdefault(lhs.split(".")[0], env[lhs])
+                    elif op == "=":
+                        env.pop(lhs, None)  # clean reassignment kills taint
+            self.check_sinks(line, stmt, env)
+
+    # -- function summaries ---------------------------------------------------
+    def summarize(self, name, params, body_stmts, def_line):
+        summ = {"ret_params": set(), "ret_source": None, "sink_params": {}}
+        env = {}
+        for i, p in enumerate(params):
+            env[p] = _Taint(f"param:{p}", [f"parameter {p} of {name}()"])
+        saved, saved_seen = self.findings, self._seen
+        self.findings, self._seen = [], set()
+        collect = {"returns": []}
+        self.process(body_stmts, env, collect=collect)
+        inner = self.findings
+        self.findings, self._seen = saved, saved_seen
+        for f in inner:
+            ev = f["evidence"]
+            for i, p in enumerate(params):
+                if f"param:{p}" in ev or f"parameter {p} of {name}()" in ev:
+                    m = re.search(r"sink (.+?) \(line (\d+)\)", ev)
+                    summ["sink_params"][i] = (m.group(1) if m else "sink",
+                                              int(m.group(2)) if m else def_line)
+        for t in collect["returns"]:
+            if t.source.startswith("param:"):
+                pname = t.source.split(":", 1)[1]
+                if pname in params:
+                    summ["ret_params"].add(params.index(pname))
+            else:
+                summ["ret_source"] = t.source
+        self.summaries[name] = summ
+
+    # -- postMessage handlers --------------------------------------------------
+    def check_postmessage(self, text):
+        pat = re.compile(r"(?:addEventListener\s*\(\s*['\"]message['\"]\s*,\s*|onmessage\s*=\s*)")
+        for m in pat.finditer(text):
+            rest = text[m.end():]
+            body, param, hline = None, "event", text.count("\n", 0, m.start()) + 1
+            fm = re.match(rf"(?:function\s*{_IDENT}?\s*)?\(\s*({_IDENT})?\s*\)\s*(?:=>)?\s*\{{", rest)
+            if fm:
+                param = fm.group(1) or "event"
+                open_idx = m.end() + fm.end() - 1
+                close_idx = _match_brace(text, open_idx)
+                body = text[open_idx + 1:close_idx]
+            else:
+                nm = re.match(rf"({_IDENT})", rest)
+                if nm and nm.group(1) in self.functions:
+                    params, body_stmts, _dl = self.functions[nm.group(1)]
+                    param = params[0] if params else "event"
+                    body = "\n".join(s for _l, s in body_stmts)
+            if body is None:
+                continue
+            origin_checked = bool(re.search(
+                rf"\b{re.escape(param)}\.origin\b\s*(===|!==|==|!=)|\.origin\b[^\n;]*\b(includes|indexOf|startsWith)\b|allowedOrigins|trustedOrigins",
+                body))
+            if origin_checked:
+                continue  # origin-validated handler: event.data not a source
+            env = {f"{param}.data": _Taint("postMessage event.data (no origin check)",
+                                            ["source postMessage event.data (handler has no origin validation)"])}
+            stmts = [(hline + off, s) for off, (_l, s) in enumerate(_split_statements(body))]
+            # env keys with dots: match via member pattern in expr_taint
+            self._pm_env = env
+            for line, stmt in stmts:
+                am = re.match(rf"(?:const|let|var)?\s*({_IDENT}(?:\.{_IDENT})*)\s*(\+?=)\s*(.+)", stmt.strip(), re.S)
+                if am:
+                    rhs = am.group(3).rstrip(";")
+                    t = env.get(f"{param}.data") if re.search(rf"\b{re.escape(param)}\.data\b", rhs) else self.expr_taint(rhs, env)
+                    if t:
+                        env[am.group(1)] = t.hop(f"{am.group(1)} assigned (line {line})")
+                    elif am.group(2) == "=":
+                        env.pop(am.group(1), None)
+                self.check_sinks(line, stmt, env)
+
 
 def evaluate_dom_xss(js_text, url):
-    """Conservative static source->sink scan. Fires only when a sink
-    line references a variable assigned from a DOM source (or the
-    source expression inline) and no sanitizer guards that line.
-    Returns finding dicts (labeled candidates)."""
-    findings = []
+    """Framework-aware DOM-XSS dataflow scan (v15).
+
+    Flow-sensitive taint tracking from URL/router/postMessage sources
+    to HTML/code sinks, through assignments, destructuring, template
+    literals and helper functions, with sanitizer modeling (aliases,
+    numeric coercion) and framework sinks (React/Vue/Angular/Svelte/
+    jQuery). Returns finding dicts carrying the full taint path."""
     if not js_text:
-        return findings
-    lines = js_text.splitlines()
-    tainted = {}
-    assign_re = re.compile(r"(?:var|let|const)?\s*([A-Za-z_$][\w$]*)\s*=\s*([^;]+)")
-    for i, line in enumerate(lines):
-        m = assign_re.search(line)
-        if m:
-            var, expr = m.group(1), m.group(2)
-            for src in DOM_SOURCES:
-                if src in expr:
-                    tainted[var] = src
-                    break
-            else:
-                for var2, src in list(tainted.items()):
-                    if re.search(rf"\b{re.escape(var2)}\b", expr):
-                        tainted[var] = src
-                        break
-    for i, line in enumerate(lines):
-        for sink in DOM_SINKS:
-            if sink not in line:
-                continue
-            if any(san in line for san in DOM_SANITIZERS):
-                continue
-            hit_source = None
-            hit_var = None
-            for src in DOM_SOURCES:
-                if src in line:
-                    hit_source, hit_var = src, "(inline)"
-                    break
-            if hit_source is None:
-                for var, src in tainted.items():
-                    if re.search(rf"\b{re.escape(var)}\b", line):
-                        hit_source, hit_var = src, var
-                        break
-            if hit_source:
-                findings.append({
-                    "check": "dom-xss", "severity": "medium",
-                    "title": "DOM XSS candidate: tainted source reaches HTML sink",
-                    "target": url,
-                    "evidence": f"{url} line {i + 1}: source {hit_source} via {hit_var} -> sink {sink}: {line.strip()[:160]}",
-                    "why": "URL/referrer-controlled data written into the DOM as HTML executes attacker script in the victim's origin.",
-                    "fix": "Write text via textContent/createTextNode, or sanitize with DOMPurify before any HTML sink."})
-                break
-    return findings
+        return []
+    flow = _DomFlow(url)
+    text = _strip_js_comments(js_text)
+    # extract function definitions; blank their bodies for the main pass
+    main = text
+    fn_pat = re.compile(
+        rf"(?:function\s+({_IDENT})\s*\(([^)]*)\)\s*\{{)"
+        rf"|(?:(?:const|let|var)\s+({_IDENT})\s*=\s*(?:async\s*)?\(([^)]*)\)\s*=>\s*\{{)")
+    spans = []
+    for m in fn_pat.finditer(text):
+        name = m.group(1) or m.group(3)
+        raw_params = m.group(2) if m.group(1) else m.group(4)
+        params = [p.split("=")[0].strip() for p in (raw_params or "").split(",") if p.strip()]
+        open_idx = m.end() - 1
+        close_idx = _match_brace(text, open_idx)
+        body = text[open_idx + 1:close_idx]
+        def_line = text.count("\n", 0, m.start()) + 1
+        flow.functions[name] = (params, _split_statements(body), def_line)
+        spans.append((m.start(), close_idx + 1))
+    for a, b in sorted(spans, reverse=True):
+        main = main[:a] + " " * (b - a) + main[b:]
+    # summaries to a bounded fixpoint (helpers calling helpers)
+    for _round in range(3):
+        before = {k: (frozenset(v["ret_params"]), v["ret_source"], dict(v["sink_params"]))
+                  for k, v in flow.summaries.items()}
+        for name, (params, body_stmts, def_line) in flow.functions.items():
+            flow.summarize(name, params, body_stmts, def_line)
+        after = {k: (frozenset(v["ret_params"]), v["ret_source"], dict(v["sink_params"]))
+                 for k, v in flow.summaries.items()}
+        if before == after:
+            break
+    env = {}
+    flow.process(_split_statements(main), env)
+    flow.check_postmessage(text)
+    flow.check_templates(js_text, env)
+    # inline event.data source (legacy pattern: sink referencing event.data
+    # outside an extracted handler) — only when no handler was analyzed
+    return flow.findings
 
 
 def check_dom_xss(base):

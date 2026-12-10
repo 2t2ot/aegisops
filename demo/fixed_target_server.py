@@ -222,6 +222,12 @@ class FixedHandler(BaseHTTPRequestHandler):
             import time as _time
             data = self._read_json()
             user = data.get("username", "")
+            if not isinstance(user, str):
+                # Fixed: operator-object credentials are invalid input,
+                # never a crash (a dict username must not reset the
+                # connection and cascade into unrelated probes).
+                self._json(401, {"error": "invalid credentials"})
+                return
             now = _time.time()
             count, locked_until = LOGIN_FAILURES.get(user, (0, 0))
             if now < locked_until:

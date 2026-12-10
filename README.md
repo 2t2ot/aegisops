@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-stdlib%20only-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
-![Tests](https://img.shields.io/badge/tests-1342%20green-success)
+![Tests](https://img.shields.io/badge/tests-1391%20green-success)
 ![CI](https://github.com/2t2ot/aegisops/actions/workflows/ci.yml/badge.svg)
 ![CodeQL](https://github.com/2t2ot/aegisops/actions/workflows/codeql.yml/badge.svg)
 
@@ -18,6 +18,25 @@ raw response, a curl command, and a hash-chained manifest.
 - **Live demo (Judge Mode, ~19s):** https://2t2ot.github.io/aegisops/
 - **Repository:** https://github.com/2t2ot/aegisops
 - **Benchmark:** [BENCHMARK.md](BENCHMARK.md) — published recall/precision numbers, methodology, reproducibility
+
+## Latest capability jump (v15, Dec 10 2026)
+
+v15 replaces the DOM-XSS line scan with a **framework-aware dataflow
+engine**: flow-sensitive taint tracking through multi-hop assignments,
+destructuring, template literals and helper functions (interprocedural
+summaries — a helper that sinks its parameter or returns tainted data
+is proven, a helper that sanitizes its return is proven clean),
+sanitizer aliases, router-param sources, and framework sinks (React
+`dangerouslySetInnerHTML`, Vue `v-html`, Angular trust bypass +
+`[innerHTML]`, Svelte `{@html}`, jQuery HTML insertion), with
+postMessage handlers flagged only when they skip origin validation.
+Every finding carries its full taint path. Measured separately:
+**18/18 weak/fixed pattern pairs pass**, 4 findings on the weak SPA
+bundle vs 0 on the fixed twin (`evaluation-v15/domxss.json`,
+`demo/run_domxss_eval.py`). Static analysis only — no JS execution,
+no cross-file module resolution; the 85.5% weak-apps headline (v11
+measurement) is unchanged until re-measured. Full detail:
+[V15-NOTES.md](V15-NOTES.md).
 
 ## Verified demo result (v12, recorded Dec 8 2026)
 
@@ -49,7 +68,7 @@ Full detail: [V12-NOTES.md](V12-NOTES.md), [EVAL-V11.md](EVAL-V11.md).
 | Fix survival | **74/74 sibling mutations resisted, 0 breached** |
 | Evidence completeness | **100%** (67/67 findings carry curl + raw HTTP bundles) |
 | Estate mode | **29/100** across 4 storefronts (115 findings), 1.12× parallel speedup (median of 3, shared VM) |
-| Tests | **1342 green** (full-suite run after v14 hardening; CI-gated on every push) |
+| Tests | **1391 green** (full-suite run after v15 DOM-XSS dataflow; CI-gated on every push) |
 | CI | GitHub Actions: pytest + ruff + mypy + pip-audit + SARIF/replay smoke + demo eval, CodeQL, secret scan, SBOM — all SHA-pinned |
 | Replay | `--replay recording-v12.json` → **identical findings hash, 0 misses, offline** |
 
@@ -65,7 +84,7 @@ python3 demo/run_demo_v12.py            # full loop on loopback twins
 python3 -m aegisops.agent https://your-own-site --safe        # passive posture, any site
 python3 -m aegisops.agent https://your-own-site --deep --require-ownership --ownership-token <tok>
 python3 -m aegisops.agent --replay recording-v12.json         # reproduce the recorded run offline
-python3 -m unittest discover tests      # 1342 tests
+python3 -m unittest discover tests      # 1391 tests
 ```
 
 Exit codes: `0` clean (or below `--fail-on`), `1` findings at/above
@@ -217,7 +236,7 @@ aegisops/   agent · tools (52 probes) · attackpath · evidence · mutations ·
             compliance · configscan · replay · safety · llm · alerts · jira
             prloop · badge · mcp_server · server (tenant SaaS core) · sarif
 demo/       weak/fixed/partial/legacy twins · vibe app · TLS target · runners
-tests/      1342 tests (unit · detectors · SARIF · replay · safety · SaaS · demo-data)
+tests/      1391 tests (unit · detectors · SARIF · replay · safety · SaaS · demo-data)
 static-demo-v10/ interactive Judge Mode demo (what-if simulator, time machine)
 integrations/ GitHub Action (SARIF upload) · Jira payloads
 ```
