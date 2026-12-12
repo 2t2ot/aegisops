@@ -1,0 +1,149 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "AegisOps",
+     "version": "9.0.0",
+     "informationUri": "https://github.com/2t2ot/aegisops",
+     "rules": [
+      {
+       "id": "aegisops/idor-static-candidate",
+       "name": "idor_static_candidate",
+       "shortDescription": {
+        "text": "Authed object endpoint with no ownership check found statically (not confirmed)"
+       },
+       "fullDescription": {
+        "text": "Static candidate only; confirmation requires a booted staging target with owner/attacker accounts."
+       },
+       "help": {
+        "text": "Add an ownership check scoping the fetch to the authenticated principal, or document the route as public-by-design."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "aegisops",
+         "idor"
+        ],
+        "security-severity": "5.5",
+        "precision": "medium"
+       }
+      }
+     ]
+    }
+   },
+   "invocations": [
+    {
+     "executionSuccessful": true
+    }
+   ],
+   "results": [
+    {
+     "ruleId": "aegisops/idor-static-candidate",
+     "level": "warning",
+     "kind": "fail",
+     "message": {
+      "text": "GET /api/orders/:id \u2014 authed object endpoint, no ownership check or role restriction found statically"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "app.js"
+        },
+        "region": {
+         "startLine": 69
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "aegisops/v1": "b2efd7b1d075a0d0b8d87612e0be0108"
+     },
+     "properties": {
+      "state": "suspected",
+      "reason": "authed object endpoint, no ownership check or role restriction found statically",
+      "evidence": ""
+     }
+    },
+    {
+     "ruleId": "aegisops/idor-static-candidate",
+     "level": "warning",
+     "kind": "fail",
+     "message": {
+      "text": "GET /api/invoices/:id \u2014 authed object endpoint, no ownership check or role restriction found statically"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "app.js"
+        },
+        "region": {
+         "startLine": 76
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "aegisops/v1": "a3254c5bd9de0bacb86ff74b8e62fef9"
+     },
+     "properties": {
+      "state": "suspected",
+      "reason": "authed object endpoint, no ownership check or role restriction found statically",
+      "evidence": ""
+     }
+    },
+    {
+     "ruleId": "aegisops/idor-static-candidate",
+     "level": "note",
+     "kind": "fail",
+     "message": {
+      "text": "GET /api/notes/:id \u2014 ownership-check-in-handler"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "app.js"
+        },
+        "region": {
+         "startLine": 83
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "aegisops/v1": "51b75c2e987783fd8f2ac58da89b0ebd"
+     },
+     "properties": {
+      "state": "suppressed",
+      "reason": "ownership-check-in-handler",
+      "evidence": "ownership comparison in handler body"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "ownership-check-in-handler \u2014 ownership comparison in handler body"
+      }
+     ]
+    }
+   ],
+   "properties": {
+    "tier": "static-only",
+    "counts": {
+     "endpoints": 5,
+     "candidates": 2,
+     "suppressed": 1,
+     "confirmed": 0
+    }
+   }
+  }
+ ]
+}

@@ -23,6 +23,26 @@ targets; write-class confirmation runs sandbox-only.
 - **Live demo (Judge Mode):** https://sableproof.github.io/aegisops/
 - **Repository:** https://github.com/sableproof/aegisops
 
+## 30-second demo
+
+```bash
+python3 -m aegisops demo
+```
+```text
+AegisOps demo — seeded app written by us, loopback only; proves the pipeline, not real-world recall
+[confirmed] IDOR/BOLA: GET /api/orders/:id — owner alice -> 200; attacker bob -> 200 (owner marker leaked)
+[suppressed:ownership-check-in-controller] GET /api/notes/:id
+[decoy clean] GET /api/docs/:id
+sandbox proof: 5/5 steps pass; decoy false-confirmations: 0; total ~4s
+```
+The demo app is ours and seeded; it proves the loop, not real-world
+recall, and its numbers are in no benchmark table. It has no target
+parameter, so it cannot be pointed at another host (tested in CI).
+Sample outputs: [proof bundle](docs/examples/sample-proof-bundle.md) ·
+[static SARIF](docs/examples/sample-static.sarif.json).
+Safety/limits first: [docs/SAFETY.md](docs/SAFETY.md) ·
+[docs/THREAT-MODEL.md](docs/THREAT-MODEL.md).
+
 ## Quickstart (< 1 minute)
 
 ```bash
@@ -67,6 +87,8 @@ Full methodology and raw hashes: [BENCHMARK.md](BENCHMARK.md),
 | Fixed twin (false-positive proof) | **0 findings** |
 | 50 real sites (passive checks only) | precision 98.23% (333 TP / 6 FP, adjudicated). Recall on real sites is not measurable and is **not claimed** |
 | Seeded estate (our own — sanity gate, not evidence) | 62/63 detected (98.4% of our own seeded estate — circular, never a headline) |
+| Held-out static run (30 pre-registered Express repos, Dec 12) | 15 candidates, **6/15 labeled real** (suspected, unconfirmed; candidate review rate 40%, Wilson 95% CI 20–64%), 6 FP, 3 public-by-design; 24/30 repos zero candidates. No recall claim. [benchmarks/held-out/RESULTS.md](benchmarks/held-out/RESULTS.md) |
+| Real-repo boot measurement (10 repos, Dec 12) | booted 1/10, authenticated 0/10, 20 candidates, **0 confirmed** — confirmation rate on real apps still unmeasured. [benchmarks/real-repos/RESULTS.md](benchmarks/real-repos/RESULTS.md) |
 | Demo estate | 67 findings with OSV data; 63 without (5 OSV advisories close by upgrading packages, shown open, never hidden) |
 
 Independent head-to-head (Dec 12, 2026; losses first, reproducible script
@@ -98,6 +120,8 @@ hash-chained audit log, kill switch. Threat model for the tool itself:
 - [COMPARISON.md](COMPARISON.md) — fair comparison with other scanners
 - [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) — security of the tool itself
 - [docs/CASE-STUDY.md](docs/CASE-STUDY.md) — real responsible disclosures
+- [docs/SAFETY.md](docs/SAFETY.md) — what it sends, what it never does, minimal token scopes
+- [benchmarks/held-out/](benchmarks/held-out/RESULTS.md) — pre-registered held-out run, losses first
 - [INTEGRATIONS.md](INTEGRATIONS.md) · [PLUGINS.md](PLUGINS.md) · [SECURITY.md](SECURITY.md)
 - [docs/history/](docs/history/) — version notes and old reports (v7–v15)
 

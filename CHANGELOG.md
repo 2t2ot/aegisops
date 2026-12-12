@@ -1,5 +1,27 @@
 # Changelog
 
+## v16.4.0 (Dec 12, 2026) — Claude-loop round 4
+
+- Public-by-design suppression: demote, never delete. Positive
+  evidence only (optional-auth middleware, @public marker,
+  public:true config) AND no sensitive-field references in the
+  handler; route name alone never suppresses; adversarial fixture
+  (public-looking route returning email/password stays a candidate,
+  conflict recorded). Suppressed items stay in static reports and in
+  SARIF as suppression entries with reason + evidence
+  (`aegisops static <repo> --sarif`). 7 new tests.
+- Held-out run: criteria/rubric/query pre-registered and committed
+  before selection (benchmarks/held-out/PREREGISTRATION.md), frozen
+  tag heldout-freeze-v16.4.0, 30 repos static-only. Losses first:
+  15 candidates, 6/15 labeled real (suspected, unconfirmed; review
+  rate 40%, Wilson CI 20-64%), 6 FP, 3 public-by-design, 24/30 repos
+  zero candidates, suppression audit 0 confirmed FN / 13 unverified
+  intra-role. Deviations logged in RESULTS.md; no recall claim.
+- README first screen: 30-second demo with output, held-out +
+  real-repo rows in honest-numbers table, SAFETY/limits links,
+  sample proof bundle + static SARIF in docs/examples/ (synthetic,
+  redacted).
+
 ## v16.3.0 (Dec 12, 2026) — Claude-loop round 3
 
 - Zero-setup demo (`python3 -m aegisops demo`, aegisops/demo.py): one
