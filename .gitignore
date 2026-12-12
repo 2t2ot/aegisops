@@ -19,3 +19,8 @@ voices/
 benchmarks/real-repos/CANDIDATES.md
 benchmarks/real-repos/work/
 benchmarks/real-repos/raw/
+
+# Held-out private details: never commit
+benchmarks/held-out/CANDIDATES.md
+benchmarks/held-out/raw/
+benchmarks/held-out/work/

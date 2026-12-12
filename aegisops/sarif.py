@@ -156,3 +156,60 @@ def validate_sarif(doc):
                 if not uri:
                     errors.append(f"runs[{ri}].results[{res_i}]: location uri missing")
     return errors
+
+
+def render_static_sarif(report):
+    """SARIF for the static-only tier. Candidates are results;
+    suppressed items are ALSO results carrying a SARIF `suppressions`
+    entry (demote, never delete) so code-scanning consumers can audit
+    every dismissal with its reason code + positive evidence."""
+    rule = {
+        "id": "aegisops/idor-static-candidate",
+        "name": "idor_static_candidate",
+        "shortDescription": {"text": "Authed object endpoint with no "
+                                     "ownership check found statically "
+                                     "(not confirmed)"},
+        "fullDescription": {"text": "Static candidate only; confirmation "
+                                    "requires a booted staging target "
+                                    "with owner/attacker accounts."},
+        "help": {"text": "Add an ownership check scoping the fetch to "
+                         "the authenticated principal, or document the "
+                         "route as public-by-design."},
+        "defaultConfiguration": {"level": "warning"},
+        "properties": {"tags": ["security", "aegisops", "idor"],
+                       "security-severity": "5.5", "precision": "medium"},
+    }
+    results = []
+    for item in report.get("candidates", []) + report.get("suppressed", []):
+        res = {
+            "ruleId": rule["id"],
+            "level": "warning" if item.get("state") != "suppressed" else "note",
+            "kind": "fail",
+            "message": {"text": "%s %s — %s" % (
+                item.get("method", ""), item.get("path", ""),
+                item.get("reason", ""))},
+            "locations": [{"physicalLocation": {
+                "artifactLocation": {"uri": item.get("file", "")},
+                "region": {"startLine": max(1, item.get("line", 1))}}}],
+            "partialFingerprints": {"aegisops/v1": hashlib.sha256(
+                ("%s|%s|%s" % (item.get("method"), item.get("path"),
+                               item.get("file"))).encode()).hexdigest()[:32]},
+            "properties": {"state": item.get("state", ""),
+                           "reason": item.get("reason", ""),
+                           "evidence": item.get("evidence", "")},
+        }
+        if item.get("state") == "suppressed":
+            res["suppressions"] = [{
+                "kind": "external",
+                "status": "accepted",
+                "justification": "%s — %s" % (item.get("reason", ""),
+                                              item.get("evidence", "")),
+            }]
+        results.append(res)
+    run = {"tool": {"driver": {"name": TOOL_NAME, "version": TOOL_VERSION,
+                               "informationUri": TOOL_URI, "rules": [rule]}},
+           "invocations": [{"executionSuccessful": True}],
+           "results": results,
+           "properties": {"tier": report.get("tier", "static-only"),
+                          "counts": report.get("counts", {})}}
+    return {"$schema": SARIF_SCHEMA, "version": SARIF_VERSION, "runs": [run]}

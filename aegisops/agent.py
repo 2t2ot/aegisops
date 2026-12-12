@@ -858,11 +858,17 @@ def main(argv=None):
         from .demo import run_demo
         return 0 if run_demo()["ok"] else 1
     if argv[:1] == ["static"]:
-        if len(argv) != 2:
-            print("usage: aegisops static <repo-path>")
+        if len(argv) not in (2, 3) or (len(argv) == 3
+                                       and argv[2] != "--sarif"):
+            print("usage: aegisops static <repo-path> [--sarif]")
             return 2
         from .idor import static_report
         report = static_report(argv[1])
+        if len(argv) == 3:
+            from .sarif import render_static_sarif
+            print(json.dumps(render_static_sarif(report), indent=2,
+                             sort_keys=True))
+            return 0
         print("## AegisOps static-only tier")
         print(report["label"] + " — nothing here is confirmed; "
               "confirmation needs a booted staging target.")

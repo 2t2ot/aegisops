@@ -107,6 +107,21 @@ _OWNERSHIP_RE = re.compile(
     + r"|(?:findOne|find|findFirst|findUnique)\s*\(\s*\{[^}]*"
       r"(?:owner|author|user|tenant)(?:Id|_id)?\s*:\s*" + _PRINCIPAL
     + r"|status\(403\)", re.I)
+# Public-by-design suppression (round 4): positive evidence ONLY.
+# A route name like /public/ is a hint, never proof. Suppression
+# requires an explicit marker (optional-auth middleware, @public
+# comment, public:true config) AND a handler with no sensitive-field
+# references. Demote, never delete: suppressed items stay in reports
+# and SARIF (as suppression entries) with reason + evidence.
+_OPTIONAL_AUTH_RE = re.compile(
+    r"\b(optionalAuth|authOptional|maybeAuth|optionalAuthentication)\b"
+    r"|\bauth\.optional\b|\boptional\s*:\s*true\b", re.I)
+_PUBLIC_MARKER_RE = re.compile(
+    r"@public\b|//\s*public\b|/\*\s*public\b|public\s+(?:route|endpoint)\b"
+    r"|\bpublic\s*:\s*true\b|\baccess\s*:\s*['\"]public['\"]", re.I)
+_SENSITIVE_FIELD_RE = re.compile(
+    r"\b(password|passwd|email|token|secret|ssn|credit_?card|private_?key"
+    r"|api_?key|refresh_?token|session_?secret)\b", re.I)
 _FETCH_RE = re.compile(
     r"(findById|findOne|findUnique|findFirst|\w+\[req\.params\.(\w+)\]|"
     r"req\.params\.(\w+))")
@@ -127,6 +142,8 @@ class Endpoint:
     handler_name: str = ""
     role_restricted: bool = False
     suppressed_reason: str = ""   # auditable reason code, "" = candidate
+    suppressed_evidence: str = ""  # positive-evidence line for suppression
+    suppression_conflict: str = ""  # why public evidence was NOT trusted
 
     @property
     def is_object_endpoint(self):
@@ -218,13 +235,32 @@ def read_express_code(repo_path):
     funcs = _function_index(texts)
     endpoints = []
 
-    def finish(ep, handler_body, mw_blob):
+    def finish(ep, handler_body, mw_blob, context=""):
         if ep.role_restricted:
             ep.suppressed_reason = "role-restricted-middleware"
+            ep.suppressed_evidence = "role middleware in route chain"
         elif ep.has_ownership_check:
             ep.suppressed_reason = ("ownership-check-in-controller"
                                     if ep.handler_name else
                                     "ownership-check-in-handler")
+            ep.suppressed_evidence = "ownership comparison in handler body"
+        else:
+            marker = (_OPTIONAL_AUTH_RE.search(mw_blob)
+                      or _PUBLIC_MARKER_RE.search(context)
+                      or _PUBLIC_MARKER_RE.search(mw_blob))
+            if marker:
+                sensitive = _SENSITIVE_FIELD_RE.search(handler_body or "")
+                if sensitive:
+                    # Adversarial case: public-looking route returning
+                    # private data stays a candidate, conflict recorded.
+                    ep.suppression_conflict = (
+                        "public marker %r not trusted: handler references "
+                        "sensitive field %r" % (marker.group(0),
+                                                sensitive.group(0)))
+                else:
+                    ep.suppressed_reason = "public-by-design-positive-evidence"
+                    ep.suppressed_evidence = (
+                        "explicit public marker: " + marker.group(0))
         endpoints.append(ep)
 
     for rel, text in sorted(texts.items()):
@@ -250,7 +286,8 @@ def read_express_code(repo_path):
                 handler_start=h_start, handler_end=h_end,
                 handler_name=handler_name,
                 role_restricted=bool(_ROLE_MW.search(mw_blob)))
-            finish(ep, handler, mw_blob)
+            finish(ep, handler, mw_blob,
+                   context=text[max(0, m.start() - 240):m.start()])
         for m in _CONFIG_ROUTE_RE.finditer(text):
             method, route, rest = m.group(1).upper(), m.group(2), m.group(3)
             hm = re.search(r"handler\s*:\s*([A-Za-z_$][\w$.]*)", rest)
@@ -299,7 +336,9 @@ def static_report(repo_path):
                                    "check or role restriction found "
                                    "statically") for e in cands],
         "suppressed": [dict(e.to_dict(), state="suppressed",
-                            reason=e.suppressed_reason) for e in suppressed],
+                            reason=e.suppressed_reason,
+                            evidence=e.suppressed_evidence)
+                       for e in suppressed],
         "counts": {"endpoints": len(endpoints),
                    "candidates": len(cands),
                    "suppressed": len(suppressed), "confirmed": 0},
