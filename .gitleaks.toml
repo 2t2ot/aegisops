@@ -17,6 +17,8 @@ paths = [
   '''aegisops-report.*\.json$''',
   '''recording-.*\.json$''',
   '''demo-data\.json$''',
+  # Archived demo artifacts (planted fake secrets, v7-v15 reports):
+  '''docs/history/.*''',
 ]
 regexes = [
   '''planted-[a-z0-9-]+''',
