@@ -1,0 +1,2 @@
+webgoat-2023.4.jar db37949d79a5926d6b67c321af387ca17f7fbe590840bc8bcfd1caeb38303bb4 101947142
+juice-shop-20.5.0_node24_linux_x64.tgz 555199de5c06cbc7eae3dbbe9d7d30ba37b2ef6c088ad77d6c4c08812322109d 62722709 (deleted after EDQUOT extract failure)

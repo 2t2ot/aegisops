@@ -1,0 +1,11 @@
+[2026-12-12T02:47:38Z] starting WebGoat jar on http://127.0.0.1:8080/WebGoat/
+benchmarks/independent/scripts/run_benchmark.sh: line 21: ../raw/webgoat.pid: No such file or directory
+[2026-12-12T02:48:43Z] up: HTTP 302 after 32x2s
+home HTTP 302 0B
+[2026-12-12T02:48:43Z] AegisOps deep (loopback lab)
+aegisops exit=0 secs=112
+[2026-12-12T02:50:35Z] Nuclei (tags cve,misconfig,exposure,default-login; sev low+)
+tee: raw/webgoat-nuclei.time: Disk quota exceeded
+nuclei exit=0 secs=525
+[2026-12-12T02:59:20Z] done webgoat
+cat: raw/webgoat.pid: No such file or directory

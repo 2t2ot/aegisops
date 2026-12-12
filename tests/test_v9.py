@@ -134,7 +134,7 @@ class DemoDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.load(open(os.path.join(ROOT, "static-demo", "demo-data.json")))
-        cls.v9 = json.load(open(os.path.join(ROOT, "aegisops-report-v9.json")))
+        cls.v9 = json.load(open(os.path.join(ROOT, "docs/history/aegisops-report-v9.json")))
 
     def test_demo_data_matches_v9_recorded_run(self):
         rec = self.data["recordedRun"]

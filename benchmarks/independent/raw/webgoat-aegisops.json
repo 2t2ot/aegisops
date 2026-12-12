@@ -1,0 +1,1289 @@
+{
+  "score": 69,
+  "findings": [
+    {
+      "check": "exposed-files",
+      "severity": "critical",
+      "title": "Sensitive file publicly reachable: /actuator/env",
+      "target": "http://127.0.0.1:8080/WebGoat/actuator/env",
+      "evidence": "HTTP 200, 22993 bytes, content signature: actuator env; differs from soft-404 baseline",
+      "why": "Secrets/source exposure leads directly to compromise.",
+      "fix": "Block the path at the edge and rotate any exposed secrets.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "exposed-files|Sensitive file publicly reachable: /actuator/env|http://127.0.0.1:8080/WebGoat/actuator/env",
+        "check": "exposed-files",
+        "title": "Sensitive file publicly reachable: /actuator/env",
+        "severity": "critical",
+        "target": "http://127.0.0.1:8080/WebGoat/actuator/env",
+        "evidence": "HTTP 200, 22993 bytes, content signature: actuator env; differs from soft-404 baseline",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/actuator/env",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "application/vnd.spring-boot.actuator.v3+json",
+              "Date": "Sat, 12 Dec 2026 02:49:04 GMT"
+            },
+            "response_body": "{\n  \"activeProfiles\" : [ ],\n  \"propertySources\" : [ {\n    \"name\" : \"server.ports\",\n    \"properties\" : {\n      \"local.server.port\" : {\n        \"value\" : 8080\n      }\n    }\n  }, {\n    \"name\" : \"servletContextInitParams\",\n    \"properties\" : { }\n  }, {\n    \"name\" : \"systemProperties\",\n    \"properties\" : {\n      \"java.specification.version\" : {\n        \"value\" : \"17\"\n      },\n      \"sun.jnu.encoding\" : {\n        \"value\" : \"ANSI_X3.4-1968\"\n      },\n      \"java.class.path\" : {\n        \"value\" : \"webgoat-2023.4.jar\"\n      },\n      \"java.vm.vendor\" : {\n        \"value\" : \"Eclipse Adoptium\"\n      },\n      \"sun.arch.data.model\" : {\n        \"value\" : \"64\"\n      },\n      \"java.vendor.url\" : {\n        \"value\" : \"https://adoptium.net/\"\n      },\n      \"user.timezone\" : {\n        \"value\" : \"Etc/UTC\"\n      },\n      \"java.vm.specification.version\" : {\n        \"value\" : \"17\"\n      },\n      \"os.name\" : {\n        \"value\" : \"Linux\"\n      },\n      \"sun.java.launcher\" : {\n        \"value\" : \"SUN_STANDARD\"\n      },\n      \"user.country\" : {\n        \"value\" : \"US\"\n      },\n      \"sun.boot.library.path\" : {\n        \"value\" : \"/home/hatch/tools/jdk-17.0.21.1+2-jre/lib\"\n      },\n      \"sun.java.command\" : {\n        \"value\" : \"******\"\n      },\n      \"jdk.debug\" : {\n        \"value\" : \"release\"\n      },\n      \"sun.cpu.endian\" : {\n        \"value\" : \"little\"\n      },\n      \"user.home\" : {\n        \"value\" : \"/root\"\n      },\n      \"user.language\" : {\n        \"value\" : \"en\"\n      },\n      \"java.specification.vendor\" : {\n        \"value\" : \"Oracle Corporation\"\n      },\n      \"java.version.date\" : {\n        \"value\" : \"2026-11-17\"\n      },\n      \"java.home\" : {\n        \"value\" : \"/home/hatch/tools/jdk-17.0.21.1+2-jre\"\n      },\n      \"file.separator\" : {\n        \"value\" : \"/\"\n      },\n      \"java.vm.compressedOopsMode\" : {\n        \"value\" : \"32-bit\"\n      },\n      \"line.separator\" : {\n        \"value\" : \"\\n\"\n      },\n      \"java.vm.specification.vendor\" : {\n        \"value\" : \"Oracle Corporation\"\n      },\n      \"java.specification.name\" : {\n        \"value\" : \"Java Platform API Specification\"\n      },\n      \"FILE_LOG_CHARSET\" : {\n        \"value\" : \"US-ASCII\"\n      },\n      \"java.awt.headless\" : {\n        \"value\" : \"true\"\n      },\n      \"java.protocol.handler.pkgs\" : {\n        \"value\" : \"org.springframework.boot.loader\"\n      },\n      \"sun.management.compiler\" : {\n        \"value\" : \"HotSpot 64-Bit Tiered Compilers\"\n      },\n      \"java.runtime.version\" : {\n        \"value\" : \"17.0.21.1+2\"\n      },\n      \"user.name\" : {\n        \"value\" : \"root\"\n      },\n      \"path.separator\" : {\n        \"value\" : \":\"\n      },\n      \"os.version\" : {\n        \"value\" : \"7.0.0-56-generic\"\n      },\n      \"java.runtime.name\" : {\n        \"value\" : \"OpenJDK Runtime Environment\"\n      },\n      \"file.encoding\" : {\n        \"value\" : \"ANSI_X3.4-1968\"\n      },\n      \"spring.beaninfo.ignore\" : {\n        \"value\" : \"true\"\n      },\n      \"sun.nio.ch.bugLevel\" : {\n        \"value\" : \"\"\n      },\n      \"java.vm.name\" : {\n        \"value\" : \"OpenJDK 64-Bit Server VM\"\n      },\n      \"java.vendor.version\" : {\n        \"value\" : \"Temurin-17.0.21.1+2\"\n      },\n      \"java.vendor.url.bug\" : {\n        \"value\" : \"https://github.com/adoptium/adoptium-support/issues\"\n      },\n      \"java.io.tmpdir\" : {\n        \"value\" : \"/tmp\"\n      },\n      \"com.zaxxer.hikari.pool_number\" : {\n        \"value\" : \"1\"\n      },\n      \"java.version\" : {\n        \"value\" : \"17.0.21.1\"\n      },\n      \"user.dir\" : {\n        \"value\" : \"/home/hatch/workspace/hackathons/agent-project/benchmarks/independent/targets\"\n      },\n      \"os.arch\" : {\n        \"value\" : \"amd64\"\n      },\n      \"java.vm.specification.name\" : {\n        \"value\" : \"Java Virtual Machine Specification\"\n      },\n      \"PID\" : {\n        \"value\" : \"69284\"\n      },\n      \"CONSOLE_LOG_CHARSET\" : {\n        \"value\" : \"US-ASCII\"\n      },\n      \"native.encoding\" : {\n        \"value\" : \"ANSI_X3.4-1968\"\n      },\n      \"java.library.path\" : {\n        \"value\" : \"/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib\"\n      },\n      \"java.vm.info\" : {\n        \"value\" : \"mixed mode, sharing\"\n      },\n      \"java.vendor\" : {\n        \"value\" : \"Eclipse Adoptium\"\n      },\n      \"java.vm.version\" : {\n        \"value\" : \"17.0.21.1+2\"\n      },\n      \"java.specification.maintenance.version\" : {\n        \"value\" : \"1\"\n      },\n      \"sun.io.unicode.encoding\" : {\n        \"value\" : \"UnicodeLittle\"\n      },\n      \"java.class.version\" : {\n        \"value\" : \"61.0\"\n      }\n    }\n  }, {\n    \"name\" : \"systemEnvironment\",\n    \"properties\" : {\n      \"PATH\" : {\n        \"value\" : \"/home/hatch/tools/bin:/opt/hatch/bin:/opt/hatch-image/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n        \"origin\" : \"System Environment Property \\\"PATH\\\"\"\n      },\n      \"NO_PROXY\" : {\n        \"value\" : \"localhost,127.0.0.1,::1,[::1],198.19.0.1,198.19.0.2,fd8b:4f84:7d32:99::1,[fd8b:4f84:7d32:99::1],fd8b:4f84:7d32:99::2,[fd8b:4f84:7d32:99::2]\",\n        \"origin\" : \"System Environment Property \\\"NO_PROXY\\\"\"\n      },\n      \"https_proxy\" : {\n        \"value\" : \"http://hatch-runtime:<redacted:sha256:d22a82c5>@hatch-egress-proxy:3128\",\n        \"origin\" : \"System Environment Property \\\"https_proxy\\\"\"\n      },\n      \"WGETRC\" : {\n        \"value\" : \"/opt/hatch/runtime-cell/etc/wgetrc\",\n        \"origin\" : \"System Environment Property \\\"WGETRC\\\"\"\n      },\n      \"JARVIS_CD_PINNED\" : {\n        \"value\" : \"0\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_CD_PINNED\\\"\"\n      },\n      \"JARVIS_REQUEST_MODE\" : {\n        \"value\" : \"production\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_REQUEST_MODE\\\"\"\n      },\n      \"JARVIS_FQDN\" : {\n        \"value\" : \"2cc78669-fa1c-440a-9f37-f22c255e6fb3.metaaivm.com\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_FQDN\\\"\"\n      },\n      \"NODE_USE_ENV_PROXY\" : {\n        \"value\" : \"1\",\n        \"origin\" : \"System Environment Property \\\"NODE_USE_ENV_PROXY\\\"\"\n      },\n      \"PWD\" : {\n        \"value\" : \"/home/hatch/workspace/hackathons/agent-project/benchmarks/independent/targets\",\n        \"origin\" : \"System Environment Property \\\"PWD\\\"\"\n      },\n      \"JARVIS_MEMORY_SOCK\" : {\n        \"value\" : \"/run/hatch/memory/memory.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_MEMORY_SOCK\\\"\"\n      },\n      \"CURL_CA_BUNDLE\" : {\n        \"value\" : \"/run/hatch/egress-tls/ca-bundle.pem\",\n        \"origin\" : \"System Environment Property \\\"CURL_CA_BUNDLE\\\"\"\n      },\n      \"PYTHONPATH\" : {\n        \"value\" : \"/home/hatch/workspace/hackathons/agent-project\",\n        \"origin\" : \"System Environment Property \\\"PYTHONPATH\\\"\"\n      },\n      \"JARVIS_INFERENCE_PROXY_SOCK\" : {\n        \"value\" : \"/run/hatch/proxy/inference.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_INFERENCE_PROXY_SOCK\\\"\"\n      },\n      \"AWS_CA_BUNDLE\" : {\n        \"value\" : \"/run/hatch/egress-tls/ca-bundle.pem\",\n        \"origin\" : \"System Environment Property \\\"AWS_CA_BUNDLE\\\"\"\n      },\n      \"REQUESTS_CA_BUNDLE\" : {\n        \"value\" : \"/run/hatch/egress-tls/ca-bundle.pem\",\n        \"origin\" : \"System Environment Property \\\"REQUESTS_CA_BUNDLE\\\"\"\n      },\n      \"OLDPWD\" : {\n        \"value\" : \"/home/hatch/workspace/hackathons/agent-project/benchmarks/independent\",\n        \"origin\" : \"System Environment Property \\\"OLDPWD\\\"\"\n      },\n      \"ALL_PROXY\" : {\n        \"value\" : \"http://hatch-runtime:<redacted:sha256:d22a82c5>@hatch-egress-proxy:3128\",\n        \"origin\" : \"System Environment Property \\\"ALL_PROXY\\\"\"\n      },\n      \"JARVIS_SECURITY_SOCK\" : {\n        \"value\" : \"/run/hatch/safety/security.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_SECURITY_SOCK\\\"\"\n      },\n      \"TMPDIR\" : {\n        \"value\" : \"/home/hatch/workspace/tmp-bench\",\n        \"origin\" : \"System Environment Property \\\"TMPDIR\\\"\"\n      },\n      \"GIT_SSL_CAINFO\" : {\n        \"value\" : \"/run/hatch/egress-tls/ca-bundle.pem\",\n        \"origin\" : \"System Environment Property \\\"GIT_SSL_CAINFO\\\"\"\n      },\n      \"JARVIS_DAEMON_EGRESS_APPROVAL_SOCK\" : {\n        \"value\" : \"/run/hatch/sentinel/daemon-egress-approvals.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_DAEMON_EGRESS_APPROVAL_SOCK\\\"\"\n      },\n      \"JARVIS_EGRESS_APPROVAL_EVENTS_SOCK\" : {\n        \"value\" : \"/run/hatch/daemon/egress-approvals-events.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_EGRESS_APPROVAL_EVENTS_SOCK\\\"\"\n      },\n      \"JARVIS_PRESENTATION_LOCALE\" : {\n        \"value\" : \"en-US\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_PRESENTATION_LOCALE\\\"\"\n      },\n      \"JARVIS_HATCHLING_ID\" : {\n        \"value\" : \"2cc78669-fa1c-440a-9f37-f22c255e6fb3\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_HATCHLING_ID\\\"\"\n      },\n      \"HATCH_API_SOCKET\" : {\n        \"value\" : \"/run/hatch/daemon/http-api.sock\",\n        \"origin\" : \"System Environment Property \\\"HATCH_API_SOCKET\\\"\"\n      },\n      \"JARVIS_USER_TIMEZONE\" : {\n        \"value\" : \"Africa/Cairo\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_USER_TIMEZONE\\\"\"\n      },\n      \"SHLVL\" : {\n        \"value\" : \"2\",\n        \"origin\" : \"System Environment Property \\\"SHLVL\\\"\"\n      },\n      \"JARVIS_INFERENCE_HOSTNAME\" : {\n        \"value\" : \"b630af77-b874-4c5c-8450-2159426dfb9e\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_INFERENCE_HOSTNAME\\\"\"\n      },\n      \"JARVIS_TIER\" : {\n        \"value\" : \"prod\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_TIER\\\"\"\n      },\n      \"JARVIS_TRACE_CONTEXT\" : {\n        \"value\" : \"{\\\"agent_depth\\\":1,\\\"agent_id\\\":\\\"20aa8e7c-18ec-431b-9b82-06e249e2e747\\\",\\\"app_id\\\":\\\"hatch-web\\\",\\\"app_version\\\":\\\"2\\\",\\\"available_at_utc\\\":null,\\\"browser_node_capture\\\":\\\"no_device\\\",\\\"call_server_info_data\\\":null,\\\"channel\\\":\\\"main\\\",\\\"chat_context\\\":{\\\"chat_id\\\":\\\"cec26855-8d51-4c2d-8b3c-24389bb118f8\\\",\\\"chat_kind\\\":\\\"direct\\\",\\\"device_id\\\":\\\"c3e85eec-afe9-4c53-a5c7-3a8135fc507c\\\",\\\"event_kind\\\":\\\"message\\\",\\\"origin_provider\\\":\\\"main\\\",\\\"provider\\\":\\\"main\\\",\\\"require_mention\\\":false},\\\"client_interaction_id\\\":null,\\\"connection_id\\\":null,\\\"connector_caller\\\":\\\"agent_tool\\\",\\\"dequeued_at_ms\\\":null,\\\"device_family\\\":null,\\\"device_id\\\":null,\\\"enqueued_at_ms\\\":null,\\\"exec_chain\\\":{\\\"exec_chain_depth\\\":1,\\\"exec_chain_id\\\":\\\"d8874b9e-10e4-437a-b117-ea132ada3b9f\\\",\\\"exec_chain_root_component\\\":\\\"subagent_relay\\\",\\\"exec_chain_root_product_activation_id\\\":null,\\\"exec_chain_root_product_entity_id\\\":null,\\\"exec_chain_root_product_entity_kind\\\":null,\\\"exec_chain_root_product_flow\\\":null,\\\"exec_chain_root_product_surface\\\":null,\\\"exec_chain_root_request_origin\\\":\\\"internal.subagent_relay\\\",\\\"exec_chain_root_source\\\":\\\"runtime\\\",\\\"exec_chain_root_tool_call_id\\\":\\\"call_01a2681b725075baa483f6cae57a319e\\\",\\\"exec_chain_root_workflow_name\\\":null,\\\"exec_chain_root_workflow_run_id\\\":null,\\\"exec_chain_start_request_id\\\":\\\"req:fallback:submission:38af2b6e-7a23-fba3-301e-cb8a1fb11751\\\",\\\"exec_parent_tool_call_id\\\":\\\"call_01a2681b725075baa483f6cae57a319e\\\",\\\"exec_tool_call_id\\\":\\\"call_01a268261f247599b213e9951fc4cbbe\\\"},\\\"inference_workload_class\\\":\\\"interactive\\\",\\\"lane\\\":\\\"user_facing\\\",\\\"max_training_tier\\\":null,\\\"message_id\\\":\\\"01a2681b-4ec4-7ea7-83ab-84214791a99f\\\",\\\"message_sender\\\":{\\\"agent_id\\\":\\\"ffcf859b-9fec-4c01-955e-b88b0fe4a444\\\",\\\"kind\\\":\\\"agent\\\"},\\\"mode\\\":null,\\\"model\\\":\\\"Muse Spark\\\",\\\"parent_agent_id\\\":\\\"ffcf859b-9fec-4c01-955e-b88b0fe4a444\\\",\\\"parent_message_id\\\":\\\"38af2b6e-7a23-fba3-301e-cb8a1fb11751\\\",\\\"parent_request_id\\\":\\\"3a1aa2fc-2194-44cb-b67a-a9146d3a89f7\\\",\\\"policy_subject\\\":\\\"tool.exec\\\",\\\"proactivity_preparation\\\":false,\\\"product_activation_id\\\":null,\\\"product_entity_id\\\":null,\\\"product_entity_kind\\\":null,\\\"product_flow\\\":null,\\\"product_surface\\\":null,\\\"request_id\\\":\\\"req:fallback:submission:38af2b6e-7a23-fba3-301e-cb8a1fb11751\\\",\\\"request_mode\\\":null,\\\"request_origin\\\":\\\"internal.subagent_relay\\\",\\\"request_received_at_ms\\\":1797042876230,\\\"requester_source\\\":\\\"runtime\\\",\\\"requeued_after_restart\\\":null,\\\"root_agent_id\\\":\\\"ffcf859b-9fec-4c01-955e-b88b0fe4a444\\\",\\\"root_message_execution_id\\\":\\\"01a26819-3758-7c7e-a04b-5765fa67092b\\\",\\\"root_request_id\\\":\\\"3a1aa2fc-2194-44cb-b67a-a9146d3a89f7\\\",\\\"root_request_origin\\\":\\\"external.hatch_chat\\\",\\\"root_session_id\\\":\\\"ffcf859b-9fec-4c01-955e-b88b0fe4a444\\\",\\\"run_id\\\":null,\\\"schedule_attempt\\\":null,\\\"schedule_file_name\\\":null,\\\"schedule_id\\\":null,\\\"schedule_key\\\":null,\\\"scheduled_for_utc\\\":null,\\\"space_display_name\\\":null,\\\"space_id\\\":null,\\\"space_slug\\\":null,\\\"stream_owner_message_id\\\":\\\"01a2681b-4ec4-7ea7-83ab-84214791a99f\\\",\\\"submission_message_id\\\":\\\"01a2681b-4ec4-7ea7-83ab-84214791a99f\\\",\\\"thread_id\\\":\\\"cec26855-8d51-4c2d-8b3c-24389bb118f8\\\",\\\"thread_is_dictation_used\\\":false,\\\"timeline_anchor_at_ms\\\":1797042876230,\\\"transcript_surface\\\":\\\"main_chat\\\",\\\"trigger_reason\\\":null,\\\"ui_control_target_client_id\\\":null,\\\"user_agent\\\":null,\\\"workload\\\":\\\"runtime_exec\\\"}\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_TRACE_CONTEXT\\\"\"\n      },\n      \"JARVIS_BIN_DIR\" : {\n        \"value\" : \"/opt/hatch/bin\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_BIN_DIR\\\"\"\n      },\n      \"HTTP_PROXY\" : {\n        \"value\" : \"http://hatch-runtime:<redacted:sha256:d22a82c5>@hatch-egress-proxy:3128\",\n        \"origin\" : \"System Environment Property \\\"HTTP_PROXY\\\"\"\n      },\n      \"JARVIS_HOME\" : {\n        \"value\" : \"/home/hatch\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_HOME\\\"\"\n      },\n      \"JARVIS_IS_ASSIGNED\" : {\n        \"value\" : \"1\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_IS_ASSIGNED\\\"\"\n      },\n      \"JARVIS_AUTHD_SOCK\" : {\n        \"value\" : \"/run/hatch/auth/authd.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_AUTHD_SOCK\\\"\"\n      },\n      \"JARVIS_SANDBOX_API_SOCK\" : {\n        \"value\" : \"/run/hatch/sandbox-api/api.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_SANDBOX_API_SOCK\\\"\"\n      },\n      \"JARVIS_CD_CHANNEL\" : {\n        \"value\" : \"alpha\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_CD_CHANNEL\\\"\"\n      },\n      \"HTTPS_PROXY\" : {\n        \"value\" : \"http://hatch-runtime:<redacted:sha256:d22a82c5>@hatch-egress-proxy:3128\",\n        \"origin\" : \"System Environment Property \\\"HTTPS_PROXY\\\"\"\n      },\n      \"JARVIS_STEFI_PROXY_SOCK\" : {\n        \"value\" : \"/run/hatch/proxy/stefi.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_STEFI_PROXY_SOCK\\\"\"\n      },\n      \"NODE_EXTRA_CA_CERTS\" : {\n        \"value\" : \"/run/hatch/egress-tls/ca-bundle.pem\",\n        \"origin\" : \"System Environment Property \\\"NODE_EXTRA_CA_CERTS\\\"\"\n      },\n      \"all_proxy\" : {\n        \"value\" : \"http://hatch-runtime:<redacted:sha256:d22a82c5>@hatch-egress-proxy:3128\",\n        \"origin\" : \"System Environment Property \\\"all_proxy\\\"\"\n      },\n      \"_\" : {\n        \"value\" : \"/home/hatch/tools/jdk-17.0.21.1+2-jre/bin/java\",\n        \"origin\" : \"System Environment Property \\\"_\\\"\"\n      },\n      \"SSL_CERT_FILE\" : {\n        \"value\" : \"/run/hatch/egress-tls/ca-bundle.pem\",\n        \"origin\" : \"System Environment Property \\\"SSL_CERT_FILE\\\"\"\n      },\n      \"http_proxy\" : {\n        \"value\" : \"http://hatch-runtime:<redacted:sha256:d22a82c5>@hatch-egress-proxy:3128\",\n        \"origin\" : \"System Environment Property \\\"http_proxy\\\"\"\n      },\n      \"PYTHONNOUSERSITE\" : {\n        \"value\" : \"1\",\n        \"origin\" : \"System Environment Property \\\"PYTHONNOUSERSITE\\\"\"\n      },\n      \"no_proxy\" : {\n        \"value\" : \"localhost,127.0.0.1,::1,[::1],198.19.0.1,198.19.0.2,fd8b:4f84:7d32:99::1,[fd8b:4f84:7d32:99::1],fd8b:4f84:7d32:99::2,[fd8b:4f84:7d32:99::2]\",\n        \"origin\" : \"System Environment Property \\\"no_proxy\\\"\"\n      },\n      \"JARVIS_RESCUE_SIGNAL_SOCK\" : {\n        \"value\" : \"/run/hatch/rescue/rescue-signal.sock\",\n        \"origin\" : \"System Environment Property \\\"JARVIS_RESCUE_SIGNAL_SOCK\\\"\"\n      },\n      \"JARVIS_CONNECTOR_FEATURES\" : {\n        \"value\" : \"ads-creative-versions,ads-creative-versions-card,catalog-source-product,catalog-source-product-facebook,data-connections,duffel-stays,expedia-link-at-approval,expedia-traveler-profiles,facebook-creators-metrics,facebook-creators-pro-tools,facebook-group-moderation,facebook-group-moderation-batch2,facebook-group-posts,facebook-guidance-error-scope,facebook-pages-tranche2,facebook-pages-tranche2-monetization,facebook-photo-stories,facebook-post-editing,facebook-profile-media,facebook-prosumers-combined,fac",
+            "response_body_truncated": true
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:8080/WebGoat/actuator/env"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:8080/WebGoat/actuator/env"
+        ],
+        "sha256": "807e0de6a6595064d70db8a9964884092ee68ed97990c5338fa7b2bb84fe6286"
+      },
+      "priority": 115,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File",
+      "cis": [
+        "CIS 3.3",
+        "CIS 4.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.7"
+      ],
+      "iso27001": [
+        "ISO A.5.15 Access control",
+        "ISO A.8.3 Information access restriction",
+        "ISO A.8.9 Configuration management"
+      ],
+      "attack": "T1552.001 Unsecured Credentials: Credentials In Files",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      },
+      "fingerprint": "cbcb20068b21b11e6e1dad212f015350",
+      "confidence": "Low",
+      "confidence_score": 2,
+      "confidence_reasons": [
+        "1 independent signal (+1)",
+        "complete evidence bundle (+1)"
+      ],
+      "verification_state": "Unconfirmed"
+    },
+    {
+      "check": "security-headers",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy header",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "evidence": "Response headers lack Content-Security-Policy",
+      "why": "Missing CSP allows XSS impact amplification.",
+      "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Content-Security-Policy header|http://127.0.0.1:8080/WebGoat/",
+        "check": "security-headers",
+        "title": "Missing Content-Security-Policy header",
+        "severity": "high",
+        "target": "http://127.0.0.1:8080/WebGoat/",
+        "evidence": "Response headers lack Content-Security-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:49 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:8080/WebGoat/"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:8080/WebGoat/"
+        ],
+        "sha256": "76b274eacb0f686516c0fe357baf9f51ed402dba59ffaa5a093b19dfcac8cb1d"
+      },
+      "priority": 75,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      },
+      "fingerprint": "49c8c17dfa32abd0b698a668adafe977",
+      "confidence": "Low",
+      "confidence_score": 2,
+      "confidence_reasons": [
+        "1 independent signal (+1)",
+        "complete evidence bundle (+1)"
+      ],
+      "verification_state": "Unconfirmed"
+    },
+    {
+      "check": "security-headers",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security header",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "evidence": "Response headers lack Strict-Transport-Security",
+      "why": "Missing HSTS allows protocol downgrade.",
+      "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Strict-Transport-Security header|http://127.0.0.1:8080/WebGoat/",
+        "check": "security-headers",
+        "title": "Missing Strict-Transport-Security header",
+        "severity": "medium",
+        "target": "http://127.0.0.1:8080/WebGoat/",
+        "evidence": "Response headers lack Strict-Transport-Security",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:49 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:8080/WebGoat/"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:8080/WebGoat/"
+        ],
+        "sha256": "b7e04fc1cc1196ec8eb0fb86a25cbbb68b87b4d6b1bbb2748b6ddda0039ed03a"
+      },
+      "priority": 45,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      },
+      "fingerprint": "78616395a7e0ca5bca601396b798f3ea",
+      "confidence": "Low",
+      "confidence_score": 2,
+      "confidence_reasons": [
+        "1 independent signal (+1)",
+        "complete evidence bundle (+1)"
+      ],
+      "verification_state": "Unconfirmed"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "evidence": "Response headers lack Permissions-Policy",
+      "why": "Missing permissions policy leaves powerful features unrestricted.",
+      "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Permissions-Policy header|http://127.0.0.1:8080/WebGoat/",
+        "check": "security-headers",
+        "title": "Missing Permissions-Policy header",
+        "severity": "low",
+        "target": "http://127.0.0.1:8080/WebGoat/",
+        "evidence": "Response headers lack Permissions-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:49 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:8080/WebGoat/"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:8080/WebGoat/"
+        ],
+        "sha256": "5d664de3e75915e18a5a6e11c0f645ec987cab96b58ceef6da043f5ace64f16e"
+      },
+      "priority": 25,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      },
+      "fingerprint": "4f9809c1ea751faa21783e9acbd9e872",
+      "confidence": "Low",
+      "confidence_score": 2,
+      "confidence_reasons": [
+        "1 independent signal (+1)",
+        "complete evidence bundle (+1)"
+      ],
+      "verification_state": "Unconfirmed"
+    },
+    {
+      "check": "security-headers",
+      "severity": "low",
+      "title": "Missing Referrer-Policy header",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "evidence": "Response headers lack Referrer-Policy",
+      "why": "Missing referrer policy leaks URLs to third parties.",
+      "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-headers|Missing Referrer-Policy header|http://127.0.0.1:8080/WebGoat/",
+        "check": "security-headers",
+        "title": "Missing Referrer-Policy header",
+        "severity": "low",
+        "target": "http://127.0.0.1:8080/WebGoat/",
+        "evidence": "Response headers lack Referrer-Policy",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:49 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:8080/WebGoat/"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:8080/WebGoat/"
+        ],
+        "sha256": "5f7d7980063a0faff7ef58645d7e58ef1dcc94fe792146f2df5f177fb8bc2ca6"
+      },
+      "priority": 25,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693 Protection Mechanism Failure",
+      "cis": [
+        "CIS 4.1",
+        "CIS 16.1"
+      ],
+      "soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "iso27001": [
+        "ISO A.8.9 Configuration management",
+        "ISO A.8.26 Application security requirements"
+      ],
+      "attack": "T1189 Drive-by Compromise",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      },
+      "fingerprint": "2e2a523f71d943a0431a6c30542453c0",
+      "confidence": "Low",
+      "confidence_score": 2,
+      "confidence_reasons": [
+        "1 independent signal (+1)",
+        "complete evidence bundle (+1)"
+      ],
+      "verification_state": "Unconfirmed"
+    },
+    {
+      "check": "monitoring",
+      "severity": "low",
+      "title": "Responses carry no request-correlation id",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "evidence": "no X-Request-Id / X-Correlation-Id (or equivalent) response header",
+      "why": "Without correlation ids, request logs cannot be stitched across services \u2014 incident investigation and audit trails break (OWASP A09).",
+      "fix": "Emit a per-request correlation id header and log it at every hop.",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "monitoring|Responses carry no request-correlation id|http://127.0.0.1:8080/WebGoat/",
+        "check": "monitoring",
+        "title": "Responses carry no request-correlation id",
+        "severity": "low",
+        "target": "http://127.0.0.1:8080/WebGoat/",
+        "evidence": "no X-Request-Id / X-Correlation-Id (or equivalent) response header",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/metrics",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:56 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/internal/metrics",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:57 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/admin/metrics",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:57 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/metrics",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:58 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:8080/WebGoat/metrics",
+          "curl -i http://127.0.0.1:8080/WebGoat/internal/metrics",
+          "curl -i http://127.0.0.1:8080/WebGoat/admin/metrics",
+          "curl -i http://127.0.0.1:8080/WebGoat/metrics"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:8080/WebGoat/metrics",
+          "curl -i http://127.0.0.1:8080/WebGoat/internal/metrics",
+          "curl -i http://127.0.0.1:8080/WebGoat/admin/metrics",
+          "curl -i http://127.0.0.1:8080/WebGoat/metrics"
+        ],
+        "sha256": "81548b2562f2f9052c1c9c97c0084c56ded7ee9e4c7ca75d279986fd41280a38"
+      },
+      "priority": 14,
+      "owasp": "A09:2021 Security Logging and Monitoring Failures",
+      "cwe": "CWE-778 Insufficient Logging",
+      "cis": [
+        "CIS 8.2",
+        "CIS 8.5"
+      ],
+      "soc2": [
+        "CC7.2",
+        "CC7.3"
+      ],
+      "iso27001": [
+        "ISO A.8.15 Logging",
+        "ISO A.8.16 Monitoring activities"
+      ],
+      "attack": "T1070 Indicator Removal",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      },
+      "fingerprint": "fc52d213b72f7a4d7a98887ee00965a2",
+      "confidence": "Medium",
+      "confidence_score": 3,
+      "confidence_reasons": [
+        "3 independent signals (+2)",
+        "complete evidence bundle (+1)"
+      ],
+      "verification_state": "Unconfirmed"
+    },
+    {
+      "check": "security-txt",
+      "severity": "low",
+      "title": "No security.txt disclosure contact",
+      "target": "http://127.0.0.1:8080/WebGoat",
+      "evidence": "GET /.well-known/security.txt -> HTTP 404",
+      "why": "Researchers cannot reach you; findings go unreported or public.",
+      "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+      "source": "runtime",
+      "evidenceBundle": {
+        "finding": "security-txt|No security.txt disclosure contact|http://127.0.0.1:8080/WebGoat",
+        "check": "security-txt",
+        "title": "No security.txt disclosure contact",
+        "severity": "low",
+        "target": "http://127.0.0.1:8080/WebGoat",
+        "evidence": "GET /.well-known/security.txt -> HTTP 404",
+        "exchanges": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/.well-known/security.txt",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:53 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/WebGoat/security.txt",
+            "request_headers": {
+              "User-Agent": "AegisOps-Agent/1.0"
+            },
+            "request_body": "",
+            "request_body_truncated": false,
+            "status": 200,
+            "response_headers": {
+              "Connection": "close",
+              "X-XSS-Protection": "1; mode=block",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Type": "text/html;charset=UTF-8",
+              "Content-Language": "en-US",
+              "Date": "Sat, 12 Dec 2026 02:48:53 GMT"
+            },
+            "response_body": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/animate.css\"/>\n</head>\n<body>\n<section id=\"container\">\n    <header id=\"header\">\n        <div class=\"brand\">\n            <a href=\"/WebGoat/start.mvc\" class=\"logo\"><span>Web</span>Goat</a>\n        </div>\n        <div class=\"lessonTitle\">\n        </div>\n\n    </header>\n    <section class=\"main-content-wrapper\">\n\n        <section id=\"main-content\">\n            \n            \n            <br/><br/>\n            <form action=\"/WebGoat/login\" method='POST' style=\"width: 200px;\">\n                <div class=\"form-group\">\n                    <label for=\"exampleInputEmail1\">Username</label>\n                    <input autofocus=\"dummy_for_thymeleaf_parser\" type=\"text\" class=\"form-control\"\n                           id=\"exampleInputEmail1\" placeholder=\"Username\" name='username' />\n                </div>\n                <div class=\"form-group\">\n                    <label for=\"exampleInputPassword1\">Password</label>\n                    <input type=\"password\" class=\"form-control\" id=\"exampleInputPassword1\" placeholder=\"Password\"\n                           name='password' />\n                </div>\n                <button class=\"btn btn-primary btn-block\" type=\"submit\">Sign in</button>\n                <div class=\"text-center\"><a href=\"/WebGoat/registration\">or register yourself as a new user</a></div>\n            </form>\n            <br/><br/>\n        </section>\n    </section>\n</section>\n\n\n</body>\n</html>\n",
+            "response_body_truncated": false
+          }
+        ],
+        "curl": [
+          "curl -i http://127.0.0.1:8080/WebGoat/.well-known/security.txt",
+          "curl -i http://127.0.0.1:8080/WebGoat/security.txt"
+        ],
+        "reproduce": [
+          "curl -i http://127.0.0.1:8080/WebGoat/.well-known/security.txt",
+          "curl -i http://127.0.0.1:8080/WebGoat/security.txt"
+        ],
+        "sha256": "54410c950bd8dcc880000a560494769f08a1e55494899e990d4608819c0ca587"
+      },
+      "priority": 10,
+      "owasp": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1059 Insufficient Technical Documentation",
+      "cis": [
+        "CIS 17.1"
+      ],
+      "soc2": [
+        "CC7.3"
+      ],
+      "iso27001": [
+        "ISO A.5.24 Information security incident management planning",
+        "ISO A.6.8 Information security event reporting"
+      ],
+      "attack": "\u2014 (defensive process; no direct ATT&CK technique)",
+      "kev": {
+        "kev": null,
+        "exemplars": [],
+        "note": "No KEV match in the offline subset for this finding."
+      },
+      "fingerprint": "4416bb91341ad9678cd19fa54b71cb3d",
+      "confidence": "Medium",
+      "confidence_score": 3,
+      "confidence_reasons": [
+        "2 independent signals (+2)",
+        "complete evidence bundle (+1)"
+      ],
+      "verification_state": "Unconfirmed"
+    }
+  ],
+  "actions": [
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Sensitive file publicly reachable: /actuator/env",
+      "body": "**Target:** http://127.0.0.1:8080/WebGoat/actuator/env\n**Severity:** critical\n**Evidence:** HTTP 200, 22993 bytes, content signature: actuator env; differs from soft-404 baseline\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "github-issue",
+      "title": "[AegisOps] Missing Content-Security-Policy header",
+      "body": "**Target:** http://127.0.0.1:8080/WebGoat/\n**Severity:** high\n**Evidence:** Response headers lack Content-Security-Policy\n**Why it matters:** Missing CSP allows XSS impact amplification.\n**Fix:** Add header: Content-Security-Policy (see README hardening snippets).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Strict-Transport-Security header",
+      "body": "Add header: Strict-Transport-Security (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Permissions-Policy header",
+      "body": "Add header: Permissions-Policy (see README hardening snippets)."
+    },
+    {
+      "type": "header-snippet",
+      "title": "Missing Referrer-Policy header",
+      "body": "Add header: Referrer-Policy (see README hardening snippets)."
+    },
+    {
+      "type": "nginx-snippet",
+      "title": "Hardening headers (nginx)",
+      "body": "add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;"
+    },
+    {
+      "type": "apache-snippet",
+      "title": "Hardening headers (Apache)",
+      "body": "Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\nHeader always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\nHeader always set Referrer-Policy \"no-referrer\"\nHeader always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\""
+    },
+    {
+      "type": "fix-plan",
+      "title": "Prioritized fix plan + retest",
+      "body": "Fix in priority order:\n1. [CRITICAL] Sensitive file publicly reachable: /actuator/env \u2014 Block the path at the edge and rotate any exposed secrets.\n2. [HIGH] Missing Content-Security-Policy header \u2014 Add header: Content-Security-Policy (see README hardening snippets).\n3. [MEDIUM] Missing Strict-Transport-Security header \u2014 Add header: Strict-Transport-Security (see README hardening snippets).\n4. [LOW] Missing Permissions-Policy header \u2014 Add header: Permissions-Policy (see README hardening snippets).\n5. [LOW] Missing Referrer-Policy header \u2014 Add header: Referrer-Policy (see README hardening snippets).\n6. [LOW] Responses carry no request-correlation id \u2014 Emit a per-request correlation id header and log it at every hop.\n7. [LOW] No security.txt disclosure contact \u2014 Publish /.well-known/security.txt with a monitored contact (RFC 9116).\n\nRetest:\npython -m aegisops.agent http://127.0.0.1:8080/WebGoat/"
+    },
+    {
+      "type": "nginx-config",
+      "title": "aegisops-nginx-hardening.conf",
+      "body": "# AegisOps hardening \u2014 include inside the server {} block.\n# Generated from live findings; review before deploying.\nadd_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\n\n# Block sensitive paths AegisOps found publicly reachable:\nlocation = /.aws/credentials { return 404; }\nlocation = /.env { return 404; }\nlocation = /.git/config { return 404; }\nlocation = /actuator/env { return 404; }\nlocation = /backup.sql { return 404; }\nlocation = /server-status { return 404; }\nlocation ~ /\\.(env|git|svn|aws) { return 404; }\n"
+    },
+    {
+      "type": "apache-config",
+      "title": "aegisops-apache-hardening.conf",
+      "body": "# AegisOps hardening \u2014 place in the VirtualHost or .htaccess.\n# Generated from live findings; review before deploying.\n<IfModule mod_headers.c>\n  Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n  Header always set Referrer-Policy \"no-referrer\"\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\n</IfModule>\n\n# Block sensitive paths AegisOps found publicly reachable:\n<LocationMatch \"^/.aws/credentials$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.git/config$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/actuator/env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/backup.sql$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/server-status$\">\n  Require all denied\n</LocationMatch>\n"
+    },
+    {
+      "type": "patch",
+      "title": "aegisops-hardening.patch",
+      "body": "--- a/nginx.conf\n+++ b/nginx.conf\n@@ server block: add AegisOps hardening headers @@\n+    add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\n+    add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\n+    add_header Referrer-Policy \"no-referrer\" always;\n+    add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\n+    location = /.aws/credentials { return 404; }\n+    location = /.env { return 404; }\n+    location = /.git/config { return 404; }\n+    location = /actuator/env { return 404; }\n+    location = /backup.sql { return 404; }\n+    location = /server-status { return 404; }\n"
+    },
+    {
+      "type": "security-txt",
+      "title": "security.txt",
+      "body": "# RFC 9116 \u2014 replace the placeholder contact with a monitored mailbox,\n# then publish at /.well-known/security.txt\nContact: mailto:security@example.com\nExpires: 2027-12-31T23:59:59.000Z\nPreferred-Languages: en\n"
+    }
+  ],
+  "scanMode": "deep",
+  "passive": false,
+  "trace": [
+    {
+      "phase": "START",
+      "message": "AegisOps run over 1 target(s)"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Authorization verified for http://127.0.0.1:8080/WebGoat/ via operator runs the target process on own VM loopback"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "Probing http://127.0.0.1:8080/WebGoat/"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> HTTP 200, 7 headers"
+    },
+    {
+      "phase": "PERCEIVE",
+      "message": "  -> discovered 3 route(s) from {'html': 3, 'crawl': 3}"
+    },
+    {
+      "phase": "PLAN",
+      "message": "7 findings ranked; top: Sensitive file publicly reachable: /actuator/env"
+    },
+    {
+      "phase": "ACT",
+      "message": "Generated 12 remediation artifacts (2 issue drafts)"
+    },
+    {
+      "phase": "PLAN",
+      "message": "7 attack path(s) chained; worst blast radius 80"
+    },
+    {
+      "phase": "DONE",
+      "message": "Posture score: 69/100"
+    }
+  ],
+  "probeTimings": [
+    {
+      "probe": "cache",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.0004,
+      "findings": 0
+    },
+    {
+      "probe": "cache-key",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.2368,
+      "findings": 0
+    },
+    {
+      "probe": "cookies",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "cors",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.638,
+      "findings": 0
+    },
+    {
+      "probe": "directory-listing",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 2.1662,
+      "findings": 0
+    },
+    {
+      "probe": "discovered-routes",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.0,
+      "findings": 0
+    },
+    {
+      "probe": "dom-xss",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.2565,
+      "findings": 0
+    },
+    {
+      "probe": "error-disclosure",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 2.2605,
+      "findings": 0
+    },
+    {
+      "probe": "exposed-files",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 12.8846,
+      "findings": 1
+    },
+    {
+      "probe": "graphql-introspection",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.0428,
+      "findings": 0
+    },
+    {
+      "probe": "http-methods",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.7991,
+      "findings": 0
+    },
+    {
+      "probe": "idor-bac",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.8832,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-kid",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.9139,
+      "findings": 0
+    },
+    {
+      "probe": "jwt-none",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.9272,
+      "findings": 0
+    },
+    {
+      "probe": "mass-assignment",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.6375,
+      "findings": 0
+    },
+    {
+      "probe": "monitoring",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 3.083,
+      "findings": 1
+    },
+    {
+      "probe": "nosqli",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 59.3276,
+      "findings": 0
+    },
+    {
+      "probe": "object-injection",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.6426,
+      "findings": 0
+    },
+    {
+      "probe": "open-redirect",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.24,
+      "findings": 0
+    },
+    {
+      "probe": "openapi-exposure",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 6.3391,
+      "findings": 0
+    },
+    {
+      "probe": "path-traversal",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 3.3613,
+      "findings": 0
+    },
+    {
+      "probe": "prototype-pollution",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 12.5779,
+      "findings": 0
+    },
+    {
+      "probe": "race",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.4803,
+      "findings": 0
+    },
+    {
+      "probe": "reflection",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 2.4812,
+      "findings": 0
+    },
+    {
+      "probe": "reset-poisoning",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.8359,
+      "findings": 0
+    },
+    {
+      "probe": "robots-disclosure",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.9893,
+      "findings": 0
+    },
+    {
+      "probe": "security-headers",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.0,
+      "findings": 4
+    },
+    {
+      "probe": "security-txt",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.5804,
+      "findings": 1
+    },
+    {
+      "probe": "sibling-sweep",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.1548,
+      "findings": 0
+    },
+    {
+      "probe": "sourcemap-exposure",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.1816,
+      "findings": 0
+    },
+    {
+      "probe": "sqli",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 56.3392,
+      "findings": 0
+    },
+    {
+      "probe": "sqli-post",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 97.043,
+      "findings": 0
+    },
+    {
+      "probe": "ssrf",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.742,
+      "findings": 0
+    },
+    {
+      "probe": "state-machine",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.2562,
+      "findings": 0
+    },
+    {
+      "probe": "subdomain-takeover",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 0.0004,
+      "findings": 0
+    },
+    {
+      "probe": "template-injection",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 2.0553,
+      "findings": 0
+    },
+    {
+      "probe": "user-enumeration",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 5.4629,
+      "findings": 0
+    },
+    {
+      "probe": "vibe-keys",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 1.6519,
+      "findings": 0
+    },
+    {
+      "probe": "xxe",
+      "target": "http://127.0.0.1:8080/WebGoat/",
+      "seconds": 29.4176,
+      "findings": 0
+    }
+  ],
+  "attackPaths": [
+    {
+      "steps": [
+        "exposed-files|Sensitive file publicly reachable: /actuator/env|http://127.0.0.1:8080/WebGoat/actuator/env"
+      ],
+      "checks": [
+        "exposed-files"
+      ],
+      "capabilities": [
+        "credentials"
+      ],
+      "impact": "credentials",
+      "entry": "unauthenticated",
+      "blast_radius": 80,
+      "narrative": "Sensitive file publicly reachable: /actuator/env \u2192 CREDENTIALS",
+      "scenario": "An unauthenticated attacker chains exposed secret file \u2192 credential theft."
+    },
+    {
+      "steps": [
+        "security-headers|Missing Content-Security-Policy header|http://127.0.0.1:8080/WebGoat/"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing Content-Security-Policy header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-headers|Missing Strict-Transport-Security header|http://127.0.0.1:8080/WebGoat/"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing Strict-Transport-Security header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-headers|Missing Permissions-Policy header|http://127.0.0.1:8080/WebGoat/"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing Permissions-Policy header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-headers|Missing Referrer-Policy header|http://127.0.0.1:8080/WebGoat/"
+      ],
+      "checks": [
+        "security-headers"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Missing Referrer-Policy header \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains missing security headers \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "monitoring|Responses carry no request-correlation id|http://127.0.0.1:8080/WebGoat/"
+      ],
+      "checks": [
+        "monitoring"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "Responses carry no request-correlation id \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains exposed metrics \u2192 reconnaissance."
+    },
+    {
+      "steps": [
+        "security-txt|No security.txt disclosure contact|http://127.0.0.1:8080/WebGoat"
+      ],
+      "checks": [
+        "security-txt"
+      ],
+      "capabilities": [
+        "recon"
+      ],
+      "impact": "recon",
+      "entry": "unauthenticated",
+      "blast_radius": 20,
+      "narrative": "No security.txt disclosure contact \u2192 RECON",
+      "scenario": "An unauthenticated attacker chains incomplete security.txt \u2192 reconnaissance."
+    }
+  ],
+  "risk": {
+    "paths": [
+      {
+        "impact": "credentials",
+        "entry": "unauthenticated",
+        "blast_radius": 80,
+        "checks": [
+          "exposed-files"
+        ],
+        "low_usd": 6084,
+        "high_usd": 1014000,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.36,
+          0.6
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-headers"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "monitoring"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      },
+      {
+        "impact": "recon",
+        "entry": "unauthenticated",
+        "blast_radius": 20,
+        "checks": [
+          "security-txt"
+        ],
+        "low_usd": 3380,
+        "high_usd": 743600,
+        "records": [
+          100,
+          10000
+        ],
+        "per_record_usd": 169,
+        "likelihood": [
+          0.2,
+          0.44
+        ],
+        "basis": "IBM Cost of a Data Breach Report 2024",
+        "label": "ESTIMATE \u2014 planning range, not a prediction"
+      }
+    ],
+    "estate": {
+      "low_usd": 6084,
+      "high_usd": 4880000,
+      "note": "Estate range: worst-path floor to capped sum ceiling (paths overlap on records; ceiling capped at the IBM 2024 global average breach cost). ESTIMATE."
+    },
+    "methodology": "records_at_risk \u00d7 $169/record (IBM Cost of a Data Breach Report 2024) \u00d7 exploitation-likelihood band by entry privilege. Ranges only \u2014 never point claims."
+  },
+  "evidenceCompleteness": {
+    "complete": 7,
+    "total": 7,
+    "percent": 100.0,
+    "missing": []
+  },
+  "discoveredRoutes": {
+    "http://127.0.0.1:8080/WebGoat/": [
+      {
+        "path": "/WebGoat/login",
+        "method": "POST",
+        "params": [],
+        "source": "html-form",
+        "form_fields": [
+          "password",
+          "username"
+        ]
+      },
+      {
+        "path": "/WebGoat/registration",
+        "method": "GET",
+        "params": [],
+        "source": "html-link",
+        "form_fields": []
+      },
+      {
+        "path": "/WebGoat/start.mvc",
+        "method": "GET",
+        "params": [],
+        "source": "html-link",
+        "form_fields": []
+      }
+    ]
+  },
+  "halted": false,
+  "cancelled": false,
+  "environment": {
+    "total": 7,
+    "bySource": {
+      "runtime": 7
+    },
+    "osvAvailable": true,
+    "osvFindings": 0,
+    "withoutOsvTotal": 7,
+    "label": "7 findings (no dependency advisories in this run's environment)"
+  }
+}

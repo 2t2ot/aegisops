@@ -1,0 +1,3355 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "AegisOps",
+          "version": "9.0.0",
+          "informationUri": "https://github.com/2t2ot/aegisops",
+          "rules": [
+            {
+              "id": "aegisops/auth-lockout",
+              "name": "auth_lockout",
+              "shortDescription": {
+                "text": "AegisOps check: auth-lockout"
+              },
+              "fullDescription": {
+                "text": "Unthrottled login endpoints allow credential stuffing and password spraying at line rate."
+              },
+              "help": {
+                "text": "Rate-limit per account + IP with progressive delays/lockout and alerting; add MFA for sensitive accounts."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "auth-lockout",
+                  "a07:2021",
+                  "cwe-307"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A07:2021 Identification and Authentication Failures",
+                "cwe": "CWE-307 Improper Restriction of Excessive Authentication Attempts"
+              }
+            },
+            {
+              "id": "aegisops/auth-session",
+              "name": "auth_session",
+              "shortDescription": {
+                "text": "AegisOps check: auth-session"
+              },
+              "fullDescription": {
+                "text": "Sessions that survive logout stay valid for anyone holding the cookie \u2014 shared-device and stolen-cookie risk."
+              },
+              "help": {
+                "text": "Invalidate the session server-side at logout; reject reuse with 401."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "auth-session",
+                  "a07:2021",
+                  "cwe-384"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A07:2021 Identification and Authentication Failures",
+                "cwe": "CWE-384 Session Fixation"
+              }
+            },
+            {
+              "id": "aegisops/authz-boundary",
+              "name": "authz_boundary",
+              "shortDescription": {
+                "text": "AegisOps check: authz-boundary"
+              },
+              "fullDescription": {
+                "text": "Write-side authorization is missing: any authenticated account can modify other customers' objects (authenticated IDOR, write)."
+              },
+              "help": {
+                "text": "Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "authz-boundary",
+                  "a01:2021",
+                  "cwe-862"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A01:2021 Broken Access Control",
+                "cwe": "CWE-862 Missing Authorization (Authenticated IDOR)"
+              }
+            },
+            {
+              "id": "aegisops/cache",
+              "name": "cache",
+              "shortDescription": {
+                "text": "AegisOps check: cache"
+              },
+              "fullDescription": {
+                "text": "Shared caches may store and replay cookie-setting responses to other users."
+              },
+              "help": {
+                "text": "Send Cache-Control: private, no-store on cookie-setting responses."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "cache",
+                  "a04:2021",
+                  "cwe-525"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A04:2021 Insecure Design",
+                "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information"
+              }
+            },
+            {
+              "id": "aegisops/cache-key",
+              "name": "cache_key",
+              "shortDescription": {
+                "text": "AegisOps check: cache-key"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled host is baked into a shared-cacheable page; one poisoned response is served to all visitors (stored XSS / redirect / defacement at scale)."
+              },
+              "help": {
+                "text": "Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "cache-key",
+                  "a04:2021",
+                  "cwe-444"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A04:2021 Insecure Design",
+                "cwe": "CWE-444 Inconsistent Interpretation of HTTP Requests (Cache Poisoning)"
+              }
+            },
+            {
+              "id": "aegisops/config-dockerfile",
+              "name": "config_dockerfile",
+              "shortDescription": {
+                "text": "AegisOps check: config-dockerfile"
+              },
+              "fullDescription": {
+                "text": "Secrets baked into image layers are extractable by anyone who can pull the image."
+              },
+              "help": {
+                "text": "Inject secrets at runtime (env/secret store); never COPY them into layers."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "config-dockerfile",
+                  "a05:2021",
+                  "cwe-16"
+                ],
+                "security-severity": "9.5",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-16 Configuration"
+              }
+            },
+            {
+              "id": "aegisops/cookies",
+              "name": "cookies",
+              "shortDescription": {
+                "text": "AegisOps check: cookies"
+              },
+              "fullDescription": {
+                "text": "Script-readable session cookies turn any XSS into session theft."
+              },
+              "help": {
+                "text": "Set HttpOnly on session/auth cookies."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "cookies",
+                  "a07:2021",
+                  "cwe-614"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A07:2021 Identification and Authentication Failures",
+                "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+              }
+            },
+            {
+              "id": "aegisops/cors",
+              "name": "cors",
+              "shortDescription": {
+                "text": "AegisOps check: cors"
+              },
+              "fullDescription": {
+                "text": "Any site can read authenticated responses cross-origin."
+              },
+              "help": {
+                "text": "Reflect only allow-listed origins; never combine * with credentials."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "cors",
+                  "a05:2021",
+                  "cwe-942"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-942 Permissive Cross-domain Policy with Untrusted Domains"
+              }
+            },
+            {
+              "id": "aegisops/dependencies",
+              "name": "dependencies",
+              "shortDescription": {
+                "text": "AegisOps check: dependencies"
+              },
+              "fullDescription": {
+                "text": "Known-vulnerable dependency in production."
+              },
+              "help": {
+                "text": "Upgrade to a fixed version; re-run AegisOps to verify."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "dependencies",
+                  "a06:2021",
+                  "cwe-1104"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A06:2021 Vulnerable and Outdated Components",
+                "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
+              }
+            },
+            {
+              "id": "aegisops/directory-listing",
+              "name": "directory_listing",
+              "shortDescription": {
+                "text": "AegisOps check: directory-listing"
+              },
+              "fullDescription": {
+                "text": "Listings enumerate files attackers should never see."
+              },
+              "help": {
+                "text": "Disable autoindex; serve explicit routes only."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "directory-listing",
+                  "a05:2021",
+                  "cwe-548"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-548 Exposure of Information Through Directory Listing"
+              }
+            },
+            {
+              "id": "aegisops/error-disclosure",
+              "name": "error_disclosure",
+              "shortDescription": {
+                "text": "AegisOps check: error-disclosure"
+              },
+              "fullDescription": {
+                "text": "Stack traces leak file paths, framework versions, and query structure that accelerate targeted exploitation."
+              },
+              "help": {
+                "text": "Return generic error pages in production; log details server-side with a correlation id."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "error-disclosure",
+                  "a05:2021",
+                  "cwe-209"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-209 Generation of Error Message Containing Sensitive Information"
+              }
+            },
+            {
+              "id": "aegisops/exposed-files",
+              "name": "exposed_files",
+              "shortDescription": {
+                "text": "AegisOps check: exposed-files"
+              },
+              "fullDescription": {
+                "text": "Secrets/source exposure leads directly to compromise."
+              },
+              "help": {
+                "text": "Block the path at the edge and rotate any exposed secrets."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "exposed-files",
+                  "a05:2021",
+                  "cwe-538"
+                ],
+                "security-severity": "9.5",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File"
+              }
+            },
+            {
+              "id": "aegisops/graphql-introspection",
+              "name": "graphql_introspection",
+              "shortDescription": {
+                "text": "AegisOps check: graphql-introspection"
+              },
+              "fullDescription": {
+                "text": "Introspection hands attackers the complete API map \u2014 every type, mutation and admin surface \u2014 turning blind probing into targeted exploitation."
+              },
+              "help": {
+                "text": "Disable introspection in production (or gate it behind admin auth); keep a persisted-query allowlist for public clients."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "graphql-introspection",
+                  "a05:2021",
+                  "cwe-200"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-200 Exposure of Sensitive Information (Schema Disclosure)"
+              }
+            },
+            {
+              "id": "aegisops/http-methods",
+              "name": "http_methods",
+              "shortDescription": {
+                "text": "AegisOps check: http-methods"
+              },
+              "fullDescription": {
+                "text": "TRACE enables cross-site tracing (XST) header reflection."
+              },
+              "help": {
+                "text": "Disable TRACE at the server/proxy layer."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "http-methods",
+                  "a05:2021",
+                  "cwe-749"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-749 Exposed Dangerous Method or Function"
+              }
+            },
+            {
+              "id": "aegisops/idor-bac",
+              "name": "idor_bac",
+              "shortDescription": {
+                "text": "AegisOps check: idor-bac"
+              },
+              "fullDescription": {
+                "text": "Anyone can enumerate other customers' orders by incrementing the id; write access turns disclosure into tampering."
+              },
+              "help": {
+                "text": "Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "idor-bac",
+                  "a01:2021",
+                  "cwe-862"
+                ],
+                "security-severity": "9.5",
+                "precision": "high",
+                "owasp": "A01:2021 Broken Access Control",
+                "cwe": "CWE-862 Missing Authorization (IDOR)"
+              }
+            },
+            {
+              "id": "aegisops/info-leak",
+              "name": "info_leak",
+              "shortDescription": {
+                "text": "AegisOps check: info-leak"
+              },
+              "fullDescription": {
+                "text": "Version disclosure speeds up attacker fingerprinting."
+              },
+              "help": {
+                "text": "Remove X-Powered-By at the server/framework layer."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "info-leak",
+                  "a05:2021",
+                  "cwe-200"
+                ],
+                "security-severity": "3.0",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-200 Exposure of Sensitive Information"
+              }
+            },
+            {
+              "id": "aegisops/jwt-kid",
+              "name": "jwt_kid",
+              "shortDescription": {
+                "text": "AegisOps check: jwt-kid"
+              },
+              "fullDescription": {
+                "text": "When the verifier loads key material by the token's kid header, a traversal kid resolves to an attacker-known key (empty file), so anyone forges admin tokens."
+              },
+              "help": {
+                "text": "Ignore kid for key selection or resolve it against a strict server-side allow-list of key ids; never use kid as a filesystem path."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "jwt-kid",
+                  "a07:2021",
+                  "cwe-347"
+                ],
+                "security-severity": "9.5",
+                "precision": "high",
+                "owasp": "A07:2021 Identification and Authentication Failures",
+                "cwe": "CWE-347 Improper Verification of Cryptographic Signature (kid Path Traversal)"
+              }
+            },
+            {
+              "id": "aegisops/jwt-none",
+              "name": "jwt_none",
+              "shortDescription": {
+                "text": "AegisOps check: jwt-none"
+              },
+              "fullDescription": {
+                "text": "If the verifier trusts the token's own alg header, anyone mints an admin token with no key at all \u2014 full authentication bypass."
+              },
+              "help": {
+                "text": "Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "jwt-none",
+                  "a07:2021",
+                  "cwe-347"
+                ],
+                "security-severity": "9.5",
+                "precision": "high",
+                "owasp": "A07:2021 Identification and Authentication Failures",
+                "cwe": "CWE-347 Improper Verification of Cryptographic Signature"
+              }
+            },
+            {
+              "id": "aegisops/mass-assignment",
+              "name": "mass_assignment",
+              "shortDescription": {
+                "text": "AegisOps check: mass-assignment"
+              },
+              "fullDescription": {
+                "text": "Binding request fields straight onto the user record lets any user self-promote to admin \u2014 privilege escalation without an exploit chain."
+              },
+              "help": {
+                "text": "Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "mass-assignment",
+                  "a01:2021",
+                  "cwe-915"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A01:2021 Broken Access Control",
+                "cwe": "CWE-915 Improperly Controlled Modification of Dynamically-Determined Object Attributes"
+              }
+            },
+            {
+              "id": "aegisops/monitoring",
+              "name": "monitoring",
+              "shortDescription": {
+                "text": "AegisOps check: monitoring"
+              },
+              "fullDescription": {
+                "text": "Internal metrics leak traffic patterns, versions, and infrastructure detail that aid targeted attacks."
+              },
+              "help": {
+                "text": "Require authentication (or network policy) on /metrics and admin telemetry endpoints."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "monitoring",
+                  "a09:2021",
+                  "cwe-778"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A09:2021 Security Logging and Monitoring Failures",
+                "cwe": "CWE-778 Insufficient Logging"
+              }
+            },
+            {
+              "id": "aegisops/object-injection",
+              "name": "object_injection",
+              "shortDescription": {
+                "text": "AegisOps check: object-injection"
+              },
+              "fullDescription": {
+                "text": "Deserializing attacker-controlled objects triggers magic methods (__wakeup/__unserialize) in gadget classes \u2014 property-oriented programming to file write or code execution."
+              },
+              "help": {
+                "text": "Never deserialize untrusted serialized objects; accept JSON with a strict schema, and sign any serialized state that must round-trip."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "object-injection",
+                  "a08:2021",
+                  "cwe-502"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A08:2021 Software and Data Integrity Failures",
+                "cwe": "CWE-502 Deserialization of Untrusted Data"
+              }
+            },
+            {
+              "id": "aegisops/open-redirect",
+              "name": "open_redirect",
+              "shortDescription": {
+                "text": "AegisOps check: open-redirect"
+              },
+              "fullDescription": {
+                "text": "Open redirects power phishing and OAuth token theft chains."
+              },
+              "help": {
+                "text": "Allow-list redirect destinations (relative paths only)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "open-redirect",
+                  "a01:2021",
+                  "cwe-601"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A01:2021 Broken Access Control",
+                "cwe": "CWE-601 URL Redirection to Untrusted Site"
+              }
+            },
+            {
+              "id": "aegisops/openapi-exposure",
+              "name": "openapi_exposure",
+              "shortDescription": {
+                "text": "AegisOps check: openapi-exposure"
+              },
+              "fullDescription": {
+                "text": "A public schema enumerates every endpoint, parameter, and admin route \u2014 blind probing becomes targeted exploitation."
+              },
+              "help": {
+                "text": "Require authentication for schema/docs endpoints in production, or publish a redacted public subset."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "openapi-exposure",
+                  "a05:2021",
+                  "cwe-200"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-200 Exposure of Sensitive Information (API Schema)"
+              }
+            },
+            {
+              "id": "aegisops/path-traversal",
+              "name": "path_traversal",
+              "shortDescription": {
+                "text": "AegisOps check: path-traversal"
+              },
+              "fullDescription": {
+                "text": "Uncanonicalized file paths read arbitrary files (config, credentials, source) outside the web root."
+              },
+              "help": {
+                "text": "Canonicalize the resolved path and require it to stay under the public root; serve an allowlist of basenames; reject .. and encoded separators."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "path-traversal",
+                  "a01:2021",
+                  "cwe-22"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A01:2021 Broken Access Control",
+                "cwe": "CWE-22 Path Traversal"
+              }
+            },
+            {
+              "id": "aegisops/race",
+              "name": "race",
+              "shortDescription": {
+                "text": "AegisOps check: race"
+              },
+              "fullDescription": {
+                "text": "Check-then-act without atomicity lets one single-use coupon (or balance, or seat) be spent many times."
+              },
+              "help": {
+                "text": "Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "race",
+                  "a04:2021",
+                  "cwe-362"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A04:2021 Insecure Design",
+                "cwe": "CWE-362 Concurrent Execution Using Shared Resource (Race Condition)"
+              }
+            },
+            {
+              "id": "aegisops/reflection",
+              "name": "reflection",
+              "shortDescription": {
+                "text": "AegisOps check: reflection"
+              },
+              "fullDescription": {
+                "text": "Unescaped reflection is the classic reflected-XSS sink."
+              },
+              "help": {
+                "text": "Context-encode all reflected input; add CSP as defense-in-depth."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "reflection",
+                  "a03:2021",
+                  "cwe-79"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A03:2021 Injection",
+                "cwe": "CWE-79 Cross-site Scripting (Reflected)"
+              }
+            },
+            {
+              "id": "aegisops/reset-poisoning",
+              "name": "reset_poisoning",
+              "shortDescription": {
+                "text": "AegisOps check: reset-poisoning"
+              },
+              "fullDescription": {
+                "text": "Victims receive genuine reset emails whose links point at the attacker's host; one click leaks the reset token and the account."
+              },
+              "help": {
+                "text": "Build reset links from a configured canonical base URL; ignore Host/X-Forwarded-Host for link generation (or allow-list it at a trusted proxy)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "reset-poisoning",
+                  "a07:2021",
+                  "cwe-640"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A07:2021 Identification and Authentication Failures",
+                "cwe": "CWE-640 Weak Password Recovery Mechanism"
+              }
+            },
+            {
+              "id": "aegisops/robots-disclosure",
+              "name": "robots_disclosure",
+              "shortDescription": {
+                "text": "AegisOps check: robots-disclosure"
+              },
+              "fullDescription": {
+                "text": "robots.txt is public; listing admin/backup/internal paths hands attackers a map of what you most want hidden."
+              },
+              "help": {
+                "text": "Remove sensitive paths from robots.txt; protect them with authentication, not obscurity."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "robots-disclosure",
+                  "a05:2021",
+                  "cwe-200"
+                ],
+                "security-severity": "3.0",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-200 Exposure of Sensitive Information (robots.txt)"
+              }
+            },
+            {
+              "id": "aegisops/security-headers",
+              "name": "security_headers",
+              "shortDescription": {
+                "text": "AegisOps check: security-headers"
+              },
+              "fullDescription": {
+                "text": "Missing CSP allows XSS impact amplification."
+              },
+              "help": {
+                "text": "Add header: Content-Security-Policy (see README hardening snippets)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "security-headers",
+                  "a05:2021",
+                  "cwe-693"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-693 Protection Mechanism Failure"
+              }
+            },
+            {
+              "id": "aegisops/security-txt",
+              "name": "security_txt",
+              "shortDescription": {
+                "text": "AegisOps check: security-txt"
+              },
+              "fullDescription": {
+                "text": "Researchers cannot reach you; findings go unreported or public."
+              },
+              "help": {
+                "text": "Publish /.well-known/security.txt with a monitored contact (RFC 9116)."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "security-txt",
+                  "a05:2021",
+                  "cwe-1059"
+                ],
+                "security-severity": "3.0",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-1059 Insufficient Technical Documentation"
+              }
+            },
+            {
+              "id": "aegisops/sibling-sweep",
+              "name": "sibling_sweep",
+              "shortDescription": {
+                "text": "AegisOps check: sibling-sweep"
+              },
+              "fullDescription": {
+                "text": "The fix covered one spelling of the route; sibling spellings reach the same privileged surface."
+              },
+              "help": {
+                "text": "Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "sibling-sweep",
+                  "a01:2021",
+                  "cwe-862"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A01:2021 Broken Access Control",
+                "cwe": "CWE-862 Missing Authorization"
+              }
+            },
+            {
+              "id": "aegisops/sourcemap-exposure",
+              "name": "sourcemap_exposure",
+              "shortDescription": {
+                "text": "AegisOps check: sourcemap-exposure"
+              },
+              "fullDescription": {
+                "text": "Source maps reconstruct unminified source \u2014 comments, internal routes, and sometimes secrets \u2014 for anyone who asks."
+              },
+              "help": {
+                "text": "Do not deploy .map files to production, or gate them behind authentication; strip sourcesContent if maps must ship."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "sourcemap-exposure",
+                  "a05:2021",
+                  "cwe-540"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A05:2021 Security Misconfiguration",
+                "cwe": "CWE-540 Inclusion of Sensitive Information in Source Code"
+              }
+            },
+            {
+              "id": "aegisops/ssrf",
+              "name": "ssrf",
+              "shortDescription": {
+                "text": "AegisOps check: ssrf"
+              },
+              "fullDescription": {
+                "text": "Server-side fetch of attacker URLs reaches loopback/internal services and cloud metadata; read-back turns SSRF into credential theft."
+              },
+              "help": {
+                "text": "Resolve the host, refuse private/loopback/link-local results (all spellings), pin the vetted IP for the connection, re-validate redirects, and fail closed on resolver errors."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "ssrf",
+                  "a10:2021",
+                  "cwe-918"
+                ],
+                "security-severity": "9.5",
+                "precision": "high",
+                "owasp": "A10:2021 Server-Side Request Forgery",
+                "cwe": "CWE-918 Server-Side Request Forgery"
+              }
+            },
+            {
+              "id": "aegisops/state-machine",
+              "name": "state_machine",
+              "shortDescription": {
+                "text": "AegisOps check: state-machine"
+              },
+              "fullDescription": {
+                "text": "Retries and double-submits double-charge customers; payment transitions must be idempotent."
+              },
+              "help": {
+                "text": "Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "state-machine",
+                  "a04:2021",
+                  "cwe-841"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A04:2021 Insecure Design",
+                "cwe": "CWE-841 Improper Enforcement of Behavioral Workflow"
+              }
+            },
+            {
+              "id": "aegisops/template-injection",
+              "name": "template_injection",
+              "shortDescription": {
+                "text": "AegisOps check: template-injection"
+              },
+              "fullDescription": {
+                "text": "Template evaluation of user input escalates to sandbox escape and remote code execution in most engines."
+              },
+              "help": {
+                "text": "Never render user input as a template; pass it as data with autoescaping on."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "template-injection",
+                  "a03:2021",
+                  "cwe-1336"
+                ],
+                "security-severity": "8.0",
+                "precision": "high",
+                "owasp": "A03:2021 Injection",
+                "cwe": "CWE-1336 Improper Neutralization of Special Elements Used in a Template Engine"
+              }
+            },
+            {
+              "id": "aegisops/user-enumeration",
+              "name": "user_enumeration",
+              "shortDescription": {
+                "text": "AegisOps check: user-enumeration"
+              },
+              "fullDescription": {
+                "text": "Distinct login errors let attackers harvest valid usernames before password spraying, turning a blind attack into a targeted one."
+              },
+              "help": {
+                "text": "Return one generic 'invalid credentials' response (same status, body, and timing) for unknown users and wrong passwords alike."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "aegisops",
+                  "user-enumeration",
+                  "a07:2021",
+                  "cwe-204"
+                ],
+                "security-severity": "5.5",
+                "precision": "high",
+                "owasp": "A07:2021 Identification and Authentication Failures",
+                "cwe": "CWE-204 Observable Response Discrepancy (User Enumeration)"
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "aegisops/exposed-files",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Sensitive file publicly reachable: /.env \u2014 HTTP 200, 87 bytes, content signature: KEY= assignment lines"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/.env"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "exposed-files",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "063c1c17f86806c4b4430e7c1a01454c"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 140,
+            "why": "Secrets/source exposure leads directly to compromise.",
+            "fix": "Block the path at the edge and rotate any exposed secrets.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File"
+          }
+        },
+        {
+          "ruleId": "aegisops/exposed-files",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Sensitive file publicly reachable: /.git/config \u2014 HTTP 200, 36 bytes, content signature: git config [core]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/.git/config"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "exposed-files",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "851536fb51d53d7b48a73a5c7d70c31a"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 140,
+            "why": "Secrets/source exposure leads directly to compromise.",
+            "fix": "Block the path at the edge and rotate any exposed secrets.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File"
+          }
+        },
+        {
+          "ruleId": "aegisops/exposed-files",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Sensitive file publicly reachable: /actuator/env \u2014 HTTP 200, 83 bytes, content signature: actuator env"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/actuator/env"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "exposed-files",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "d612884fe8284dcd832ee974e41efb25"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 140,
+            "why": "Secrets/source exposure leads directly to compromise.",
+            "fix": "Block the path at the edge and rotate any exposed secrets.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File"
+          }
+        },
+        {
+          "ruleId": "aegisops/exposed-files",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Sensitive file publicly reachable: /server-status \u2014 HTTP 200, 40 bytes, content signature: Apache status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/server-status"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "exposed-files",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "2e50c40d4a618b6963717d47d26381d6"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 140,
+            "why": "Secrets/source exposure leads directly to compromise.",
+            "fix": "Block the path at the edge and rotate any exposed secrets.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File"
+          }
+        },
+        {
+          "ruleId": "aegisops/config-dockerfile",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Dockerfile copies secrets into the image \u2014 COPY .env /app/.env"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "config-dockerfile",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "5acb83838fd0fcd25d17c5f9e672aea6"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 125,
+            "why": "Secrets baked into image layers are extractable by anyone who can pull the image.",
+            "fix": "Inject secrets at runtime (env/secret store); never COPY them into layers.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-16 Configuration"
+          }
+        },
+        {
+          "ruleId": "aegisops/jwt-none",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "JWT alg=none accepted: unsigned token authenticates as admin \u2014 alg=none token (role=admin) -> HTTP 200 {\"user\": \"aegisops-probe\", \"role\": \"admin\", \"secret\": \"demo-admin-data\"}; role=user control -> HTTP 200 without admin markers"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/profile"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "jwt-none",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "3e437cce2101716d2277c8a1591ae68b"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 115,
+            "why": "If the verifier trusts the token's own alg header, anyone mints an admin token with no key at all \u2014 full authentication bypass.",
+            "fix": "Pin the expected algorithm server-side (e.g. HS256/RS256), verify the signature in constant time, and reject alg=none and missing signatures.",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-347 Improper Verification of Cryptographic Signature"
+          }
+        },
+        {
+          "ruleId": "aegisops/jwt-kid",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "JWT kid path traversal: empty-key token authenticates as admin \u2014 control kid=key1 wrong-key -> HTTP 401; kid=../../dev/null signed with empty key -> HTTP 200 {\"user\": \"aegisops-probe\", \"role\": \"admin\", \"secret\": \"demo-admin-data\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/profile2"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "jwt-kid",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "cf184827e4f0910f54b0457bf30905e6"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 115,
+            "why": "When the verifier loads key material by the token's kid header, a traversal kid resolves to an attacker-known key (empty file), so anyone forges admin tokens.",
+            "fix": "Ignore kid for key selection or resolve it against a strict server-side allow-list of key ids; never use kid as a filesystem path.",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-347 Improper Verification of Cryptographic Signature (kid Path Traversal)"
+          }
+        },
+        {
+          "ruleId": "aegisops/ssrf",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "SSRF: URL-fetch endpoint reads internal service (guard fail-open) \u2014 internal canary returned via http://127.0.0.1:8765/internal-canary; http://localhost:8765/internal-canary"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/fetch?url="
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ssrf",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "2d95d5077839e6db4d77203172fcbbd9"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 115,
+            "why": "Server-side fetch of attacker URLs reaches loopback/internal services and cloud metadata; read-back turns SSRF into credential theft.",
+            "fix": "Resolve the host, refuse private/loopback/link-local results (all spellings), pin the vetted IP for the connection, re-validate redirects, and fail closed on resolver errors.",
+            "owasp": "A10:2021 Server-Side Request Forgery",
+            "cwe": "CWE-918 Server-Side Request Forgery"
+          }
+        },
+        {
+          "ruleId": "aegisops/idor-bac",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Unauthenticated IDOR: sequential order objects readable and writable \u2014 GET /api/orders/1001 and /1002 -> 200 unauthenticated, distinct bodies containing email PII; PUT /api/orders/1001 -> HTTP 200"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/orders/{id}"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "idor-bac",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "841fd1843810eb47f4f7d0acbb759799"
+          },
+          "properties": {
+            "severity": "critical",
+            "priority": 114,
+            "why": "Anyone can enumerate other customers' orders by incrementing the id; write access turns disclosure into tampering.",
+            "fix": "Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-862 Missing Authorization (IDOR)"
+          }
+        },
+        {
+          "ruleId": "aegisops/exposed-files",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Server config does not block sensitive paths \u2014 apache config has no deny rule for: /.env, /.git/config, /.aws/credentials, /backup.sql"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apache.conf"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "exposed-files",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "e0c03db991d2032093f8b9a64da16936"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 100,
+            "why": "If these files ever land in the web root, nothing at the edge stops disclosure.",
+            "fix": "Add explicit deny rules for sensitive paths (defense in depth).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File"
+          }
+        },
+        {
+          "ruleId": "aegisops/exposed-files",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Server config does not block sensitive paths \u2014 nginx config has no deny rule for: /.env, /.git/config, /.aws/credentials, /backup.sql"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "exposed-files",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "85837ff3146f9176c3ec3ec927a23671"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 100,
+            "why": "If these files ever land in the web root, nothing at the edge stops disclosure.",
+            "fix": "Add explicit deny rules for sensitive paths (defense in depth).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-538 Insertion of Sensitive Information into Externally-Accessible File"
+          }
+        },
+        {
+          "ruleId": "aegisops/dependencies",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx \u2014 "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "npm:express@4.17.1"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "dependencies",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "ea6e1aaa55367a5ff00b85a38bb65688"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 88,
+            "why": "Known-vulnerable dependency in production.",
+            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "owasp": "A06:2021 Vulnerable and Outdated Components",
+            "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
+          }
+        },
+        {
+          "ruleId": "aegisops/dependencies",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "express 4.17.1 affected by GHSA-rv95-896h-c2vc \u2014 "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "npm:express@4.17.1"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "dependencies",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "132b63662546e4bc1dfb3f8f81c4c38a"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 88,
+            "why": "Known-vulnerable dependency in production.",
+            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "owasp": "A06:2021 Vulnerable and Outdated Components",
+            "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
+          }
+        },
+        {
+          "ruleId": "aegisops/dependencies",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9 \u2014 "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "npm:lodash@4.17.20"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "dependencies",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "f59970f3dde29ef4fabff25c0a1f501d"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 88,
+            "why": "Known-vulnerable dependency in production.",
+            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "owasp": "A06:2021 Vulnerable and Outdated Components",
+            "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
+          }
+        },
+        {
+          "ruleId": "aegisops/dependencies",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm \u2014 "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "npm:lodash@4.17.20"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "dependencies",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "867ab7216bbc5a11ada06899d1927785"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 88,
+            "why": "Known-vulnerable dependency in production.",
+            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "owasp": "A06:2021 Vulnerable and Outdated Components",
+            "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
+          }
+        },
+        {
+          "ruleId": "aegisops/dependencies",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc \u2014 "
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "npm:lodash@4.17.20"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "dependencies",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "4ad1bad819e7471cf3b1219e51645e2f"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 88,
+            "why": "Known-vulnerable dependency in production.",
+            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "owasp": "A06:2021 Vulnerable and Outdated Components",
+            "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
+          }
+        },
+        {
+          "ruleId": "aegisops/config-dockerfile",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Dockerfile pipes remote script into a shell \u2014 RUN curl -sL https://example.com/install.sh | sh"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "config-dockerfile",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "69ae34f86d8cb9675957b979fda3e2ea"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 85,
+            "why": "curl|sh executes unpinned remote code at build time \u2014 a supply-chain compromise vector.",
+            "fix": "Download, verify (checksum/signature), then execute pinned installers.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-16 Configuration"
+          }
+        },
+        {
+          "ruleId": "aegisops/config-dockerfile",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Dockerfile runs as root (no non-root USER) \u2014 no USER instruction"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "config-dockerfile",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "b4b2beed9c4340046b92e086a786e1be"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 85,
+            "why": "A container escape or app RCE lands as root inside the container, easing host breakout.",
+            "fix": "Add a non-root USER and drop capabilities at runtime.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-16 Configuration"
+          }
+        },
+        {
+          "ruleId": "aegisops/security-headers",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Missing Content-Security-Policy header \u2014 Response headers lack Content-Security-Policy"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "security-headers",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "97865fd282f99aed6107f7beb8f82a0e"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 85,
+            "why": "Missing CSP allows XSS impact amplification.",
+            "fix": "Add header: Content-Security-Policy (see README hardening snippets).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-693 Protection Mechanism Failure"
+          }
+        },
+        {
+          "ruleId": "aegisops/authz-boundary",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Cross-account write accepted: user modifies another user's object (reversible probe) \u2014 matrix: alice PUT /api/orders/1002 with no-op values {'item': 'lamp', 'total': 87} -> 200 (expected 403/404); probe is reversible: it rewrites the object's current values, changing nothing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/orders/1002"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "authz-boundary",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "3b5c572dd05b26aa59bbad9cfb1fdce5"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 84,
+            "why": "Write-side authorization is missing: any authenticated account can modify other customers' objects (authenticated IDOR, write).",
+            "fix": "Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-862 Missing Authorization (Authenticated IDOR)"
+          }
+        },
+        {
+          "ruleId": "aegisops/authz-boundary",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Horizontal authorization bypass: authenticated user reads another user's object \u2014 matrix: bob reads own object OK (control); bob GET /api/orders/1001 (alice's object) -> 200 containing alice marker alice@example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/orders/1001"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "authz-boundary",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "343eb40668a6114a21908569472b748c"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 84,
+            "why": "Authentication without per-object ownership checks lets any account read every customer's data (authenticated IDOR).",
+            "fix": "Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-862 Missing Authorization (Authenticated IDOR)"
+          }
+        },
+        {
+          "ruleId": "aegisops/authz-boundary",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Horizontal authorization bypass: authenticated user reads another user's object \u2014 matrix: alice reads own object OK (control); alice GET /api/orders/1002 (bob's object) -> 200 containing bob marker bob@example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/orders/1002"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "authz-boundary",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "2d08b378d25e4f59f04b102936f2d662"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 84,
+            "why": "Authentication without per-object ownership checks lets any account read every customer's data (authenticated IDOR).",
+            "fix": "Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-862 Missing Authorization (Authenticated IDOR)"
+          }
+        },
+        {
+          "ruleId": "aegisops/auth-session",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Logout does not invalidate the session (reuse accepted) \u2014 GET /api/whoami with pre-logout cookie -> 200 after logout"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/logout"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "auth-session",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "59c10f17c4044996321fe9bc36298b9c"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 83,
+            "why": "Sessions that survive logout stay valid for anyone holding the cookie \u2014 shared-device and stolen-cookie risk.",
+            "fix": "Invalidate the session server-side at logout; reject reuse with 401.",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-384 Session Fixation"
+          }
+        },
+        {
+          "ruleId": "aegisops/auth-session",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Session fixation: session id unchanged after login \u2014 pre-auth session id == post-auth session id (demo-session\u2026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/login"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "auth-session",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "b20d045401ad254298df6fa2f08c60d4"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 83,
+            "why": "If the session id survives authentication, an attacker who plants a session id rides the victim's authenticated session.",
+            "fix": "Rotate the session id on every privilege change (login, role elevation).",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-384 Session Fixation"
+          }
+        },
+        {
+          "ruleId": "aegisops/cors",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "CORS allows any origin with credentials \u2014 Access-Control-Allow-Origin: * + Allow-Credentials: true"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cors",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "e42c85de45e1315f690f195348f46e20"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 82,
+            "why": "Any site can read authenticated responses cross-origin.",
+            "fix": "Reflect only allow-listed origins; never combine * with credentials.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-942 Permissive Cross-domain Policy with Untrusted Domains"
+          }
+        },
+        {
+          "ruleId": "aegisops/cors",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "CORS reflects null origin with credentials \u2014 Origin: null -> Access-Control-Allow-Origin: null + Allow-Credentials: true"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cors",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "77d2306222c31e6d82239273aacb4c15"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 82,
+            "why": "Any sandboxed iframe (which sends Origin: null) can read authenticated responses cross-origin.",
+            "fix": "Never reflect the null origin; validate Origin against an explicit allow-list.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-942 Permissive Cross-domain Policy with Untrusted Domains"
+          }
+        },
+        {
+          "ruleId": "aegisops/state-machine",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Double payment accepted (no idempotency on pay transition) \u2014 order 2000: pay -> 200 twice (expected second 409)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/orders/{id}/pay"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "state-machine",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "c698087eb255e8b54e60639ed4183c14"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 80,
+            "why": "Retries and double-submits double-charge customers; payment transitions must be idempotent.",
+            "fix": "Make pay idempotent: transition guard (paid is terminal) plus Idempotency-Key support.",
+            "owasp": "A04:2021 Insecure Design",
+            "cwe": "CWE-841 Improper Enforcement of Behavioral Workflow"
+          }
+        },
+        {
+          "ruleId": "aegisops/state-machine",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Spurious state transition: shipped order can be cancelled \u2014 order 2000: ship -> 200, then cancel -> 200 (expected 409)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/orders/{id}/cancel"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "state-machine",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "a88f8da8bcff646535e34cffad102055"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 80,
+            "why": "Illegal lifecycle transitions enable refund-after-delivery and inventory/accounting corruption.",
+            "fix": "Enforce an explicit transition table server-side; reject out-of-order transitions with 409.",
+            "owasp": "A04:2021 Insecure Design",
+            "cwe": "CWE-841 Improper Enforcement of Behavioral Workflow"
+          }
+        },
+        {
+          "ruleId": "aegisops/cache-key",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning) \u2014 X-Forwarded-Host: aegisops-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: (absent)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cache-key",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "245b3a1ddca169f2a4c5ff7aba2eb1c6"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 77,
+            "why": "Attacker-controlled host is baked into a shared-cacheable page; one poisoned response is served to all visitors (stored XSS / redirect / defacement at scale).",
+            "fix": "Ignore X-Forwarded-Host unless from a trusted proxy; key the cache on it or send Vary: X-Forwarded-Host; never mark host-reflecting pages public.",
+            "owasp": "A04:2021 Insecure Design",
+            "cwe": "CWE-444 Inconsistent Interpretation of HTTP Requests (Cache Poisoning)"
+          }
+        },
+        {
+          "ruleId": "aegisops/sibling-sweep",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Incomplete-fix sibling: /admin/ bypasses /admin guard \u2014 GET /admin -> 403 (guard holds) but GET /admin/ -> 200 admin page"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/admin/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sibling-sweep",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "61b622f271bf8407bcd48034bfadf183"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 74,
+            "why": "The fix covered one spelling of the route; sibling spellings reach the same privileged surface.",
+            "fix": "Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings.",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-862 Missing Authorization"
+          }
+        },
+        {
+          "ruleId": "aegisops/mass-assignment",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Mass assignment: profile update accepts privileged role fields \u2014 POST {name, role:admin, is_admin:true} -> HTTP 200; read-back GET /api/profile/me confirms role=admin persisted: {\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/profile/update"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "mass-assignment",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "9d854e6f21903484fb3d17dc78426713"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 73,
+            "why": "Binding request fields straight onto the user record lets any user self-promote to admin \u2014 privilege escalation without an exploit chain.",
+            "fix": "Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths.",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-915 Improperly Controlled Modification of Dynamically-Determined Object Attributes"
+          }
+        },
+        {
+          "ruleId": "aegisops/object-injection",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Object injection: serialized gadget object reaches wakeup hook \u2014 benign array import -> HTTP 200 (no canary); O:11:\"AdminExport\" payload -> HTTP 200 with AEGISOPS-OBJECT-INJECTION-CANARY"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/import-profile"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "object-injection",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "c5be48565912f687581d2f2308ed6480"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 72,
+            "why": "Deserializing attacker-controlled objects triggers magic methods (__wakeup/__unserialize) in gadget classes \u2014 property-oriented programming to file write or code execution.",
+            "fix": "Never deserialize untrusted serialized objects; accept JSON with a strict schema, and sign any serialized state that must round-trip.",
+            "owasp": "A08:2021 Software and Data Integrity Failures",
+            "cwe": "CWE-502 Deserialization of Untrusted Data"
+          }
+        },
+        {
+          "ruleId": "aegisops/reset-poisoning",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Password-reset host-header poisoning (reset link uses attacker host) \u2014 X-Forwarded-Host: aegisops-poison.example -> reset link {\"reset_link\": \"https://aegisops-poison.example/reset?token=demo-token\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/password-reset"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "reset-poisoning",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "362c715734a7626b26eea7c3de9a790a"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 72,
+            "why": "Victims receive genuine reset emails whose links point at the attacker's host; one click leaks the reset token and the account.",
+            "fix": "Build reset links from a configured canonical base URL; ignore Host/X-Forwarded-Host for link generation (or allow-list it at a trusted proxy).",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-640 Weak Password Recovery Mechanism"
+          }
+        },
+        {
+          "ruleId": "aegisops/path-traversal",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Path traversal: file endpoint escapes public root (secret read) \u2014 control public.txt -> HTTP 200; traversal canary returned via ../secret.txt; ..%2fsecret.txt; ....//secret.txt"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/files?name="
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "path-traversal",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "c26cf17bc042babccaea6c63738b9c26"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 72,
+            "why": "Uncanonicalized file paths read arbitrary files (config, credentials, source) outside the web root.",
+            "fix": "Canonicalize the resolved path and require it to stay under the public root; serve an allowlist of basenames; reject .. and encoded separators.",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-22 Path Traversal"
+          }
+        },
+        {
+          "ruleId": "aegisops/template-injection",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Server-side template injection (expression evaluated) \u2014 {{7*7}} rendered as 49 and {{8*8}} rendered as 64 (benign baseline has neither)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/greet?name="
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "template-injection",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "717e28d1fdf99bed9c1504bb38b52de7"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 72,
+            "why": "Template evaluation of user input escalates to sandbox escape and remote code execution in most engines.",
+            "fix": "Never render user input as a template; pass it as data with autoescaping on.",
+            "owasp": "A03:2021 Injection",
+            "cwe": "CWE-1336 Improper Neutralization of Special Elements Used in a Template Engine"
+          }
+        },
+        {
+          "ruleId": "aegisops/race",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Race condition: single-use coupon redeemed 8 times concurrently \u2014 8 concurrent redeems -> 8 x HTTP 200 (expected exactly 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/coupons/redeem"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "race",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "48b8e10350b94122f424228f308a91d9"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 71,
+            "why": "Check-then-act without atomicity lets one single-use coupon (or balance, or seat) be spent many times.",
+            "fix": "Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.",
+            "owasp": "A04:2021 Insecure Design",
+            "cwe": "CWE-362 Concurrent Execution Using Shared Resource (Race Condition)"
+          }
+        },
+        {
+          "ruleId": "aegisops/openapi-exposure",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "OpenAPI schema publicly served (full API map disclosed) \u2014 GET /openapi.json -> 200 OpenAPI doc, 3 paths incl. admin surface: /admin/users, /internal/metrics"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/openapi.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "openapi-exposure",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "8657b3088e7cac8495b50b775edfc5ee"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 68,
+            "why": "A public schema enumerates every endpoint, parameter, and admin route \u2014 blind probing becomes targeted exploitation.",
+            "fix": "Require authentication for schema/docs endpoints in production, or publish a redacted public subset.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-200 Exposure of Sensitive Information (API Schema)"
+          }
+        },
+        {
+          "ruleId": "aegisops/graphql-introspection",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "GraphQL introspection enabled (full schema disclosed) \u2014 introspection query -> HTTP 200 schema types {\"data\": {\"__schema\": {\"types\": [{\"name\": \"Query\"}, {\"name\": \"User\"}, {\"name\": \"Order\"}, {\"name\": \"AdminMutation\"}, {\"name\": \"PasswordReset\"}]}}}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/graphql"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "graphql-introspection",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "001ae0f616f71c663deccdb6a4cce6e1"
+          },
+          "properties": {
+            "severity": "high",
+            "priority": 67,
+            "why": "Introspection hands attackers the complete API map \u2014 every type, mutation and admin surface \u2014 turning blind probing into targeted exploitation.",
+            "fix": "Disable introspection in production (or gate it behind admin auth); keep a persisted-query allowlist for public clients.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-200 Exposure of Sensitive Information (Schema Disclosure)"
+          }
+        },
+        {
+          "ruleId": "aegisops/config-dockerfile",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Dockerfile base image unpinned: python:latest \u2014 FROM python:latest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "config-dockerfile",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "a14415d26d8076cb6a7e7d8ed73835b9"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 55,
+            "why": "Unpinned base images make builds non-reproducible and silently absorb upstream changes (including compromised ones).",
+            "fix": "Pin the base image to an exact version (ideally a digest).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-16 Configuration"
+          }
+        },
+        {
+          "ruleId": "aegisops/security-headers",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Missing Strict-Transport-Security header \u2014 Response headers lack Strict-Transport-Security"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "security-headers",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "a6033715757a3246a2ee43c38508625a"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 55,
+            "why": "Missing HSTS allows protocol downgrade.",
+            "fix": "Add header: Strict-Transport-Security (see README hardening snippets).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-693 Protection Mechanism Failure"
+          }
+        },
+        {
+          "ruleId": "aegisops/security-headers",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Missing X-Frame-Options header \u2014 Response headers lack X-Frame-Options"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "security-headers",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "41783c3cd1fbc21b814fae525764040e"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 55,
+            "why": "Missing frame protection enables clickjacking.",
+            "fix": "Add header: X-Frame-Options (see README hardening snippets).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-693 Protection Mechanism Failure"
+          }
+        },
+        {
+          "ruleId": "aegisops/auth-session",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Authenticated session cookie missing flags: HttpOnly, SameSite \u2014 login Set-Cookie: __Host-session=demo-session; Path=/, user=alice; Path=/"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/login"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "auth-session",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "acd240810050827c99f3fcc53265ec27"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 53,
+            "why": "The post-auth session cookie is the crown jewel; missing flags turn XSS/CSRF/transport slips into session theft.",
+            "fix": "Set Secure; HttpOnly; SameSite=Lax (or Strict) on the session cookie at login.",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-384 Session Fixation"
+          }
+        },
+        {
+          "ruleId": "aegisops/cors",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "CORS allows any origin (*) \u2014 nginx config: Access-Control-Allow-Origin: *"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cors",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "ab6048c863d3e5663a9b28d4d1ab40db"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 52,
+            "why": "Wildcard CORS in config ships to every environment the config reaches.",
+            "fix": "Restrict Access-Control-Allow-Origin to trusted origins in config.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-942 Permissive Cross-domain Policy with Untrusted Domains"
+          }
+        },
+        {
+          "ruleId": "aegisops/state-machine",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Negative quantity accepted on order creation \u2014 POST /api/orders {qty: -5} -> success (expected 400)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/api/orders"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "state-machine",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "3a6f7d18d7cbad2f7e01a0f7ca5bf96f"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 50,
+            "why": "Negative quantities invert totals and can mint credit/refunds in downstream math.",
+            "fix": "Validate qty > 0 server-side on every order-mutating path.",
+            "owasp": "A04:2021 Insecure Design",
+            "cwe": "CWE-841 Improper Enforcement of Behavioral Workflow"
+          }
+        },
+        {
+          "ruleId": "aegisops/cache-key",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Cacheable response sets cookies without Vary: Cookie \u2014 Cache-Control: public, max-age=3600; Set-Cookie present; Vary: (absent)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cache-key",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "b5799bc8c4b7cf555a3dffc17012d4e8"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 47,
+            "why": "Shared caches may store a personalized response and replay it (with its session cookie) to other users.",
+            "fix": "Send Cache-Control: private, no-store on cookie-setting responses, or Vary: Cookie where caching is required.",
+            "owasp": "A04:2021 Insecure Design",
+            "cwe": "CWE-444 Inconsistent Interpretation of HTTP Requests (Cache Poisoning)"
+          }
+        },
+        {
+          "ruleId": "aegisops/cookies",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Cookie '__Host-session' missing HttpOnly flag \u2014 __Host-session=demo-session; Path=/"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cookies",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "2d84aa67d0de368787075a263fafd860"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 45,
+            "why": "Script-readable session cookies turn any XSS into session theft.",
+            "fix": "Set HttpOnly on session/auth cookies.",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+          }
+        },
+        {
+          "ruleId": "aegisops/cookies",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Cookie '__Host-session' violates __Host- prefix rules \u2014 __Host-session=demo-session; Path=/"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cookies",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "c7acbcb4efa382acd5967ee14113e4ca"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 45,
+            "why": "__Host- cookies must be Secure, Path=/, and host-only; violations break the prefix's anti-spoofing guarantee (missing Secure).",
+            "fix": "Set Secure; Path=/ and omit Domain on __Host- cookies (and serve them only over HTTPS).",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+          }
+        },
+        {
+          "ruleId": "aegisops/sibling-sweep",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Redirect guard sibling: protocol-relative // URL bypasses prefix check \u2014 GET /go?next=//example.com/... -> HTTP 302 Location: //example.com/aegisops-probe"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/go?next="
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sibling-sweep",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "091428eae7fd250c756c488e69ed1dcd"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 44,
+            "why": "Prefix checks that block 'http' miss protocol-relative URLs, reopening the open redirect the guard was meant to close.",
+            "fix": "Parse and allow-list redirect targets (relative paths only); reject // and backslash spellings.",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-862 Missing Authorization"
+          }
+        },
+        {
+          "ruleId": "aegisops/reflection",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "User input reflected unescaped (XSS candidate) \u2014 Canary aegisops7f3a<probe> reflected verbatim"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/search"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "reflection",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "c8b39ca820d9c052d35478bafeeba6b6"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 40,
+            "why": "Unescaped reflection is the classic reflected-XSS sink.",
+            "fix": "Context-encode all reflected input; add CSP as defense-in-depth.",
+            "owasp": "A03:2021 Injection",
+            "cwe": "CWE-79 Cross-site Scripting (Reflected)"
+          }
+        },
+        {
+          "ruleId": "aegisops/sourcemap-exposure",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "JavaScript source map publicly served (original source disclosed) \u2014 GET http://127.0.0.1:8765/static/app.js.map -> 200 with sourcesContent (162 bytes)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/static/app.js.map"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sourcemap-exposure",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "d10cdff7b105d89c1b1935fd948ac8e6"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 39,
+            "why": "Source maps reconstruct unminified source \u2014 comments, internal routes, and sometimes secrets \u2014 for anyone who asks.",
+            "fix": "Do not deploy .map files to production, or gate them behind authentication; strip sourcesContent if maps must ship.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-540 Inclusion of Sensitive Information in Source Code"
+          }
+        },
+        {
+          "ruleId": "aegisops/monitoring",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Monitoring metrics exposed unauthenticated (/metrics) \u2014 GET /metrics -> 200, 128 bytes of internal series"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/metrics"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "monitoring",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "32486d8dc05b9d3e02d58ce470c622a3"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 39,
+            "why": "Internal metrics leak traffic patterns, versions, and infrastructure detail that aid targeted attacks.",
+            "fix": "Require authentication (or network policy) on /metrics and admin telemetry endpoints.",
+            "owasp": "A09:2021 Security Logging and Monitoring Failures",
+            "cwe": "CWE-778 Insufficient Logging"
+          }
+        },
+        {
+          "ruleId": "aegisops/auth-lockout",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "No login rate limiting (6 failed attempts unthrottled) \u2014 6 failed logins -> statuses [401, 401, 401, 401, 401, 401] (no 429/423)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/login"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "auth-lockout",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "c588e0c8a4d03aca101bbe006849d4c9"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 38,
+            "why": "Unthrottled login endpoints allow credential stuffing and password spraying at line rate.",
+            "fix": "Rate-limit per account + IP with progressive delays/lockout and alerting; add MFA for sensitive accounts.",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-307 Improper Restriction of Excessive Authentication Attempts"
+          }
+        },
+        {
+          "ruleId": "aegisops/open-redirect",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Open redirect to arbitrary external URL \u2014 HTTP 302 Location: https://example.com/aegisops-probe"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/redirect"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "open-redirect",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "6466c5cec91da99e02e519804407fd6f"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 38,
+            "why": "Open redirects power phishing and OAuth token theft chains.",
+            "fix": "Allow-list redirect destinations (relative paths only).",
+            "owasp": "A01:2021 Broken Access Control",
+            "cwe": "CWE-601 URL Redirection to Untrusted Site"
+          }
+        },
+        {
+          "ruleId": "aegisops/user-enumeration",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Login user enumeration: known and unknown users get different errors \u2014 known user 'alice' wrong password -> HTTP 401 '{\"error\": \"wrong password\"}'; unknown user -> HTTP 401 '{\"error\": \"user not found\"}'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/login"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "user-enumeration",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "cedde44e2ac12dcba25dd01acbe68ece"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 36,
+            "why": "Distinct login errors let attackers harvest valid usernames before password spraying, turning a blind attack into a targeted one.",
+            "fix": "Return one generic 'invalid credentials' response (same status, body, and timing) for unknown users and wrong passwords alike.",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-204 Observable Response Discrepancy (User Enumeration)"
+          }
+        },
+        {
+          "ruleId": "aegisops/error-disclosure",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Verbose error page discloses stack trace / internals \u2014 HTTP 500 body contains: traceback (most recent call last)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/boom"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "error-disclosure",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "0d19eba8a9e7b34d354b04ff6d8f5aee"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 36,
+            "why": "Stack traces leak file paths, framework versions, and query structure that accelerate targeted exploitation.",
+            "fix": "Return generic error pages in production; log details server-side with a correlation id.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-209 Generation of Error Message Containing Sensitive Information"
+          }
+        },
+        {
+          "ruleId": "aegisops/http-methods",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "HTTP TRACE method enabled \u2014 Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "http-methods",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "2ec283b8b660a791a2d427086f9dbeb0"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 35,
+            "why": "TRACE enables cross-site tracing (XST) header reflection.",
+            "fix": "Disable TRACE at the server/proxy layer.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-749 Exposed Dangerous Method or Function"
+          }
+        },
+        {
+          "ruleId": "aegisops/security-headers",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Missing Permissions-Policy header \u2014 Response headers lack Permissions-Policy"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "security-headers",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "7300cc19444c6ecf6df2e4dffb126226"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 35,
+            "why": "Missing permissions policy leaves powerful features unrestricted.",
+            "fix": "Add header: Permissions-Policy (see README hardening snippets).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-693 Protection Mechanism Failure"
+          }
+        },
+        {
+          "ruleId": "aegisops/security-headers",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Missing Referrer-Policy header \u2014 Response headers lack Referrer-Policy"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "security-headers",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "387dc820c9aca1e01b5668fc259ad21b"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 35,
+            "why": "Missing referrer policy leaks URLs to third parties.",
+            "fix": "Add header: Referrer-Policy (see README hardening snippets).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-693 Protection Mechanism Failure"
+          }
+        },
+        {
+          "ruleId": "aegisops/security-headers",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Missing X-Content-Type-Options header \u2014 Response headers lack X-Content-Type-Options"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "security-headers",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "f8da70672222ca9407ce7d22ab788f07"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 35,
+            "why": "Missing nosniff enables MIME sniffing.",
+            "fix": "Add header: X-Content-Type-Options (see README hardening snippets).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-693 Protection Mechanism Failure"
+          }
+        },
+        {
+          "ruleId": "aegisops/directory-listing",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Directory listing exposed: /files/ \u2014 Autoindex page served (HTTP 200)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/files/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "directory-listing",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "4686e96f238dd35297a1369bd6999dc2"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 30,
+            "why": "Listings enumerate files attackers should never see.",
+            "fix": "Disable autoindex; serve explicit routes only.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-548 Exposure of Information Through Directory Listing"
+          }
+        },
+        {
+          "ruleId": "aegisops/cache",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Response sets cookies and is shared-cacheable \u2014 Cache-Control: public, max-age=3600 with session Set-Cookie present (no private/no-store)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cache",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "67438be115dece9b1fa760b19927a98f"
+          },
+          "properties": {
+            "severity": "medium",
+            "priority": 30,
+            "why": "Shared caches may store and replay cookie-setting responses to other users.",
+            "fix": "Send Cache-Control: private, no-store on cookie-setting responses.",
+            "owasp": "A04:2021 Insecure Design",
+            "cwe": "CWE-525 Use of Web Browser Cache Containing Sensitive Information"
+          }
+        },
+        {
+          "ruleId": "aegisops/cookies",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Cookie '__Host-session' missing SameSite attribute \u2014 __Host-session=demo-session; Path=/"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cookies",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "2f48020cc61a600569af625d6bc7b826"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 25,
+            "why": "Missing SameSite on a session cookie weakens CSRF defenses.",
+            "fix": "Set SameSite=Lax (or Strict for auth cookies).",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "cwe": "CWE-614 Sensitive Cookie Without Secure Flag"
+          }
+        },
+        {
+          "ruleId": "aegisops/monitoring",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Responses carry no request-correlation id \u2014 no X-Request-Id / X-Correlation-Id (or equivalent) response header"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "monitoring",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "b88fcafeeb6133f2e5d1d29c47199523"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 19,
+            "why": "Without correlation ids, request logs cannot be stitched across services \u2014 incident investigation and audit trails break (OWASP A09).",
+            "fix": "Emit a per-request correlation id header and log it at every hop.",
+            "owasp": "A09:2021 Security Logging and Monitoring Failures",
+            "cwe": "CWE-778 Insufficient Logging"
+          }
+        },
+        {
+          "ruleId": "aegisops/http-methods",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Potentially risky HTTP methods advertised: PUT, DELETE \u2014 Allow: GET, POST, OPTIONS, TRACE, PUT, DELETE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "http-methods",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "7092935fda85f9d35baa23ab61baa628"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 15,
+            "why": "Write methods on read surfaces widen the attack surface.",
+            "fix": "Restrict methods per route; default-deny unused verbs.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-749 Exposed Dangerous Method or Function"
+          }
+        },
+        {
+          "ruleId": "aegisops/robots-disclosure",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "robots.txt advertises sensitive paths \u2014 sensitive Disallow entries: /admin/, /backup.sql, /internal/, /.env"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765/robots.txt"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "robots-disclosure",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "a91da89317420a3dd79b0d300e74ed41"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 13,
+            "why": "robots.txt is public; listing admin/backup/internal paths hands attackers a map of what you most want hidden.",
+            "fix": "Remove sensitive paths from robots.txt; protect them with authentication, not obscurity.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-200 Exposure of Sensitive Information (robots.txt)"
+          }
+        },
+        {
+          "ruleId": "aegisops/security-txt",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "No security.txt disclosure contact \u2014 GET /.well-known/security.txt -> HTTP 404"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "security-txt",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "75fadd68aedf2b82615bc22b2d59f4f4"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 10,
+            "why": "Researchers cannot reach you; findings go unreported or public.",
+            "fix": "Publish /.well-known/security.txt with a monitored contact (RFC 9116).",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-1059 Insufficient Technical Documentation"
+          }
+        },
+        {
+          "ruleId": "aegisops/info-leak",
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "X-Powered-By header discloses stack \u2014 DemoStack/0.9"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:8765"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "info-leak",
+                  "kind": "module"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "aegisops/v1": "b63c39066788e641b08dfd51bbd9fcce"
+          },
+          "properties": {
+            "severity": "low",
+            "priority": 10,
+            "why": "Version disclosure speeds up attacker fingerprinting.",
+            "fix": "Remove X-Powered-By at the server/framework layer.",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "cwe": "CWE-200 Exposure of Sensitive Information"
+          }
+        }
+      ],
+      "properties": {
+        "postureScore": 13,
+        "findingCount": 67,
+        "verify": {
+          "resolved": 60,
+          "stillOpen": 5,
+          "newlyIntroduced": 0
+        }
+      }
+    }
+  ]
+}

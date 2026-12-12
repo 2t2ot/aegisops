@@ -1,5 +1,17 @@
 # Changelog
 
+## v16.0.0 (Dec 12, 2026) — friend's-review release
+
+- Root cleanup: versioned folders, old reports, self-scoring files moved to
+  docs/history/ (git history preserved).
+- Badges/links fixed to sableproof/aegisops (account renamed from 2t2ot).
+- README slimmed to one page; wedge (finding -> PR -> retest -> proof) first.
+- docs/THREAT-MODEL.md + docs/CASE-STUDY.md added.
+- Safety-layer bypass + parser fuzz tests (tests/test_safety_fuzz.py).
+- Packaging: pyproject [project] (pip-installable, console entry point),
+  Dockerfile, release workflow (sigstore signing + CycloneDX SBOM).
+  PyPI publish pending trusted-publisher registration.
+
 ## v15 (Dec 10, 2026)
 
 - Framework-aware DOM-XSS dataflow: the `dom-xss` check now runs a

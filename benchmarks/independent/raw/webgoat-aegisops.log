@@ -1,0 +1,18 @@
+[START] AegisOps run over 1 target(s)
+[PERCEIVE] Authorization verified for http://127.0.0.1:8080/WebGoat/ via operator runs the target process on own VM loopback
+[PERCEIVE] Probing http://127.0.0.1:8080/WebGoat/
+[PERCEIVE]   -> HTTP 200, 7 headers
+[PERCEIVE]   -> discovered 3 route(s) from {'html': 3, 'crawl': 3}
+[PLAN] 7 findings ranked; top: Sensitive file publicly reachable: /actuator/env
+[ACT] Generated 12 remediation artifacts (2 issue drafts)
+[PLAN] 7 attack path(s) chained; worst blast radius 80
+[DONE] Posture score: 69/100
+
+Report written to /home/hatch/workspace/hackathons/agent-project/benchmarks/independent/raw/webgoat-aegisops.json
+  [CRITICAL] Sensitive file publicly reachable: /actuator/env  (http://127.0.0.1:8080/WebGoat/actuator/env)
+  [HIGH    ] Missing Content-Security-Policy header  (http://127.0.0.1:8080/WebGoat/)
+  [MEDIUM  ] Missing Strict-Transport-Security header  (http://127.0.0.1:8080/WebGoat/)
+  [LOW     ] Missing Permissions-Policy header  (http://127.0.0.1:8080/WebGoat/)
+  [LOW     ] Missing Referrer-Policy header  (http://127.0.0.1:8080/WebGoat/)
+  [LOW     ] Responses carry no request-correlation id  (http://127.0.0.1:8080/WebGoat/)
+  [LOW     ] No security.txt disclosure contact  (http://127.0.0.1:8080/WebGoat)
