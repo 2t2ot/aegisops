@@ -1,0 +1,16 @@
+rules:
+  - id: aegis-param-object-lookup
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Object fetched directly by req.params without visible ownership scope
+    pattern-regex: '(findById|findOne|findUnique|findFirst|findByPk)\s*\([^)]*req\.params'
+  - id: aegis-param-in-where
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: req.params value used in a query where/id clause
+    pattern-regex: '(where|_id|id)\s*:\s*req\.params\.'
+  - id: aegis-params-destructure-lookup
+    languages: [javascript, typescript]
+    severity: INFO
+    message: req.params destructured (object id source; check ownership scope manually)
+    pattern-regex: 'const\s*\{[^}]*\}\s*=\s*req\.params'

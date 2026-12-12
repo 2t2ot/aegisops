@@ -14,3 +14,8 @@ evaluation-v10/weak-apps/external/
 evaluation-v11/weak-apps/external/
 voices/
 .github/workflows/
+
+# Private disclosure candidates: never commit
+benchmarks/real-repos/CANDIDATES.md
+benchmarks/real-repos/work/
+benchmarks/real-repos/raw/

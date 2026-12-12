@@ -1,5 +1,27 @@
 # Changelog
 
+## v16.2.0 (Dec 12, 2026) — Claude-loop round 2
+
+- Credential config (aegisops/credentials.py): pre-seeded owner/attacker
+  pair or bearer tokens via dict/JSON file/env; replaces registration
+  guessing; secrets redacted in repr/errors. 12 new tests with bootstrap.
+- Bootstrap helpers (aegisops/bootstrap.py): docker-compose / npm start /
+  entry-file detection, wait-for-ready, scrubbed env (no inherited
+  secrets), clear "couldn't run because X" errors.
+- Action dry-run/report-only is now the default (dry-run: true); SARIF
+  upload + PR comment only with dry-run: false. docs/SAFETY.md one page:
+  what it sends, never does, minimal token scopes, clean-room install
+  timing (venv 5.9s + pip install . 14.3s on our VM).
+- Real-repo measurement (benchmarks/real-repos/RESULTS.md): 10 small
+  public Express auth repos, selection fixed before analysis. Losses
+  first: booted 1/10, authenticated 0/10, 20 static candidates,
+  0 confirmations run, 0 confirmed. Manual audit (single reviewer):
+  ~3/20 candidates look genuine (details withheld pending coordinated
+  disclosure; private CANDIDATES.md is gitignored, never committed).
+  Blockers: npm install timeouts via egress proxy, no MongoDB/MySQL in
+  VM, reader blind spots measured and listed. Confirmation rate remains
+  unmeasured — no claim made.
+
 ## v16.1.0 (Dec 12, 2026) — Claude-loop round 1
 
 - SARIF-in verifier (aegisops/importers.py): ingest SARIF
