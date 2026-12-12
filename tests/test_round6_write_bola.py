@@ -167,8 +167,6 @@ class WriteBolaSafetyTest(unittest.TestCase):
     def test_public_host_refused_even_with_sandbox_flag(self):
         pool = FakePool()
         pool.base = "https://staging.example.com"
-        link = idor.ProjectLink(repo_path=LAB,
-                                staging_url="https://staging.example.com")
         # ctx built for loopback; host check must still refuse pre-request
         # authorization gate raises before any request (stronger than
         # a not-tested finding); either way zero requests are sent
