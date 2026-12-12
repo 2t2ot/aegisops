@@ -1,0 +1,162 @@
+{
+  "endpoint_code_map": [
+    {
+      "file": "app.js",
+      "handler_end": 2642,
+      "handler_start": 2241,
+      "has_auth": false,
+      "has_ownership_check": false,
+      "line": 55,
+      "method": "POST",
+      "middleware": [],
+      "object_param": "",
+      "path": "/login"
+    },
+    {
+      "file": "app.js",
+      "handler_end": 2719,
+      "handler_start": 2701,
+      "has_auth": true,
+      "has_ownership_check": false,
+      "line": 66,
+      "method": "GET",
+      "middleware": [
+        "requireAuth"
+      ],
+      "object_param": "",
+      "path": "/api/me"
+    },
+    {
+      "file": "app.js",
+      "handler_end": 2973,
+      "handler_start": 2845,
+      "has_auth": true,
+      "has_ownership_check": false,
+      "line": 69,
+      "method": "GET",
+      "middleware": [
+        "requireAuth"
+      ],
+      "object_param": "id",
+      "path": "/api/orders/:id"
+    },
+    {
+      "file": "app.js",
+      "handler_end": 3243,
+      "handler_start": 3107,
+      "has_auth": true,
+      "has_ownership_check": false,
+      "line": 76,
+      "method": "GET",
+      "middleware": [
+        "requireAuth"
+      ],
+      "object_param": "id",
+      "path": "/api/invoices/:id"
+    },
+    {
+      "file": "app.js",
+      "handler_end": 3590,
+      "handler_start": 3338,
+      "has_auth": true,
+      "has_ownership_check": true,
+      "line": 83,
+      "method": "GET",
+      "middleware": [
+        "requireAuth"
+      ],
+      "object_param": "id",
+      "path": "/api/notes/:id"
+    }
+  ],
+  "findings": [
+    {
+      "attack": "attacker bob GET /api/orders/1001 -> 200 (owner marker leaked)",
+      "check": "idor-bola",
+      "control": "owner alice GET /api/orders/1001 -> 200 (marker present)",
+      "endpoint": {
+        "file": "app.js",
+        "handler_end": 2973,
+        "handler_start": 2845,
+        "has_auth": true,
+        "has_ownership_check": false,
+        "line": 69,
+        "method": "GET",
+        "middleware": [
+          "requireAuth"
+        ],
+        "object_param": "id",
+        "path": "/api/orders/:id"
+      },
+      "evidence": "owner alice GET /api/orders/1001 -> 200 (marker present); attacker bob GET /api/orders/1001 -> 200 (owner marker leaked)",
+      "severity": "high",
+      "state": "confirmed",
+      "title": "IDOR/BOLA: GET /api/orders/:id"
+    },
+    {
+      "attack": "attacker bob GET /api/invoices/2001 -> 200 (owner marker leaked)",
+      "check": "idor-bola",
+      "control": "owner alice GET /api/invoices/2001 -> 200 (marker present)",
+      "endpoint": {
+        "file": "app.js",
+        "handler_end": 3243,
+        "handler_start": 3107,
+        "has_auth": true,
+        "has_ownership_check": false,
+        "line": 76,
+        "method": "GET",
+        "middleware": [
+          "requireAuth"
+        ],
+        "object_param": "id",
+        "path": "/api/invoices/:id"
+      },
+      "evidence": "owner alice GET /api/invoices/2001 -> 200 (marker present); attacker bob GET /api/invoices/2001 -> 200 (owner marker leaked)",
+      "severity": "high",
+      "state": "confirmed",
+      "title": "IDOR/BOLA: GET /api/invoices/:id"
+    },
+    {
+      "attack": "attacker bob GET /api/notes/3001 -> 403",
+      "check": "idor-bola",
+      "control": "owner alice GET /api/notes/3001 -> 200 (marker present)",
+      "endpoint": {
+        "file": "app.js",
+        "handler_end": 3590,
+        "handler_start": 3338,
+        "has_auth": true,
+        "has_ownership_check": true,
+        "line": 83,
+        "method": "GET",
+        "middleware": [
+          "requireAuth"
+        ],
+        "object_param": "id",
+        "path": "/api/notes/:id"
+      },
+      "evidence": "owner alice GET /api/notes/3001 -> 200 (marker present); attacker bob GET /api/notes/3001 -> 403",
+      "severity": "high",
+      "state": "clean",
+      "title": "IDOR/BOLA: GET /api/notes/:id"
+    }
+  ],
+  "fix_source": "deterministic-template",
+  "pr": {
+    "ok": true,
+    "patch": "/home/hatch/workspace/hackathons/agent-project/demo/express_idor_lab/evidence/pr-package/aegisops-idor-fix.patch",
+    "patch_sha256": "021f254d89d600308dfbd66bf6c784612812a6da6783559deb4ea6fe2a674ad3",
+    "pr_body": "/home/hatch/workspace/hackathons/agent-project/demo/express_idor_lab/evidence/pr-package/PR-BODY.md"
+  },
+  "proof_all_pass": true,
+  "proof_steps": {
+    "a_attack_succeeds_old": true,
+    "b_attack_fails_new": true,
+    "c_legitimate_works": true,
+    "d_project_tests_pass": true,
+    "e_regression_test_passes": true
+  },
+  "root_cause": "app.js:69 authenticates the caller but never compares the object's ownerId with req.user.id",
+  "siblings": [
+    "/api/invoices/:id"
+  ]
+}

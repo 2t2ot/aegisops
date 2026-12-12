@@ -1,0 +1,18 @@
+{
+  "endpoint": "/IDOR/profile/:id",
+  "finding": {
+    "attack": "attacker GET /IDOR/profile/2342388 -> 200 (Buffalo Bill marker leaked)",
+    "check": "idor-bola",
+    "control": "owner tom GET /IDOR/profile -> 200 (Tom Cat)",
+    "endpoint": {
+      "method": "GET",
+      "path": "/IDOR/profile/:id"
+    },
+    "evidence": "owner tom GET /IDOR/profile -> 200 (Tom Cat); attacker GET /IDOR/profile/2342388 -> 200 (Buffalo Bill marker leaked)",
+    "severity": "high",
+    "state": "confirmed",
+    "title": "IDOR/BOLA: GET /IDOR/profile/:id (WebGoat)"
+  },
+  "jar_sha256": "db37949d79a5926d6b67c321af387ca17f7fbe590840bc8bcfd1caeb38303bb4",
+  "target": "WebGoat 2023.4 (foreign app, loopback)"
+}

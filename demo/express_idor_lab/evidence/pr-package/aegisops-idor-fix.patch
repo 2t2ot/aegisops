@@ -1,0 +1,14 @@
+--- a/app.js
++++ b/app.js
+@@ -68,6 +68,11 @@
+ // VULNERABLE (Phase 1 target): authenticated, no ownership check.
+ app.get('/api/orders/:id', requireAuth, (req, res) => {
+   const order = orders[req.params.id];
++  // AegisOps fix (IDOR/BOLA): per-object ownership check.
++  if (order && order.ownerId !== req.user.id && req.user.role !== 'admin') {
++    return res.status(403).json({ error: 'forbidden' });
++  }
++
+   if (!order) return res.status(404).json({ error: 'not found' });
+   res.json(order);
+ });
