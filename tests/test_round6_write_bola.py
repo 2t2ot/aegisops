@@ -121,6 +121,10 @@ class WriteBolaLabTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        if not os.path.isdir(os.path.join(LAB, "node_modules")):
+            raise unittest.SkipTest(
+                "lab express deps not installed (node_modules absent); "
+                "unit tests cover the logic, lab run is local-only")
         cls.proc, cls.base = idor._run_app(LAB, 18791)
         cls.ctx = _ctx(cls.base)
         cls.pool = idor.AccountPool(cls.base)
