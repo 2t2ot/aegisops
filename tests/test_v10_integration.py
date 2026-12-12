@@ -805,7 +805,7 @@ class BundledArtifactsTests(unittest.TestCase):
     def setUpClass(cls):
         cls.report = json.load(open(os.path.join(ROOT, "docs/history/aegisops-report-v10.json")))
         cls.recording = json.load(open(os.path.join(ROOT, "docs/history/recording-v10.json")))
-        cls.verify = json.load(open(os.path.join(ROOT, "verify-v10.json")))
+        cls.verify = json.load(open(os.path.join(ROOT, "docs/history/verify-v10.json")))
         cls.estate = json.load(open(os.path.join(ROOT, "estate-receipt.json")))
 
     def test_report_score_matches_findings(self):
