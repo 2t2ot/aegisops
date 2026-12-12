@@ -64,3 +64,25 @@ Confirmation rate on real apps (still unmeasured; round-2 boot wall
 small Express apps skew tutorial/boilerplate). Next held-out claim
 needs a fresh pre-registered set; this set is now dev for any fix
 motivated by its false-positive causes.
+
+## Addendum (round 5, post-freeze): suppression re-audit
+
+The frozen result above stands as tagged. Hand re-audit of all 14
+suppressed items against controller code (documented post-freeze
+change, no longer held out):
+
+- Before (as labeled): 1 verified safe, 13 unverified, 0 real.
+- After: **13 verified safe, 0 unverified, 1 real.** The 13 role
+  demotions split into 8 admin-only (privileged, verified), 4
+  user-level-role routes whose controllers do verify ownership in
+  a nested shape the reader misses, and **1 user-level-role route
+  with no ownership check at all — a genuine suppression false
+  negative** (details withheld pending coordinated disclosure).
+  "0 confirmed false negatives" was not a clean result; it is
+  corrected here to 1/14.
+- Rule fix shipped v16.5.0: role restriction demotes only when
+  plainly singleton/privileged (admin/internal); user-level role +
+  object-ID stays a visible candidate with the conflict recorded.
+  Under the new rule that false negative surfaces as a candidate;
+  the 4 controller-verified routes also surface (false positives
+  until nested-ownership reading lands).

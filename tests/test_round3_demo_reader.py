@@ -46,7 +46,7 @@ class BlindSpotFixtures(unittest.TestCase):
                  "roleAuthorization(['admin']), validateGet, getCity);",
                  "/:id")
         self.assertTrue(e.role_restricted)
-        self.assertEqual(e.suppressed_reason, "role-restricted-middleware")
+        self.assertEqual(e.suppressed_reason, "privileged-role-restricted")
 
     def test_no_role_middleware_stays_candidate(self):
         e = only("router.get('/:id', requireAuth, getCity);", "/:id")

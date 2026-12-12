@@ -93,11 +93,50 @@ _ROUTE_RE = re.compile(
 _USE_RE = re.compile(
     r"\bapp\.use\s*\(\s*['\"`]([^'\"`]+)['\"`]\s*,\s*([A-Za-z_$][\w$]*)")
 _AUTH_MW = re.compile(
-    r"\b(\w*(?:auth|verify\w*token|token\w*verify|isAuthenticated|"
-    r"requireLogin|protect|guard)\w*|passport\.authenticate)\b", re.I)
+    r"\b(\w*(?:auth|verify\w*(?:token|jwt)|token\w*verify|"
+    r"isAuthenticated|requireLogin|protect|guard|checker|"
+    r"isLoggedIn|loggedIn|validateUser|validateToken|checkJwt|"
+    r"jwtVerify)\w*|passport\.authenticate)\b", re.I)
+# Round 5 seeded recall: repo-idiom auth names (verifyJWT,
+# userChecker, validateUser) were 0/4 surfaced vs 4/4 canonical
+# requireAuth. Generic "validate" deliberately NOT matched
+# (validators are not auth); it stays a documented miss.
 _ROLE_MW = re.compile(
     r"\b(roleAuthorization|requireRole|checkRole|hasRole|isAdmin|"
     r"adminOnly|authorize|requireAdmin|ensureAdmin)\b", re.I)
+# Round 5 (ship rule): a role check is NOT ownership evidence. A
+# user-level role ("user", "company", ...) says nothing about whether
+# account A can fetch account B's object -- that is exactly BOLA.
+# Role restriction demotes ONLY when plainly singleton/privileged
+# (admin-only/internal); user-level or unknown roles stay visible
+# candidates with the conflict recorded.
+_PRIVILEGED_ROLE_NAMES = {"isadmin", "adminonly", "requireadmin",
+                          "ensureadmin"}
+_PRIVILEGED_ROLES = {"admin", "administrator", "superadmin",
+                     "superuser", "internal", "root"}
+
+
+def _role_assessment(blob):
+    """(role_restricted, privileged, evidence) from middleware text."""
+    m = _ROLE_MW.search(blob or "")
+    if not m:
+        return False, False, ""
+    name = m.group(1)
+    if name.lower() in _PRIVILEGED_ROLE_NAMES:
+        return True, True, "privileged role middleware: " + name
+    args = ""
+    tail = blob[m.end():m.end() + 120]
+    am = re.match(r"\s*\(([^)]*)\)", tail)
+    if am:
+        args = am.group(1)
+    roles = [r.lower() for r in re.findall(r"['\"]([\w-]+)['\"]", args)]
+    if roles and all(r in _PRIVILEGED_ROLES for r in roles):
+        return True, True, "%s(%s) privileged-only" % (name, args.strip())
+    if roles:
+        return True, False, ("%s(%s) is a user-level role; intra-role "
+                             "ownership unverified" % (name, args.strip()))
+    return True, False, ("%s with unknown roles; intra-role ownership "
+                         "unverified" % name)
 _PRINCIPAL = r"(?:req\.user|req\.auth|loggedUser|currentUser|req\.session\.user)"
 _OWNER_FIELD = r"(?:owner|author|user|tenant)(?:Id|_id|\.id|\._id)?"
 _OWNERSHIP_RE = re.compile(
@@ -141,6 +180,8 @@ class Endpoint:
     handler_end: int = 0
     handler_name: str = ""
     role_restricted: bool = False
+    role_privileged: bool = False  # admin/internal-only (round 5)
+    role_evidence: str = ""
     suppressed_reason: str = ""   # auditable reason code, "" = candidate
     suppressed_evidence: str = ""  # positive-evidence line for suppression
     suppression_conflict: str = ""  # why public evidence was NOT trusted
@@ -236,15 +277,18 @@ def read_express_code(repo_path):
     endpoints = []
 
     def finish(ep, handler_body, mw_blob, context=""):
-        if ep.role_restricted:
-            ep.suppressed_reason = "role-restricted-middleware"
-            ep.suppressed_evidence = "role middleware in route chain"
-        elif ep.has_ownership_check:
+        if ep.has_ownership_check:
             ep.suppressed_reason = ("ownership-check-in-controller"
                                     if ep.handler_name else
                                     "ownership-check-in-handler")
             ep.suppressed_evidence = "ownership comparison in handler body"
+        elif ep.role_privileged:
+            ep.suppressed_reason = "privileged-role-restricted"
+            ep.suppressed_evidence = ep.role_evidence
         else:
+            if ep.role_restricted:
+                ep.suppression_conflict = (
+                    "role restriction not trusted: " + ep.role_evidence)
             marker = (_OPTIONAL_AUTH_RE.search(mw_blob)
                       or _PUBLIC_MARKER_RE.search(context)
                       or _PUBLIC_MARKER_RE.search(mw_blob))
@@ -284,8 +328,9 @@ def read_express_code(repo_path):
                 has_ownership_check=bool(_OWNERSHIP_RE.search(handler)),
                 object_param=pm.group(1) if pm else "",
                 handler_start=h_start, handler_end=h_end,
-                handler_name=handler_name,
-                role_restricted=bool(_ROLE_MW.search(mw_blob)))
+                handler_name=handler_name)
+            (ep.role_restricted, ep.role_privileged,
+             ep.role_evidence) = _role_assessment(mw_blob)
             finish(ep, handler, mw_blob,
                    context=text[max(0, m.start() - 240):m.start()])
         for m in _CONFIG_ROUTE_RE.finditer(text):
@@ -301,8 +346,9 @@ def read_express_code(repo_path):
                 has_auth=bool(_AUTH_MW.search(rest)),
                 has_ownership_check=bool(_OWNERSHIP_RE.search(handler)),
                 object_param=pm.group(1) if pm else "",
-                handler_name=handler_name,
-                role_restricted=bool(_ROLE_MW.search(rest)))
+                handler_name=handler_name)
+            (ep.role_restricted, ep.role_privileged,
+             ep.role_evidence) = _role_assessment(rest)
             finish(ep, handler, rest)
     return endpoints
 
@@ -333,8 +379,8 @@ def static_report(repo_path):
         "confirmed": [],
         "candidates": [dict(e.to_dict(), state="suspected",
                             reason="authed object endpoint, no ownership "
-                                   "check or role restriction found "
-                                   "statically") for e in cands],
+                                   "check or privileged-role restriction "
+                                   "found statically") for e in cands],
         "suppressed": [dict(e.to_dict(), state="suppressed",
                             reason=e.suppressed_reason,
                             evidence=e.suppressed_evidence)

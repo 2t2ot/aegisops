@@ -1,5 +1,27 @@
 # Changelog
 
+## v16.5.0 (Dec 12, 2026) — Claude-loop round 5 (ship rule)
+
+- Suppression rule fix (safety): role restriction demotes ONLY when
+  plainly singleton/privileged (admin/internal); user-level role +
+  object-ID stays a visible candidate with conflict recorded —
+  a role check is not ownership evidence. Reason code
+  `privileged-role-restricted`. 11 new tests (role + auth-name).
+- Suppression re-audit of the frozen 14 (post-freeze, documented):
+  13 verified safe, 0 unverified, **1 real false negative** —
+  corrected from "0 confirmed FN". Addendum in
+  benchmarks/held-out/RESULTS.md; original tagged result kept.
+- Seeded-mutation recall (benchmarks/seeded-recall/): ownership-
+  removal plants 0/12 plantable; idiom-injection plants repo-idiom
+  auth 0/4 vs canonical 4/4; auth-name recognition broadened
+  (verifyJWT/*Checker/validateUser/isLoggedIn; generic `validate`
+  deliberately not auth) → 3/4 on same plants (dev set).
+- Hand-verified 6 suspected-real + 1 re-audit finding; individual
+  private disclosure drafts prepared (gitignored), nothing sent.
+- Packaging: docs/SUBMISSION.md (real/measured/not), docs/
+  RECORDING.md (90s static-frame script), clean-room timing ~23s
+  venv+install+demo (same VM). Hard code freeze Dec 19.
+
 ## v16.4.0 (Dec 12, 2026) — Claude-loop round 4
 
 - Public-by-design suppression: demote, never delete. Positive

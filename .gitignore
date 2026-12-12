@@ -24,3 +24,7 @@ benchmarks/real-repos/raw/
 benchmarks/held-out/CANDIDATES.md
 benchmarks/held-out/raw/
 benchmarks/held-out/work/
+
+# Seeded-recall mutated copies + private drafts: never commit
+benchmarks/seeded-recall/work/
+benchmarks/seeded-recall/raw/
