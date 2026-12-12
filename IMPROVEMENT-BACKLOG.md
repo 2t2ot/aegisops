@@ -7,14 +7,17 @@ privileged-only role suppression + seeded recall + packaging);
 round 6 state-verified write-class BOLA (sandbox-only).
 
 Next, biggest lever first:
-1. Confirmation rate on real apps (still unmeasured: boot 1/10,
-   0 confirmed) — sqlite/in-memory Express targets that boot without
-   Mongo/MySQL; publish losses first.
-2. Coverage report + mutation testing on detectors.
-3. Retry blocked benchmarks (Juice Shop, NodeGoat, crAPI) locally vs
+1. Juice Shop authed run (Claude round 6, 1-day hard cap): Express +
+   sqlite, two pre-registered accounts, read+write class, publish
+   whatever happens; if it does not boot/auth in a day, record and drop.
+   Confirmation rate on real apps still unmeasured (boot 1/10, 0 confirmed).
+2. Seeded recall at usable n (>=30 plants, >=10 repos not used for
+   tuning, by category with interval) — replaces quoting 3/4.
+3. Coverage report + mutation testing on detectors.
+4. Retry other blocked benchmarks (Juice Shop, NodeGoat, crAPI) locally vs
    Nuclei/ZAP. DVWA needs ashly's explicit go-ahead (Dec 12) — do not
    silently retry.
-4. Freeze Dec 19; SLAY final sync Dec 24, Zyrelyx Dec 30. Packaging
+5. Freeze Dec 19; SLAY final sync Dec 24, Zyrelyx Dec 30. Packaging
    only after freeze.
 
 Hands-items (reported Dec 12, do not re-ask): PyPI trusted-publisher

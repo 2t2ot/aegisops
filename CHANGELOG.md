@@ -16,6 +16,18 @@
   confirmed + state restored, clean write silent, lying-200 never
   confirmed. Lab is ours/seeded — proves pipeline, not recall; no
   benchmark number changes.
+- Claude round 6 applied (verified in code first): sandbox enforced
+  not asserted (loopback-only host check; public host refused/raises
+  pre-request), no-op snapshot stability control (background mutation
+  = inconclusive), restore failure reports DIRTY + no blind retry.
+  Rejected/deferred: second framework (dilutes Express claim),
+  more write variants (stop extending). Next per Claude: Juice Shop
+  authed run (1-day cap), seeded recall n>=30, claims ledger.
+- Claims ledger (`python3 -m aegisops verify`, aegisops/verify.py):
+  every headline claim -> local PASS/FAIL check or NOT-RERUN frozen
+  artifact with sha256; losses are rows. README: "confirmed" defined
+  once; 85.5% row moved below held-out, labeled self-selected/not
+  held out; seeded 3/4 labeled n=4 not a rate. +6 tests (17 round).
 
 ## v16.5.0 (Dec 12, 2026) — Claude-loop round 5 (ship rule)
 

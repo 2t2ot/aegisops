@@ -618,6 +618,14 @@ def confirm_write_idor(ctx, pool, endpoint_path, owner, attacker, object_id,
         finding.evidence = ("write-class confirmation refused: read-only "
                             "default for live targets; sandbox=True required")
         return finding
+    # Sandbox is enforced, not asserted: loopback host only, whatever
+    # the flag says. A public hostname is refused before any request.
+    host = (urlparse(pool.base).hostname or "").lower()
+    if host not in authz.LOOPBACK_HOSTS:
+        finding.state = "not-tested"
+        finding.evidence = (f"write-class confirmation refused: sandbox "
+                            f"target must be loopback, got host {host!r}")
+        return finding
     path = re.sub(r":[A-Za-z_]\w*", str(object_id), endpoint_path)
     read = re.sub(r":[A-Za-z_]\w*", str(object_id), read_path or endpoint_path)
     stamp = hashlib.sha256(
@@ -640,7 +648,15 @@ def confirm_write_idor(ctx, pool, endpoint_path, owner, attacker, object_id,
                             "cannot distinguish authz from breakage")
         return finding
     original = obj0[field]
-    finding.control = f"owner {owner.username} GET {read} -> 200 (snapshot)"
+    # No-op control: re-read must be stable, else background mutation
+    # could fake an attacker impact -> inconclusive, never confirmed.
+    _s0b, obj0b = owner_read()
+    if obj0b.get(field) != original:
+        finding.state = "not-tested"
+        finding.evidence = ("snapshot unstable across no-op re-read; "
+                            "background mutation suspected, inconclusive")
+        return finding
+    finding.control = f"owner {owner.username} GET {read} -> 200 (snapshot stable)"
 
     if method == "DELETE":
         a_status, _h, _b = pool.request(attacker, "DELETE", path)
@@ -700,7 +716,7 @@ def confirm_write_idor(ctx, pool, endpoint_path, owner, attacker, object_id,
         finding.state = "not-tested"
     finding.evidence = (finding.control + "; " + finding.attack +
                         f"; restore -> {r_status} "
-                        f"({'verified' if restored else 'FAILED'})")
+                        f"({'verified' if restored else 'FAILED: app state DIRTY, do not retry blindly; reset sandbox from clean snapshot'})")
     if finding.state == "suspected":
         finding.evidence += ("; attacker got success status but state "
                              "unchanged; needs manual adjudication")

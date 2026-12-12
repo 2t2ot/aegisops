@@ -857,6 +857,12 @@ def main(argv=None):
             return 2
         from .demo import run_demo
         return 0 if run_demo()["ok"] else 1
+    if argv[:1] == ["verify"]:
+        if len(argv) > 1:
+            print("usage: aegisops verify  (claims ledger, no arguments)")
+            return 2
+        from .verify import run_verify
+        return 0 if run_verify()["ok"] else 1
     if argv[:1] == ["static"]:
         if len(argv) not in (2, 3) or (len(argv) == 3
                                        and argv[2] != "--sarif"):

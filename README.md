@@ -80,12 +80,17 @@ estate mode, trust badge — is an extension around that loop, documented in
 
 ## Honest numbers (losses included)
 
+**"Confirmed"** means: reproduced on a running app you or a user
+supplied, in a sandbox, with an owner control and a state re-read.
+Anything else is suspected / clean / not-tested. Full claims ledger:
+`python3 -m aegisops verify` (local checks PASS/FAIL; frozen-artifact
+rows marked NOT-RERUN with hashes).
+
 Full methodology and raw hashes: [BENCHMARK.md](BENCHMARK.md),
 [COMPARISON.md](COMPARISON.md).
 
 | Measurement | Result |
 |---|---|
-| Weak apps (local, active) | **recall 85.5% (236/276)**, precision 99.6%, 8 intentionally vulnerable apps we did not build — i.e. it **misses ~1 in 7** seeded issues |
 | Fixed twin (false-positive proof) | **0 findings** |
 | 50 real sites (passive checks only) | precision 98.23% (333 TP / 6 FP, adjudicated). Recall on real sites is not measurable and is **not claimed** |
 | Seeded estate (our own — sanity gate, not evidence) | 62/63 detected (98.4% of our own seeded estate — circular, never a headline) |
@@ -93,6 +98,7 @@ Full methodology and raw hashes: [BENCHMARK.md](BENCHMARK.md),
 | Seeded recall (12 zero-candidate repos, Dec 12) | idiom auth names **0/4 surfaced before fix, 3/4 after** (dev set), canonical 4/4; ownership-removal plants 0/12 plantable. Seeded, not real-world recall. [benchmarks/seeded-recall/RESULTS.md](benchmarks/seeded-recall/RESULTS.md) |
 | Suppression re-audit (14 items, post-freeze) | **1/14 false negative found and rule fixed**: user-level role no longer demotes; only admin/internal-only does |
 | Real-repo boot measurement (10 repos, Dec 12) | booted 1/10, authenticated 0/10, 20 candidates, **0 confirmed** — confirmation rate on real apps still unmeasured. [benchmarks/real-repos/RESULTS.md](benchmarks/real-repos/RESULTS.md) |
+| Weak apps (local, active; self-selected, not held out) | recall 85.5% (236/276), precision 99.6%, 8 intentionally vulnerable apps we did not build — misses ~1 in 7 seeded issues |
 | Demo estate | 67 findings with OSV data; 63 without (5 OSV advisories close by upgrading packages, shown open, never hidden) |
 
 Independent head-to-head (Dec 12, 2026; losses first, reproducible script

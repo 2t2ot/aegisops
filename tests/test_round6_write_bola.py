@@ -159,3 +159,59 @@ class WriteBolaLabTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WriteBolaSafetyTest(unittest.TestCase):
+    """Claude round-6 safety closures, verified in code before applying."""
+
+    def test_public_host_refused_even_with_sandbox_flag(self):
+        pool = FakePool()
+        pool.base = "https://staging.example.com"
+        link = idor.ProjectLink(repo_path=LAB,
+                                staging_url="https://staging.example.com")
+        # ctx built for loopback; host check must still refuse pre-request
+        # authorization gate raises before any request (stronger than
+        # a not-tested finding); either way zero requests are sent
+        from aegisops import safety
+        with self.assertRaises(safety.ScopeError):
+            idor.confirm_write_idor(_ctx(), pool, "/api/orders/:id",
+                                    ALICE, BOB, 1001, sandbox=True)
+        self.assertEqual(pool.calls, [])
+
+    def test_unstable_snapshot_is_inconclusive(self):
+        pool = FakePool()
+        orig = pool.request
+        reads = {"n": 0}
+
+        def flaky(acct, method, path, body=None):
+            if method == "GET":
+                reads["n"] += 1
+                if reads["n"] == 2:
+                    pool.obj["item"] = "changed-by-cron"
+            return orig(acct, method, path, body)
+
+        pool.request = flaky
+        f = idor.confirm_write_idor(_ctx(), pool, "/api/orders/:id",
+                                    ALICE, BOB, 1001, sandbox=True)
+        self.assertEqual(f.state, "not-tested")
+        self.assertIn("unstable", f.evidence)
+
+    def test_restore_failure_reports_dirty(self):
+        pool = FakePool()
+        orig = pool.request
+        state = {"attacked": False}
+
+        def failing_restore(acct, method, path, body=None):
+            if method == "PUT" and acct.username == "bob":
+                state["attacked"] = True
+            if (method == "PUT" and acct.username == "alice"
+                    and state["attacked"]):
+                return 500, {}, "{}"  # restore fails
+            return orig(acct, method, path, body)
+
+        pool.request = failing_restore
+        f = idor.confirm_write_idor(_ctx(), pool, "/api/orders/:id",
+                                    ALICE, BOB, 1001, sandbox=True)
+        self.assertEqual(f.state, "confirmed")
+        self.assertIn("DIRTY", f.evidence)
+        self.assertIn("do not retry blindly", f.evidence)
