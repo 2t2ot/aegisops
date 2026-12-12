@@ -328,12 +328,28 @@ class Finding:
         return asdict(self)
 
 
+WRITE_METHODS = ("POST", "PUT", "PATCH", "DELETE")
+
+
 def confirm_idor(ctx, pool, endpoint_path, owner, attacker, object_id,
-                 owner_marker, method="GET"):
+                 owner_marker, method="GET", sandbox=False):
     """Attack + normal control. Owner must succeed (control); attacker
     reading owner's object with marker = confirmed; attacker blocked =
-    clean; control failure = not-tested (cannot distinguish)."""
+    clean; control failure = not-tested (cannot distinguish).
+
+    Read-only default: write-class confirmation (POST/PUT/PATCH/DELETE)
+    runs ONLY with sandbox=True (a target we run ourselves / disposable
+    staging). Against a live target it is refused as not-tested before
+    any request is sent."""
     _require_context(ctx, pool.base)
+    if method.upper() in WRITE_METHODS and not sandbox:
+        finding = Finding(endpoint={"method": method, "path": endpoint_path},
+                          title=f"IDOR/BOLA: {method} {endpoint_path}",
+                          state="not-tested",
+                          evidence=("write-class confirmation refused: "
+                                    "read-only default for live targets; "
+                                    "sandbox=True required"))
+        return finding
     path = endpoint_path.replace(":id", str(object_id))
     path = re.sub(r":[A-Za-z_]\w*", str(object_id), path)
     c_status, _h, c_body = pool.request(owner, method, path)

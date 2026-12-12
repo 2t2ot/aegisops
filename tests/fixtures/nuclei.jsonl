@@ -1,0 +1,3 @@
+{"template-id":"bola-api-orders","info":{"name":"Broken Access Control - BOLA","tags":["bola","api"],"classification":{"cwe-id":["CWE-639"]}},"matched-at":"http://127.0.0.1:3000/api/orders/123","type":"http"}
+{"template-id":"tech-detect","info":{"name":"Express Detection","tags":["tech"]},"matched-at":"http://127.0.0.1:3000/","type":"http"}
+not json at all

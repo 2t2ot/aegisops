@@ -1,5 +1,27 @@
 # Changelog
 
+## v16.1.0 (Dec 12, 2026) — Claude-loop round 1
+
+- SARIF-in verifier (aegisops/importers.py): ingest SARIF
+  (Semgrep/CodeQL/Snyk), Nuclei JSONL, ZAP JSON; confirm access-control
+  candidates against staging (owner control + attacker); metric with
+  denominators ("% confirmed vs triaged away").
+- Root action.yml: per-PR verifier/scan, SARIF upload, proof-bundle
+  PR comment.
+- Proof bundle hardening: victim/attacker/control + before/after +
+  diff, redacted before hashing; explicit redaction leak test.
+- README claim narrowing: Express end-to-end scope first sentence,
+  "sandbox-verified", denominators, design-partners line, ownership
+  proof = technical evidence of control, not legal authorization.
+- Safety: read-only default for live targets (write-class confirmation
+  sandbox-only, enforced + tested); private/metadata IP deny tested
+  (metadata never lifted by lab opt-in).
+- Benchmark harness: benchmarks/independent/run_all.py one command,
+  raw counts + dev vs held-out split. Authenticated WebGoat rerun
+  attempted, blocked at registration — documented, not claimed.
+- Rejected/deferred per review: dashboard/SaaS expansion, new probes,
+  MCP expansion, test-count marketing.
+
 ## v16.0.0 (Dec 12, 2026) — friend's-review release
 
 - Root cleanup: versioned folders, old reports, self-scoring files moved to

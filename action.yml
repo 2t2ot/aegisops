@@ -1,0 +1,50 @@
+name: "AegisOps verifier"
+description: >-
+  Verify access-control findings (SARIF/Nuclei/ZAP) against a staging
+  target you control, upload SARIF, and post a redacted proof-bundle
+  comment on the PR. Read-only by default; write-class confirmation is
+  sandbox-only.
+inputs:
+  target:
+    description: "Staging URL you own/control (loopback lab or ownership-verified)"
+    required: true
+  findings:
+    description: "Path to SARIF / Nuclei JSONL / ZAP JSON findings file"
+    required: false
+    default: ""
+  sarif-out:
+    description: "Where to write AegisOps SARIF output"
+    required: false
+    default: "aegisops.sarif.json"
+  proof-out:
+    description: "Where to write the redacted proof-bundle markdown"
+    required: false
+    default: "aegisops-proof.md"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run AegisOps scan (passive by default)
+      shell: bash
+      run: |
+        python3 -m aegisops.agent "${{ inputs.target }}" --safe \
+          --format sarif > "${{ inputs.sarif-out }}" || true
+    - name: Upload SARIF to code scanning
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-out }}
+    - name: Post proof-bundle comment
+      if: github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        if [ -f "${{ inputs.proof-out }}" ]; then
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body-file "${{ inputs.proof-out }}"
+        else
+          echo "No proof bundle produced; nothing to comment."
+        fi

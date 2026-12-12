@@ -83,3 +83,13 @@ target (Juice Shop) once file quota allows.
 - `raw/` — aegisops json/log/time, nuclei jsonl/log, runner log, server log
   (tail), juice-extract.err, target-hashes.txt, SHA256SUMS.txt.
 - Total wall time ≈ 23 min including downloads and failed installs.
+
+## Authenticated rerun attempt (Dec 12, Claude-loop round 1)
+
+WebGoat 2023.4 jar re-downloaded and booted on loopback; registration
+via /register.mvc returned validation errors for every credential shape
+tried (form fields are JS-submitted; session-bound), so no authenticated
+session could be established from the harness. Authenticated IDOR-lesson
+confirmation therefore remains NOT DONE — recorded as a blocker, not a
+result. Jar deleted after the attempt (quota). The verifier itself is
+covered by tests/test_importers_round1.py against a loopback double.

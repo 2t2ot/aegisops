@@ -1,10 +1,16 @@
 # AegisOps
 
-**AegisOps closes the loop: finding → PR → retest → proof on the live deployment.**
-It probes a running web app you own (52 OWASP-mapped checks), generates an
-apply-ready fix (patch, configs, PR), then re-probes the fixed deployment and
-mutation-tests the fix to prove it holds. Every finding ships reproducible
-evidence: raw request, raw response, a curl command, and a hash-chained manifest.
+**AegisOps is an Express-first, sandbox-verified IDOR/BOLA loop: finding → PR → retest → proof.**
+End-to-end scope today is Express apps (code map → confirmation → root-cause
+fix → 5-step sandbox proof → PR package); other frameworks are not yet
+supported end-to-end. It also imports SARIF/Nuclei/ZAP findings and confirms
+the access-control candidates against a staging target you control, so scanner
+noise is triaged away with evidence instead of argued about. Early,
+benchmarked, and looking for design partners.
+
+Every finding ships reproducible evidence: raw request, raw response, a curl
+command, and a hash-chained manifest. Read-only is the default for live
+targets; write-class confirmation runs sandbox-only.
 
 ![AegisOps verify loop](screenshots/06-verify-loop.png)
 
@@ -55,10 +61,10 @@ Full methodology and raw hashes: [BENCHMARK.md](BENCHMARK.md),
 
 | Measurement | Result |
 |---|---|
-| Weak apps (local, active) | **recall 85.5%**, precision 99.6%, 8 intentionally vulnerable apps we did not build (276 ground-truth items) — i.e. it **misses ~1 in 7** seeded issues |
+| Weak apps (local, active) | **recall 85.5% (236/276)**, precision 99.6%, 8 intentionally vulnerable apps we did not build — i.e. it **misses ~1 in 7** seeded issues |
 | Fixed twin (false-positive proof) | **0 findings** |
 | 50 real sites (passive checks only) | precision 98.23% (333 TP / 6 FP, adjudicated). Recall on real sites is not measurable and is **not claimed** |
-| Seeded estate (our own — sanity gate, not evidence) | 62/63 detected |
+| Seeded estate (our own — sanity gate, not evidence) | 62/63 detected (98.4% of our own seeded estate — circular, never a headline) |
 | Demo estate | 67 findings with OSV data; 63 without (5 OSV advisories close by upgrading packages, shown open, never hidden) |
 
 Independent head-to-head (Dec 12, 2026; losses first, reproducible script
@@ -75,9 +81,14 @@ no cross-file module resolution).
 ## Safety
 
 Safe Mode (passive checks only, zero attack-shaped requests) is the default.
-Deep Mode unlocks behind ownership verification. Scope allowlist, per-target
-rate limiting, hash-chained audit log, kill switch. Threat model for the
-tool itself: [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md).
+Deep Mode unlocks behind ownership verification — which is technical
+evidence of control over the target, not legal authorization; you still need
+the right to test. Read-only confirmation is the default for live targets;
+write-class (POST/PUT/PATCH/DELETE) confirmation is sandbox-only. Private
+and cloud-metadata IPs are denied by default (explicit lab opt-in lifts
+private ranges, never metadata). Scope allowlist, per-target rate limiting,
+hash-chained audit log, kill switch. Threat model for the tool itself:
+[docs/THREAT-MODEL.md](docs/THREAT-MODEL.md).
 
 ## Docs
 

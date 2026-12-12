@@ -1,0 +1,6 @@
+{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"Semgrep","rules":[
+{"id":"idor-missing-ownership","shortDescription":{"text":"Missing authorization: IDOR on object endpoint"},"properties":{"tags":["security","CWE-862"]}},
+{"id":"xss-reflected","shortDescription":{"text":"Reflected XSS"},"properties":{"tags":["security","CWE-79"]}}]}},
+"results":[
+{"ruleId":"idor-missing-ownership","message":{"text":"GET /api/orders/:id handler lacks ownership check (IDOR)"},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"app.js"},"region":{"startLine":42}}}]},
+{"ruleId":"xss-reflected","message":{"text":"Reflected XSS in /search"},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"app.js"},"region":{"startLine":9}}}]}]}]}

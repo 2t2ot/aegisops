@@ -301,3 +301,67 @@ def write_evidence_dir(findings, outdir):
                  "Verify offline with `aegisops.evidence.verify_manifest`.\n\n"
                  f"Chain head: `{manifest['head']}` · bundles: {manifest['count']}\n")
     return manifest
+
+
+# ---------------------------------------------------------------------------
+# Proof bundle (Claude-loop round 1): victim/attacker/control exchanges,
+# before/after, and the fix diff — redacted BEFORE hashing, always.
+# ---------------------------------------------------------------------------
+def _exchange(role, record):
+    rec = redact_record(record or {})
+    return {"role": role, "method": rec.get("method", "GET"),
+            "url": redact_text(rec.get("url", "")),
+            "status": rec.get("status", 0),
+            "request_headers": rec.get("request_headers") or {},
+            "request_body": redact_text(rec.get("request_body") or ""),
+            "response_headers": rec.get("response_headers") or {},
+            "response_body": redact_text(rec.get("response_body") or "")}
+
+
+def build_proof_bundle(title, control=None, attack=None, victim=None,
+                       before=None, after=None, diff=""):
+    """Assemble a redacted, hashed proof bundle.
+
+    control: owner request/response record (normal path works).
+    attack:  attacker request/response record (cross-account attempt).
+    victim:  victim-side record if distinct from control.
+    before/after: records or text summaries around the fix.
+    diff:    the fix diff text.
+    Every field passes redaction before the bundle hash is computed, so
+    no token/cookie/PII-shaped secret can reach storage or a PR comment.
+    """
+    bundle = {
+        "kind": "aegisops-proof-bundle-v1",
+        "title": redact_text(title),
+        "control": _exchange("control", control) if control else None,
+        "attack": _exchange("attack", attack) if attack else None,
+        "victim": _exchange("victim", victim) if victim else None,
+        "before": (_exchange("before", before) if isinstance(before, dict)
+                   else redact_text(before or "")),
+        "after": (_exchange("after", after) if isinstance(after, dict)
+                  else redact_text(after or "")),
+        "diff": redact_text(diff or ""),
+    }
+    bundle["sha256"] = hashlib.sha256(
+        json.dumps(bundle, sort_keys=True).encode()).hexdigest()
+    return bundle
+
+
+def proof_bundle_markdown(bundle):
+    """PR-comment rendering. Bundle is already redacted; redact again
+    defensively (idempotent) so a hand-built bundle cannot leak."""
+    lines = [f"### AegisOps proof bundle — {redact_text(bundle.get('title',''))}",
+             f"Bundle sha256: `{bundle.get('sha256','')}`", ""]
+    for role in ("control", "attack", "victim", "before", "after"):
+        item = bundle.get(role)
+        if not item:
+            continue
+        if isinstance(item, dict):
+            lines.append(f"- **{role}**: {item.get('method','GET')} "
+                         f"{redact_text(item.get('url',''))} -> "
+                         f"{item.get('status',0)}")
+        else:
+            lines.append(f"- **{role}**: {redact_text(str(item))}")
+    if bundle.get("diff"):
+        lines += ["", "```diff", redact_text(bundle["diff"]).rstrip(), "```"]
+    return "\n".join(lines) + "\n"
