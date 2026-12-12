@@ -32,7 +32,12 @@ class CodeMapTest(unittest.TestCase):
     def test_sibling_sweep(self):
         orders = self.by_path[("GET", "/api/orders/:id")]
         siblings = idor.sibling_sweep(self.endpoints, orders)
-        self.assertEqual([s.path for s in siblings], ["/api/invoices/:id"])
+        # round 6: write-class siblings (PUT orders, DELETE invoices)
+        # are swept too; clean PUT notes is not.
+        self.assertEqual([(s.method, s.path) for s in siblings],
+                         [("GET", "/api/invoices/:id"),
+                          ("PUT", "/api/orders/:id"),
+                          ("DELETE", "/api/invoices/:id")])
 
 
 class OwnershipGateTest(unittest.TestCase):

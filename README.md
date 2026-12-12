@@ -10,7 +10,9 @@ benchmarked, and looking for design partners.
 
 Every finding ships reproducible evidence: raw request, raw response, a curl
 command, and a hash-chained manifest. Read-only is the default for live
-targets; write-class confirmation runs sandbox-only.
+targets; write-class confirmation runs sandbox-only and is
+state-verified (snapshot → owner control canary → attacker canary →
+owner re-read → restore), never status-code-only.
 
 ![AegisOps verify loop](screenshots/06-verify-loop.png)
 

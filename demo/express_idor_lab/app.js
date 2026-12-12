@@ -89,6 +89,29 @@ app.get('/api/notes/:id', requireAuth, (req, res) => {
   res.json(note);
 });
 
+// VULNERABLE write-class: authenticated, no ownership check (round 6).
+app.put('/api/orders/:id', requireAuth, (req, res) => {
+  const order = orders[req.params.id];
+  if (!order) return res.status(404).json({ error: 'not found' });
+  if (req.body && typeof req.body.item === 'string') order.item = req.body.item;
+  res.json(order);
+});
+app.delete('/api/invoices/:id', requireAuth, (req, res) => {
+  if (!invoices[req.params.id]) return res.status(404).json({ error: 'not found' });
+  delete invoices[req.params.id];
+  res.json({ deleted: true });
+});
+// CLEAN write control: ownership enforced.
+app.put('/api/notes/:id', requireAuth, (req, res) => {
+  const note = notes[req.params.id];
+  if (!note) return res.status(404).json({ error: 'not found' });
+  if (note.ownerId !== req.user.id && req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'forbidden' });
+  }
+  if (req.body && typeof req.body.item === 'string') note.item = req.body.item;
+  res.json(note);
+});
+
 const port = process.env.PORT || 18787;
 if (require.main === module) {
   app.listen(port, '127.0.0.1', () => console.log(`lab listening on 127.0.0.1:${port}`));

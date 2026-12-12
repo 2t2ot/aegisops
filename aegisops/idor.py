@@ -583,7 +583,132 @@ def confirm_idor(ctx, pool, endpoint_path, owner, attacker, object_id,
     return finding
 
 
-def discover_and_confirm(ctx, link, pool, seeds):
+def confirm_write_idor(ctx, pool, endpoint_path, owner, attacker, object_id,
+                       method="PUT", field="item", sandbox=False,
+                       read_path=None):
+    """State-verified write-class BOLA confirmation (round 6).
+
+    Status codes alone never confirm a write. Sequence, sandbox-only:
+    1. snapshot: owner GETs the object (control read; marker = field value)
+    2. control write: owner writes a canary to their own object and the
+       change is verified by re-reading; original value is restored
+    3. attack write: attacker writes a different canary
+    4. verify: owner re-reads — attack canary present = confirmed;
+       blocked status + state unchanged = clean; 2xx but state
+       unchanged = suspected (needs adjudication, never guessed)
+    5. restore: original value written back by the owner; outcome is
+       recorded in evidence either way.
+    DELETE: snapshot, attacker deletes, owner re-read 404 = confirmed
+    (no restore possible — sandbox must be disposable, stated in
+    evidence); blocked + object still present = clean.
+    Refused before any request unless sandbox=True: write-class
+    confirmation never runs against a live target (read-only default).
+    """
+    _require_context(ctx, pool.base)
+    method = method.upper()
+    finding = Finding(endpoint={"method": method, "path": endpoint_path},
+                      title=f"IDOR/BOLA (write): {method} {endpoint_path}",
+                      severity="critical" if method == "DELETE" else "high")
+    if method not in WRITE_METHODS or method == "POST":
+        finding.state = "not-tested"
+        finding.evidence = f"{method} is not a write-class object method"
+        return finding
+    if not sandbox:
+        finding.state = "not-tested"
+        finding.evidence = ("write-class confirmation refused: read-only "
+                            "default for live targets; sandbox=True required")
+        return finding
+    path = re.sub(r":[A-Za-z_]\w*", str(object_id), endpoint_path)
+    read = re.sub(r":[A-Za-z_]\w*", str(object_id), read_path or endpoint_path)
+    stamp = hashlib.sha256(
+        f"{endpoint_path}:{object_id}:{time.time_ns()}".encode()
+    ).hexdigest()[:10]
+    owner_canary = f"aegisops-owner-canary-{stamp}"
+    attack_canary = f"aegisops-attack-canary-{stamp}"
+
+    def owner_read():
+        s, _h, b = pool.request(owner, "GET", read)
+        try:
+            return s, json.loads(b or "{}")
+        except Exception:
+            return s, {}
+
+    s0, obj0 = owner_read()
+    if s0 != 200 or field not in obj0:
+        finding.state = "not-tested"
+        finding.evidence = (f"snapshot failed: owner GET {read} -> {s0}; "
+                            "cannot distinguish authz from breakage")
+        return finding
+    original = obj0[field]
+    finding.control = f"owner {owner.username} GET {read} -> 200 (snapshot)"
+
+    if method == "DELETE":
+        a_status, _h, _b = pool.request(attacker, "DELETE", path)
+        s1, _o1 = owner_read()
+        finding.attack = (f"attacker {attacker.username} DELETE {path} "
+                          f"-> {a_status}; owner re-read -> {s1}")
+        if a_status in (200, 202, 204) and s1 == 404:
+            finding.state = "confirmed"
+            finding.evidence = (finding.control + "; " + finding.attack +
+                                "; object gone (sandbox disposable, "
+                                "no restore possible)")
+        elif a_status in (401, 403, 404) and s1 == 200:
+            finding.state = "clean"
+            finding.evidence = finding.control + "; " + finding.attack
+        elif a_status in (200, 202, 204):
+            finding.state = "suspected"
+            finding.evidence = ("attacker DELETE returned success but object "
+                                "still readable; needs manual adjudication")
+        else:
+            finding.state = "not-tested"
+            finding.evidence = f"unexpected attacker status {a_status}"
+        finding.evidence = evidence.redact_text(finding.evidence)
+        return finding
+
+    # Control write by owner, verified, then restored.
+    c_status, _h, _b = pool.request(owner, method, path, body={field: owner_canary})
+    _s, obj_c = owner_read()
+    if c_status not in (200, 201, 204) or obj_c.get(field) != owner_canary:
+        pool.request(owner, method, path, body={field: original})
+        finding.state = "not-tested"
+        finding.evidence = (f"control write failed: owner {method} {path} "
+                            f"-> {c_status}, state verified="
+                            f"{obj_c.get(field) == owner_canary}")
+        return finding
+    finding.control += (f"; owner {method} canary -> {c_status} "
+                        "(state change verified, restored)")
+    pool.request(owner, method, path, body={field: original})
+
+    a_status, _h, _b = pool.request(attacker, method, path,
+                                    body={field: attack_canary})
+    _s, obj_a = owner_read()
+    state_changed = obj_a.get(field) == attack_canary
+    finding.attack = (f"attacker {attacker.username} {method} {path} "
+                      f"-> {a_status}; owner re-read state="
+                      f"{'attack-canary' if state_changed else 'unchanged'}")
+    # Restore before judging, whatever happened.
+    r_status, _h, _b = pool.request(owner, method, path, body={field: original})
+    _s, obj_r = owner_read()
+    restored = obj_r.get(field) == original
+    if state_changed:
+        finding.state = "confirmed"
+    elif a_status in (401, 403, 404):
+        finding.state = "clean"
+    elif a_status in (200, 201, 204):
+        finding.state = "suspected"
+    else:
+        finding.state = "not-tested"
+    finding.evidence = (finding.control + "; " + finding.attack +
+                        f"; restore -> {r_status} "
+                        f"({'verified' if restored else 'FAILED'})")
+    if finding.state == "suspected":
+        finding.evidence += ("; attacker got success status but state "
+                             "unchanged; needs manual adjudication")
+    finding.evidence = evidence.redact_text(finding.evidence)
+    return finding
+
+
+def discover_and_confirm(ctx, link, pool, seeds, sandbox=False):
     """Authz-first discovery: object endpoints from the code map, ordered
     missing-ownership-check first. seeds: {path_template: {owner, attacker,
     object_id, marker}} with Account objects. Unseeded endpoints are
@@ -601,8 +726,17 @@ def discover_and_confirm(ctx, link, pool, seeds):
                         evidence="no seeded owner object; not tested")
             findings.append(f)
             continue
-        f = confirm_idor(ctx, pool, ep.path, seed["owner"], seed["attacker"],
-                         seed["object_id"], seed.get("marker", ""), ep.method)
+        if ep.method.upper() in WRITE_METHODS and ep.method.upper() != "POST":
+            f = confirm_write_idor(ctx, pool, ep.path, seed["owner"],
+                                   seed["attacker"], seed["object_id"],
+                                   method=ep.method,
+                                   field=seed.get("field", "item"),
+                                   sandbox=sandbox)
+        else:
+            f = confirm_idor(ctx, pool, ep.path, seed["owner"],
+                             seed["attacker"], seed["object_id"],
+                             seed.get("marker", ""), ep.method,
+                             sandbox=sandbox)
         f.endpoint = ep.to_dict()
         findings.append(f)
     return endpoints, findings

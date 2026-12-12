@@ -1,5 +1,22 @@
 # Changelog
 
+## v16.6.0 (Dec 12, 2026) — round 6: state-verified write-class BOLA
+
+- Write-class confirmation (`confirm_write_idor`): status codes never
+  confirm a write. Snapshot -> owner control canary (state change
+  verified by re-read, restored) -> attacker canary -> owner re-read
+  decides confirmed/clean/suspected -> restore verified, outcome in
+  evidence either way. DELETE variant: object gone on owner re-read =
+  confirmed (sandbox disposable, no restore, stated). Sandbox-only:
+  refused before any request against a live target (tested: zero
+  requests sent). Wired into `discover_and_confirm(sandbox=...)`.
+- Lab gained weak PUT /api/orders/:id + DELETE /api/invoices/:id and
+  clean PUT /api/notes/:id; sibling sweep now catches write siblings.
+- 11 new tests (fake-pool unit + lab integration): weak write
+  confirmed + state restored, clean write silent, lying-200 never
+  confirmed. Lab is ours/seeded — proves pipeline, not recall; no
+  benchmark number changes.
+
 ## v16.5.0 (Dec 12, 2026) — Claude-loop round 5 (ship rule)
 
 - Suppression rule fix (safety): role restriction demotes ONLY when

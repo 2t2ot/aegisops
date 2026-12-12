@@ -19,6 +19,8 @@ demo output 3.1s ≈ 23s. Demo pinned to the frozen tag at freeze
   5-step sandbox proof before any PR; PR refused unless 5/5.
 - Phase gate passed on an app not ours: authenticated IDOR
   confirmed on WebGoat 2023.4.
+- Write-class BOLA confirmation (PUT/PATCH/DELETE), sandbox-only,
+  state-verified with canary + restore; refused pre-request live.
 - SARIF/Nuclei/ZAP importers confirm access-control candidates;
   GitHub Action (dry-run default), static-only tier visibly
   separate from confirmed, proof bundles redacted + hashed.
