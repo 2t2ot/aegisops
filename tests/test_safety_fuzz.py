@@ -4,7 +4,6 @@ The allowlist and kill switch are load-bearing: malformed URLs, scheme
 tricks and host confusion must fail closed, and parsers fed mutated
 untrusted input must degrade, never crash into a finding or a bypass.
 """
-import json
 import random
 import string
 import unittest
