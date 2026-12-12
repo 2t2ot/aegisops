@@ -119,3 +119,23 @@ candidates − confirmed − unconfirmed.
   or precision/recall claim.
 - Manual audit is single-reviewer and read route+controller code only;
   suspected ≠ confirmed. No external disclosure was made or attempted.
+
+## Round-3 addendum (v16.3.0, same 20-candidate denominator, dev set)
+
+Reader blind spots fixed in FP-frequency order (conduit 11, skeleton 6):
+role middleware detection (`roleAuthorization(['admin'])`), ownership
+checks in named controllers (incl. `loggedUser.id !== article.author.id`,
+same-name frontend/backend collision resolved toward controllers),
+auth names `verifyAccessToken`/`VerifyToken`, config-object routes.
+Every dismissal carries an auditable `suppressed_reason` code.
+
+Re-run on the same 3 candidate repos at the same commits
+(`50b15eb84fb6`, `5e127d8569b3`, `55bb6e20a4ce`), static only, clones
+deleted after capture: candidates **20 -> 11** (3 suspected-genuine
+retained, 8 public-by-design conduit routes remain), suppressed 9
+(6 role-restricted, 3 ownership-check-in-controller). False positives
+in this sample: **17/20 -> 8/20**. Caveat, loudly: we tuned on these
+20, so they are now a dev set; no held-out precision claim. The 8
+remaining FPs are public-by-design resources a static reader cannot
+adjudicate — that is what dynamic confirmation (and the labeled
+static-only tier) is for. Confirmation rate still unmeasured.

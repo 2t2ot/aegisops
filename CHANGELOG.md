@@ -1,5 +1,32 @@
 # Changelog
 
+## v16.3.0 (Dec 12, 2026) — Claude-loop round 3
+
+- Zero-setup demo (`python3 -m aegisops demo`, aegisops/demo.py): one
+  command boots a seeded app we wrote (loopback, random port,
+  node:http only, no npm install), two users per role, one real BOLA
+  plus decoys in the reader's blind-spot styles. Full loop candidate
+  -> control -> attacker -> confirmed -> fix diff -> 5-step sandbox
+  proof. Measured on our VM: time-to-first-confirmed 0.96s, decoy
+  false-confirmations 0, total 4.08s. Labeled in its first output
+  line as our own demo; never in benchmark tables; no target
+  parameter exists, so it cannot be pointed at another host.
+- Reader blind spots fixed in FP-frequency order: role middleware
+  (roleAuthorization(['admin'])), ownership checks in named
+  controllers (loggedUser/author shapes, frontend/backend same-name
+  collision resolved toward controllers), verifyAccessToken/
+  VerifyToken auth names, config-object route tables. Paired
+  vulnerable/safe fixtures per blind spot; every dismissal carries an
+  auditable suppressed_reason code.
+- Same-20 re-run (dev set, tuned on it — no held-out claim):
+  candidates 20 -> 11, false positives 17/20 -> 8/20 (remaining 8 are
+  public-by-design conduit routes), 3 suspected-genuine retained.
+- Static-only tier (`python3 -m aegisops static <repo>`, Action
+  repo-path input): "static candidates with reasons, not confirmed",
+  visibly separate section in Action summary; confirmed list always
+  empty in this tier.
+- 13 new tests (tests/test_round3_demo_reader.py).
+
 ## v16.2.0 (Dec 12, 2026) — Claude-loop round 2
 
 - Credential config (aegisops/credentials.py): pre-seeded owner/attacker

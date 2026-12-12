@@ -27,6 +27,8 @@ targets; write-class confirmation runs sandbox-only.
 
 ```bash
 git clone https://github.com/sableproof/aegisops && cd aegisops
+python3 -m aegisops demo                # zero-setup: seeded demo app we wrote, full IDOR loop in seconds (loopback only)
+python3 -m aegisops static <repo>       # static-only tier: candidates with reasons, not confirmed
 python3 demo/run_demo.py                 # full loop on loopback weak/fixed twins
 python3 -m aegisops.agent https://your-own-site --safe        # passive checks only
 python3 -m unittest discover tests       # test suite

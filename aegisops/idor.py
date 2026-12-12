@@ -88,15 +88,25 @@ def _require_context(ctx, url):
 _ROUTE_RE = re.compile(
     r"\b(?:app|router)\.(get|post|put|patch|delete|all)\s*\(\s*['\"`]([^'\"`]+)['\"`]\s*,"
     r"\s*((?:[A-Za-z_$][\w$.]*(?:\([^)]*\))?\s*,\s*)*)"
-    r"(?:\([^)]*\)\s*=>|function\s*\([^)]*\)|[A-Za-z_$][\w$]*)",
+    r"(?:\([^)]*\)\s*=>|function\s*\([^)]*\)|([A-Za-z_$][\w$.]*))",
     re.S)
 _USE_RE = re.compile(
     r"\bapp\.use\s*\(\s*['\"`]([^'\"`]+)['\"`]\s*,\s*([A-Za-z_$][\w$]*)")
-_AUTH_MW = re.compile(r"\b(requireAuth|authenticate|auth|verifyToken|isAuthenticated|passport\.authenticate)\b")
+_AUTH_MW = re.compile(
+    r"\b(\w*(?:auth|verify\w*token|token\w*verify|isAuthenticated|"
+    r"requireLogin|protect|guard)\w*|passport\.authenticate)\b", re.I)
+_ROLE_MW = re.compile(
+    r"\b(roleAuthorization|requireRole|checkRole|hasRole|isAdmin|"
+    r"adminOnly|authorize|requireAdmin|ensureAdmin)\b", re.I)
+_PRINCIPAL = r"(?:req\.user|req\.auth|loggedUser|currentUser|req\.session\.user)"
+_OWNER_FIELD = r"(?:owner|author|user|tenant)(?:Id|_id|\.id|\._id)?"
 _OWNERSHIP_RE = re.compile(
-    r"(ownerId|owner_id|userId|user_id|tenantId|tenant_id)\s*!==?\s*req\.user|"
-    r"req\.user\.(id|_id)\s*!==?\s*\w+\.(ownerId|owner_id|userId|user_id)|"
-    r"status\(403\)|status\(404\)[^\n]*forbidden", re.I)
+    r"\w+\." + _OWNER_FIELD + r"(?:\.toString\(\))?\s*!==?\s*"
+    + _PRINCIPAL + r"(?:\.(?:id|_id))?|"
+    + _PRINCIPAL + r"(?:\.(?:id|_id))?\s*!==?\s*\w+\." + _OWNER_FIELD
+    + r"|(?:findOne|find|findFirst|findUnique)\s*\(\s*\{[^}]*"
+      r"(?:owner|author|user|tenant)(?:Id|_id)?\s*:\s*" + _PRINCIPAL
+    + r"|status\(403\)", re.I)
 _FETCH_RE = re.compile(
     r"(findById|findOne|findUnique|findFirst|\w+\[req\.params\.(\w+)\]|"
     r"req\.params\.(\w+))")
@@ -114,6 +124,9 @@ class Endpoint:
     object_param: str = ""
     handler_start: int = 0      # char offset of handler in file
     handler_end: int = 0
+    handler_name: str = ""
+    role_restricted: bool = False
+    suppressed_reason: str = ""   # auditable reason code, "" = candidate
 
     @property
     def is_object_endpoint(self):
@@ -148,14 +161,47 @@ def _handler_span(text, start):
     return i, len(text)
 
 
+_FUNC_DEF_RE = re.compile(
+    r"(?:exports\.|module\.exports\.)?([A-Za-z_$][\w$]*)\s*[:=]\s*"
+    r"(?:async\s*)?(?:\([^)]*\)\s*=>|function\s*\([^)]*\))"
+    r"|(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)"
+    r"|([A-Za-z_$][\w$]*)\s*\(\s*req\s*,\s*res\s*\)\s*\{")
+_CONFIG_ROUTE_RE = re.compile(
+    r"\{\s*method\s*:\s*['\"](get|post|put|patch|delete)['\"]\s*,\s*"
+    r"path\s*:\s*['\"]([^'\"]+)['\"]([^}]*)\}", re.I | re.S)
+
+
+def _function_index(texts):
+    """name -> body text, for resolving named controller handlers."""
+    index, scores = {}, {}
+    for rel, text in texts.items():
+        for m in _FUNC_DEF_RE.finditer(text):
+            name = m.group(1) or m.group(2) or m.group(3)
+            if not name or name in ("if", "for", "while", "switch", "catch"):
+                continue
+            h_start, h_end = _handler_span(text, m.end())
+            body = text[h_start:h_end]
+            # Same-name collisions (frontend api client vs backend
+            # controller): prefer controller paths and req/res bodies.
+            score = (2 if "controller" in rel else 0) + \
+                (1 if "req." in body or "res." in body else 0)
+            if score > scores.get(name, -1):
+                index[name], scores[name] = body, score
+    return index
+
+
 def read_express_code(repo_path):
     """Static analysis only: routes, middleware, authz-check locations.
 
     Target code is never executed by the reader. Returns list[Endpoint]
-    (the endpoint<->code map).
+    (the endpoint<->code map). Blind spots fixed v16.3.0 (round-2 FPs):
+    auth names like verifyAccessToken/VerifyToken, role middleware
+    (roleAuthorization(['admin'])), ownership checks in named
+    controllers, and config-object route tables. Every dismissed
+    candidate carries an auditable suppressed_reason code.
     """
-    endpoints = []
     skip = {"node_modules", ".git", "dist", "build", "coverage"}
+    texts = {}
     for root, dirs, files in os.walk(repo_path):
         dirs[:] = [d for d in dirs if d not in skip]
         for name in sorted(files):
@@ -165,29 +211,99 @@ def read_express_code(repo_path):
                 continue
             path = os.path.join(root, name)
             try:
-                text = open(path, encoding="utf-8", errors="replace").read()
+                texts[os.path.relpath(path, repo_path)] = open(
+                    path, encoding="utf-8", errors="replace").read()
             except OSError:
                 continue
-            rel = os.path.relpath(path, repo_path)
-            for m in _ROUTE_RE.finditer(text):
-                method, route, mw_blob = m.group(1).upper(), m.group(2), m.group(3)
-                middleware = [w.strip() for w in mw_blob.split(",")
-                              if re.fullmatch(r"[A-Za-z_$][\w$.]*", w.strip())]
-                h_start, h_end = _handler_span(text, m.end())
-                handler = text[h_start:h_end]
-                param = ""
-                pm = re.search(r":([A-Za-z_]\w*)", route)
-                if pm:
-                    param = pm.group(1)
-                endpoints.append(Endpoint(
-                    method=method, path=route, file=rel,
-                    line=text.count("\n", 0, m.start()) + 1,
-                    middleware=middleware,
-                    has_auth=bool(_AUTH_MW.search(mw_blob)),
-                    has_ownership_check=bool(_OWNERSHIP_RE.search(handler)),
-                    object_param=param,
-                    handler_start=h_start, handler_end=h_end))
+    funcs = _function_index(texts)
+    endpoints = []
+
+    def finish(ep, handler_body, mw_blob):
+        if ep.role_restricted:
+            ep.suppressed_reason = "role-restricted-middleware"
+        elif ep.has_ownership_check:
+            ep.suppressed_reason = ("ownership-check-in-controller"
+                                    if ep.handler_name else
+                                    "ownership-check-in-handler")
+        endpoints.append(ep)
+
+    for rel, text in sorted(texts.items()):
+        for m in _ROUTE_RE.finditer(text):
+            method, route, mw_blob = m.group(1).upper(), m.group(2), m.group(3)
+            handler_name = (m.group(4) or "").split(".")[-1]
+            if handler_name in ("async", "function"):
+                handler_name = ""
+            middleware = [w.strip() for w in mw_blob.split(",")
+                          if re.fullmatch(r"[A-Za-z_$][\w$.]*", w.strip())]
+            h_start, h_end = _handler_span(text, m.end())
+            handler = text[h_start:h_end]
+            if handler_name and handler_name in funcs:
+                handler = funcs[handler_name]
+            pm = re.search(r":([A-Za-z_]\w*)", route)
+            ep = Endpoint(
+                method=method, path=route, file=rel,
+                line=text.count("\n", 0, m.start()) + 1,
+                middleware=middleware,
+                has_auth=bool(_AUTH_MW.search(mw_blob)),
+                has_ownership_check=bool(_OWNERSHIP_RE.search(handler)),
+                object_param=pm.group(1) if pm else "",
+                handler_start=h_start, handler_end=h_end,
+                handler_name=handler_name,
+                role_restricted=bool(_ROLE_MW.search(mw_blob)))
+            finish(ep, handler, mw_blob)
+        for m in _CONFIG_ROUTE_RE.finditer(text):
+            method, route, rest = m.group(1).upper(), m.group(2), m.group(3)
+            hm = re.search(r"handler\s*:\s*([A-Za-z_$][\w$.]*)", rest)
+            handler_name = hm.group(1).split(".")[-1] if hm else ""
+            handler = funcs.get(handler_name, "")
+            pm = re.search(r":([A-Za-z_]\w*)", route)
+            ep = Endpoint(
+                method=method, path=route, file=rel,
+                line=text.count("\n", 0, m.start()) + 1,
+                middleware=re.findall(r"[A-Za-z_$][\w$]*", rest),
+                has_auth=bool(_AUTH_MW.search(rest)),
+                has_ownership_check=bool(_OWNERSHIP_RE.search(handler)),
+                object_param=pm.group(1) if pm else "",
+                handler_name=handler_name,
+                role_restricted=bool(_ROLE_MW.search(rest)))
+            finish(ep, handler, rest)
     return endpoints
+
+
+def static_candidates(endpoints):
+    """(candidates, suppressed): authed object endpoints split by the
+    auditable suppression reason. Suppressed != proven safe; the reason
+    code is the audit trail."""
+    cands, suppressed = [], []
+    for e in endpoints:
+        if not (e.is_object_endpoint and e.has_auth):
+            continue
+        (suppressed if e.suppressed_reason else cands).append(e)
+    return cands, suppressed
+
+
+STATIC_TIER_LABEL = "static candidates with reasons, not confirmed"
+
+
+def static_report(repo_path):
+    """Static-only tier: no app booted, nothing confirmed. Visibly
+    separate from dynamic confirmation in every output surface."""
+    endpoints = read_express_code(repo_path)
+    cands, suppressed = static_candidates(endpoints)
+    return {
+        "tier": "static-only",
+        "label": STATIC_TIER_LABEL,
+        "confirmed": [],
+        "candidates": [dict(e.to_dict(), state="suspected",
+                            reason="authed object endpoint, no ownership "
+                                   "check or role restriction found "
+                                   "statically") for e in cands],
+        "suppressed": [dict(e.to_dict(), state="suppressed",
+                            reason=e.suppressed_reason) for e in suppressed],
+        "counts": {"endpoints": len(endpoints),
+                   "candidates": len(cands),
+                   "suppressed": len(suppressed), "confirmed": 0},
+    }
 
 
 def endpoint_code_map(endpoints):
@@ -389,7 +505,7 @@ def discover_and_confirm(ctx, link, pool, seeds):
     reported not-tested, never silently dropped."""
     _require_context(ctx, link.staging_url)
     endpoints = read_express_code(link.repo_path) if link.repo_path else []
-    objects = [e for e in endpoints if e.is_object_endpoint and e.has_auth]
+    objects, _supp = static_candidates(endpoints)
     objects.sort(key=lambda e: e.has_ownership_check)  # missing check first
     findings = []
     for ep in objects:
@@ -465,7 +581,7 @@ def sibling_sweep(endpoints, fixed_endpoint):
     """Same pattern elsewhere: authed object endpoints, no ownership check."""
     return [e for e in endpoints
             if e.is_object_endpoint and e.has_auth
-            and not e.has_ownership_check
+            and not e.suppressed_reason
             and (e.method, e.path) != (fixed_endpoint.method, fixed_endpoint.path)]
 
 

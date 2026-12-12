@@ -3,6 +3,10 @@ description: >-
   Verify access-control findings (SARIF/Nuclei/ZAP) against a staging
   target you control and produce a redacted proof bundle. Report-only
   (dry-run) by default: nothing is uploaded or commented until you set
+  repo-path:
+    description: "Optional repo checkout for the static-only tier"
+    required: false
+    default: ""
   dry-run: false. Read-only by default; write-class confirmation is
   sandbox-only. See docs/SAFETY.md.
 inputs:
@@ -21,6 +25,10 @@ inputs:
     description: "Where to write the redacted proof-bundle markdown"
     required: false
     default: "aegisops-proof.md"
+  repo-path:
+    description: "Optional repo checkout for the static-only tier"
+    required: false
+    default: ""
   dry-run:
     description: >-
       Report-only mode (default true): run the scan, write SARIF/proof
@@ -41,6 +49,19 @@ runs:
       run: |
         python3 -m aegisops.agent "${{ inputs.target }}" --safe \
           --format sarif > "${{ inputs.sarif-out }}" || true
+    - name: Static-only tier (separate from confirmed findings)
+      if: inputs.repo-path != ''
+      shell: bash
+      run: |
+        {
+          echo "## AegisOps static-only tier"
+          echo ""
+          echo "static candidates with reasons, not confirmed — nothing"
+          echo "in this section is a confirmed finding."
+          echo '```'
+          python3 -m aegisops.agent static "${{ inputs.repo-path }}" || true
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
     - name: Report-only summary (dry-run)
       if: inputs.dry-run == 'true'
       shell: bash

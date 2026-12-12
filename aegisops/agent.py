@@ -850,6 +850,24 @@ SEV_RANK = {"info": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
 
 def main(argv=None):
     argv = list(argv if argv is not None else sys.argv[1:])
+    if argv[:1] == ["demo"]:
+        if len(argv) > 1:
+            print("usage: aegisops demo  (no target argument: the demo "
+                  "only ever runs against our seeded loopback app)")
+            return 2
+        from .demo import run_demo
+        return 0 if run_demo()["ok"] else 1
+    if argv[:1] == ["static"]:
+        if len(argv) != 2:
+            print("usage: aegisops static <repo-path>")
+            return 2
+        from .idor import static_report
+        report = static_report(argv[1])
+        print("## AegisOps static-only tier")
+        print(report["label"] + " — nothing here is confirmed; "
+              "confirmation needs a booted staging target.")
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 0
     fmt = "json"
     fail_on = None
     passive = True  # v14: default is safe/passive; --deep opts into active probing
